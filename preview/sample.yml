@@ -1,0 +1,165 @@
+# Preview data for designing the catalogue page. These entries are not catalogue
+# records: they summarize results from the research repositories so that the page
+# can be judged with realistic content, and the build marks every one of them.
+# Status colors for preview objects are derived from these results, not assessed.
+
+objects:
+  - id: split-octonions
+    name: Split octonions
+    symbol: "𝕆ₛ"
+    dimension: "8"
+    tags: [cayley-dickson, hypercomplex]
+    aliases: [Zorn algebra, Zorn vector-matrix product]
+    summary: The eight-dimensional split composition algebra, given by Zorn's vector-matrix product.
+  - id: sextonions
+    name: Sextonions
+    symbol: "S₆(q)"
+    dimension: "6"
+    tags: [cayley-dickson, hypercomplex]
+    aliases: [sextonion subalgebra]
+    summary: The six-dimensional subalgebra of the split octonions with Zorn vectors (u1, u2, 0) and (v1, 0, v3).
+  - id: cayley-dickson-tower
+    name: Cayley-Dickson tower
+    symbol: "Aₙ"
+    dimension: "2ⁿ"
+    tags: [cayley-dickson]
+    aliases: [Cayley-Dickson algebras, sedenions]
+    summary: The algebras obtained from the scalars by repeated Cayley-Dickson doubling.
+  - id: studio-pentarnions
+    name: Studio pentarnions
+    symbol: "1, I, J, K, L"
+    dimension: "5"
+    tags: [hypercomplex]
+    aliases: [pentarnions]
+    summary: A five-dimensional hypercomplex algebra given by the integral Studio multiplication table.
+  - id: truncated-polynomial-algebra
+    name: Truncated polynomial algebra
+    symbol: "𝔽_q[x]/(xⁿ)"
+    dimension: "n"
+    tags: [polynomial-quotient]
+    aliases: [T_n(q), truncated polynomial multiplication]
+    summary: Polynomials modulo xⁿ, multiplied with every term of degree at least n discarded.
+  - id: cyclic-polynomial-algebra
+    name: Cyclic polynomial algebra
+    symbol: "𝔽_q[x]/(xⁿ − 1)"
+    dimension: "n"
+    tags: [polynomial-quotient]
+    aliases: [C_n(q), cyclic convolution]
+    summary: Polynomials modulo xⁿ − 1, so that multiplication is cyclic convolution of coefficients.
+  - id: finite-field-extensions
+    name: Finite field extensions
+    symbol: "𝔽_{qⁿ}/𝔽_q"
+    dimension: "n"
+    tags: [polynomial-quotient]
+    aliases: [field extension algebra]
+    summary: A finite field of order qⁿ as an algebra over its subfield of order q.
+  - id: multivariate-local-algebra
+    name: Multivariate local algebra
+    symbol: "𝔽₂[e₁, e₂, e₃]/(e₁², e₂², e₃²)"
+    dimension: "8"
+    tags: [polynomial-quotient]
+    aliases: [B_3(2)]
+    summary: Polynomials in three variables whose squares vanish.
+  - id: bounded-degree-polynomials
+    name: Polynomials of bounded degree
+    symbol: "𝔽_q[x]_{<n}"
+    dimension: "n"
+    tags: [polynomial]
+    aliases: [P_n(q), full polynomial multiplication]
+    summary: Polynomials of degree below n, whose full product has degree below 2n − 1.
+  - id: matrix-algebra
+    name: Matrix algebra
+    symbol: "Mₙ(𝔽_q)"
+    dimension: "n²"
+    tags: [matrix-algebra]
+    aliases: [matrix multiplication]
+    summary: The full algebra of n × n matrices.
+  - id: rectangular-matrix-products
+    name: Rectangular matrix products
+    symbol: "⟨m, n, p⟩"
+    dimension: "mn, np"
+    tags: [matrix-algebra]
+    aliases: [rectangular matrix multiplication]
+    summary: The product of an m × n matrix and an n × p matrix.
+  - id: triangular-matrix-products
+    name: Triangular matrix products
+    symbol: "U₃L₃"
+    dimension: "6"
+    tags: [matrix-algebra]
+    aliases: [upper times lower triangular]
+    summary: The product of an upper-triangular and a lower-triangular 3 × 3 matrix.
+  - id: structured-matrix-products
+    name: Structured matrix products
+    symbol: "K₃M₃, Sym₃²"
+    dimension: "3, 6, 9"
+    tags: [matrix-algebra]
+    aliases: [skew-symmetric matrix product, symmetric matrix product]
+    summary: Products of skew-symmetric or symmetric 3 × 3 matrices with 3 × 3 matrices.
+  - id: special-linear-lie-algebra
+    name: Special linear Lie algebra
+    symbol: "𝔰𝔩₃"
+    dimension: "8"
+    tags: [lie-algebra]
+    aliases: [sl3, trace-zero matrices]
+    summary: Trace-zero 3 × 3 matrices with the commutator bracket.
+  - id: exterior-algebra
+    name: Exterior algebra
+    symbol: "Λ(𝔽_q³)"
+    dimension: "8"
+    tags: [clifford-algebra]
+    aliases: [Grassmann algebra]
+    summary: The exterior algebra on three generators, a Clifford algebra of the zero quadratic form.
+  - id: dihedral-group-algebra
+    name: Dihedral group algebra
+    symbol: "𝔽₂[D₈]"
+    dimension: "8"
+    tags: [group-algebra]
+    aliases: [modular group algebra]
+    summary: The group algebra of the dihedral group of order eight over the field with two elements.
+
+maps:
+  - {id: split-octonion-multiplication, name: Split octonion multiplication, object: split-octonions, type: multiplication, format: "8×8×8"}
+  - {id: sextonion-multiplication, name: Sextonion multiplication, object: sextonions, type: multiplication, format: "6×6×6"}
+  - {id: cayley-dickson-multiplication, name: Cayley-Dickson multiplication, object: cayley-dickson-tower, type: multiplication, format: "2ⁿ×2ⁿ×2ⁿ"}
+  - {id: pentarnion-multiplication, name: Studio pentarnion multiplication, object: studio-pentarnions, type: multiplication, format: "5×5×5"}
+  - {id: truncated-multiplication, name: Truncated polynomial multiplication, object: truncated-polynomial-algebra, type: multiplication, format: "n×n×n"}
+  - {id: cyclic-convolution, name: Cyclic convolution, object: cyclic-polynomial-algebra, type: convolution, format: "n×n×n"}
+  - {id: field-extension-multiplication, name: Field extension multiplication, object: finite-field-extensions, type: multiplication, format: "n×n×n"}
+  - {id: local-algebra-multiplication, name: Multivariate local algebra multiplication, object: multivariate-local-algebra, type: multiplication, format: "8×8×8"}
+  - {id: polynomial-multiplication, name: Full polynomial multiplication, object: bounded-degree-polynomials, type: multiplication, format: "n×n×(2n−1)"}
+  - {id: matrix-multiplication, name: Matrix multiplication, object: matrix-algebra, type: multiplication, format: "n²×n²×n²"}
+  - {id: rectangular-matrix-multiplication, name: Rectangular matrix multiplication, object: rectangular-matrix-products, type: multiplication, format: "mn×np×mp"}
+  - {id: triangular-matrix-multiplication, name: Triangular matrix multiplication, object: triangular-matrix-products, type: multiplication, format: "6×6×9"}
+  - {id: structured-matrix-multiplication, name: Structured matrix multiplication, object: structured-matrix-products, type: multiplication, format: "3×9×9, 6×6×9"}
+  - {id: sl3-bracket, name: Lie bracket of 𝔰𝔩₃, object: special-linear-lie-algebra, type: commutator, format: "8×8×8"}
+  - {id: exterior-multiplication, name: Exterior multiplication, object: exterior-algebra, type: multiplication, format: "8×8×8"}
+  - {id: group-algebra-multiplication, name: Group algebra multiplication, object: dihedral-group-algebra, type: multiplication, format: "8×8×8"}
+
+# exact: the result determines the rank. verification: lean, sat, or literature.
+results:
+  - {id: split-octonion-rank, title: "Split octonion multiplication has tensor rank 19 over every field of characteristic two", map: split-octonion-multiplication, format: "8×8×8", date: "2026-12-09", exact: true, verification: lean, proof: "../char2/"}
+  - {id: split-octonion-border-rank, title: "Split octonion multiplication has border rank 16 over every field of characteristic two", map: split-octonion-multiplication, format: "8×8×8", date: "2026-12-09", exact: true, verification: lean, proof: "../char2/"}
+  - {id: pentarnion-real-rank, title: "Studio pentarnion multiplication has tensor rank 10 over every ordered field, including ℝ", map: pentarnion-multiplication, format: "5×5×5", date: "2026-12-21", exact: true, verification: lean, proof: "../pentarnion-real/"}
+  - {id: pentarnion-complex-rank, title: "Studio pentarnion multiplication has tensor rank 9 over ℂ", map: pentarnion-multiplication, format: "5×5×5", date: "2026-12-21", exact: true, verification: lean, proof: "../pentarnion-complex/"}
+  - {id: cayley-dickson-quasilinear, title: "Multiplication in the Cayley-Dickson tower takes O(N log N) arithmetic operations", map: cayley-dickson-multiplication, format: "2ⁿ×2ⁿ×2ⁿ", date: "2026-11-23", exact: false, verification: lean, reference: P000001}
+  - {id: t72-bounds, title: "The tensor rank of T₇(2) is between 16 and 18", map: truncated-multiplication, format: "7×7×7", date: "2026-12-21", exact: false, verification: lean}
+  - {id: c62-rank, title: "C₆(2) has tensor rank 12", map: cyclic-convolution, format: "6×6×6", date: "2026-10-11", exact: true, verification: lean}
+  - {id: t62-rank, title: "T₆(2) has tensor rank 14", map: truncated-multiplication, format: "6×6×6", date: "2026-10-11", exact: true, verification: sat}
+  - {id: p63-rank, title: "P₆(3) has tensor rank 15", map: polynomial-multiplication, format: "6×6×11", date: "2026-10-11", exact: true, verification: lean}
+  - {id: p62-rank, title: "P₆(2) has tensor rank 17", map: polynomial-multiplication, format: "6×6×11", date: "2026-10-12", exact: true, verification: lean}
+  - {id: c63-rank, title: "C₆(3) has tensor rank 10", map: cyclic-convolution, format: "6×6×6", date: "2026-08-29", exact: true, verification: literature}
+  # published intervals from the wan-chan target list, without dates
+  - {id: c73-bounds, title: "13 ≤ R(C₇(3)) ≤ 16", map: cyclic-convolution, format: "7×7×7", exact: false, verification: literature}
+  - {id: c82-bounds, title: "19 ≤ R(C₈(2)) ≤ 22", map: cyclic-convolution, format: "8×8×8", exact: false, verification: literature}
+  - {id: c102-bounds, title: "22 ≤ R(C₁₀(2)) ≤ 27", map: cyclic-convolution, format: "10×10×10", exact: false, verification: literature}
+  - {id: t63-bounds, title: "12 ≤ R(T₆(3)) ≤ 14", map: truncated-multiplication, format: "6×6×6", exact: false, verification: literature}
+  - {id: t92-bounds, title: "21 ≤ R(T₉(2)) ≤ 26", map: truncated-multiplication, format: "9×9×9", exact: false, verification: literature}
+  - {id: f36-bounds, title: "12 ≤ R(𝔽₇₂₉/𝔽₃) ≤ 15", map: field-extension-multiplication, format: "6×6×6", exact: false, verification: literature}
+  - {id: f27-bounds, title: "18 ≤ R(𝔽₁₂₈/𝔽₂) ≤ 22", map: field-extension-multiplication, format: "7×7×7", exact: false, verification: literature}
+  - {id: b32-bounds, title: "15 ≤ R(B₃(2)) ≤ 24", map: local-algebra-multiplication, format: "8×8×8", exact: false, verification: literature}
+  - {id: m33-bounds, title: "19 ≤ R(M₃(𝔽₃)) ≤ 23", map: matrix-multiplication, format: "9×9×9", exact: false, verification: literature}
+  - {id: r334-bounds, title: "25 ≤ R(⟨3, 3, 4⟩ over 𝔽₂) ≤ 29", map: rectangular-matrix-multiplication, format: "9×12×12", exact: false, verification: literature}
+  - {id: u3l3-bounds, title: "9 ≤ R(U₃L₃(2)) ≤ 13", map: triangular-matrix-multiplication, format: "6×6×9", exact: false, verification: literature}
+  - {id: k3m3-bounds, title: "9 ≤ R(K₃M₃(3)) ≤ 14", map: structured-matrix-multiplication, format: "3×9×9", exact: false, verification: literature}
+  - {id: exterior-bounds, title: "15 ≤ R(Λ(𝔽₃³)) ≤ 27", map: exterior-multiplication, format: "8×8×8", exact: false, verification: literature}
+  - {id: d8-bounds, title: "15 ≤ R(𝔽₂[D₈]) ≤ 32", map: group-algebra-multiplication, format: "8×8×8", exact: false, verification: literature}

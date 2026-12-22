@@ -1,0 +1,527 @@
+# Preview of the quaternion results in the research directory project-cd-tr/quaternions:
+# the Lean project lean/QuatCost, the notes in theory/, and the Pareto table PARETO.md.
+# None of this is a catalogue record yet. Maps here have pages and catalogue entries
+# marked as preview, and complexity entries are shown on the map and object pages.
+#
+# Map records follow the database map schema, except that an input or output may give
+# its space and dimension directly instead of an object, and algebra names the object
+# whose page lists the map.
+
+maps:
+  - id: quaternion-conjugation
+    slug: quaternion-conjugation
+    name: Quaternion conjugation
+    kind: multilinear
+    operation: conjugation
+    algebra: O000004
+    format: "4 → 4"
+    symbol: 'q \mapsto \bar q'
+    summary: Negate the three imaginary coordinates of a quaternion.
+    parameters: {R: {type: commutative-unital-ring}}
+    base_ring: R
+    inputs: [{symbol: q, object: O000004}]
+    output: {object: O000004}
+    definition:
+      expression: 'a + bi + cj + dk \mapsto a - bi - cj - dk'
+
+  - id: quaternion-addition
+    slug: quaternion-addition
+    name: Quaternion addition
+    kind: multilinear
+    operation: addition
+    algebra: O000004
+    format: "8 → 4"
+    symbol: '(p, q) \mapsto p + q'
+    summary: Add two quaternions coordinate by coordinate.
+    parameters: {R: {type: commutative-unital-ring}}
+    base_ring: R
+    inputs: [{symbol: '(p, q)', space: '\mathbb{H}_R \times \mathbb{H}_R', dimension: 8}]
+    output: {object: O000004}
+    definition:
+      expression: '(p, q) \mapsto p + q'
+
+  - id: quaternion-norm
+    slug: quaternion-norm
+    name: Quaternion squared norm
+    kind: polynomial
+    operation: norm
+    algebra: O000004
+    format: "4 → 1"
+    symbol: 'q \mapsto q \bar q'
+    summary: The sum of the squares of the four coordinates, which is the product of a quaternion with its conjugate.
+    parameters: {R: {type: commutative-unital-ring}}
+    base_ring: R
+    inputs: [{symbol: q, object: O000004}]
+    output: {space: R, dimension: 1}
+    polynomial: {equality: formal, degree: 2, homogeneous: true}
+    definition:
+      expression: 'a + bi + cj + dk \mapsto a^2 + b^2 + c^2 + d^2'
+
+  - id: quaternion-commutator
+    slug: quaternion-commutator
+    name: Quaternion commutator
+    kind: multilinear
+    operation: commutator
+    algebra: O000004
+    format: "4×4×3"
+    symbol: '[x, y]'
+    summary: >-
+      The difference $xy - yx$, which is twice the cross product of the imaginary parts
+      and so has only three nonzero coordinates.
+    parameters: {R: {type: commutative-unital-ring}}
+    base_ring: R
+    inputs: [{symbol: x, object: O000004}, {symbol: y, object: O000004}]
+    output: {space: '\operatorname{Im} \mathbb{H}_R', dimension: 3}
+    definition:
+      expression: '[x, y] = xy - yx = 2\, \operatorname{Im} x \times \operatorname{Im} y'
+
+  - id: pure-quaternion-multiplication
+    slug: pure-quaternion-multiplication
+    name: Product of imaginary quaternions
+    kind: multilinear
+    operation: multiplication
+    algebra: O000004
+    format: "3×3×4"
+    symbol: 'uv'
+    summary: >-
+      The quaternion product of two imaginary quaternions, whose real part is minus the
+      dot product and whose imaginary part is the cross product.
+    parameters: {R: {type: commutative-unital-ring}}
+    base_ring: R
+    inputs:
+      - {symbol: u, space: '\operatorname{Im} \mathbb{H}_R', dimension: 3}
+      - {symbol: v, space: '\operatorname{Im} \mathbb{H}_R', dimension: 3}
+    output: {object: O000004}
+    definition:
+      expression: 'uv = -\,u \cdot v + u \times v'
+
+  - id: quaternion-inner-product
+    slug: quaternion-inner-product
+    name: Quaternionic inner product
+    kind: multilinear
+    operation: inner-product
+    algebra: O000004
+    format: "4n×4n×4"
+    symbol: '\langle p, q \rangle'
+    summary: The sum of the products of conjugated quaternions with quaternions, over $n$ pairs.
+    parameters: {R: {type: commutative-unital-ring}}
+    base_ring: R
+    inputs:
+      - {symbol: p, space: '\mathbb{H}_R^n', dimension: 4n}
+      - {symbol: q, space: '\mathbb{H}_R^n', dimension: 4n}
+    output: {object: O000004}
+    definition:
+      expression: '\langle p, q \rangle = \textstyle\sum_{i=1}^n \bar p_i q_i'
+
+  - id: quaternion-inverse
+    slug: quaternion-inverse
+    name: Quaternion inverse
+    kind: rational
+    operation: inversion
+    algebra: O000004
+    format: "4 → 4"
+    symbol: 'q \mapsto q^{-1}'
+    summary: The inverse of a nonzero real quaternion, its conjugate divided by its squared norm.
+    parameters: {R: {type: real-numbers}}
+    base_ring: R
+    inputs: [{symbol: q, object: O000004}]
+    output: {object: O000004}
+    definition:
+      expression: 'q^{-1} = \bar q / (q \bar q)'
+
+  - id: quaternion-rotation-matrix
+    slug: quaternion-rotation-matrix
+    name: Quaternion rotation matrix
+    kind: polynomial
+    operation: rotation
+    algebra: O000004
+    format: "4 → 9"
+    symbol: 'q \mapsto |q|^2 R(q)'
+    summary: >-
+      The matrix of the rotation $v \mapsto q v \bar q$ of the imaginary quaternions, in
+      homogeneous form, whose nine entries are quadratic forms in the coordinates of $q$.
+    parameters: {R: {type: commutative-unital-ring}}
+    base_ring: R
+    inputs: [{symbol: q, object: O000004}]
+    output: {space: 'R^{3 \times 3}', dimension: 9}
+    polynomial: {equality: formal, degree: 2, homogeneous: true}
+    definition:
+      expression: '|q|^2 R(q) = \bigl(\text{matrix of } v \mapsto q v \bar q \text{ on } \operatorname{Im} \mathbb{H}_R\bigr)'
+      description: >-
+        For $q = w + xi + yj + zk$ the diagonal entries are $w^2 + x^2 - y^2 - z^2$,
+        $w^2 - x^2 + y^2 - z^2$, and $w^2 - x^2 - y^2 + z^2$, and the off-diagonal
+        entries are $2(xy \mp wz)$, $2(xz \pm wy)$, and $2(yz \mp wx)$.
+
+  - id: unit-quaternion-rotation-matrix
+    slug: unit-quaternion-rotation-matrix
+    name: Rotation matrix of a unit quaternion
+    kind: polynomial
+    operation: rotation
+    algebra: O000004
+    format: "4 → 9"
+    symbol: 'q \mapsto R(q)'
+    summary: >-
+      The rotation matrix of a real quaternion that is known to have norm one, so that the
+      constant 1 may be used and the outputs need only be correct on the unit sphere.
+    parameters: {R: {type: real-numbers}}
+    base_ring: R
+    inputs: [{symbol: q, object: O000004}]
+    output: {space: '\mathbb{R}^{3 \times 3}', dimension: 9}
+    polynomial: {equality: function, degree: 2}
+    definition:
+      expression: 'R(q) = \bigl(\text{matrix of } v \mapsto q v \bar q\bigr), \quad |q| = 1'
+
+  - id: quaternion-sandwich
+    slug: quaternion-sandwich
+    name: Quaternion sandwich product
+    kind: polynomial
+    operation: rotation
+    algebra: O000004
+    format: "4×3 → 3"
+    symbol: '(q, v) \mapsto q v \bar q'
+    summary: Rotate an imaginary quaternion by conjugating it with a quaternion, without forming the matrix.
+    parameters: {R: {type: commutative-unital-ring}}
+    base_ring: R
+    inputs:
+      - {symbol: q, object: O000004}
+      - {symbol: v, space: '\operatorname{Im} \mathbb{H}_R', dimension: 3}
+    output: {space: '\operatorname{Im} \mathbb{H}_R', dimension: 3}
+    polynomial: {equality: formal, degree: 3}
+    definition:
+      expression: '(q, v) \mapsto q v \bar q'
+
+# Entries for the catalogue's result lists, in the format of sample.yml.
+results:
+  - {id: quaternion-eight-products, title: "Every dyadic circuit for quaternion multiplication uses at least eight products", map: M000001, format: "4×4×4", date: "2026-12-21", exact: false, verification: lean, proof: "../quaternion-rank/"}
+  - {id: quaternion-real-rank, title: "Quaternion multiplication has tensor rank 8 over ℝ", map: M000001, format: "4×4×4", exact: true, verification: literature}
+  - {id: quaternion-dyadic-cost, title: "Quaternion multiplication costs 28 operations in the dyadic circuit model", map: M000001, format: "4×4×4", date: "2026-12-10", exact: true, verification: written}
+  - {id: quaternion-squaring-cost, title: "Quaternion squaring costs 11 operations, with six or seven products", map: M000002, format: "4 → 4", date: "2026-12-21", exact: true, verification: lean, proof: "../quaternion-squaring/"}
+  - {id: quaternion-norm-cost, title: "The squared norm of a quaternion costs 7 operations", map: quaternion-norm, format: "4 → 1", date: "2026-12-21", exact: true, verification: lean, proof: "../quaternion-norm/"}
+  - {id: quaternion-commutator-cost, title: "The quaternion commutator has tensor rank 5 and costs 9 operations", map: quaternion-commutator, format: "4×4×3", date: "2026-12-21", exact: true, verification: lean, proof: "../quaternion-commutator/"}
+  - {id: pure-quaternion-cost, title: "The product of imaginary quaternions has real tensor rank 6 and costs 14 operations", map: pure-quaternion-multiplication, format: "3×3×4", date: "2026-11-30", exact: true, verification: written}
+  - {id: quaternion-inverse-cost, title: "Inverting a quaternion costs 11 operations with divisions", map: quaternion-inverse, format: "4 → 4", date: "2026-11-30", exact: true, verification: written}
+  - {id: quaternion-rotation-cost, title: "The homogeneous rotation matrix of a quaternion costs 22 operations in the strict model", map: quaternion-rotation-matrix, format: "4 → 9", date: "2026-11-30", exact: true, verification: written}
+  - {id: unit-rotation-cost, title: "The rotation matrix of a unit quaternion costs 20 operations in the strict unit model", map: unit-quaternion-rotation-matrix, format: "4 → 9", date: "2026-11-30", exact: true, verification: written}
+  - {id: quaternion-sandwich-bounds, title: "The sandwich product qvq̄ costs between 7 and 36 operations", map: quaternion-sandwich, format: "4×3 → 3", date: "2026-11-30", exact: false, verification: written}
+  - {id: quaternion-inner-product-bounds, title: "The quaternionic inner product of n pairs has tensor rank between 7n and 8n over ℝ", map: quaternion-inner-product, format: "4n×4n×4", date: "2026-11-30", exact: false, verification: written}
+
+# Models of computation, described once on every map page that uses them.
+models:
+  separated: >-
+    A separated dyadic circuit forms linear combinations of each input with gates
+    $\alpha u + \beta v$, where $\alpha, \beta \in \{\pm 1, \pm 2, \pm 1/2\}$, multiplies
+    one form of each input in each product, and combines the products linearly.
+    Negation and copying are free, and the cost counts every gate and product.
+  general: >-
+    A dyadic straight-line program computes the outputs from the input coordinates with
+    gates $\alpha u + \beta v$, where $\alpha, \beta \in \{\pm 1, \pm 2, \pm 1/2\}$, and with
+    products of any two values computed so far. Negation and copying are free, and the
+    cost counts every gate and product.
+  strict: >-
+    In the strict model a dyadic straight-line program may multiply only affine forms in
+    the inputs, so that every product has degree two. Gates are $\alpha u + \beta v$ with
+    $\alpha, \beta \in \{\pm 1, \pm 2, \pm 1/2\}$, negation and copying are free, and the
+    cost counts every gate and product.
+  unit: >-
+    In the strict unit model the constant $1$ is an extra input, the outputs need only
+    agree with $R(q)$ when $|q| = 1$, and every product multiplies two affine forms. Gates
+    are $\alpha u + \beta v$ with $\alpha, \beta \in \{\pm 1, \pm 2, \pm 1/2\}$, and the cost
+    counts every gate and product.
+  divisions: >-
+    A dyadic straight-line program with divisions may also divide two computed values,
+    and each division costs one, like a gate or a product. Gates are $\alpha u + \beta v$
+    with $\alpha, \beta \in \{\pm 1, \pm 2, \pm 1/2\}$, and negation and copying are free.
+  signed: >-
+    A signed circuit is a separated circuit whose gates are $u \pm v$ only, so that it
+    never scales by a constant other than $\pm 1$. Its algorithms are exact over every
+    commutative ring, including $\mathbb{Z}$ and rings of characteristic two. The table
+    counts additions and subtractions for each number of products.
+
+# Results by map. tensor_rank and border_rank rows give a base field, bounds, sources,
+# and how they were checked. dyadic gives the least total cost in the named model and,
+# when known, the least number of gates for each number of products.
+complexity:
+  M000001:
+    tensor_rank:
+      - {field: '\mathbb{R}', lower: 8, upper: 8, sources: '[@howell1975], [@degroote1983]', check: Published}
+      - {field: '\mathbb{Q}', lower: 8, upper: 8, check: Lean, proof: quaternion-rank, node: rational-rank}
+      - {field: '\mathbb{C}', lower: 7, upper: 7, sources: '[@strassen1969], [@winograd1971]', check: Published,
+         note: 'Over $\mathbb{C}$ the quaternions are isomorphic to the $2 \times 2$ matrices.'}
+      - {field: 'F,\ \operatorname{char}\,F \neq 2', lower: 8, upper: 8, sources: '[@lysikov2012]', check: Published,
+         note: 'For every quaternion division algebra over $F$.'}
+    tensor_rank_note: >-
+      Howell and Lafon gave an algorithm with eight products and showed that eight are
+      necessary over noncommutative coefficient rings [@howell1975]. Over the real numbers
+      the lower bound follows from de Groote's characterization of the division algebras of
+      minimal rank $2n - 1$, which are simple field extensions [@degroote1983]. The Lean proof
+      graph checks the rational case and that every dyadic circuit over a field of
+      characteristic zero uses at least eight products.
+    dyadic:
+      model: separated
+      proof: quaternion-multiplication-circuits
+      proof_label: the circuits with 8 to 16 products and the eight-product lower bound
+      lower: 28
+      upper: 28
+      summary: >-
+        The least total cost is $28$, attained with $12$ and with $16$ products. Every
+        circuit with $r \geq 17$ products costs at least $2r - 4 \geq 30$ [@quaternion-notes].
+      front:
+        - {products: 8, gates: 25, total: 33, lower: 30, check: 'Lean circuit, written bound', proof: quaternion-multiplication-circuits, node: circuit-8}
+        - {products: 9, gates: 23, total: 32, lower: 31, check: 'Lean circuit, computer-assisted bound', proof: quaternion-multiplication-circuits, node: circuit-9}
+        - {products: 10, gates: 21, total: 31, lower: 31, check: 'Lean circuit, computer-assisted bound, audit pending', proof: quaternion-multiplication-circuits, node: circuit-10}
+        - {products: 11, gates: 19, total: 30, lower: 30, check: 'Lean circuit, computer-assisted bound', proof: quaternion-multiplication-circuits, node: circuit-11}
+        - {products: 12, gates: 16, total: 28, lower: 28, check: 'Lean circuit, written bound', proof: quaternion-multiplication-circuits, node: circuit-12}
+        - {products: 13, gates: 17, total: 30, lower: 30, check: 'Lean circuit, written bound', proof: quaternion-multiplication-circuits, node: circuit-13}
+        - {products: 14, gates: 16, total: 30, lower: 30, check: 'Lean circuit, written bound', proof: quaternion-multiplication-circuits, node: circuit-14}
+        - {products: 15, gates: 15, total: 30, lower: 30, check: 'Lean circuit, written bound', proof: quaternion-multiplication-circuits, node: circuit-15}
+        - {products: 16, gates: 12, total: 28, lower: 28, check: 'Lean circuit, written bound', proof: quaternion-multiplication-circuits, node: circuit-16}
+        - {products: 'r \geq 17', gates: 'r - 4', total: '2r - 4', lower: '2r - 4', check: Written proof}
+    signed:
+      front:
+        - {products: 8, gates: 28, lower: 20, check: 'SAT, 18 of 87 cubes checked'}
+        - {products: 9, gates: 25, lower: 19, check: 'SAT, 9 of 61 cubes checked'}
+        - {products: 10, gates: 24, lower: 18, check: 'SAT, 16 of 21 cubes checked'}
+        - {products: 11, gates: 19, lower: 19, check: 'SAT, 2 of 41 cubes checked'}
+        - {products: 12, gates: 16, lower: 16, check: 'SAT, DRAT and LRAT checked'}
+        - {products: 13, gates: 17, lower: 17, check: 'SAT, DRAT and LRAT checked'}
+        - {products: 14, gates: 16, lower: 16, check: 'SAT, DRAT and LRAT checked'}
+        - {products: 15, gates: 15, lower: 15, check: 'SAT, DRAT and LRAT checked'}
+        - {products: 16, gates: 12, lower: 12, check: Written proof}
+
+  M000002:
+    products_note: >-
+      Every program over $\mathbb{R}$ uses at least six products, since every nonzero
+      quadratic form in the span of the outputs and the products $a\,b$, $a\,c$, $a\,d$ has
+      one positive and three negative squares. Over $\mathbb{C}$ five products suffice.
+    dyadic:
+      model: general
+      proof: quaternion-squaring
+      node: front
+      proof_label: the complete front of squaring
+      lower: 11
+      upper: 11
+      summary: >-
+        The least total cost is $11$, attained with six and with seven products. Products
+        of computed values do not help.
+      front:
+        - {products: 6, gates: 5, total: 11, lower: 11, check: Lean, proof: quaternion-squaring, node: six}
+        - {products: 7, gates: 4, total: 11, lower: 11, check: Lean, proof: quaternion-squaring, node: seven}
+
+  quaternion-conjugation:
+    dyadic:
+      model: general
+      proof: quaternion-conjugation
+      node: front
+      proof_label: the cost of conjugation
+      lower: 0
+      upper: 0
+      summary: Conjugation costs nothing, since negation is free.
+      front:
+        - {products: 0, gates: 0, total: 0, lower: 0, check: Lean, proof: quaternion-conjugation, node: front}
+
+  quaternion-addition:
+    dyadic:
+      model: general
+      proof: quaternion-addition
+      node: front
+      proof_label: the cost of addition
+      lower: 4
+      upper: 4
+      summary: Each output coordinate needs its own gate, so four gates are necessary and sufficient.
+      front:
+        - {products: 0, gates: 4, total: 4, lower: 4, check: Lean, proof: quaternion-addition, node: front}
+
+  quaternion-norm:
+    dyadic:
+      model: general
+      proof: quaternion-norm
+      node: front
+      proof_label: the cost of the squared norm
+      lower: 7
+      upper: 7
+      summary: >-
+        The squared norm is positive definite of rank four, so four products are needed,
+        and merging four products into one output takes three gates.
+      front:
+        - {products: 4, gates: 3, total: 7, lower: 7, check: Lean, proof: quaternion-norm, node: front}
+
+  quaternion-commutator:
+    tensor_rank:
+      - {field: '\mathbb{R}', lower: 5, upper: 5, check: Lean, proof: quaternion-commutator, node: cross-rank,
+         note: 'The lower bound is checked for the cross product, which is half the commutator, over every field, and the upper bound by a circuit with five products.'}
+      - {field: '\mathbb{C}', lower: 5, upper: 5, check: Written proof}
+    border_rank:
+      - {field: '\mathbb{C}', lower: 5, upper: 5, check: Written proof,
+         note: 'The $9 \times 9$ Koszul flattening has full rank.'}
+    dyadic:
+      model: separated
+      proof: quaternion-commutator
+      node: front
+      proof_label: the complete front of the commutator
+      lower: 9
+      upper: 9
+      summary: >-
+        The least total cost is $9$, with six products. The factor $2$ is absorbed by
+        weighted output gates $2u \pm 2v$, so the front equals that of the cross product.
+      front:
+        - {products: 5, gates: 8, total: 13, lower: 13, check: Lean, proof: quaternion-commutator, node: five}
+        - {products: 6, gates: 3, total: 9, lower: 9, check: Lean, proof: quaternion-commutator, node: six}
+
+  pure-quaternion-multiplication:
+    tensor_rank:
+      - {field: '\mathbb{R}', lower: 6, upper: 6, check: Written proof}
+      - {field: '\mathbb{C}', lower: 5, upper: 5, check: Written proof}
+    border_rank:
+      - {field: '\mathbb{C}', lower: 5, upper: 5, check: Written proof}
+    dyadic:
+      model: separated
+      proof: quaternion-imaginary-circuits
+      proof_label: the four circuits
+      lower: 14
+      upper: 14
+      summary: The least total cost is $14$, with nine products.
+      front:
+        - {products: 6, gates: 13, total: 19, lower: 19, check: 'Lean circuit, computer-assisted bound', proof: quaternion-imaginary-circuits, node: circuit-6}
+        - {products: 7, gates: 11, total: 18, lower: 18, check: 'Lean circuit, computer-assisted bound', proof: quaternion-imaginary-circuits, node: circuit-7}
+        - {products: 8, gates: 8, total: 16, lower: 16, check: 'Lean circuit, written bound', proof: quaternion-imaginary-circuits, node: circuit-8}
+        - {products: 9, gates: 5, total: 14, lower: 14, check: 'Lean circuit, written bound', proof: quaternion-imaginary-circuits, node: circuit-9}
+
+  quaternion-inner-product:
+    tensor_rank:
+      - {field: '\mathbb{R}', lower: '7n', upper: '8n', check: Written proof,
+         note: 'Numerical evidence suggests $8n$.'}
+      - {field: '\mathbb{C}', lower: '7n', upper: '7n', sources: '[@hopcroft1971], [@alekseyev1985]', check: Published,
+         note: 'Over $\mathbb{C}$ the map becomes the product of $2 \times 2n$ and $2n \times 2$ matrices.'}
+    dyadic:
+      model: separated
+      lower: '\max(28, 20n + 1)'
+      upper: '28n'
+      summary: >-
+        For $n = 1$ the least total cost is $28$. In general $28n$ is optimal among
+        programs whose input stages treat each pair separately, and it is a lower bound for
+        every program with at least $13n + 1$ products.
+
+  quaternion-inverse:
+    dyadic:
+      model: divisions
+      lower: 11
+      upper: 11
+      summary: >-
+        The least total cost is $11$, with four products, three gates, and four divisions.
+        Every program has at least eight products and divisions together and at least
+        three gates.
+      front:
+        - {products: 4, gates: 3, divisions: 4, total: 11, lower: 11, check: Written proof}
+        - {products: 8, gates: 3, divisions: 1, total: 12, lower: 12, check: Written proof}
+
+  quaternion-rotation-matrix:
+    dyadic:
+      model: strict
+      proof: quaternion-rotation-circuits
+      proof_label: the programs
+      lower: 22
+      upper: 22
+      summary: >-
+        The least total cost is $22$, with ten products. Every program needs nine products,
+        even when products of computed values are allowed.
+      front:
+        - {products: 9, gates: '13 \text{ to } 15', total: '22 \text{ to } 24', lower: 22, check: 'Lean circuit, exhaustive search', proof: quaternion-rotation-circuits, node: homogeneous-9}
+        - {products: 10, gates: 12, total: 22, lower: 22, check: 'Lean circuit, exhaustive search', proof: quaternion-rotation-circuits, node: homogeneous-10}
+
+  unit-quaternion-rotation-matrix:
+    dyadic:
+      model: unit
+      proof: quaternion-rotation-circuits
+      proof_label: the programs
+      lower: 20
+      upper: 20
+      summary: The least total cost is $20$, attained with nine and with ten products.
+      front:
+        - {products: 9, gates: 11, total: 20, lower: 20, check: 'Lean circuit, exhaustive search', proof: quaternion-rotation-circuits, node: unit-9}
+        - {products: 10, gates: 10, total: 20, lower: 20, check: 'Lean circuit, exhaustive search', proof: quaternion-rotation-circuits, node: unit-10}
+
+  quaternion-sandwich:
+    dyadic:
+      model: general
+      lower: 7
+      upper: 36
+      summary: >-
+        The best program has $22$ products and $14$ gates. Fewer products cost more gates:
+        the known programs use $14$ products and $51$ gates, $15$ and $49$, $18$ and $21$,
+        and $19$ and $18$. Every program needs at least four products and three gates.
+
+# Paragraphs placed under the complexity table of an object page.
+notes:
+  O000004: >-
+    Over the real numbers quaternion multiplication has tensor rank $8$
+    [@howell1975], [@degroote1983], one more than the lower bound $2n - 1$ that division
+    algebras of dimension $n$ attain only when they are simple field extensions. Over
+    $\mathbb{C}$ the quaternions become the $2 \times 2$ matrices, of tensor rank $7$
+    [@strassen1969], [@winograd1971]. The costs in the dyadic columns are the least number
+    of gates and products together, and the results not cited here come from the Open TANUKI
+    quaternion project [@quaternion-notes].
+
+references:
+  howell1975:
+    authors: ["Howell, T. D.", "Lafon, J.-C."]
+    year: 1975
+    title: The complexity of the quaternion product
+    report: Technical Report TR75-245
+    publisher: Cornell University
+    url: https://hdl.handle.net/1813/6458
+  degroote1983:
+    authors: ["de Groote, H. F."]
+    year: 1983
+    title: Characterization of division algebras of minimal rank and the structure of their algorithm varieties
+    journal: SIAM Journal on Computing
+    volume: 12
+    issue: 1
+    pages: 101-117
+    doi: 10.1137/0212007
+  lysikov2012:
+    authors: ["Lysikov, V."]
+    year: 2012
+    title: On bilinear algorithms for multiplication in quaternion algebras
+    publisher: arXiv
+    doi: 10.48550/arXiv.1206.5501
+  strassen1969:
+    authors: ["Strassen, V."]
+    year: 1969
+    title: Gaussian elimination is not optimal
+    journal: Numerische Mathematik
+    volume: 13
+    issue: 4
+    pages: 354-356
+    doi: 10.1007/BF02165411
+  winograd1971:
+    authors: ["Winograd, S."]
+    year: 1971
+    title: On multiplication of 2 × 2 matrices
+    journal: Linear Algebra and its Applications
+    volume: 4
+    issue: 4
+    pages: 381-388
+    doi: 10.1016/0024-3795(71)90009-7
+  hopcroft1971:
+    authors: ["Hopcroft, J. E.", "Kerr, L. R."]
+    year: 1971
+    title: On minimizing the number of multiplications necessary for matrix multiplication
+    journal: SIAM Journal on Applied Mathematics
+    volume: 20
+    issue: 1
+    pages: 30-36
+    doi: 10.1137/0120004
+  alekseyev1985:
+    authors: ["Alekseyev, V. B."]
+    year: 1985
+    title: On the complexity of some algorithms of matrix multiplication
+    journal: Journal of Algorithms
+    volume: 6
+    issue: 1
+    pages: 71-85
+    doi: 10.1016/0196-6774(85)90019-7
+  quaternion-notes:
+    authors: ["Open TANUKI"]
+    year: 2026
+    title: Quaternion arithmetic in the dyadic straight-line model
+    medium: Unpublished notes and Lean formalization

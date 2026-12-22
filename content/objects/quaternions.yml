@@ -1,0 +1,88 @@
+# Page content for the object O000004. Text between dollar signs is LaTeX, and
+# [@key] cites an entry of references, numbered on the page in order of first use.
+record: O000004
+title_symbol: '\mathbb{H}'
+figure: quaternion-group
+
+introduction: >-
+  The quaternions are the four-dimensional algebra spanned by $1$ and three
+  imaginary units $i$, $j$, and $k$, whose squares are all $-1$ and whose products
+  satisfy $ij = k$, $jk = i$, and $ki = j$, while reversing the order of any of
+  these products changes its sign. Over the real numbers they extend the complex
+  numbers to a number system in which every nonzero element has an inverse but
+  multiplication is no longer commutative, which makes them a natural language for
+  rotations of three-dimensional space [@shoemake1985]. Open TANUKI records them
+  over an arbitrary commutative ring $R$ with identity, so that the same
+  multiplication table also describes the integral quaternions, quaternions over
+  finite fields, and rings in which $2$ is not invertible, where the cost of
+  computing with them can differ.
+
+history: >-
+  William Rowan Hamilton discovered the quaternions on 16 October 1843, after years
+  of searching for a three-dimensional analogue of the complex numbers
+  [@hamilton1844], and carved the defining relations $i^2 = j^2 = k^2 = ijk = -1$
+  into the stone of Broom Bridge in Dublin while walking along the Royal Canal
+  [@crowe1967]. He devoted much of his remaining life to their theory, and the
+  scalar and vector parts of the quaternion product later became the dot and cross
+  products of the vector analysis that Gibbs and Heaviside developed in the 1880s
+  [@crowe1967]. Frobenius proved that the real numbers, the complex numbers, and the
+  quaternions are the only finite-dimensional associative division algebras over the
+  real numbers [@frobenius1878], and the Cayley-Dickson construction doubles the
+  quaternions to the octonions [@dickson1919]. Since the 1980s quaternions have
+  become a standard way to represent rotations in computer graphics, robotics, and
+  spacecraft attitude control [@shoemake1985].
+
+further_reading:
+  - label: Quaternion, Wikipedia
+    url: https://en.wikipedia.org/wiki/Quaternion
+  - label: Quaternion, Wolfram MathWorld
+    url: https://mathworld.wolfram.com/Quaternion.html
+
+# Rows multiply columns on the left, so the entry in row j and column i is ji.
+multiplication_table:
+  header: ['1', 'i', 'j', 'k']
+  rows:
+    - ['1', 'i', 'j', 'k']
+    - ['i', '-1', 'k', '-j']
+    - ['j', '-k', '-1', 'i']
+    - ['k', 'j', '-i', '-1']
+
+# Bibliographic entries, formatted in APA style on the page.
+references:
+  hamilton1844:
+    authors: ["Hamilton, W. R."]
+    year: 1844
+    title: On quaternions; or on a new system of imaginaries in algebra
+    journal: The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science
+    volume: 25
+    pages: 10-13
+  crowe1967:
+    authors: ["Crowe, M. J."]
+    year: 1967
+    title: 'A history of vector analysis: The evolution of the idea of a vectorial system'
+    publisher: University of Notre Dame Press
+  frobenius1878:
+    authors: ["Frobenius, F. G."]
+    year: 1878
+    title: Über lineare Substitutionen und bilineare Formen
+    journal: Journal für die reine und angewandte Mathematik
+    volume: 84
+    pages: 1-63
+  dickson1919:
+    authors: ["Dickson, L. E."]
+    year: 1919
+    title: On quaternions and their generalization and the history of the eight square theorem
+    journal: Annals of Mathematics
+    volume: 20
+    issue: 3
+    pages: 155-171
+    doi: 10.2307/1967865
+  shoemake1985:
+    authors: ["Shoemake, K."]
+    year: 1985
+    title: Animating rotation with quaternion curves
+    journal: ACM SIGGRAPH Computer Graphics
+    volume: 19
+    issue: 3
+    pages: 245-254
+    doi: 10.1145/325165.325242

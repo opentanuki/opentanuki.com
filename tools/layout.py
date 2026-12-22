@@ -1,0 +1,63 @@
+"""The frame shared by every page: header, footer, and status dots."""
+
+from collections import Counter
+from html import escape
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+# label and dot color of each overview status, from best to least understood
+STATUSES = {
+    "well-understood": ("Well understood", "green"),
+    "significant-progress": ("Significant progress", "yellow"),
+    "little-known": ("Little known", "red"),
+    "nothing-known": ("Nothing known", "white"),
+    "unassessed": ("Not yet assessed", "none"),
+}
+
+def dot(status):
+    label, color = STATUSES[status]
+    return f'<span class="dot {color}" title="{label}"><span class="sr-only">{label}</span></span>'
+
+
+def preview_mark(record):
+    return '<span class="preview-mark" title="Preview data, not a catalogue record">◇</span>' if record["preview"] else ""
+
+
+def status_bar(statuses):
+    counts = Counter(statuses)
+    segments = "".join(f'<span class="{STATUSES[s][1]}" style="flex-grow:{counts[s]}" title="{counts[s]} {STATUSES[s][0].lower()}"></span>'
+                       for s in STATUSES if counts[s])
+    return f'<span class="status-bar" aria-hidden="true">{segments}</span>'
+
+
+def page(title, body, current, preview, root=""):
+    """A complete page, where root is the path from the page back to the site root, such as ../../."""
+    links = [("index.html", "Catalogue", "catalogue"), ("index.html#recent", "Recent results", "recent"),
+             ("all.html", "All entries", "all")]
+    marker = ' aria-current="page"'
+    nav = "".join(f'<a href="{root}{href}"{marker if key == current else ""}>{label}</a>' for href, label, key in links)
+    banner = ('<div class="preview-banner">Preview: entries marked ◇ summarize results from the research repositories and are not '
+              'catalogue records yet, and their colors are derived from those results rather than assessed.</div>') if preview else ""
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>{escape(title)} | Open TANUKI</title>
+<link rel="icon" href="{root}assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="{root}assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="{root}index.html"><img src="{root}assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main">{nav}</nav></header>
+{banner}
+<main id="main">
+{body}
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>
+"""
+
+
