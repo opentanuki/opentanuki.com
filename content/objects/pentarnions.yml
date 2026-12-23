@@ -1,0 +1,28 @@
+# Page content for the object O000013. Text between dollar signs is LaTeX, and
+# [@key] cites a catalogue reference, numbered on the page in order of first use.
+record: O000013
+title_symbol: '\mathbb{P}'
+
+introduction: |
+  The pentarnions form a five-dimensional real algebra introduced by Poshtkohi and Pumplün
+  [@P000007], whose four imaginary units square to $-1$ and anticommute, while the product of two
+  distinct units is a combination of the other two. Scaling the imaginary units by $\sqrt{2}$
+  clears the denominators of the original table, and the resulting integral form, with units
+  $I$, $J$, $K$, and $L$ that square to $-2$, defines the algebra over every commutative ring.
+
+  Every pentarnion $x$ satisfies $x^2 - t(x)\,x + N(x) = 0$ with a scalar trace and norm, so that
+  each element generates a commutative and associative subalgebra, but the algebra is neither
+  associative nor alternative over any nonzero ring, and it is commutative and flexible only in
+  characteristic $2$. Poshtkohi and Pumplün study its geometry, a spin model, and quadratic
+  differential equations over it [@P000008], [@P000009], and Pentarnion Studio implements its
+  arithmetic alongside the quaternions, octonions, and Clifford algebras [@P000010], [@P000011].
+
+# Rows multiply columns on the left, so the entry in row a and column b is ab.
+multiplication_table:
+  header: ['1', 'I', 'J', 'K', 'L']
+  rows:
+    - ['1', 'I', 'J', 'K', 'L']
+    - ['I', '-2', 'K+L', '-J-L', '-J-K']
+    - ['J', '-K-L', '-2', 'I+L', '-K-I']
+    - ['K', 'J+L', '-I-L', '-2', '-I-J']
+    - ['L', 'J+K', 'K+I', 'I+J', '-2']

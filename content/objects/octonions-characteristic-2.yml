@@ -1,0 +1,54 @@
+# Page content for the object O000005. Text between dollar signs is LaTeX, and
+# [@key] cites an entry of references, or a catalogue reference by its identifier,
+# numbered on the page in order of first use.
+record: O000005
+title_symbol: '\mathbb{O}'
+figure: zorn
+# one table for the product, with a row for every field on which its ranks are known
+complexity_layout: by-field
+
+introduction: |
+  The octonions in characteristic $2$ form an eight-dimensional algebra over a field
+  $F$ of characteristic $2$, whose elements are Zorn's vector matrices
+  $\begin{pmatrix} a & u \\ v & b \end{pmatrix}$ with scalars $a, b \in F$ on the
+  diagonal and vectors $u, v \in F^3$ off it. Two vector matrices multiply like
+  $2 \times 2$ matrices, except that the products of two vectors use the dot and
+  cross products of $F^3$ [@springer2000].
+
+  The result is the split octonion algebra over $F$. It is alternative, meaning that
+  any two of its elements generate an associative subalgebra, but it is not
+  associative, and it has zero divisors, that is, nonzero elements whose product is
+  zero. For a vector matrix $x$ with entries $a$, $u$, $v$, and $b$ as above, the
+  norm is the quadratic form $N(x) \coloneqq ab - u \cdot v$, which is
+  multiplicative, so that $N(xy) = N(x)N(y)$.
+
+  Over a finite field or an algebraically closed field every octonion algebra is
+  split [@springer2000], so over every finite field $\mathbb{F}_{2^k}$ and over the
+  algebraic closure of $\mathbb{F}_2$ this is the algebra of octonions. In
+  characteristic $2$ the signs in the product disappear and every nonzero structure
+  constant equals $1$, and thus the same multiplication table describes the algebra
+  over every field of characteristic $2$.
+
+complexity: >-
+  The table gives the tensor rank and the border rank of multiplication over each
+  field on which they are known, and the page of the map gives their sources and
+  proofs.
+
+further_reading:
+  - label: Split-octonion, Wikipedia
+    url: https://en.wikipedia.org/wiki/Split-octonion
+
+# The figure on the page of the multiplication map.
+product_figure:
+  formula: |
+    \begin{pmatrix} a & u \\ v & b \end{pmatrix}
+    \begin{pmatrix} c & x \\ y & d \end{pmatrix}
+  caption: Two vector matrices, multiplied as in the definition below.
+
+references:
+  springer2000:
+    authors: ["Springer, T. A.", "Veldkamp, F. D."]
+    year: 2000
+    title: Octonions, Jordan Algebras and Exceptional Groups
+    publisher: Springer
+    doi: 10.1007/978-3-662-12622-6

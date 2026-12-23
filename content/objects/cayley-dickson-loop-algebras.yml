@@ -1,0 +1,28 @@
+# Page content for the object O000008. Text between dollar signs is LaTeX, and
+# [@key] cites an entry of references, or a catalogue reference by its identifier,
+# numbered on the page in order of first use.
+record: O000008
+title_symbol: 'R[Q_n]'
+
+introduction: |
+  Let $A_n$ be the Cayley-Dickson algebra of dimension $N \coloneqq 2^n$ over the
+  integers, with basis $e_0, \ldots, e_{N-1}$. The signed basis elements $\pm e_i$
+  form the Cayley-Dickson loop $Q_n$ of order $2N$, whose first members are the cyclic
+  group of order $4$, the quaternion group of order $8$, and the octonion loop of
+  order $16$ [@P000310]. The loop algebra $R[Q_n]$ over a unital commutative ring
+  $R$ is the free $R$-module with one basis element $[q]$ for each $q \in Q_n$,
+  multiplied by the rule $[q][r] \coloneqq [qr]$, so that its dimension is $2N$.
+
+  The element $z \coloneqq -e_0$ is central of order $2$, and it gives the loop
+  algebra two natural quotients. Identifying $[z]$ with $-[e_0]$ gives the
+  Cayley-Dickson algebra $A_n$ over $R$, while identifying $[z]$ with $[e_0]$ gives
+  the group algebra $R[C_2^n]$ of the elementary abelian group of order $N$. When $2$
+  is invertible in $R$, these two quotients split the loop algebra, and the
+  Walsh-Hadamard transform then diagonalizes the group algebra, so that
+  $R[Q_n] \cong R[C_2^n] \oplus A_n \cong R^N \oplus A_n$ [@P000311].
+
+  The splitting reduces a product in $R[Q_n]$ to two forward Walsh-Hadamard
+  transforms, one inverse transform, $N$ coordinatewise products, and one product in
+  $A_n$. With the quasilinear algorithm for $A_n$ [@P000001], a product in the loop
+  algebra thus takes $O(N \, \log N)$ operations [@P000311]. The same splitting bounds
+  the tensor rank of the loop algebra by $N$ plus the tensor rank of $A_n$.

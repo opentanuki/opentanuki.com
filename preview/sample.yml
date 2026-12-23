@@ -26,12 +26,12 @@ objects:
     aliases: [Cayley-Dickson algebras, sedenions]
     summary: The algebras obtained from the scalars by repeated Cayley-Dickson doubling.
   - id: studio-pentarnions
-    name: Studio pentarnions
+    name: Pentarnions
     symbol: "1, I, J, K, L"
     dimension: "5"
     tags: [hypercomplex]
     aliases: [pentarnions]
-    summary: A five-dimensional hypercomplex algebra given by the integral Studio multiplication table.
+    summary: A five-dimensional hypercomplex algebra given by an integral form of the multiplication table of Poshtkohi and Pumplün.
   - id: truncated-polynomial-algebra
     name: Truncated polynomial algebra
     symbol: "𝔽_q[x]/(xⁿ)"
@@ -121,7 +121,7 @@ maps:
   - {id: split-octonion-multiplication, name: Split octonion multiplication, object: split-octonions, type: multiplication, format: "8×8×8"}
   - {id: sextonion-multiplication, name: Sextonion multiplication, object: sextonions, type: multiplication, format: "6×6×6"}
   - {id: cayley-dickson-multiplication, name: Cayley-Dickson multiplication, object: cayley-dickson-tower, type: multiplication, format: "2ⁿ×2ⁿ×2ⁿ"}
-  - {id: pentarnion-multiplication, name: Studio pentarnion multiplication, object: studio-pentarnions, type: multiplication, format: "5×5×5"}
+  - {id: pentarnion-multiplication, name: Pentarnion multiplication, object: studio-pentarnions, type: multiplication, format: "5×5×5"}
   - {id: truncated-multiplication, name: Truncated polynomial multiplication, object: truncated-polynomial-algebra, type: multiplication, format: "n×n×n"}
   - {id: cyclic-convolution, name: Cyclic convolution, object: cyclic-polynomial-algebra, type: convolution, format: "n×n×n"}
   - {id: field-extension-multiplication, name: Field extension multiplication, object: finite-field-extensions, type: multiplication, format: "n×n×n"}
@@ -139,8 +139,6 @@ maps:
 results:
   - {id: split-octonion-rank, title: "Split octonion multiplication has tensor rank 19 over every field of characteristic two", map: split-octonion-multiplication, format: "8×8×8", date: "2026-12-09", exact: true, verification: lean, proof: "../char2/"}
   - {id: split-octonion-border-rank, title: "Split octonion multiplication has border rank 16 over every field of characteristic two", map: split-octonion-multiplication, format: "8×8×8", date: "2026-12-09", exact: true, verification: lean, proof: "../char2/"}
-  - {id: pentarnion-real-rank, title: "Studio pentarnion multiplication has tensor rank 10 over every ordered field, including ℝ", map: pentarnion-multiplication, format: "5×5×5", date: "2026-12-21", exact: true, verification: lean, proof: "../pentarnion-real/"}
-  - {id: pentarnion-complex-rank, title: "Studio pentarnion multiplication has tensor rank 9 over ℂ", map: pentarnion-multiplication, format: "5×5×5", date: "2026-12-21", exact: true, verification: lean, proof: "../pentarnion-complex/"}
   - {id: cayley-dickson-quasilinear, title: "Multiplication in the Cayley-Dickson tower takes O(N log N) arithmetic operations", map: cayley-dickson-multiplication, format: "2ⁿ×2ⁿ×2ⁿ", date: "2026-11-23", exact: false, verification: lean, reference: P000001}
   - {id: t72-bounds, title: "The tensor rank of T₇(2) is between 16 and 18", map: truncated-multiplication, format: "7×7×7", date: "2026-12-21", exact: false, verification: lean}
   - {id: c62-rank, title: "C₆(2) has tensor rank 12", map: cyclic-convolution, format: "6×6×6", date: "2026-10-11", exact: true, verification: lean}
@@ -163,3 +161,38 @@ results:
   - {id: k3m3-bounds, title: "9 ≤ R(K₃M₃(3)) ≤ 14", map: structured-matrix-multiplication, format: "3×9×9", exact: false, verification: literature}
   - {id: exterior-bounds, title: "15 ≤ R(Λ(𝔽₃³)) ≤ 27", map: exterior-multiplication, format: "8×8×8", exact: false, verification: literature}
   - {id: d8-bounds, title: "15 ≤ R(𝔽₂[D₈]) ≤ 32", map: group-algebra-multiplication, format: "8×8×8", exact: false, verification: literature}
+
+# Placeholders that a catalogue record now describes. Each is hidden, and its preview results attach to
+# the record's map instead. Entries listed under removed are dropped with their maps.
+promoted:
+  studio-pentarnions: O000013
+  pentarnion-multiplication: M000021
+  split-octonions: O000005
+  split-octonion-multiplication: M000003
+  cayley-dickson-tower: O000006
+  cayley-dickson-multiplication: M000013
+  truncated-polynomial-algebra: O000110
+  truncated-multiplication: M000310
+  cyclic-polynomial-algebra: O000111
+  cyclic-convolution: M000311
+  finite-field-extensions: O000118
+  field-extension-multiplication: M000318
+  multivariate-local-algebra: O000112
+  local-algebra-multiplication: M000312
+  bounded-degree-polynomials: null
+  polynomial-multiplication: M000020
+  matrix-algebra: O000100
+  matrix-multiplication: M000100
+  rectangular-matrix-products: null
+  rectangular-matrix-multiplication: M000100
+  triangular-matrix-products: null
+  triangular-matrix-multiplication: M000204
+  structured-matrix-products: null
+  structured-matrix-multiplication: M000202
+  special-linear-lie-algebra: O000200
+  sl3-bracket: M000450
+  exterior-algebra: O000126
+  exterior-multiplication: M000326
+  dihedral-group-algebra: O000124
+  group-algebra-multiplication: M000324
+removed: [sextonions, sextonion-multiplication]

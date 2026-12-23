@@ -1,0 +1,45 @@
+# Page content for the object O000006. Text between dollar signs is LaTeX, and
+# [@key] cites an entry of references, or a catalogue reference by its identifier,
+# numbered on the page in order of first use.
+record: O000006
+title_symbol: 'A_n'
+
+introduction: |
+  The Cayley-Dickson construction doubles an algebra with an involution. Starting
+  from a unital commutative ring $R$, $n$ doublings give the algebra $A_n$ of
+  dimension $N \coloneqq 2^n$, with basis $e_0, \ldots, e_{N-1}$. Over the real
+  numbers the first members are the complex numbers, the quaternions, and the
+  octonions, followed by the sedenions in dimension $16$ and the trigintaduonions in
+  dimension $32$ [@P000304]. The product of two basis elements is again a basis
+  element up to sign, with $e_i e_j = \pm e_{i \oplus j}$, where $i \oplus j$ is the
+  bitwise exclusive or of the two indices [@P000312].
+
+  Each doubling gives up part of the structure of the algebra before it. Over the
+  real numbers the quaternions are no longer commutative, the octonions are no longer
+  associative but remain alternative, and from the sedenions on the algebras have
+  zero divisors and are no longer alternative. Every member nevertheless remains
+  flexible and power-associative [@P000302], and the conjugation satisfies
+  $x \overline{x} = q(x)$, where $q(x)$ is the sum of the squares of the coordinates
+  of $x$.
+
+  Multiplying two elements directly from the doubling formula takes four products in
+  $A_{n-1}$ at each step, and therefore $N^2$ products in $R$. The quasilinear
+  algorithm of [@P000001] lowers the cost to $O(N \, \log N)$ operations over every ring
+  in which $2$ is invertible. It passes to the alternating product of imaginary
+  elements, extends scalars to a fixed algebra that contains square roots of the
+  doubling parameters, such as $\mathbb{C}$ for the real tower, and then computes
+  each product with two recursive calls of half the size and a linear amount of
+  further work. The algorithm is bilinear, so that the tensor rank of the
+  multiplication is $O(N \, \log N)$ as well.
+
+history: |
+  Hamilton finds the quaternions in 1843 [@P000300], and within a few months John
+  Graves finds the octonions, which Arthur Cayley publishes independently in 1845
+  [@P000304]. Dickson describes in 1919 how the octonions arise from the quaternions
+  by doubling [@P000301], and repeating the same step gives the whole tower.
+
+  Schafer proves in 1954 that every algebra formed in this way is flexible
+  [@P000302], and McCrimmon carries out the construction over an arbitrary
+  commutative ring [@P000303]. Earlier uniform algorithms for the multiplication in
+  the tower use a number of operations quadratic in $N$, and the quasilinear
+  algorithm of 2026 reduces the cost to $O(N \, \log N)$ [@P000001].

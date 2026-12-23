@@ -1,0 +1,363 @@
+# CSV rows of ../../.algebra-search/algebras.csv whose survey type maps to matrix-multiplication,
+# partial-matrix-product, simultaneous-matrix-product, matrix-vector-product, or bilinear-map
+# in ../algebra-search.yml, one entry per row and map, with the catalogue map that the row describes.
+# csv is the row's algebra_name in the survey; the renames in ../algebra-search.yml give display names.
+# parameters fix the map's parameters for the row, and parameters left out are free.
+# assumptions restrict the free parameters as the row does, in the catalogue's assumption format.
+# field is the row's Base field property.
+#
+# Records:
+#   M000100  matrix multiplication <m,n,p>
+#   M000101  p independent q×q matrix products, <q,q,q>^(+p)
+#   M000102  one-layer boundary of <a+1,b+1,c+1> with corner coefficient lambda;
+#            "with corner" rows use lambda = 1, the literal residual, and Fan and Wang
+#            reduce every nonzero lambda to this case; "without corner" rows use lambda = 0
+#   M000103  matrix-weighted one-layer boundary
+#   M000104  sparse matrix-vector product
+#   M000105  symmetric matrix-vector product
+#   M000106  Toeplitz matrix-vector product
+#   M000107  Hankel matrix-vector product
+#   M000108  Toeplitz-plus-Hankel matrix-vector product
+#   M000109  multilevel structured matrix-vector product
+#   M000110  Vandermonde matrix-vector product
+#   M000111  polarization of the 3×3 permanent
+#   M001000  p independent n^k×n^k matrix products, M000101 with q = n^k
+
+rows:
+  - {csv: "Symmetric polarization of the 3×3 permanent", record: M000111, field: "ℂ"}
+  - {csv: "Border apolarity for rectangular products with two equal sides", record: M000100, parameters: {n: {parameter: n}, p: {parameter: n}}, field: "ℂ", note: "The row's p is the map's m, which is 2 or 3, and n is free. The csv value is the survey row name; ../algebra-search.yml renames it for display."}
+  - {csv: "Dense rectangular matrix multiplication", record: M000100, field: "any field k", note: "All of m, n, and p are free."}
+  - {csv: "Matrix-weighted one-layer multiplication boundaries", record: M000103, field: "any field k"}
+  - {csv: "Matrix–vector products with Vandermonde and Cauchy parameters", record: M000110, field: "ℂ or ℝ", note: "Only the Vandermonde part is recorded. The Cauchy matrix-vector product, with entries 1/(x_i + y_j), is a rational map, which lies outside the catalogue's format."}
+  - {csv: "Multilevel structured matrix–vector products", record: M000109, field: "ℂ"}
+  - {csv: "One-layer boundaries of matrix multiplication", record: M000102, field: "any field k", note: "Both values of lambda, zero and nonzero, are covered."}
+  - {csv: "Rectangular 2×3 by 3×3 matrix multiplication", record: M000100, parameters: {m: 2, n: 3, p: 3}, field: "ℂ"}
+  - {csv: "Rectangular 2×3 by 3×4 matrix multiplication over F₂", record: M000100, parameters: {m: 2, n: 3, p: 4}, field: "F₂"}
+  - {csv: "Rectangular matrix multiplication with an inner dimension of two", record: M000100, parameters: {n: 2}, field: "any field k", note: "The row writes the format as n×2 by 2×m, so its n and m are the map's m and p."}
+  - {csv: "Rectangular matrix multiplication with two sides of size two", record: M000100, parameters: {m: 2, n: 2}, field: "any field k", note: "The row's m is the map's p."}
+  - {csv: "Sparse matrix–vector products with a fixed support", record: M000104, field: "any field k"}
+  - {csv: "Symmetric matrix–vector products", record: M000105, field: "any field k"}
+  - {csv: "Toeplitz and Hankel matrix–vector products", record: M000106, field: "ℂ, and ordinary rank over fields with at least m+n-2 elements", note: "The row covers both structures, and the Hankel product M000107 has its own entry."}
+  - {csv: "Toeplitz and Hankel matrix–vector products", record: M000107, field: "ℂ, and ordinary rank over fields with at least m+n-2 elements", note: "The row covers the Hankel product: it states that reversing the rows interchanges Toeplitz and Hankel matrices and preserves tensor rank, and its Vandermonde construction spans the Hankel slices directly."}
+  - {csv: "Toeplitz-plus-Hankel matrix–vector products", record: M000108, field: "ℂ"}
+  - {csv: "10 independent square matrix products with side n^2, border aggregation br10", record: M001000, parameters: {p: 10, k: 2}, assumptions: [{parameter: n, predicate: at-least, value: 2}], field: "ℂ", note: "The row multiplies 10 independent pairs of n^2 × n^2 matrices for every n ≥ 2, which is M000101 with q = n^2. M001000 is that specialization with n as a parameter, so that the row's bounds, polynomials in n, are expressions in the parameters of the map. The csv value is the survey row name; ../algebra-search.yml renames it for display."}
+  - {csv: "105 independent square matrix products with side n^4, exact aggregation ex105", record: M001000, parameters: {p: 105, k: 4}, assumptions: [{parameter: n, predicate: at-least, value: 2}], field: "ℂ", note: "The row multiplies 105 independent pairs of n^4 × n^4 matrices for every n ≥ 2, which is M000101 with q = n^4. M001000 is that specialization with n as a parameter, so that the row's bounds, polynomials in n, are expressions in the parameters of the map. The csv value is the survey row name; ../algebra-search.yml renames it for display."}
+  - {csv: "125 independent square matrix products with side n^4, border aggregation br125", record: M001000, parameters: {p: 125, k: 4}, assumptions: [{parameter: n, predicate: at-least, value: 2}], field: "ℂ", note: "The row multiplies 125 independent pairs of n^4 × n^4 matrices for every n ≥ 2, which is M000101 with q = n^4. M001000 is that specialization with n as a parameter, so that the row's bounds, polynomials in n, are expressions in the parameters of the map. The csv value is the survey row name; ../algebra-search.yml renames it for display."}
+  - {csv: "133 independent square matrix products with side n^4, border aggregation br133", record: M001000, parameters: {p: 133, k: 4}, assumptions: [{parameter: n, predicate: at-least, value: 2}], field: "ℂ", note: "The row multiplies 133 independent pairs of n^4 × n^4 matrices for every n ≥ 2, which is M000101 with q = n^4. M001000 is that specialization with n as a parameter, so that the row's bounds, polynomials in n, are expressions in the parameters of the map. The csv value is the survey row name; ../algebra-search.yml renames it for display."}
+  - {csv: "14 independent square matrix products with side n^3, exact aggregation ex14", record: M001000, parameters: {p: 14, k: 3}, assumptions: [{parameter: n, predicate: at-least, value: 2}], field: "ℂ", note: "The row multiplies 14 independent pairs of n^3 × n^3 matrices for every n ≥ 2, which is M000101 with q = n^3. M001000 is that specialization with n as a parameter, so that the row's bounds, polynomials in n, are expressions in the parameters of the map. The csv value is the survey row name; ../algebra-search.yml renames it for display."}
+  - {csv: "141 independent square matrix products with side n^4, border aggregation br141", record: M001000, parameters: {p: 141, k: 4}, assumptions: [{parameter: n, predicate: at-least, value: 2}], field: "ℂ", note: "The row multiplies 141 independent pairs of n^4 × n^4 matrices for every n ≥ 2, which is M000101 with q = n^4. M001000 is that specialization with n as a parameter, so that the row's bounds, polynomials in n, are expressions in the parameters of the map. The csv value is the survey row name; ../algebra-search.yml renames it for display."}
+  - {csv: "150 independent square matrix products with side n^4, border aggregation br150", record: M001000, parameters: {p: 150, k: 4}, assumptions: [{parameter: n, predicate: at-least, value: 2}], field: "ℂ", note: "The row multiplies 150 independent pairs of n^4 × n^4 matrices for every n ≥ 2, which is M000101 with q = n^4. M001000 is that specialization with n as a parameter, so that the row's bounds, polynomials in n, are expressions in the parameters of the map. The csv value is the survey row name; ../algebra-search.yml renames it for display."}
+  - {csv: "28 independent square matrix products with side n^3, exact aggregation ex28", record: M001000, parameters: {p: 28, k: 3}, assumptions: [{parameter: n, predicate: at-least, value: 2}], field: "ℂ", note: "The row multiplies 28 independent pairs of n^3 × n^3 matrices for every n ≥ 2, which is M000101 with q = n^3. M001000 is that specialization with n as a parameter, so that the row's bounds, polynomials in n, are expressions in the parameters of the map. The csv value is the survey row name; ../algebra-search.yml renames it for display."}
+  - {csv: "32 independent square matrix products with side n^3, border aggregation br32", record: M001000, parameters: {p: 32, k: 3}, assumptions: [{parameter: n, predicate: at-least, value: 2}], field: "ℂ", note: "The row multiplies 32 independent pairs of n^3 × n^3 matrices for every n ≥ 2, which is M000101 with q = n^3. M001000 is that specialization with n as a parameter, so that the row's bounds, polynomials in n, are expressions in the parameters of the map. The csv value is the survey row name; ../algebra-search.yml renames it for display."}
+  - {csv: "35 independent square matrix products with side n^3, border aggregation br35", record: M001000, parameters: {p: 35, k: 3}, assumptions: [{parameter: n, predicate: at-least, value: 2}], field: "ℂ", note: "The row multiplies 35 independent pairs of n^3 × n^3 matrices for every n ≥ 2, which is M000101 with q = n^3. M001000 is that specialization with n as a parameter, so that the row's bounds, polynomials in n, are expressions in the parameters of the map. The csv value is the survey row name; ../algebra-search.yml renames it for display."}
+  - {csv: "36 independent square matrix products with side n^3, border aggregation br36", record: M001000, parameters: {p: 36, k: 3}, assumptions: [{parameter: n, predicate: at-least, value: 2}], field: "ℂ", note: "The row multiplies 36 independent pairs of n^3 × n^3 matrices for every n ≥ 2, which is M000101 with q = n^3. M001000 is that specialization with n as a parameter, so that the row's bounds, polynomials in n, are expressions in the parameters of the map. The csv value is the survey row name; ../algebra-search.yml renames it for display."}
+  - {csv: "37 independent square matrix products with side n^3, border aggregation br37", record: M001000, parameters: {p: 37, k: 3}, assumptions: [{parameter: n, predicate: at-least, value: 2}], field: "ℂ", note: "The row multiplies 37 independent pairs of n^3 × n^3 matrices for every n ≥ 2, which is M000101 with q = n^3. M001000 is that specialization with n as a parameter, so that the row's bounds, polynomials in n, are expressions in the parameters of the map. The csv value is the survey row name; ../algebra-search.yml renames it for display."}
+  - {csv: "38 independent square matrix products with side n^4, exact aggregation ex38", record: M001000, parameters: {p: 38, k: 4}, assumptions: [{parameter: n, predicate: at-least, value: 2}], field: "ℂ", note: "The row multiplies 38 independent pairs of n^4 × n^4 matrices for every n ≥ 2, which is M000101 with q = n^4. M001000 is that specialization with n as a parameter, so that the row's bounds, polynomials in n, are expressions in the parameters of the map. The csv value is the survey row name; ../algebra-search.yml renames it for display."}
+  - {csv: "39 independent square matrix products with side n^3, border aggregation br39", record: M001000, parameters: {p: 39, k: 3}, assumptions: [{parameter: n, predicate: at-least, value: 2}], field: "ℂ", note: "The row multiplies 39 independent pairs of n^3 × n^3 matrices for every n ≥ 2, which is M000101 with q = n^3. M001000 is that specialization with n as a parameter, so that the row's bounds, polynomials in n, are expressions in the parameters of the map. The csv value is the survey row name; ../algebra-search.yml renames it for display."}
+  - {csv: "6 independent square matrix products with side n^2, border aggregation br6", record: M001000, parameters: {p: 6, k: 2}, assumptions: [{parameter: n, predicate: at-least, value: 2}], field: "ℂ", note: "The row multiplies 6 independent pairs of n^2 × n^2 matrices for every n ≥ 2, which is M000101 with q = n^2. M001000 is that specialization with n as a parameter, so that the row's bounds, polynomials in n, are expressions in the parameters of the map. The csv value is the survey row name; ../algebra-search.yml renames it for display."}
+  - {csv: "6 independent square matrix products with side n^2, exact aggregation ex6", record: M001000, parameters: {p: 6, k: 2}, assumptions: [{parameter: n, predicate: at-least, value: 2}], field: "ℂ", note: "The row multiplies 6 independent pairs of n^2 × n^2 matrices for every n ≥ 2, which is M000101 with q = n^2. M001000 is that specialization with n as a parameter, so that the row's bounds, polynomials in n, are expressions in the parameters of the map. The csv value is the survey row name; ../algebra-search.yml renames it for display."}
+  - {csv: "7 independent square matrix products with side n^2, border aggregation br7", record: M001000, parameters: {p: 7, k: 2}, assumptions: [{parameter: n, predicate: at-least, value: 2}], field: "ℂ", note: "The row multiplies 7 independent pairs of n^2 × n^2 matrices for every n ≥ 2, which is M000101 with q = n^2. M001000 is that specialization with n as a parameter, so that the row's bounds, polynomials in n, are expressions in the parameters of the map. The csv value is the survey row name; ../algebra-search.yml renames it for display."}
+  - {csv: "8 independent square matrix products with side n^2, border aggregation br8", record: M001000, parameters: {p: 8, k: 2}, assumptions: [{parameter: n, predicate: at-least, value: 2}], field: "ℂ", note: "The row multiplies 8 independent pairs of n^2 × n^2 matrices for every n ≥ 2, which is M000101 with q = n^2. M001000 is that specialization with n as a parameter, so that the row's bounds, polynomials in n, are expressions in the parameters of the map. The csv value is the survey row name; ../algebra-search.yml renames it for display."}
+  - {csv: "9 independent square matrix products with side n^2, border aggregation br9", record: M001000, parameters: {p: 9, k: 2}, assumptions: [{parameter: n, predicate: at-least, value: 2}], field: "ℂ", note: "The row multiplies 9 independent pairs of n^2 × n^2 matrices for every n ≥ 2, which is M000101 with q = n^2. M001000 is that specialization with n as a parameter, so that the row's bounds, polynomials in n, are expressions in the parameters of the map. The csv value is the survey row name; ../algebra-search.yml renames it for display."}
+  - {csv: "9 independent square matrix products with side n^2, border aggregation br9-short", record: M001000, parameters: {p: 9, k: 2}, assumptions: [{parameter: n, predicate: at-least, value: 2}], field: "ℂ", note: "The row multiplies 9 independent pairs of n^2 × n^2 matrices for every n ≥ 2, which is M000101 with q = n^2. M001000 is that specialization with n as a parameter, so that the row's bounds, polynomials in n, are expressions in the parameters of the map. The csv value is the survey row name; ../algebra-search.yml renames it for display."}
+  - {csv: "One-layer 1×1×1 matrix multiplication boundary with corner", record: M000102, parameters: {a: 1, b: 1, c: 1, lambda: 1}, field: "any field k"}
+  - {csv: "One-layer 1×1×1 matrix multiplication boundary without corner", record: M000102, parameters: {a: 1, b: 1, c: 1, lambda: 0}, field: "any field k"}
+  - {csv: "One-layer 1×1×2 matrix multiplication boundary with corner", record: M000102, parameters: {a: 1, b: 1, c: 2, lambda: 1}, field: "any field k"}
+  - {csv: "One-layer 1×1×2 matrix multiplication boundary without corner", record: M000102, parameters: {a: 1, b: 1, c: 2, lambda: 0}, field: "any field k"}
+  - {csv: "One-layer 1×1×3 matrix multiplication boundary with corner", record: M000102, parameters: {a: 1, b: 1, c: 3, lambda: 1}, field: "any field k"}
+  - {csv: "One-layer 1×1×3 matrix multiplication boundary without corner", record: M000102, parameters: {a: 1, b: 1, c: 3, lambda: 0}, field: "any field k"}
+  - {csv: "One-layer 1×1×4 matrix multiplication boundary with corner", record: M000102, parameters: {a: 1, b: 1, c: 4, lambda: 1}, field: "any field k"}
+  - {csv: "One-layer 1×1×4 matrix multiplication boundary without corner", record: M000102, parameters: {a: 1, b: 1, c: 4, lambda: 0}, field: "any field k"}
+  - {csv: "One-layer 1×1×5 matrix multiplication boundary with corner", record: M000102, parameters: {a: 1, b: 1, c: 5, lambda: 1}, field: "any field k"}
+  - {csv: "One-layer 1×1×5 matrix multiplication boundary without corner", record: M000102, parameters: {a: 1, b: 1, c: 5, lambda: 0}, field: "any field k"}
+  - {csv: "One-layer 1×2×2 matrix multiplication boundary with corner", record: M000102, parameters: {a: 1, b: 2, c: 2, lambda: 1}, field: "any field k"}
+  - {csv: "One-layer 1×2×2 matrix multiplication boundary without corner", record: M000102, parameters: {a: 1, b: 2, c: 2, lambda: 0}, field: "any field k"}
+  - {csv: "One-layer 1×2×3 matrix multiplication boundary with corner", record: M000102, parameters: {a: 1, b: 2, c: 3, lambda: 1}, field: "any field k"}
+  - {csv: "One-layer 1×2×3 matrix multiplication boundary without corner", record: M000102, parameters: {a: 1, b: 2, c: 3, lambda: 0}, field: "any field k"}
+  - {csv: "One-layer 1×2×4 matrix multiplication boundary with corner", record: M000102, parameters: {a: 1, b: 2, c: 4, lambda: 1}, field: "any field k"}
+  - {csv: "One-layer 1×2×4 matrix multiplication boundary without corner", record: M000102, parameters: {a: 1, b: 2, c: 4, lambda: 0}, field: "any field k"}
+  - {csv: "One-layer 1×2×5 matrix multiplication boundary with corner", record: M000102, parameters: {a: 1, b: 2, c: 5, lambda: 1}, field: "any field k"}
+  - {csv: "One-layer 1×2×5 matrix multiplication boundary without corner", record: M000102, parameters: {a: 1, b: 2, c: 5, lambda: 0}, field: "any field k"}
+  - {csv: "One-layer 1×3×3 matrix multiplication boundary with corner", record: M000102, parameters: {a: 1, b: 3, c: 3, lambda: 1}, field: "any field k"}
+  - {csv: "One-layer 1×3×3 matrix multiplication boundary without corner", record: M000102, parameters: {a: 1, b: 3, c: 3, lambda: 0}, field: "any field k"}
+  - {csv: "One-layer 1×3×4 matrix multiplication boundary with corner", record: M000102, parameters: {a: 1, b: 3, c: 4, lambda: 1}, field: "any field k"}
+  - {csv: "One-layer 1×3×4 matrix multiplication boundary without corner", record: M000102, parameters: {a: 1, b: 3, c: 4, lambda: 0}, field: "any field k"}
+  - {csv: "One-layer 1×3×5 matrix multiplication boundary with corner", record: M000102, parameters: {a: 1, b: 3, c: 5, lambda: 1}, field: "any field k"}
+  - {csv: "One-layer 1×3×5 matrix multiplication boundary without corner", record: M000102, parameters: {a: 1, b: 3, c: 5, lambda: 0}, field: "any field k"}
+  - {csv: "One-layer 1×4×4 matrix multiplication boundary with corner", record: M000102, parameters: {a: 1, b: 4, c: 4, lambda: 1}, field: "any field k"}
+  - {csv: "One-layer 1×4×4 matrix multiplication boundary without corner", record: M000102, parameters: {a: 1, b: 4, c: 4, lambda: 0}, field: "any field k"}
+  - {csv: "One-layer 1×4×5 matrix multiplication boundary with corner", record: M000102, parameters: {a: 1, b: 4, c: 5, lambda: 1}, field: "any field k"}
+  - {csv: "One-layer 1×4×5 matrix multiplication boundary without corner", record: M000102, parameters: {a: 1, b: 4, c: 5, lambda: 0}, field: "any field k"}
+  - {csv: "One-layer 2×2×2 matrix multiplication boundary with corner", record: M000102, parameters: {a: 2, b: 2, c: 2, lambda: 1}, field: "any field k"}
+  - {csv: "One-layer 2×2×2 matrix multiplication boundary without corner", record: M000102, parameters: {a: 2, b: 2, c: 2, lambda: 0}, field: "any field k"}
+  - {csv: "One-layer 2×2×3 matrix multiplication boundary with corner", record: M000102, parameters: {a: 2, b: 2, c: 3, lambda: 1}, field: "any field k"}
+  - {csv: "One-layer 2×2×3 matrix multiplication boundary without corner", record: M000102, parameters: {a: 2, b: 2, c: 3, lambda: 0}, field: "any field k"}
+  - {csv: "One-layer 2×2×4 matrix multiplication boundary with corner", record: M000102, parameters: {a: 2, b: 2, c: 4, lambda: 1}, field: "any field k"}
+  - {csv: "One-layer 2×2×4 matrix multiplication boundary without corner", record: M000102, parameters: {a: 2, b: 2, c: 4, lambda: 0}, field: "any field k"}
+  - {csv: "One-layer 2×2×5 matrix multiplication boundary with corner", record: M000102, parameters: {a: 2, b: 2, c: 5, lambda: 1}, field: "any field k"}
+  - {csv: "One-layer 2×2×5 matrix multiplication boundary without corner", record: M000102, parameters: {a: 2, b: 2, c: 5, lambda: 0}, field: "any field k"}
+  - {csv: "One-layer 2×3×3 matrix multiplication boundary with corner", record: M000102, parameters: {a: 2, b: 3, c: 3, lambda: 1}, field: "any field k"}
+  - {csv: "One-layer 2×3×3 matrix multiplication boundary without corner", record: M000102, parameters: {a: 2, b: 3, c: 3, lambda: 0}, field: "any field k"}
+  - {csv: "One-layer 2×3×4 matrix multiplication boundary with corner", record: M000102, parameters: {a: 2, b: 3, c: 4, lambda: 1}, field: "any field k"}
+  - {csv: "One-layer 2×3×4 matrix multiplication boundary without corner", record: M000102, parameters: {a: 2, b: 3, c: 4, lambda: 0}, field: "any field k"}
+  - {csv: "One-layer 2×3×5 matrix multiplication boundary with corner", record: M000102, parameters: {a: 2, b: 3, c: 5, lambda: 1}, field: "any field k"}
+  - {csv: "One-layer 2×3×5 matrix multiplication boundary without corner", record: M000102, parameters: {a: 2, b: 3, c: 5, lambda: 0}, field: "any field k"}
+  - {csv: "One-layer 2×4×4 matrix multiplication boundary with corner", record: M000102, parameters: {a: 2, b: 4, c: 4, lambda: 1}, field: "any field k"}
+  - {csv: "One-layer 2×4×4 matrix multiplication boundary without corner", record: M000102, parameters: {a: 2, b: 4, c: 4, lambda: 0}, field: "any field k"}
+  - {csv: "One-layer 2×4×5 matrix multiplication boundary with corner", record: M000102, parameters: {a: 2, b: 4, c: 5, lambda: 1}, field: "any field k"}
+  - {csv: "One-layer 2×4×5 matrix multiplication boundary without corner", record: M000102, parameters: {a: 2, b: 4, c: 5, lambda: 0}, field: "any field k"}
+  - {csv: "One-layer 3×3×3 matrix multiplication boundary with corner", record: M000102, parameters: {a: 3, b: 3, c: 3, lambda: 1}, field: "any field k"}
+  - {csv: "One-layer 3×3×3 matrix multiplication boundary without corner", record: M000102, parameters: {a: 3, b: 3, c: 3, lambda: 0}, field: "any field k"}
+  - {csv: "One-layer 3×3×4 matrix multiplication boundary with corner", record: M000102, parameters: {a: 3, b: 3, c: 4, lambda: 1}, field: "any field k"}
+  - {csv: "One-layer 3×3×4 matrix multiplication boundary without corner", record: M000102, parameters: {a: 3, b: 3, c: 4, lambda: 0}, field: "any field k"}
+  - {csv: "One-layer 3×3×5 matrix multiplication boundary with corner", record: M000102, parameters: {a: 3, b: 3, c: 5, lambda: 1}, field: "any field k"}
+  - {csv: "One-layer 3×3×5 matrix multiplication boundary without corner", record: M000102, parameters: {a: 3, b: 3, c: 5, lambda: 0}, field: "any field k"}
+  - {csv: "One-layer 3×4×4 matrix multiplication boundary with corner", record: M000102, parameters: {a: 3, b: 4, c: 4, lambda: 1}, field: "any field k"}
+  - {csv: "One-layer 3×4×4 matrix multiplication boundary without corner", record: M000102, parameters: {a: 3, b: 4, c: 4, lambda: 0}, field: "any field k"}
+  - {csv: "One-layer 3×4×5 matrix multiplication boundary with corner", record: M000102, parameters: {a: 3, b: 4, c: 5, lambda: 1}, field: "any field k"}
+  - {csv: "One-layer 3×4×5 matrix multiplication boundary without corner", record: M000102, parameters: {a: 3, b: 4, c: 5, lambda: 0}, field: "any field k"}
+  - {csv: "One-layer 4×4×4 matrix multiplication boundary with corner", record: M000102, parameters: {a: 4, b: 4, c: 4, lambda: 1}, field: "any field k"}
+  - {csv: "One-layer 4×4×4 matrix multiplication boundary without corner", record: M000102, parameters: {a: 4, b: 4, c: 4, lambda: 0}, field: "any field k"}
+  - {csv: "One-layer 4×4×5 matrix multiplication boundary with corner", record: M000102, parameters: {a: 4, b: 4, c: 5, lambda: 1}, field: "any field k"}
+  - {csv: "One-layer 4×4×5 matrix multiplication boundary without corner", record: M000102, parameters: {a: 4, b: 4, c: 5, lambda: 0}, field: "any field k"}
+  - {csv: "Rectangular 2×10 by 10×10 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 10, p: 10}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×10 by 10×11 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 10, p: 11}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×10 by 10×12 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 10, p: 12}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×10 by 10×13 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 10, p: 13}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×10 by 10×14 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 10, p: 14}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×10 by 10×15 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 10, p: 15}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×10 by 10×16 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 10, p: 16}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×11 by 11×11 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 11, p: 11}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×11 by 11×12 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 11, p: 12}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×11 by 11×13 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 11, p: 13}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×11 by 11×14 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 11, p: 14}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×11 by 11×15 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 11, p: 15}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×11 by 11×16 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 11, p: 16}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×12 by 12×12 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 12, p: 12}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×12 by 12×13 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 12, p: 13}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×12 by 12×14 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 12, p: 14}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×12 by 12×15 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 12, p: 15}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×12 by 12×16 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 12, p: 16}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×13 by 13×13 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 13, p: 13}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×14 by 14×14 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 14, p: 14}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×15 by 15×15 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 15, p: 15}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×16 by 16×16 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 16, p: 16}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×17 by 17×17 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 17, p: 17}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×18 by 18×18 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 18, p: 18}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×19 by 19×19 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 19, p: 19}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×2 by 2×10 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 2, p: 10}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×2 by 2×11 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 2, p: 11}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×2 by 2×12 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 2, p: 12}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×2 by 2×13 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 2, p: 13}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×2 by 2×14 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 2, p: 14}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×2 by 2×15 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 2, p: 15}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×2 by 2×16 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 2, p: 16}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×2 by 2×3 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 2, p: 3}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×2 by 2×3 matrix multiplication in F₂", record: M000100, parameters: {m: 2, n: 2, p: 3}, field: "F₂"}
+  - {csv: "Rectangular 2×2 by 2×3 matrix multiplication in F₃", record: M000100, parameters: {m: 2, n: 2, p: 3}, field: "F₃"}
+  - {csv: "Rectangular 2×2 by 2×4 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 2, p: 4}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×2 by 2×4 matrix multiplication in F₂", record: M000100, parameters: {m: 2, n: 2, p: 4}, field: "F₂"}
+  - {csv: "Rectangular 2×2 by 2×4 matrix multiplication in F₃", record: M000100, parameters: {m: 2, n: 2, p: 4}, field: "F₃"}
+  - {csv: "Rectangular 2×2 by 2×5 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 2, p: 5}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×2 by 2×5 matrix multiplication in F₂", record: M000100, parameters: {m: 2, n: 2, p: 5}, field: "F₂"}
+  - {csv: "Rectangular 2×2 by 2×5 matrix multiplication in F₃", record: M000100, parameters: {m: 2, n: 2, p: 5}, field: "F₃"}
+  - {csv: "Rectangular 2×2 by 2×6 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 2, p: 6}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×2 by 2×6 matrix multiplication in F₂", record: M000100, parameters: {m: 2, n: 2, p: 6}, field: "F₂"}
+  - {csv: "Rectangular 2×2 by 2×6 matrix multiplication in F₃", record: M000100, parameters: {m: 2, n: 2, p: 6}, field: "F₃"}
+  - {csv: "Rectangular 2×2 by 2×7 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 2, p: 7}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×2 by 2×7 matrix multiplication in F₂", record: M000100, parameters: {m: 2, n: 2, p: 7}, field: "F₂"}
+  - {csv: "Rectangular 2×2 by 2×7 matrix multiplication in F₃", record: M000100, parameters: {m: 2, n: 2, p: 7}, field: "F₃"}
+  - {csv: "Rectangular 2×2 by 2×8 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 2, p: 8}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×2 by 2×8 matrix multiplication in F₂", record: M000100, parameters: {m: 2, n: 2, p: 8}, field: "F₂"}
+  - {csv: "Rectangular 2×2 by 2×8 matrix multiplication in F₃", record: M000100, parameters: {m: 2, n: 2, p: 8}, field: "F₃"}
+  - {csv: "Rectangular 2×2 by 2×9 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 2, p: 9}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×20 by 20×20 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 20, p: 20}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×21 by 21×21 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 21, p: 21}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×22 by 22×22 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 22, p: 22}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×23 by 23×23 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 23, p: 23}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×24 by 24×24 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 24, p: 24}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×3 by 3×10 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 3, p: 10}, field: "characteristic zero", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,10⟩."}
+  - {csv: "Rectangular 2×3 by 3×10 matrix multiplication in F₂", record: M000100, parameters: {m: 2, n: 3, p: 10}, field: "F₂", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,10⟩."}
+  - {csv: "Rectangular 2×3 by 3×10 matrix multiplication in F₃", record: M000100, parameters: {m: 2, n: 3, p: 10}, field: "F₃", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,10⟩."}
+  - {csv: "Rectangular 2×3 by 3×11 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 3, p: 11}, field: "characteristic zero", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,11⟩."}
+  - {csv: "Rectangular 2×3 by 3×11 matrix multiplication in F₂", record: M000100, parameters: {m: 2, n: 3, p: 11}, field: "F₂", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,11⟩."}
+  - {csv: "Rectangular 2×3 by 3×11 matrix multiplication in F₃", record: M000100, parameters: {m: 2, n: 3, p: 11}, field: "F₃", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,11⟩."}
+  - {csv: "Rectangular 2×3 by 3×12 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 3, p: 12}, field: "characteristic zero", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,12⟩."}
+  - {csv: "Rectangular 2×3 by 3×12 matrix multiplication in F₂", record: M000100, parameters: {m: 2, n: 3, p: 12}, field: "F₂", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,12⟩."}
+  - {csv: "Rectangular 2×3 by 3×12 matrix multiplication in F₃", record: M000100, parameters: {m: 2, n: 3, p: 12}, field: "F₃", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,12⟩."}
+  - {csv: "Rectangular 2×3 by 3×13 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 3, p: 13}, field: "characteristic zero", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,13⟩."}
+  - {csv: "Rectangular 2×3 by 3×13 matrix multiplication in F₂", record: M000100, parameters: {m: 2, n: 3, p: 13}, field: "F₂", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,13⟩."}
+  - {csv: "Rectangular 2×3 by 3×13 matrix multiplication in F₃", record: M000100, parameters: {m: 2, n: 3, p: 13}, field: "F₃", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,13⟩."}
+  - {csv: "Rectangular 2×3 by 3×14 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 3, p: 14}, field: "characteristic zero", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,14⟩."}
+  - {csv: "Rectangular 2×3 by 3×14 matrix multiplication in F₂", record: M000100, parameters: {m: 2, n: 3, p: 14}, field: "F₂", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,14⟩."}
+  - {csv: "Rectangular 2×3 by 3×14 matrix multiplication in F₃", record: M000100, parameters: {m: 2, n: 3, p: 14}, field: "F₃", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,14⟩."}
+  - {csv: "Rectangular 2×3 by 3×15 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 3, p: 15}, field: "characteristic zero", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,15⟩."}
+  - {csv: "Rectangular 2×3 by 3×15 matrix multiplication in F₂", record: M000100, parameters: {m: 2, n: 3, p: 15}, field: "F₂", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,15⟩."}
+  - {csv: "Rectangular 2×3 by 3×15 matrix multiplication in F₃", record: M000100, parameters: {m: 2, n: 3, p: 15}, field: "F₃", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,15⟩."}
+  - {csv: "Rectangular 2×3 by 3×16 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 3, p: 16}, field: "characteristic zero", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,16⟩."}
+  - {csv: "Rectangular 2×3 by 3×16 matrix multiplication in F₂", record: M000100, parameters: {m: 2, n: 3, p: 16}, field: "F₂", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,16⟩."}
+  - {csv: "Rectangular 2×3 by 3×16 matrix multiplication in F₃", record: M000100, parameters: {m: 2, n: 3, p: 16}, field: "F₃", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,16⟩."}
+  - {csv: "Rectangular 2×3 by 3×25 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 3, p: 25}, field: "characteristic zero", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,25⟩."}
+  - {csv: "Rectangular 2×3 by 3×25 matrix multiplication in F₂", record: M000100, parameters: {m: 2, n: 3, p: 25}, field: "F₂", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,25⟩."}
+  - {csv: "Rectangular 2×3 by 3×25 matrix multiplication in F₃", record: M000100, parameters: {m: 2, n: 3, p: 25}, field: "F₃", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,25⟩."}
+  - {csv: "Rectangular 2×3 by 3×3 matrix multiplication in F₂", record: M000100, parameters: {m: 2, n: 3, p: 3}, field: "F₂", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,3⟩."}
+  - {csv: "Rectangular 2×3 by 3×3 matrix multiplication in F₃", record: M000100, parameters: {m: 2, n: 3, p: 3}, field: "F₃", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,3⟩."}
+  - {csv: "Rectangular 2×3 by 3×4 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 3, p: 4}, field: "characteristic zero", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,4⟩."}
+  - {csv: "Rectangular 2×3 by 3×4 matrix multiplication in F₃", record: M000100, parameters: {m: 2, n: 3, p: 4}, field: "F₃", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,4⟩."}
+  - {csv: "Rectangular 2×3 by 3×5 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 3, p: 5}, field: "characteristic zero", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,5⟩."}
+  - {csv: "Rectangular 2×3 by 3×5 matrix multiplication in F₂", record: M000100, parameters: {m: 2, n: 3, p: 5}, field: "F₂", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,5⟩."}
+  - {csv: "Rectangular 2×3 by 3×5 matrix multiplication in F₃", record: M000100, parameters: {m: 2, n: 3, p: 5}, field: "F₃", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,5⟩."}
+  - {csv: "Rectangular 2×3 by 3×6 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 3, p: 6}, field: "characteristic zero", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,6⟩."}
+  - {csv: "Rectangular 2×3 by 3×6 matrix multiplication in F₂", record: M000100, parameters: {m: 2, n: 3, p: 6}, field: "F₂", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,6⟩."}
+  - {csv: "Rectangular 2×3 by 3×6 matrix multiplication in F₃", record: M000100, parameters: {m: 2, n: 3, p: 6}, field: "F₃", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,6⟩."}
+  - {csv: "Rectangular 2×3 by 3×7 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 3, p: 7}, field: "characteristic zero", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,7⟩."}
+  - {csv: "Rectangular 2×3 by 3×7 matrix multiplication in F₂", record: M000100, parameters: {m: 2, n: 3, p: 7}, field: "F₂", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,7⟩."}
+  - {csv: "Rectangular 2×3 by 3×7 matrix multiplication in F₃", record: M000100, parameters: {m: 2, n: 3, p: 7}, field: "F₃", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,7⟩."}
+  - {csv: "Rectangular 2×3 by 3×8 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 3, p: 8}, field: "characteristic zero", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,8⟩."}
+  - {csv: "Rectangular 2×3 by 3×8 matrix multiplication in F₂", record: M000100, parameters: {m: 2, n: 3, p: 8}, field: "F₂", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,8⟩."}
+  - {csv: "Rectangular 2×3 by 3×8 matrix multiplication in F₃", record: M000100, parameters: {m: 2, n: 3, p: 8}, field: "F₃", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,8⟩."}
+  - {csv: "Rectangular 2×3 by 3×9 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 3, p: 9}, field: "characteristic zero", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,9⟩."}
+  - {csv: "Rectangular 2×3 by 3×9 matrix multiplication in F₂", record: M000100, parameters: {m: 2, n: 3, p: 9}, field: "F₂", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,9⟩."}
+  - {csv: "Rectangular 2×3 by 3×9 matrix multiplication in F₃", record: M000100, parameters: {m: 2, n: 3, p: 9}, field: "F₃", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,9⟩."}
+  - {csv: "Rectangular 2×3 by 3×99 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 3, p: 99}, field: "characteristic zero", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,99⟩."}
+  - {csv: "Rectangular 2×3 by 3×99 matrix multiplication in F₂", record: M000100, parameters: {m: 2, n: 3, p: 99}, field: "F₂", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,99⟩."}
+  - {csv: "Rectangular 2×3 by 3×99 matrix multiplication in F₃", record: M000100, parameters: {m: 2, n: 3, p: 99}, field: "F₃", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨3,2,99⟩."}
+  - {csv: "Rectangular 2×4 by 4×10 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 4, p: 10}, field: "characteristic zero", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨4,2,10⟩."}
+  - {csv: "Rectangular 2×4 by 4×11 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 4, p: 11}, field: "characteristic zero", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨4,2,11⟩."}
+  - {csv: "Rectangular 2×4 by 4×12 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 4, p: 12}, field: "characteristic zero", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨4,2,12⟩."}
+  - {csv: "Rectangular 2×4 by 4×4 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 4, p: 4}, field: "characteristic zero", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨4,2,4⟩."}
+  - {csv: "Rectangular 2×4 by 4×4 matrix multiplication in F₂", record: M000100, parameters: {m: 2, n: 4, p: 4}, field: "F₂", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨4,2,4⟩."}
+  - {csv: "Rectangular 2×4 by 4×4 matrix multiplication in F₃", record: M000100, parameters: {m: 2, n: 4, p: 4}, field: "F₃", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨4,2,4⟩."}
+  - {csv: "Rectangular 2×4 by 4×5 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 4, p: 5}, field: "characteristic zero", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨4,2,5⟩."}
+  - {csv: "Rectangular 2×4 by 4×5 matrix multiplication in F₂", record: M000100, parameters: {m: 2, n: 4, p: 5}, field: "F₂", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨4,2,5⟩."}
+  - {csv: "Rectangular 2×4 by 4×5 matrix multiplication in F₃", record: M000100, parameters: {m: 2, n: 4, p: 5}, field: "F₃", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨4,2,5⟩."}
+  - {csv: "Rectangular 2×4 by 4×6 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 4, p: 6}, field: "characteristic zero", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨4,2,6⟩."}
+  - {csv: "Rectangular 2×4 by 4×6 matrix multiplication in F₂", record: M000100, parameters: {m: 2, n: 4, p: 6}, field: "F₂", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨4,2,6⟩."}
+  - {csv: "Rectangular 2×4 by 4×6 matrix multiplication in F₃", record: M000100, parameters: {m: 2, n: 4, p: 6}, field: "F₃", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨4,2,6⟩."}
+  - {csv: "Rectangular 2×4 by 4×7 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 4, p: 7}, field: "characteristic zero", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨4,2,7⟩."}
+  - {csv: "Rectangular 2×4 by 4×7 matrix multiplication in F₂", record: M000100, parameters: {m: 2, n: 4, p: 7}, field: "F₂", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨4,2,7⟩."}
+  - {csv: "Rectangular 2×4 by 4×7 matrix multiplication in F₃", record: M000100, parameters: {m: 2, n: 4, p: 7}, field: "F₃", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨4,2,7⟩."}
+  - {csv: "Rectangular 2×4 by 4×8 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 4, p: 8}, field: "characteristic zero", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨4,2,8⟩."}
+  - {csv: "Rectangular 2×4 by 4×8 matrix multiplication in F₂", record: M000100, parameters: {m: 2, n: 4, p: 8}, field: "F₂", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨4,2,8⟩."}
+  - {csv: "Rectangular 2×4 by 4×8 matrix multiplication in F₃", record: M000100, parameters: {m: 2, n: 4, p: 8}, field: "F₃", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨4,2,8⟩."}
+  - {csv: "Rectangular 2×4 by 4×9 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 4, p: 9}, field: "characteristic zero", note: "Listed with the inner-dimension-two family, since the cyclic and transpose symmetries of matrix multiplication make this tensor equivalent to ⟨4,2,9⟩."}
+  - {csv: "Rectangular 2×5 by 5×11 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 5, p: 11}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×5 by 5×11 matrix multiplication in F₂", record: M000100, parameters: {m: 2, n: 5, p: 11}, field: "F₂"}
+  - {csv: "Rectangular 2×5 by 5×11 matrix multiplication in F₃", record: M000100, parameters: {m: 2, n: 5, p: 11}, field: "F₃"}
+  - {csv: "Rectangular 2×5 by 5×5 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 5, p: 5}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×5 by 5×6 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 5, p: 6}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×5 by 5×9 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 5, p: 9}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×5 by 5×9 matrix multiplication in F₂", record: M000100, parameters: {m: 2, n: 5, p: 9}, field: "F₂"}
+  - {csv: "Rectangular 2×5 by 5×9 matrix multiplication in F₃", record: M000100, parameters: {m: 2, n: 5, p: 9}, field: "F₃"}
+  - {csv: "Rectangular 2×6 by 6×12 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 6, p: 12}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×6 by 6×12 matrix multiplication in F₂", record: M000100, parameters: {m: 2, n: 6, p: 12}, field: "F₂"}
+  - {csv: "Rectangular 2×6 by 6×12 matrix multiplication in F₃", record: M000100, parameters: {m: 2, n: 6, p: 12}, field: "F₃"}
+  - {csv: "Rectangular 2×6 by 6×6 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 6, p: 6}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×6 by 6×9 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 6, p: 9}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×7 by 7×10 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 7, p: 10}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×7 by 7×11 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 7, p: 11}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×7 by 7×11 matrix multiplication in F₂", record: M000100, parameters: {m: 2, n: 7, p: 11}, field: "F₂"}
+  - {csv: "Rectangular 2×7 by 7×11 matrix multiplication in F₃", record: M000100, parameters: {m: 2, n: 7, p: 11}, field: "F₃"}
+  - {csv: "Rectangular 2×7 by 7×12 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 7, p: 12}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×7 by 7×13 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 7, p: 13}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×7 by 7×15 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 7, p: 15}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×7 by 7×7 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 7, p: 7}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×7 by 7×8 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 7, p: 8}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×7 by 7×8 matrix multiplication in F₂", record: M000100, parameters: {m: 2, n: 7, p: 8}, field: "F₂"}
+  - {csv: "Rectangular 2×7 by 7×8 matrix multiplication in F₃", record: M000100, parameters: {m: 2, n: 7, p: 8}, field: "F₃"}
+  - {csv: "Rectangular 2×7 by 7×9 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 7, p: 9}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×7 by 7×9 matrix multiplication in F₂", record: M000100, parameters: {m: 2, n: 7, p: 9}, field: "F₂"}
+  - {csv: "Rectangular 2×7 by 7×9 matrix multiplication in F₃", record: M000100, parameters: {m: 2, n: 7, p: 9}, field: "F₃"}
+  - {csv: "Rectangular 2×8 by 8×10 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 8, p: 10}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×8 by 8×11 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 8, p: 11}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×8 by 8×12 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 8, p: 12}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×8 by 8×13 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 8, p: 13}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×8 by 8×14 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 8, p: 14}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×8 by 8×15 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 8, p: 15}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×8 by 8×8 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 8, p: 8}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×9 by 9×11 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 9, p: 11}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×9 by 9×11 matrix multiplication in F₂", record: M000100, parameters: {m: 2, n: 9, p: 11}, field: "F₂"}
+  - {csv: "Rectangular 2×9 by 9×11 matrix multiplication in F₃", record: M000100, parameters: {m: 2, n: 9, p: 11}, field: "F₃"}
+  - {csv: "Rectangular 2×9 by 9×12 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 9, p: 12}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×9 by 9×13 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 9, p: 13}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×9 by 9×14 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 9, p: 14}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×9 by 9×15 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 9, p: 15}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×9 by 9×16 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 9, p: 16}, field: "characteristic zero"}
+  - {csv: "Rectangular 2×9 by 9×9 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 2, n: 9, p: 9}, field: "characteristic zero"}
+  - {csv: "Rectangular 3×10 by 10×10 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 3, n: 10, p: 10}, field: "characteristic zero"}
+  - {csv: "Rectangular 3×11 by 11×11 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 3, n: 11, p: 11}, field: "characteristic zero"}
+  - {csv: "Rectangular 3×12 by 12×12 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 3, n: 12, p: 12}, field: "characteristic zero"}
+  - {csv: "Rectangular 3×13 by 13×13 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 3, n: 13, p: 13}, field: "characteristic zero"}
+  - {csv: "Rectangular 3×14 by 14×14 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 3, n: 14, p: 14}, field: "characteristic zero"}
+  - {csv: "Rectangular 3×15 by 15×15 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 3, n: 15, p: 15}, field: "characteristic zero"}
+  - {csv: "Rectangular 3×16 by 16×16 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 3, n: 16, p: 16}, field: "characteristic zero"}
+  - {csv: "Rectangular 3×17 by 17×17 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 3, n: 17, p: 17}, field: "characteristic zero"}
+  - {csv: "Rectangular 3×18 by 18×18 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 3, n: 18, p: 18}, field: "characteristic zero"}
+  - {csv: "Rectangular 3×19 by 19×19 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 3, n: 19, p: 19}, field: "characteristic zero"}
+  - {csv: "Rectangular 3×20 by 20×20 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 3, n: 20, p: 20}, field: "characteristic zero"}
+  - {csv: "Rectangular 3×21 by 21×21 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 3, n: 21, p: 21}, field: "characteristic zero"}
+  - {csv: "Rectangular 3×22 by 22×22 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 3, n: 22, p: 22}, field: "characteristic zero"}
+  - {csv: "Rectangular 3×23 by 23×23 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 3, n: 23, p: 23}, field: "characteristic zero"}
+  - {csv: "Rectangular 3×24 by 24×24 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 3, n: 24, p: 24}, field: "characteristic zero"}
+  - {csv: "Rectangular 3×3 by 3×4 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 3, n: 3, p: 4}, field: "characteristic zero"}
+  - {csv: "Rectangular 3×3 by 3×5 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 3, n: 3, p: 5}, field: "characteristic zero"}
+  - {csv: "Rectangular 3×3 by 3×5 matrix multiplication in F₂", record: M000100, parameters: {m: 3, n: 3, p: 5}, field: "F₂"}
+  - {csv: "Rectangular 3×3 by 3×5 matrix multiplication in F₃", record: M000100, parameters: {m: 3, n: 3, p: 5}, field: "F₃"}
+  - {csv: "Rectangular 3×3 by 3×6 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 3, n: 3, p: 6}, field: "characteristic zero"}
+  - {csv: "Rectangular 3×3 by 3×6 matrix multiplication in F₂", record: M000100, parameters: {m: 3, n: 3, p: 6}, field: "F₂"}
+  - {csv: "Rectangular 3×3 by 3×6 matrix multiplication in F₃", record: M000100, parameters: {m: 3, n: 3, p: 6}, field: "F₃"}
+  - {csv: "Rectangular 3×3 by 3×7 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 3, n: 3, p: 7}, field: "characteristic zero"}
+  - {csv: "Rectangular 3×4 by 4×4 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 3, n: 4, p: 4}, field: "characteristic zero"}
+  - {csv: "Rectangular 3×4 by 4×4 matrix multiplication in F₂", record: M000100, parameters: {m: 3, n: 4, p: 4}, field: "F₂"}
+  - {csv: "Rectangular 3×4 by 4×4 matrix multiplication in F₃", record: M000100, parameters: {m: 3, n: 4, p: 4}, field: "F₃"}
+  - {csv: "Rectangular 3×4 by 4×5 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 3, n: 4, p: 5}, field: "characteristic zero"}
+  - {csv: "Rectangular 3×4 by 4×5 matrix multiplication in F₂", record: M000100, parameters: {m: 3, n: 4, p: 5}, field: "F₂"}
+  - {csv: "Rectangular 3×4 by 4×5 matrix multiplication in F₃", record: M000100, parameters: {m: 3, n: 4, p: 5}, field: "F₃"}
+  - {csv: "Rectangular 3×4 by 4×6 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 3, n: 4, p: 6}, field: "characteristic zero"}
+  - {csv: "Rectangular 3×4 by 4×6 matrix multiplication in F₂", record: M000100, parameters: {m: 3, n: 4, p: 6}, field: "F₂"}
+  - {csv: "Rectangular 3×4 by 4×6 matrix multiplication in F₃", record: M000100, parameters: {m: 3, n: 4, p: 6}, field: "F₃"}
+  - {csv: "Rectangular 3×4 by 4×7 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 3, n: 4, p: 7}, field: "characteristic zero"}
+  - {csv: "Rectangular 3×4 by 4×7 matrix multiplication in F₂", record: M000100, parameters: {m: 3, n: 4, p: 7}, field: "F₂"}
+  - {csv: "Rectangular 3×4 by 4×7 matrix multiplication in F₃", record: M000100, parameters: {m: 3, n: 4, p: 7}, field: "F₃"}
+  - {csv: "Rectangular 3×5 by 5×5 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 3, n: 5, p: 5}, field: "characteristic zero"}
+  - {csv: "Rectangular 3×5 by 5×5 matrix multiplication in F₂", record: M000100, parameters: {m: 3, n: 5, p: 5}, field: "F₂"}
+  - {csv: "Rectangular 3×5 by 5×5 matrix multiplication in F₃", record: M000100, parameters: {m: 3, n: 5, p: 5}, field: "F₃"}
+  - {csv: "Rectangular 3×5 by 5×6 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 3, n: 5, p: 6}, field: "characteristic zero"}
+  - {csv: "Rectangular 3×5 by 5×6 matrix multiplication in F₂", record: M000100, parameters: {m: 3, n: 5, p: 6}, field: "F₂"}
+  - {csv: "Rectangular 3×5 by 5×6 matrix multiplication in F₃", record: M000100, parameters: {m: 3, n: 5, p: 6}, field: "F₃"}
+  - {csv: "Rectangular 3×6 by 6×6 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 3, n: 6, p: 6}, field: "characteristic zero"}
+  - {csv: "Rectangular 3×7 by 7×7 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 3, n: 7, p: 7}, field: "characteristic zero"}
+  - {csv: "Rectangular 3×8 by 8×8 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 3, n: 8, p: 8}, field: "characteristic zero"}
+  - {csv: "Rectangular 3×9 by 9×9 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 3, n: 9, p: 9}, field: "characteristic zero"}
+  - {csv: "Rectangular 4×4 by 4×5 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 4, n: 4, p: 5}, field: "characteristic zero"}
+  - {csv: "Rectangular 4×4 by 4×5 matrix multiplication in F₂", record: M000100, parameters: {m: 4, n: 4, p: 5}, field: "F₂"}
+  - {csv: "Rectangular 4×4 by 4×5 matrix multiplication in F₃", record: M000100, parameters: {m: 4, n: 4, p: 5}, field: "F₃"}
+  - {csv: "Rectangular 4×4 by 4×6 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 4, n: 4, p: 6}, field: "characteristic zero"}
+  - {csv: "Rectangular 4×4 by 4×6 matrix multiplication in F₂", record: M000100, parameters: {m: 4, n: 4, p: 6}, field: "F₂"}
+  - {csv: "Rectangular 4×4 by 4×6 matrix multiplication in F₃", record: M000100, parameters: {m: 4, n: 4, p: 6}, field: "F₃"}
+  - {csv: "Rectangular 4×5 by 5×5 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 4, n: 5, p: 5}, field: "characteristic zero"}
+  - {csv: "Rectangular 4×5 by 5×5 matrix multiplication in F₂", record: M000100, parameters: {m: 4, n: 5, p: 5}, field: "F₂"}
+  - {csv: "Rectangular 4×5 by 5×5 matrix multiplication in F₃", record: M000100, parameters: {m: 4, n: 5, p: 5}, field: "F₃"}
+  - {csv: "Rectangular 4×6 by 6×6 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 4, n: 6, p: 6}, field: "characteristic zero"}
+  - {csv: "Rectangular 4×6 by 6×6 matrix multiplication in F₂", record: M000100, parameters: {m: 4, n: 6, p: 6}, field: "F₂"}
+  - {csv: "Rectangular 4×6 by 6×6 matrix multiplication in F₃", record: M000100, parameters: {m: 4, n: 6, p: 6}, field: "F₃"}
+  - {csv: "Rectangular 4×7 by 7×9 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 4, n: 7, p: 9}, field: "characteristic zero"}
+  - {csv: "Rectangular 5×10 by 10×15 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 5, n: 10, p: 15}, field: "characteristic zero"}
+  - {csv: "Rectangular 5×5 by 5×6 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 5, n: 5, p: 6}, field: "characteristic zero"}
+  - {csv: "Rectangular 5×5 by 5×6 matrix multiplication in F₂", record: M000100, parameters: {m: 5, n: 5, p: 6}, field: "F₂"}
+  - {csv: "Rectangular 5×5 by 5×6 matrix multiplication in F₃", record: M000100, parameters: {m: 5, n: 5, p: 6}, field: "F₃"}
+  - {csv: "Rectangular 5×6 by 6×6 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 5, n: 6, p: 6}, field: "characteristic zero"}
+  - {csv: "Rectangular 5×6 by 6×6 matrix multiplication in F₂", record: M000100, parameters: {m: 5, n: 6, p: 6}, field: "F₂"}
+  - {csv: "Rectangular 5×6 by 6×6 matrix multiplication in F₃", record: M000100, parameters: {m: 5, n: 6, p: 6}, field: "F₃"}
+  - {csv: "Rectangular 5×8 by 8×13 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 5, n: 8, p: 13}, field: "characteristic zero"}
+  - {csv: "Rectangular 6×7 by 7×13 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 6, n: 7, p: 13}, field: "characteristic zero"}
+  - {csv: "Rectangular 7×10 by 10×13 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 7, n: 10, p: 13}, field: "characteristic zero"}
+  - {csv: "Rectangular 7×11 by 11×11 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 7, n: 11, p: 11}, field: "characteristic zero"}
+  - {csv: "Rectangular 7×11 by 11×12 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 7, n: 11, p: 12}, field: "characteristic zero"}
+  - {csv: "Rectangular 7×11 by 11×16 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 7, n: 11, p: 16}, field: "characteristic zero"}
+  - {csv: "Rectangular 7×7 by 7×13 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 7, n: 7, p: 13}, field: "characteristic zero"}
+  - {csv: "Rectangular 7×7 by 7×15 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 7, n: 7, p: 15}, field: "characteristic zero"}
+  - {csv: "Rectangular 7×7 by 7×16 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 7, n: 7, p: 16}, field: "characteristic zero"}
+  - {csv: "Rectangular 7×7 by 7×8 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 7, n: 7, p: 8}, field: "characteristic zero"}
+  - {csv: "Rectangular 7×8 by 8×13 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 7, n: 8, p: 13}, field: "characteristic zero"}
+  - {csv: "Rectangular 7×9 by 9×13 matrix multiplication in characteristic zero", record: M000100, parameters: {m: 7, n: 9, p: 13}, field: "characteristic zero"}

@@ -152,6 +152,7 @@ a.badge:hover { text-decoration: none; border-color: var(--accent); }
 .formula-panel { display: flex; align-items: center; justify-content: center; min-height: 150px; padding: 0 12px;
   border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
 .formula-panel math { font-size: 2.3em; color: var(--heading); }
+.formula-panel.compact math { font-size: 1.35em; }
 
 .tags { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 22px 0 6px; padding: 0; }
 .tags li { display: flex; align-items: baseline; gap: 7px; padding: 4px 11px; border: 1px solid var(--line-strong); border-radius: 99px; font-size: 13px; background: var(--panel); }
@@ -185,6 +186,8 @@ math { font-family: "STIX Two Math", math; font-size: 1.12em; }
 .data-table th, .data-table td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .data-table thead th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
 .complexity td, .complexity thead tr:last-child th { text-align: center; font-family: var(--mono); }
+.results .limit { display: block; font-size: 0.8em; color: var(--muted); }
+.complexity .limit { display: block; font-size: 0.8em; color: var(--muted); }
 .complexity thead th[colspan] { text-align: center; border-bottom: 1px solid var(--line-strong); }
 .complexity td + td, .complexity td:nth-child(5) { }
 .complexity tbody td:nth-child(5), .complexity thead tr:last-child th:nth-child(4) { border-left: 1px solid var(--line); }
@@ -284,3 +287,11 @@ dl.columns dd { margin: 2px 0 0 0; color: #d4dcea; }
 .distribution td.total { color: var(--heading); }
 .census-row { width: auto; }
 .census-row th { padding-right: 28px; }
+
+/* N/A where a measure does not apply, and an en dash where a value is not known yet */
+.not-applicable, .unknown { color: var(--muted); }
+
+/* Figures drawn at build time as inline SVG, and the icons that the category cards take from them */
+.svg-figure svg { display: block; }
+.family.with-icon > summary { grid-template-columns: auto 1fr auto; align-items: center; }
+.category-icon { display: block; width: 34px; height: 34px; }

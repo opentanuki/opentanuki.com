@@ -14,6 +14,7 @@ import shutil
 import yaml
 
 from layout import STATUSES, dot, page, preview_mark, status_bar
+import figures
 import pages
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,6 +23,24 @@ VERIFICATION = {"lean": "Lean-verified", "sat": "SAT-certified", "literature": "
 
 def read_yaml(path):
     return yaml.safe_load(path.read_text(encoding="utf-8"))
+
+
+def versioned(database, kind):
+    """Every version of every model or measure, keyed by identifier and version."""
+    return {(r["id"], r["version"]): r for r in map(read_yaml, sorted((database / f"{kind}s").glob("*/v*.yml")))}
+
+
+def graph_links(graphs):
+    """For each catalogue record that a proof graph supports, the graph's slug and the first node naming it."""
+    links = {}
+    for directory in sorted((graphs / "graphs").glob("*/")) if graphs.is_dir() else []:
+        manifest = directory / "manifest.json"
+        if not manifest.is_file():
+            continue
+        for node in json.loads(manifest.read_text(encoding="utf-8"))["nodes"]:
+            for key in node.get("catalogue", []):
+                links.setdefault(key, (directory.name, node["id"]))
+    return links
 
 
 def records(database, kind, with_paths=False):
@@ -86,12 +105,18 @@ def publish_census(family, path, out):
 
 def tensor_format(map_record, dimensions):
     """The tensor format of a map whose spaces have concrete dimensions, such as 4×4×4."""
-    sizes = [dimensions.get(space["object"]) for space in [*map_record["inputs"], map_record["output"]]]
+    sizes = [space.get("dimension") or dimensions.get(space.get("object")) for space in [*map_record["inputs"], map_record["output"]]]
     if any(not isinstance(size, int) for size in sizes):
         return ""
-    if map_record["kind"] == "polynomial":
+    if map_record["kind"] in ("polynomial", "rational"):
         return f"{'×'.join(map(str, sizes[:-1]))} → {sizes[-1]}"
     return "×".join(map(str, sizes))
+
+
+def uses(map_record):
+    """The objects a map's spaces are built from, followed by the objects it lists as associated."""
+    spaces = [s["object"] for s in [*map_record["inputs"], map_record["output"]] if s.get("object")]
+    return list(dict.fromkeys(spaces + map_record.get("objects", [])))
 
 
 def load_database(database):
@@ -102,32 +127,41 @@ def load_database(database):
     results = records(database, "result")
     accepted = defaultdict(list)
     for result in results:
-        if result.get("status") == "established" and result.get("review", {}).get("status") == "accepted":
+        if result.get("status") == "established" and result.get("review") == "accepted":
             accepted[result["map"]].append(result)
     maps = records(database, "map")
     for o in objects:
-        own = [m["id"] for m in maps if any(s["object"] == o["id"] for s in [*m["inputs"], m["output"]])]
+        own = [m["id"] for m in maps if o["id"] in uses(m)]
         derived = "unassessed" if any(accepted[m] for m in own) else "nothing-known"
         model["objects"].append({
             "id": o["id"], "slug": o["slug"], "name": o["name"], "symbol": o.get("symbol", ""), "summary": o.get("summary", ""),
-            "dimension": str(o.get("dimension", "")), "aliases": o.get("aliases", []), "tags": o.get("tags", []),
+            "dimension": pages.dimension_text(o.get("dimension")), "aliases": o.get("aliases", []), "tags": o.get("tags", []),
             "status": o.get("complexity_assessment", {}).get("status", derived), "preview": False})
     for m in maps:
-        objects_used = [s["object"] for s in [*m["inputs"], m["output"]]]
+        objects_used = uses(m)
         derived = "unassessed" if accepted[m["id"]] else "nothing-known"
         model["maps"].append({
-            "id": m["id"], "slug": m["slug"], "name": m["name"], "object": objects_used[0],
+            "id": m["id"], "slug": m["slug"], "name": m["name"], "object": objects_used[0] if objects_used else None,
             "type": m.get("operation") or m["definition"].get("operation", "other"),
             "format": tensor_format(m, dimensions), "aliases": m.get("aliases", []), "tags": m.get("tags", []),
             "status": m.get("complexity_assessment", {}).get("status", derived), "preview": False})
+    methods = {v["id"]: v["method"] for v in records(database, "verification")}
     for r in results:
+        checked = [methods.get(e["verification"]) for e in r["evidence"] if "verification" in e]
         model["results"].append({
             "id": r["id"], "title": r.get("statement", r["id"]).split("\n")[0], "map": r["map"], "format": "",
-            "date": None, "exact": r["relation"] == "exact", "verification": "literature", "preview": False})
-    for f in records(database, "family"):
+            "date": None, "exact": r["relation"] == "exact", "preview": False,
+            "verification": "lean" if "proof-assistant" in checked else "sat" if "sat-certificate" in checked else "literature"})
+    # a family is listed among the algebras when an algebra belongs to it or it holds a census; families of
+    # maps and umbrella families whose members are other families have their own pages only
+    member_of = {fid for o in objects for fid in o.get("families", [])}
+    families = records(database, "family")
+    member_of |= {f["parent"] for f in families if f.get("parent")}
+    for f in families:
         classes = sum(c["members"] for c in f.get("censuses", []))
         model["families"].append({
-            "id": f["id"], "slug": f["slug"], "name": f["name"], "summary": f["summary"], "tags": f.get("tags", []),
+            "id": f["id"], "slug": f["slug"], "name": f["name"], "summary": f["summary"],
+            "tags": f.get("tags", []) if classes or f["id"] in member_of else [],
             "classes": classes, "status": "well-understood" if classes else "unassessed", "preview": False})
     for p in records(database, "reference"):
         authors = ", ".join(f'{a.get("given", "")} {a.get("family", "")}'.strip() for a in p.get("authors", []))
@@ -138,8 +172,12 @@ def load_database(database):
 
 def add_preview(model, sample):
     """Merge the preview data, deriving placeholder colors from its results."""
+    promoted, removed = sample.get("promoted", {}), set(sample.get("removed", []))
+    hidden = set(promoted) | removed
+    # results of a promoted map attach to the record that replaces it
+    results = [{**r, "map": promoted.get(r["map"]) or r["map"]} for r in sample["results"] if r["map"] not in removed]
     by_map = defaultdict(list)
-    for r in sample["results"]:
+    for r in results:
         by_map[r["map"]].append(r)
 
     def derived(results):
@@ -151,13 +189,17 @@ def add_preview(model, sample):
 
     maps_of = defaultdict(list)
     for m in sample["maps"]:
+        if m["id"] in hidden:
+            continue
         maps_of[m["object"]].append(m["id"])
         model["maps"].append({**m, "aliases": m.get("aliases", []), "tags": m.get("tags", []),
                               "status": derived(by_map[m["id"]]), "preview": True})
     for o in sample["objects"]:
+        if o["id"] in hidden:
+            continue
         own = [r for m in maps_of[o["id"]] for r in by_map[m]]
         model["objects"].append({**o, "status": derived(own), "preview": True})
-    for r in sample["results"]:
+    for r in results:
         model["results"].append({"date": None, "proof": None, "reference": None, **r, "preview": True})
 
 
@@ -195,10 +237,31 @@ def add_algebra_search(model, settings):
     family = {kind: tag for tag, kinds in settings["families"].items() for kind in kinds}
     with path.open(newline="", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
+    renames = settings.get("renames", {})
+    # rows that a database record now describes, which appear through that record instead
+    promoted = set()
+    for path in sorted((ROOT / "preview" / "promoted").glob("*.yml")):
+        entries = read_yaml(path) or []
+        for entry in entries.get("rows", []) if isinstance(entries, dict) else entries:
+            if entry.get("record") or entry.get("object"):
+                promoted.add(entry["csv"])
+                if entry.get("source"):
+                    promoted.add(entry["source"])
+    merged = {}
     for number, row in enumerate(rows, 1):
         properties = json.loads(row["properties"] or "[]")
         if "Scope: enumerated family member" in properties or row["algebra_name"] in settings.get("censused", []):
             continue
+        name = renames.get(row["algebra_name"], row["algebra_name"])
+        if name in promoted or row["algebra_name"] in promoted:
+            continue
+        if name in merged:
+            # another result for a map or algebra that an earlier row already describes
+            merged[name]["results"] += 1
+            merged[name]["summary"] = (merged[name]["summary"].split(" The survey records")[0]
+                                       + f' The survey records {merged[name]["results"]} results for it.')
+            continue
+        row = {**row, "algebra_name": name}
         kind = properties[1] if len(properties) > 1 else ""
         field = next((p.removeprefix("Base field ") for p in properties if p.startswith("Base field ")), "")
         lower, upper = row["tr_lower"], row["tr_upper"]
@@ -208,10 +271,44 @@ def add_algebra_search(model, settings):
             status, rank = "significant-progress", f"tensor rank between {lower} and {upper}"
         else:
             status, rank = "little-known", "tensor rank unknown"
+        summary = f"{kind} over {field}, {rank}." if field else f"{kind}, {rank}."
+        if kind in settings.get("maps", {}):
+            # a survey row that describes a map rather than an algebra
+            entry = {"id": f"S{number:06d}", "slug": None, "name": row["algebra_name"], "object": None,
+                     "type": settings["maps"][kind], "format": row["dimension"], "summary": summary,
+                     "aliases": [], "tags": [], "status": status, "preview": True, "results": 1}
+            model["maps"].append(entry)
+        else:
+            entry = {"id": f"S{number:06d}", "name": row["algebra_name"], "symbol": "", "dimension": row["dimension"],
+                     "summary": summary, "aliases": [], "tags": [family.get(kind, "other")], "status": status,
+                     "preview": True, "results": 1}
+            model["objects"].append(entry)
+        merged[row["algebra_name"]] = entry
+    # named examples that the survey's notes list inside family rows
+    examples = read_yaml((ROOT / "preview" / settings["examples"])) if settings.get("examples") else {}
+    by_name = {row["algebra_name"]: row for row in rows}
+    for number, law in enumerate(examples.get("laws", []), 1):
+        if law["name"] in promoted:
+            continue
         model["objects"].append({
-            "id": f"S{number:06d}", "name": row["algebra_name"], "symbol": "", "dimension": row["dimension"],
-            "summary": f"{kind} over {field}, {rank}." if field else f"{kind}, {rank}.",
-            "aliases": [], "tags": [family.get(kind, "other")], "status": status, "preview": True})
+            "id": f"X{number:06d}", "name": law["name"], "symbol": "", "dimension": str(law["dimension"]),
+            "summary": f'{law["type"]} over ℂ, tensor rank {law["tensor_rank"]} and border rank {law["border_rank"]}.',
+            "aliases": [], "tags": [law.get("category") or family.get(law["type"], "other")],
+            "status": "well-understood", "preview": True})
+    for number, member in enumerate(examples.get("members", []), len(examples.get("laws", [])) + 1):
+        if member["name"] in promoted:
+            continue
+        parent = by_name[member["family"]]
+        properties = json.loads(parent["properties"] or "[]")
+        kind = properties[1] if len(properties) > 1 else ""
+        lower, upper = parent["tr_lower"], parent["tr_upper"]
+        exact = lower == upper and lower.isdigit()
+        model["objects"].append({
+            "id": f"X{number:06d}", "name": member["name"], "symbol": "", "dimension": "",
+            "summary": (f'{kind}, tensor rank {lower}, as for every member of {member["family"]}.' if exact
+                        else f'{kind}, with the bounds of {member["family"]}.'),
+            "aliases": [], "tags": [member.get("category") or family.get(kind, "other")],
+            "status": "well-understood" if exact else "unassessed", "preview": True})
     return len(rows)
 
 
@@ -261,9 +358,16 @@ def catalogue_page(model, settings, preview):
              f'{sum(r["verification"] == "lean" for r in results):,} Lean-verified')
 
     families = []
+    # an algebra whose tags match no category is listed under the category tagged other
+    listed = {o["id"] for o in [*model["families"], *objects]
+              if any(set(o["tags"]) & set(c["tags"]) for c in settings["categories"] if "other" not in c["tags"])}
     for category in settings["categories"]:
-        members = sorted((o for o in [*model["families"], *objects] if set(o["tags"]) & set(category["tags"])),
+        members = sorted((o for o in [*model["families"], *objects]
+                          if set(o["tags"]) & set(category["tags"])
+                          or ("other" in category["tags"] and o["id"] not in listed and "classes" not in o)),
                          key=lambda o: (not o.get("classes"), o["name"]))
+        if not members:
+            continue
         rows = "".join(
             (f'<li>{dot(o["status"])}<a href="families/{o["slug"]}/">{escape(o["name"])}</a>'
              f'<span class="entry-meta">{family_meta(o)}</span></li>' if "classes" in o else
@@ -272,7 +376,9 @@ def catalogue_page(model, settings, preview):
              f'<span class="entry-meta">{len(maps_by_object[o["id"]])} map{"" if len(maps_by_object[o["id"]]) == 1 else "s"}</span></li>')
             for o in members[:CARD_ENTRIES]) + show_all(len(members), f"family={slug(category['title'])}")
         body = f'<ul class="entry-list">{rows}</ul>' if members else '<p class="empty">No entries yet.</p>'
-        families.append(f'<details class="family"><summary><span class="family-title">{escape(category["title"])}</span>'
+        # a small icon drawn from the category's figure leads each card
+        icon = figures.category_icon(category)
+        families.append(f'<details class="family{" with-icon" if icon else ""}"><summary>{icon}<span class="family-title">{escape(category["title"])}</span>'
                         f'<span class="family-count">{len(members):,}</span>{status_bar([o["status"] for o in members])}</summary>{body}</details>')
 
     types = defaultdict(list)
@@ -328,17 +434,24 @@ def verification_badge(result):
     return badge
 
 
+def on_line(m, objects):
+    """The object a map acts on, or its own summary for a map that belongs to no catalogue object."""
+    if m["object"] in objects:
+        return "On " + escape(objects[m["object"]]["name"])
+    return escape(m.get("summary") or (f"On {m['object']}" if m["object"] else ""))
+
+
 def all_page(model, preview):
     """Every entry on one page, which the search form falls back to without JavaScript."""
     objects = {o["id"]: o for o in model["objects"]}
     maps = {m["id"]: m for m in model["maps"]}
     rows = {
         "Algebras": [(anchor("algebra", o["id"]), o, f'{dot(o["status"])}<strong>{escape(o["name"])}</strong>{preview_mark(o)}'
-                      f'<span class="entry-symbol">{escape(o["symbol"])}</span><span class="entry-meta">dimension {escape(o["dimension"])}</span>'
+                      f'<span class="entry-symbol">{escape(o["symbol"])}</span><span class="entry-meta">{"dimension " + escape(o["dimension"]) if o["dimension"] else ""}</span>'
                       f'<p>{escape(o["summary"])}</p>') for o in sorted(model["objects"], key=lambda o: o["name"])],
         "Maps": [(anchor("map", m["id"]), m, f'{dot(m["status"])}<strong>{escape(m["name"])}</strong>{preview_mark(m)}'
                   f'<span class="entry-meta">{escape(m["format"])}</span>'
-                  f'<p>On {escape(objects[m["object"]]["name"]) if m["object"] in objects else escape(m["object"])}</p>')
+                  f'<p>{on_line(m, objects)}</p>')
                  for m in sorted(model["maps"], key=lambda m: m["name"])],
         "Results": [(anchor("result", r["id"]), r, f'<strong>{escape(r["title"])}</strong>{preview_mark(r)}'
                      f'<span class="entry-meta">{escape(r.get("format") or "")}{" · " + r["date"] if r.get("date") else ""}</span>'
@@ -414,17 +527,27 @@ def content_for(kind):
     return {data["record"]: data for data in map(read_yaml, files)}
 
 
-def write_record_pages(database, settings, out, extra):
+def lean_backed(result):
+    """Whether a result has a Lean proof, through a formalization it cites or a verification record."""
+    return any(e.get("role") in ("formalization", "verification") for e in result.get("evidence", []))
+
+
+def write_record_pages(database, settings, out, extra, graphs, release=False):
     """An article for every object and map in the catalogue, with formulas typeset by KaTeX.
 
     extra holds previewed maps, complexity entries, notes, and references, which are empty without the preview."""
     data = {"objects": records(database, "object"), "families": records(database, "family"),
             "maps": records(database, "map") + [{**m, "preview": True} for m in extra.get("maps", [])],
-            "results": records(database, "result"), "domains": {d["id"]: d for d in records(database, "domain")},
+            "results": [r for r in records(database, "result") if lean_backed(r) or not release], "domains": {d["id"]: d for d in records(database, "domain")},
             "complexity": extra.get("complexity", {}), "models": extra.get("models", {}), "notes": extra.get("notes", {}),
-            "references": extra.get("references", {})}
-    object_content, map_content = content_for("objects"), content_for("maps")
+            "references": extra.get("references", {}), "measures": versioned(database, "measure"),
+            "model_records": versioned(database, "model"),
+            "verifications": {v["id"]: v for v in records(database, "verification")}, "graphs": graph_links(graphs),
+            "catalogue_references": {p["id"]: pages.reference_entry(p) for p in records(database, "reference")}}
+    object_content, map_content, family_content = content_for("objects"), content_for("maps"), content_for("families")
     math = pages.MathML()
+    # tables typeset formulas such as 7n and O(N log N) in their bounds
+    data["math"] = math
     documents = {}
     for o in data["objects"]:
         documents[f"objects/{o['slug']}/index.html"] = pages.object_page(o, object_content.get(o["id"], {}), data, settings, math)
@@ -434,7 +557,7 @@ def write_record_pages(database, settings, out, extra):
             m, map_content.get(m["id"], {}), object_content.get(owner, {}), data, settings, math)
     for f, path in records(database, "family", with_paths=True):
         stats = publish_census(f, path, out) if f.get("censuses") else []
-        documents[f"families/{f['slug']}/index.html"] = pages.family_page(f, data, stats, math)
+        documents[f"families/{f['slug']}/index.html"] = pages.family_page(f, data, stats, math, family_content.get(f["id"]), settings)
     for path, text in math.finish(documents).items():
         (out / path).parent.mkdir(parents=True, exist_ok=True)
         (out / path).write_text(text, encoding="utf-8")
@@ -444,11 +567,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--database", type=Path, default=ROOT.parent / "database", help="checkout of the database repository")
     parser.add_argument("--output", type=Path, default=ROOT / "public", help="directory for the built site")
+    parser.add_argument("--graphs", type=Path, default=ROOT.parent / "proof-graphs", help="checkout of the proof-graphs repository")
     parser.add_argument("--no-preview", action="store_true", help="leave out the preview data")
+    parser.add_argument("--release", action="store_true",
+                        help="build the public site: no preview data, and only the results that have a Lean proof")
     args = parser.parse_args()
     settings = read_yaml(ROOT / "site.yml")
     model = load_database(args.database.resolve())
-    preview = not args.no_preview
+    if args.release:
+        # the catalogue index holds results in its own terms, so they are matched to the records by ID
+        proved = {r["id"] for r in records(args.database.resolve(), "result") if lean_backed(r)}
+        model["results"] = [r for r in model["results"] if r["id"] in proved]
+    preview = not (args.no_preview or args.release)
     extra = {}
     if preview:
         add_preview(model, read_yaml(ROOT / "preview/sample.yml"))
@@ -459,7 +589,7 @@ def main():
     (out / "assets").mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(catalogue_page(model, settings, preview), encoding="utf-8")
     (out / "all.html").write_text(all_page(model, preview), encoding="utf-8")
-    write_record_pages(args.database.resolve(), settings, out, extra)
+    write_record_pages(args.database.resolve(), settings, out, extra, args.graphs.resolve(), args.release)
     (out / "assets/search-index.js").write_text(search_index(model, settings), encoding="utf-8")
     (out / "search.html").write_text(search_page(preview), encoding="utf-8")
     for name in ("site.css", "search.js", "census.js", "opentanuki.png", "star-chart.jpg"):

@@ -1,0 +1,31 @@
+# Page content for the map M000003. Text between dollar signs is LaTeX.
+record: M000003
+
+introduction: >-
+  Octonion multiplication in characteristic 2 takes two split octonions $x$ and $y$
+  over a field $F$ of characteristic 2 to their product $xy$. It is bilinear, and its
+  $32$ nonzero structure constants all equal $1$, so a single tensor with entries in
+  $\mathbb{F}_2$ describes it over every field of characteristic 2.
+
+coordinates_intro: >-
+  Writing $x$ and $y$ as vector matrices, with $\cdot$ and $\times$ the dot and
+  cross products on $F^3$, the product is
+coordinates: |
+  \begin{pmatrix} a & u \\ v & b \end{pmatrix}
+  \begin{pmatrix} c & x \\ y & d \end{pmatrix}
+  = \begin{pmatrix} ac + u \cdot y & ax + du + v \times y \\
+  cv + by + u \times x & v \cdot x + bd \end{pmatrix}\,.
+
+tensor_rank: >-
+  A decomposition with $19$ terms and coefficients in $\mathbb{F}_2$ computes the
+  product over every field of characteristic 2, and no decomposition with $18$ terms
+  exists over any of them, so the tensor rank is $19$ over each of these fields
+  [@P000002].
+
+border_rank: >-
+  The coordinates can be labeled so that the product becomes a restriction of the
+  multiplication of the group algebra of $(\mathbb{Z}/2)^4$, itself a degeneration of
+  the product of $16$ copies of the field, which gives a degeneration with $16$ terms
+  over $\mathbb{F}_2(t)$. Border apolarity excludes $15$ terms even over the algebraic
+  closure of $\mathbb{F}_2$, so the border rank is $16$ over every field of
+  characteristic 2 [@P000002].
