@@ -145,3 +145,65 @@ def structure_constants():
             parts.append(rect(6 + j * 9.5, 6 + i * 9.5, 8, 8, fill=GOLD if lit else ACCENT, stroke=None, radius=1.5,
                               fill_opacity=0.95 if lit else (0.45 if i == 1 or j == 2 else 0.2)))
     return icon(parts)
+
+
+def latin_square():
+    """A Latin square of order four, each symbol in its own color, for loops and quasigroups."""
+    square = [[0, 1, 2, 3], [1, 0, 3, 2], [2, 3, 0, 1], [3, 2, 1, 0]]
+    colors = [(GOLD, 0.95), (ACCENT, 0.9), (ACCENT, 0.45), (GREEN, 0.75)]
+    parts = []
+    for i, row in enumerate(square):
+        for j, symbol in enumerate(row):
+            color, opacity = colors[symbol]
+            parts.append(rect(6 + j * 9.5, 6 + i * 9.5, 8, 8, fill=color, stroke=None, radius=1.5, fill_opacity=opacity))
+    return icon(parts)
+
+
+def cayley_hexagon():
+    """The Cayley graph of the symmetric group on three letters for two transpositions, a hexagon."""
+    position = [polar(24, 24, 16, -90 + 60 * k) for k in range(6)]
+    parts = [line(*position[k], *position[(k + 1) % 6], ACCENT if k % 2 == 0 else GOLD, 2.2) for k in range(6)]
+    parts += [circle(x, y, 3.4, fill=PANEL, stroke=INK, width=1.6) for x, y in position]
+    return icon(parts)
+
+
+def periodic_grid():
+    """A small grid of cells in the arrangement of a periodic table, for the finite simple groups."""
+    cells = [(0, 0), (7, 0), (0, 1), (1, 1), (5, 1), (6, 1), (7, 1)] + [(c, 2) for c in range(8)] + \
+            [(c, 3) for c in range(8)] + [(c, 4.6) for c in range(1, 7)]
+    parts = []
+    for c, r in cells:
+        color = GOLD if c == 0 else GREEN if c == 7 else ACCENT
+        parts.append(rect(3 + c * 5.4, 9 + r * 5.6, 4.6, 4.6, fill=color, stroke=None, radius=0.8,
+                          fill_opacity=0.5 if r > 4 else 0.9))
+    return icon(parts)
+
+
+def rotation_arc():
+    """A rotation about an axis, for the Lie groups."""
+    parts = [line(24, 6, 24, 42, LINE_STRONG, 1.6, cap="round"),
+             path("M10,28 C10,38 38,38 38,28", ACCENT, 2.4), path("M38,28 C38,20 30,18 26,18", ACCENT, 2.4, dash="3 3"),
+             arrowhead(12, 23, math.radians(-100), GOLD, 7)]
+    return icon(parts)
+
+
+def operation_table():
+    """The table of a binary operation on three elements, for magmas, semigroups, and quandles."""
+    table = [[0, 2, 1], [2, 1, 0], [1, 0, 2]]
+    parts = []
+    for i, row in enumerate(table):
+        for j, value in enumerate(row):
+            parts.append(rect(8 + j * 11, 8 + i * 11, 10, 10, fill=[ACCENT, GOLD, GREEN][value], stroke=None, radius=1.6,
+                              fill_opacity=0.85))
+    return icon(parts)
+
+
+def sign_grid():
+    """The signs of products of the units of a Cayley-Dickson loop, for the loop and quasigroup algebras."""
+    signs = [[1, 1, 1, 1], [1, -1, 1, -1], [1, -1, -1, 1], [1, 1, -1, -1]]
+    parts = []
+    for i, row in enumerate(signs):
+        for j, sign in enumerate(row):
+            parts.append(rect(6 + j * 9.5, 6 + i * 9.5, 8, 8, fill=ACCENT if sign > 0 else GOLD, stroke=None,
+                              radius=1.5, fill_opacity=0.9 if sign > 0 else 0.75))
+    return icon(parts)

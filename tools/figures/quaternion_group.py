@@ -31,7 +31,7 @@ def quaternion_group_svg(size=300):
     colors = {"i": "#aabceb", "j": "#e3ca91"}
     parts = [
         f'<svg class="cayley-graph" viewBox="0 0 {size} {size}" role="img" aria-labelledby="cayley-title">',
-        '<title id="cayley-title">Cayley digraph of the quaternion group with generators i and j</title>',
+        '<title id="cayley-title">Cayley digraph of the quaternion unit group with generators i and j</title>',
         "<defs>" + "".join(
             f'<marker id="arrow-{g}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
             f'<path d="M0,1 L10,5 L0,9 z" fill="{c}"/></marker>' for g, c in colors.items()) + "</defs>",

@@ -1,0 +1,47 @@
+# Page content for the object O000951. Text between dollar signs is LaTeX, and
+# [@key] cites an entry of references, or a catalogue reference by its identifier,
+# numbered on the page in order of first use.
+record: O000951
+title_symbol: '\mathbb{Z}/n'
+figure: rings-clock
+
+introduction: |
+  The ring $\mathbb{Z}/n$ of integers modulo $n$ consists of the $n$ residue classes of the integers
+  modulo $n$, which add and multiply like the hours on a clock with $n$ hours, and it is the prime
+  ring of every ring of characteristic $n$. It is a field exactly when $n$ is prime, and by the
+  Chinese remainder theorem it is the product of the local rings $\mathbb{Z}/p^e$ for the prime
+  powers $p^e$ that exactly divide $n$, while its units, the residues prime to $n$, form a group of
+  order $\varphi(n)$.
+
+  Gauss introduced the notation $a \equiv b \pmod n$ and the arithmetic of congruences in the
+  Disquisitiones Arithmeticae of 1801, where residues modulo $n$ became objects that can be added,
+  multiplied, and raised to powers [@P001500]. Galois extended this arithmetic in 1830 by adjoining
+  imaginary roots of congruences modulo a prime, which led to the finite fields [@galois1830], and
+  the residue rings later became the standard examples of finite commutative rings. In 1978 the RSA
+  cryptosystem made exponentiation modulo a large composite $n$ the core of public-key cryptography
+  [@P001513], and Montgomery's method of 1985 for multiplying residues without dividing by $n$ became
+  the usual way to compute in $\mathbb{Z}/n$ in software and hardware [@P001519].
+
+  Modular arithmetic runs through computing: checksums and hash functions reduce modulo $2^{32}$ or
+  a prime, residue number systems split long computations into independent computations modulo
+  coprime moduli by the Chinese remainder theorem, and computer algebra systems solve problems over
+  the integers by solving them modulo many primes. Public-key cryptography uses $\mathbb{Z}/n$ in
+  RSA and the multiplicative group of $\mathbb{Z}/p$ in the Diffie-Hellman key exchange
+  [@P001307]. Over $\mathbb{Z}/n$ itself the product is one multiplication of rank one, and the
+  questions of bilinear complexity concern the algebras over $\mathbb{Z}/p^k$, such as the Galois
+  rings and the matrix rings.
+
+further_reading:
+  - label: 'Modular arithmetic, Wikipedia'
+    url: https://en.wikipedia.org/wiki/Modular_arithmetic
+  - label: 'Congruence, Wolfram MathWorld'
+    url: https://mathworld.wolfram.com/Congruence.html
+
+references:
+  galois1830:
+    authors: ["Galois, É."]
+    year: 1830
+    title: Sur la théorie des nombres
+    journal: Bulletin des sciences mathématiques, physiques et chimiques
+    volume: 13
+    pages: 428-435

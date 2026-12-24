@@ -1,0 +1,63 @@
+# Page content for the object O000321. Text between dollar signs is LaTeX, and
+# [@key] cites an entry of references, or a catalogue reference by its identifier,
+# numbered on the page in order of first use.
+record: O000321
+title_symbol: '\mathfrak{so}(3)'
+figure: so3-angular-velocity
+
+introduction: |
+  The Lie algebra $\mathfrak{so}(3)$ is three-dimensional space with the cross
+  product as its bracket, so that in the basis $L_1, L_2, L_3$ its brackets are
+  $[L_1, L_2] = L_3$, $[L_2, L_3] = L_1$, and $[L_3, L_1] = L_2$. The map that sends
+  a vector $u$ to the alternating matrix $[u]_\times$ with
+  $[u]_\times v = u \times v$ identifies it with the skew-symmetric $3 \times 3$
+  matrices under the commutator, which form the Lie algebra of the rotation group
+  $SO(3)$ [@P000829]. An element $\omega$ is an angular velocity, since a body that
+  turns with angular velocity $\omega$ moves each of its points $p$ with the
+  velocity $\omega \times p$, while the exponential of $[\omega]_\times$ is the
+  rotation through the angle $|\omega|$ about the axis of $\omega$ [@P000833].
+
+  The cross product entered mathematics as the vector part of Hamilton's product of
+  two pure quaternions [@crowe1967]. In the 1880s Gibbs and Heaviside made it a
+  separate operation of their vector analysis [@crowe1967], while Lie's theory found
+  the same algebra as the infinitesimal rotations of space, isomorphic to
+  $\mathfrak{su}(2)$ through the double cover of the rotation group by $SU(2)$
+  [@P000829]. Modern robotics came to write rotations and angular velocities through
+  the matrices $[\omega]_\times$ of $\mathfrak{so}(3)$ and their exponentials, which
+  give coordinate-free formulas for the kinematics and dynamics of robot arms
+  [@P000833].
+
+  Since angular velocities act by cross products, robotics, rigid-body simulation,
+  spacecraft attitude control, and computer graphics evaluate cross products in
+  their innermost loops, for example in the equations of motion of a rigid body and
+  in the kinematics of robot arms. The textbook formula for the cross product uses
+  six multiplications and three subtractions, but the cross product of pure
+  quaternions has tensor rank $5$ over every field, so that five products of linear
+  forms in the two factors suffice and four never do [@P000004]. Since the bracket
+  of $\mathfrak{so}(3)$ is that cross product written in the basis $L_1, L_2, L_3$,
+  the same holds for it. Two cross products with a common factor, as when one
+  angular velocity acts on two vectors, take nine or ten such products together,
+  depending on the field [@P000153].
+
+further_reading:
+  - label: 3D rotation group § Lie algebra, Wikipedia
+    url: https://en.wikipedia.org/wiki/3D_rotation_group#Lie_algebra
+  - label: Cross product § Lie algebra, Wikipedia
+    url: https://en.wikipedia.org/wiki/Cross_product#Lie_algebra
+  - label: Cross Product, Wolfram MathWorld
+    url: https://mathworld.wolfram.com/CrossProduct.html
+
+# Rows bracket columns on the left, so the entry in row j and column i is [j, i].
+multiplication_table:
+  header: ['L_1', 'L_2', 'L_3']
+  rows:
+    - ['0', 'L_3', '-L_2']
+    - ['-L_3', '0', 'L_1']
+    - ['L_2', '-L_1', '0']
+
+references:
+  crowe1967:
+    authors: ["Crowe, M. J."]
+    year: 1967
+    title: 'A history of vector analysis: The evolution of the idea of a vectorial system'
+    publisher: University of Notre Dame Press

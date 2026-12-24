@@ -7,37 +7,34 @@ figure: quaternion-group
 introduction: |
   The quaternions form a four-dimensional algebra with basis $1$, $i$, $j$, and $k$,
   in which the three imaginary units square to $-1$ and multiply cyclically, so that
-  $ij = k$, $jk = i$, and $ki = j$. Their multiplication is not commutative, since
-  reversing the order of two distinct imaginary units changes the sign of their
-  product, as in $ji = -k$.
+  $ij = k$, $jk = i$, and $ki = j$, while reversing the order of two distinct units
+  changes the sign, as in $ji = -k$. Over the real numbers every nonzero quaternion
+  has an inverse, and thus the quaternions extend the complex numbers to a number
+  system with division, at the price of giving up commutativity. The same
+  multiplication table defines quaternions over any unital commutative ring $R$,
+  which includes the integral quaternions, quaternions over finite fields, and
+  quaternions over rings in which $2$ is not invertible.
 
-  Over the real numbers every nonzero quaternion has an inverse, and thus the
-  quaternions extend the complex numbers to a number system with division, at the
-  price of giving up commutativity. This combination makes them a natural language
-  for rotations of three-dimensional space [@shoemake1985].
-
-  The same multiplication table defines quaternions over any unital commutative ring
-  $R$, which includes the integral quaternions, quaternions over finite fields, and
-  quaternions over rings in which $2$ is not invertible. The cost of computing with
-  quaternions can change from one such ring to another, since the tensor rank of
-  their multiplication is $8$ over the real numbers but $7$ over the complex numbers,
-  and the results below therefore state the rings or fields over which they hold.
-
-history: |
-  William Rowan Hamilton discovered the quaternions on 16 October 1843, after years
-  of searching for a three-dimensional analogue of the complex numbers
-  [@P000300]. Walking along the Royal Canal in Dublin, he carved the relations
-  $i^2 = j^2 = k^2 = ijk = -1$ into the stone of Broom Bridge, and he devoted much of
-  his remaining life to their theory [@crowe1967]. The scalar and vector parts of the
-  quaternion product later became the dot and cross products of the vector analysis
-  that Gibbs and Heaviside developed in the 1880s [@crowe1967].
-
-  Frobenius proves that the real numbers, the complex numbers, and the quaternions
-  are the only finite-dimensional associative division algebras over the real
-  numbers [@frobenius1878], while the Cayley-Dickson construction doubles the
-  quaternions to the octonions [@P000301]. Since the 1980s, quaternions have
-  become a standard way to represent rotations in computer graphics, robotics, and
+  William Rowan Hamilton found the quaternions on 16 October 1843, after years of
+  searching for a three-dimensional analogue of the complex numbers [@P000300].
+  Walking along the Royal Canal in Dublin, he carved the relations
+  $i^2 = j^2 = k^2 = ijk = -1$ into the stone of Broom Bridge, and he devoted much
+  of his remaining life to their theory [@crowe1967]. Frobenius proved in 1878 that
+  the real numbers, the complex numbers, and the quaternions are the only
+  finite-dimensional associative division algebras over the real numbers
+  [@frobenius1878]. In the 1880s the scalar and vector parts of the quaternion
+  product became the dot and cross products of the vector analysis that Gibbs and
+  Heaviside developed [@crowe1967], and Dickson showed in 1919 how doubling the
+  quaternions gives the octonions [@P000301]. From the 1980s on, quaternions became
+  a standard way to represent rotations in computer graphics, robotics, and
   spacecraft attitude control [@shoemake1985].
+
+  In these applications a unit quaternion $q$ rotates a vector $v$ by
+  $v \mapsto qv\bar{q}$, and composing and interpolating rotations becomes
+  quaternion arithmetic [@shoemake1985]. The cost of that arithmetic depends on the
+  ring of scalars, since the tensor rank of quaternion multiplication is $8$ over
+  the real numbers [@P000004] but $7$ over the complex numbers, where the
+  quaternions become the algebra of $2 \times 2$ complex matrices.
 
 further_reading:
   - label: Quaternion, Wikipedia

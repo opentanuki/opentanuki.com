@@ -1,0 +1,95 @@
+# Page content for the object O000357. Text between dollar signs is LaTeX, and
+# [@key] cites an entry of references, or a catalogue reference by its identifier,
+# numbered on the page in order of first use.
+record: O000357
+title_symbol: 'R[S_n]'
+figure: young-lattice
+
+introduction: |
+  The symmetric group $S_n$ consists of the $n!$ permutations of $\{1, \ldots, n\}$,
+  multiplied by composition, and its group algebra $R[S_n]$ over a unital
+  commutative ring $R$ has a basis element $e_\sigma$ for each permutation $\sigma$
+  and the product $e_\sigma e_\tau \coloneqq e_{\sigma\tau}$. An element is a
+  function on permutations, such as a probability distribution on the orderings of
+  $n$ items, and the product of two elements is their convolution, which describes
+  the composition of two independent random permutations and is not commutative for
+  $n \ge 3$. When the characteristic of $R$ is $0$ or greater than $n$, the algebra
+  is semisimple and splits over $R$, and its irreducible representations correspond
+  to the partitions $\lambda$ of $n$, with degree $f^\lambda$ equal to the number of
+  standard Young tableaux of shape $\lambda$ [@sagan2001]. The Fourier transform,
+  which sends an element to its images under these representations, is then an
+  isomorphism of $R[S_n]$ onto the product of the matrix algebras
+  $M_{f^\lambda}(R)$, in agreement with the identity
+  $\sum_\lambda (f^\lambda)^2 = n!$ [@P000314].
+
+  Young introduced the tableaux that bear his name in 1900, in the first of a series
+  of papers on quantitative substitutional analysis [@young1900]. The later papers
+  of the series constructed the irreducible representations of the symmetric groups
+  from tableaux, among them the seminormal form with explicit rational matrices and
+  the orthogonal form [@jameskerber1984]. The combinatorics of tableaux that grew
+  out of this work connected the representations with symmetric functions and with
+  algorithms on permutations, such as the Robinson-Schensted correspondence
+  [@sagan2001]. Diaconis brought the Fourier transform on $S_n$ into probability and
+  statistics in 1988, with applications to card shuffling and to the analysis of
+  rankings [@diaconis1988]. Clausen gave the first fast Fourier transform for the
+  symmetric groups in 1989 [@P000868], and Maslen refined it in 1998 into an
+  algorithm whose cost is within a factor of order $n^2$ of the order of the group
+  [@P000869].
+
+  Fourier analysis on $S_n$ appears in the statistics of ranked data, where the
+  low-degree coefficients summarize how voters order the candidates [@diaconis1988],
+  and in the tracking of identities, where distributions over the matchings of
+  tracks to people are kept in the Fourier domain [@huang2009]. Computing the
+  transform directly takes on the order of $(n!)^2$ operations, while the fast
+  transforms that run along the chain $S_1 < S_2 < \cdots < S_n$ [@P000868] need at
+  most $\frac{3}{4}n(n-1)\,n!$ multiplications and as many additions [@P000869]. The
+  multiplication itself is at least as hard as matrix multiplication in a precise
+  sense: Pospelov shows that its tensor rank over an algebraically closed field of
+  characteristic $0$ is at least $\frac{5}{2}n! - o(n!)$ and grows faster than
+  linearly in $n!$ unless the exponent of matrix multiplication is $2$ [@P000513].
+
+further_reading:
+  - label: Symmetric group, Wikipedia
+    url: https://en.wikipedia.org/wiki/Symmetric_group
+  - label: Representation theory of the symmetric group, Wikipedia
+    url: https://en.wikipedia.org/wiki/Representation_theory_of_the_symmetric_group
+  - label: Symmetric Group, Wolfram MathWorld
+    url: https://mathworld.wolfram.com/SymmetricGroup.html
+
+references:
+  jameskerber1984:
+    authors: ["James, G.", "Kerber, A."]
+    year: 1984
+    title: The Representation Theory of the Symmetric Group
+    publisher: Cambridge University Press
+    doi: 10.1017/CBO9781107340732
+  sagan2001:
+    authors: ["Sagan, B. E."]
+    year: 2001
+    title: 'The Symmetric Group: Representations, Combinatorial Algorithms, and Symmetric Functions (2nd ed.)'
+    publisher: Springer
+    doi: 10.1007/978-1-4757-6804-6
+  diaconis1988:
+    authors: ["Diaconis, P."]
+    year: 1988
+    title: Group Representations in Probability and Statistics
+    publisher: Institute of Mathematical Statistics
+    doi: 10.1214/lnms/1215467407
+  huang2009:
+    authors: ["Huang, J.", "Guestrin, C.", "Guibas, L."]
+    year: 2009
+    title: Fourier theoretic probabilistic inference over permutations
+    journal: Journal of Machine Learning Research
+    volume: 10
+    issue: 37
+    pages: 997-1070
+    url: https://jmlr.org/papers/v10/huang09a.html
+  young1900:
+    authors: ["Young, A."]
+    year: 1900
+    title: On quantitative substitutional analysis
+    journal: Proceedings of the London Mathematical Society
+    volume: s1-33
+    issue: 1
+    pages: 97-145
+    doi: 10.1112/plms/s1-33.1.97

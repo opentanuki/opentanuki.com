@@ -1,0 +1,114 @@
+# Page content for the object O000410. Text between dollar signs is LaTeX, and
+# [@key] cites an entry of references, or a catalogue reference by its identifier,
+# numbered on the page in order of first use.
+record: O000410
+title_symbol: 'M_n(\mathbb{H})'
+figure: quaternion-real-blocks
+
+introduction: |
+  The algebra $M_n(\mathbb{H})$ consists of the $n \times n$ matrices with
+  quaternion entries, multiplied by the usual rule of rows times columns, in which
+  every product of two entries is a Hamilton product taken in the order of its
+  factors. Splitting each matrix as $X = X_0 + X_1i + X_2j + X_3k$ into four real
+  matrices shows that $M_n(\mathbb{H})$ has dimension $4n^2$ over the real numbers
+  and is the tensor product $M_n(\mathbb{R}) \otimes \mathbb{H}$, with the
+  quaternions as the case $n = 1$. Since the entries do not commute, familiar
+  identities such as $\operatorname{tr}(XY) = \operatorname{tr}(YX)$ fail, and
+  quaternion matrices have no natural determinant with quaternion values. Writing
+  $X = A + Bj$ with the complex matrices $A \coloneqq X_0 + X_1i$ and
+  $B \coloneqq X_2 + X_3i$, the complex adjoint matrix $\chi(X) \coloneqq
+  \begin{pmatrix} A & B \\ -\bar{B} & \bar{A} \end{pmatrix}$ embeds
+  $M_n(\mathbb{H})$ in $M_{2n}(\mathbb{C})$, so that inverses and eigenvalues of
+  quaternion matrices come from complex ones [@P000913].
+
+  Frobenius showed in 1878 that the only associative division algebras of finite
+  dimension over the real numbers are $\mathbb{R}$, $\mathbb{C}$, and $\mathbb{H}$
+  [@frobenius1878]. When Wedderburn proved in 1908 that every simple algebra of
+  finite dimension is a matrix algebra over a division algebra [@wedderburn1908],
+  the quaternion matrices therefore became one of the three families of simple real
+  algebras. Study treated linear equations with quaternion coefficients in 1920 and
+  defined a determinant of quaternion matrices through their complex representation
+  [@study1920], and Wolf studied their similarity in 1936 [@wolf1936]. Aslaksen
+  later compared the several determinants that had been proposed [@aslaksen1996],
+  and Zhang surveyed the whole theory, emphasizing the passage from a quaternion
+  matrix to a pair of complex matrices [@P000913].
+
+  Quaternion matrices are a working tool of signal and image processing, where the
+  three imaginary parts of a quaternion hold the color channels of a pixel
+  [@sangwine1996] or the components of a polarized wave recorded by vector sensors.
+  Le Bihan and Mars analyze such sensor arrays with a singular value decomposition
+  of quaternion matrices [@P000916]. Quaternion neural networks replace the real
+  weight matrices of their layers by quaternion ones, which have four times fewer
+  parameters than real matrices acting on the same number of real coordinates
+  [@P000914], [@P000915]. Implementations expand each weight matrix into the real
+  block matrix of the figure, whose product with a vector takes $16$ products of
+  component matrices [@P000914]. Faster algorithms start from the structure tensor
+  of $M_n(\mathbb{H})$, which is the tensor product of those of $n \times n$ matrix
+  multiplication and of the quaternions. A bilinear algorithm for the quaternion
+  product that does not use the commutativity of its coefficients, such as the one
+  of Howell and Lafon with $8$ multiplications, therefore computes $XY$ with $8$
+  real products of $n \times n$ matrices [@P000005]. The tensor rank over
+  $\mathbb{R}$ is thus at most $8$ times that of $n \times n$ matrix multiplication.
+  In the complex form, the product of $X = A + Bj$ and $Y = C + Dj$ is
+  $XY = (AC - B\bar{D}) + (AD + B\bar{C})j$, which takes four products of complex
+  $n \times n$ matrices. Over the complex numbers the quaternions become
+  $M_2(\mathbb{C})$, and the product becomes the multiplication of $2n \times 2n$
+  complex matrices.
+
+further_reading:
+  - label: Quaternionic matrix, Wikipedia
+    url: https://en.wikipedia.org/wiki/Quaternionic_matrix
+
+# Bibliographic entries, formatted in APA style on the page.
+references:
+  aslaksen1996:
+    authors: ["Aslaksen, H."]
+    year: 1996
+    title: Quaternionic determinants
+    journal: The Mathematical Intelligencer
+    volume: 18
+    issue: 3
+    pages: 57-65
+    doi: 10.1007/BF03024312
+  frobenius1878:
+    authors: ["Frobenius, F. G."]
+    year: 1878
+    title: Über lineare Substitutionen und bilineare Formen
+    journal: Journal für die reine und angewandte Mathematik
+    volume: 84
+    pages: 1-63
+  sangwine1996:
+    authors: ["Sangwine, S. J."]
+    year: 1996
+    title: Fourier transforms of colour images using quaternion or hypercomplex, numbers
+    journal: Electronics Letters
+    volume: 32
+    issue: 21
+    pages: 1979-1980
+    doi: 10.1049/el:19961331
+  study1920:
+    authors: ["Study, E."]
+    year: 1920
+    title: Zur Theorie der linearen Gleichungen
+    journal: Acta Mathematica
+    volume: 42
+    pages: 1-61
+    doi: 10.1007/BF02404401
+  wedderburn1908:
+    authors: ["Wedderburn, J. H. M."]
+    year: 1908
+    title: On hypercomplex numbers
+    journal: Proceedings of the London Mathematical Society
+    volume: s2-6
+    issue: 1
+    pages: 77-118
+    doi: 10.1112/plms/s2-6.1.77
+  wolf1936:
+    authors: ["Wolf, L. A."]
+    year: 1936
+    title: Similarity of matrices in which the elements are real quaternions
+    journal: Bulletin of the American Mathematical Society
+    volume: 42
+    issue: 10
+    pages: 737-743
+    doi: 10.1090/S0002-9904-1936-06417-7

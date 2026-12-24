@@ -1,0 +1,80 @@
+# Page content for the object O000320. Text between dollar signs is LaTeX, and
+# [@key] cites an entry of references, or a catalogue reference by its identifier,
+# numbered on the page in order of first use.
+record: O000320
+title_symbol: '\mathfrak{gl}_n'
+figure: gl-matrix-units
+
+introduction: |
+  The general linear Lie algebra $\mathfrak{gl}_n(R)$ consists of all $n \times n$
+  matrices over a commutative ring $R$ with the commutator
+  $[X, Y] \coloneqq XY - YX$ as its product, so that it is the matrix algebra
+  $M_n(R)$ with its product replaced by the commutator. It is the Lie algebra of the
+  general linear group of invertible matrices, and two matrix units have a nonzero
+  bracket only when they share an index, as in $[E_{12}, E_{23}] = E_{13}$
+  [@P000250]. Most Lie algebras that arise in practice are computed inside some
+  $\mathfrak{gl}_n$, since Ado's theorem embeds every finite-dimensional real or
+  complex Lie algebra in one [@P000829], and the special linear, orthogonal, and
+  symplectic Lie algebras are subalgebras of $\mathfrak{gl}_n$ by definition.
+
+  Sophus Lie developed the theory of continuous groups of transformations in the
+  1870s and 1880s and studied them through their infinitesimal transformations,
+  which for the general linear group are the $n \times n$ matrices with the
+  commutator bracket [@hawkins2000]. Killing and Cartan then classified the simple
+  Lie algebras over the complex numbers, and the four infinite families among them
+  turned out to be subalgebras of $\mathfrak{gl}_n$ cut out by a trace or by a
+  bilinear form [@hawkins2000]. Textbooks such as that of Humphreys accordingly
+  introduced $\mathfrak{gl}(n, F)$ among the first examples of Lie algebras and
+  built the classical Lie algebras inside it [@P000250].
+
+  The algebras $\mathfrak{so}(3)$, $\mathfrak{se}(3)$, and $\mathfrak{so}(1,3)$ of
+  rotations, rigid motions, and Lorentz transformations are subalgebras of
+  $\mathfrak{gl}_n$ as well, so that computations with them in robotics and physics
+  take place in matrices. Numerical methods that respect the structure of a Lie
+  group, such as Magnus expansions for linear differential equations, evaluate long
+  sums of nested commutators of matrices, and thus spend much of their time on the
+  bracket [@iserles2000], [@blanes2009]. The bracket is a difference of two matrix
+  products, and so it costs at most twice as much as matrix multiplication. With
+  Strassen's algorithm, for example, it takes $O(n^{\log_2 7})$ operations instead
+  of the $2n^3$ multiplications of the definition [@strassen1969]. Whether the
+  commutator is genuinely cheaper than two products, for instance in tensor rank, is
+  a question about the bilinear map $(X, Y) \mapsto XY - YX$ itself, whose output
+  always has trace zero and whose value vanishes on every pair of equal arguments.
+
+further_reading:
+  - label: Lie algebra § The Lie algebra of matrices, Wikipedia
+    url: https://en.wikipedia.org/wiki/Lie_algebra#The_Lie_algebra_of_matrices
+
+references:
+  blanes2009:
+    authors: ["Blanes, S.", "Casas, F.", "Oteo, J. A.", "Ros, J."]
+    year: 2009
+    title: The Magnus expansion and some of its applications
+    journal: Physics Reports
+    volume: 470
+    issue: 5-6
+    pages: 151-238
+    doi: 10.1016/j.physrep.2008.11.001
+  hawkins2000:
+    authors: ["Hawkins, T."]
+    year: 2000
+    title: 'Emergence of the theory of Lie groups: An essay in the history of mathematics 1869-1926'
+    publisher: Springer
+    doi: 10.1007/978-1-4612-1202-7
+  iserles2000:
+    authors: ["Iserles, A.", "Munthe-Kaas, H. Z.", "Nørsett, S. P.", "Zanna, A."]
+    year: 2000
+    title: Lie-group methods
+    journal: Acta Numerica
+    volume: 9
+    pages: 215-365
+    doi: 10.1017/S0962492900002154
+  strassen1969:
+    authors: ["Strassen, V."]
+    year: 1969
+    title: Gaussian elimination is not optimal
+    journal: Numerische Mathematik
+    volume: 13
+    issue: 4
+    pages: 354-356
+    doi: 10.1007/BF02165411

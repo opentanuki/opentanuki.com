@@ -1,0 +1,38 @@
+# Page content for the object O000960. Text between dollar signs is LaTeX, and
+# [@key] cites an entry of references, or a catalogue reference by its identifier,
+# numbered on the page in order of first use.
+record: O000960
+title_symbol: '\mathbb{Q}(\zeta_n)'
+figure: rings-roots
+
+introduction: |
+  The cyclotomic field $\mathbb{Q}(\zeta_n)$ is obtained from the rational numbers by adjoining a
+  primitive $n$-th root of unity $\zeta_n$, a root of the cyclotomic polynomial $\Phi_n$ of degree
+  $\varphi(n)$. Its Galois group over $\mathbb{Q}$ is the group $(\mathbb{Z}/n)^\times$ of units
+  modulo $n$, acting by $\zeta_n \mapsto \zeta_n^a$, so that it is abelian, and by the theorem of
+  Kronecker and Weber every abelian extension of $\mathbb{Q}$ lies inside some cyclotomic field
+  [@P001504]. Its ring of integers is $\mathbb{Z}[\zeta_n]$, with the powers of $\zeta_n$ as basis.
+
+  Gauss studied the equation $x^n = 1$ in the last section of the Disquisitiones Arithmeticae of
+  1801, where his analysis of the seventeenth roots of unity showed that the regular polygon with
+  seventeen sides can be constructed with ruler and compass [@P001500]. Kummer took up the rings of
+  cyclotomic integers in 1847 in his work on Fermat's last theorem, found that factorization into
+  primes can fail in them, and restored it with his ideal numbers [@P001511], the origin of
+  Dedekind's ideals. The fields became the central examples of algebraic number theory, and
+  Masley and Montgomery determined in 1976 the thirty fields $\mathbb{Q}(\zeta_n)$ with
+  $n \not\equiv 2 \pmod 4$ whose rings of integers have unique factorization [@P001504].
+
+  Cyclotomic rings carry much of lattice-based cryptography: the ring learning with errors problem
+  is set in $\mathbb{Z}[\zeta_n]$ and its quotients modulo a prime [@P001514], and the ML-KEM
+  standard computes in $(\mathbb{Z}/3329)[x]/(x^{256} + 1)$, the reduction of $\mathbb{Z}[\zeta_{512}]$
+  modulo the prime $3329$, with number-theoretic transforms. Exact arithmetic in cyclotomic fields
+  also represents the character values of finite groups and the coefficients of their
+  representations. Over $\mathbb{Q}$ the multiplication of $\mathbb{Q}(\zeta_n)$ has rank
+  $2\varphi(n) - 1$, as for every field extension of degree $\varphi(n)$ of an infinite field
+  [@P000003], while its rank over the integers, the rank of $\mathbb{Z}[\zeta_n]$, is open.
+
+further_reading:
+  - label: 'Cyclotomic field, Wikipedia'
+    url: https://en.wikipedia.org/wiki/Cyclotomic_field
+  - label: 'Cyclotomic Field, Wolfram MathWorld'
+    url: https://mathworld.wolfram.com/CyclotomicField.html

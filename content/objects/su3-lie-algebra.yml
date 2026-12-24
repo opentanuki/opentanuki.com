@@ -1,0 +1,93 @@
+# Page content for the object O000323. Text between dollar signs is LaTeX, and
+# [@key] cites an entry of references, or a catalogue reference by its identifier,
+# numbered on the page in order of first use.
+record: O000323
+title_symbol: '\mathfrak{su}(3)'
+figure: su3-octet
+
+introduction: |
+  The Lie algebra $\mathfrak{su}(3)$ of the group $SU(3)$ is the eight-dimensional
+  real vector space of traceless skew-Hermitian $3 \times 3$ complex matrices with
+  the commutator as its bracket, and its complex span is
+  $\mathfrak{sl}_3(\mathbb{C})$. Its usual basis consists of the matrices $T_a
+  \coloneqq -\tfrac{\mathrm{i}}{2}\lambda_a$, where $\lambda_1, \ldots, \lambda_8$
+  are the Gell-Mann matrices, and the brackets $[T_a, T_b] = \sum_c f_{abc} T_c$
+  involve the totally antisymmetric structure constants $f_{abc}$ that Gell-Mann
+  tabulates, such as $f_{123} = 1$, $f_{147} = \tfrac12$, and
+  $f_{458} = \tfrac{\sqrt3}{2}$ [@P000830]. The weights of the adjoint
+  representation, shown in the figure, form an octet, a hexagon with two states at
+  its centre.
+
+  In 1961 and 1962 Gell-Mann and, independently, Ne'eman classified the hadrons by
+  the representations of $SU(3)$, which arranged the mesons and the baryons of spin
+  one half into octets like that of the figure, the eightfold way [@P000830],
+  [@neeman1961]. In 1973 Fritzsch, Gell-Mann, and Leutwyler proposed that the strong
+  interaction is a gauge theory of a second, exact $SU(3)$ symmetry of colour, with
+  eight gluons [@fritzsch1973], and Wilson formulated this theory on a lattice in
+  1974, which opened the way to its numerical simulation [@wilson1974].
+
+  The algebra is thus the gauge algebra of quantum chromodynamics, the theory of the
+  strong interaction, in which the eight gluon fields take values in
+  $\mathfrak{su}(3)$ [@fritzsch1973]. Lattice simulations of this theory store a
+  matrix of $SU(3)$ on every link of a four-dimensional grid [@wilson1974], and
+  their inner loops multiply such matrices with each other and with vectors of three
+  complex numbers and compute with elements of $\mathfrak{su}(3)$. The costs of a
+  $3 \times 3$ complex matrix product and of a bracket in $\mathfrak{su}(3)$
+  therefore bear directly on their speed. In the Gell-Mann basis the bracket of two
+  elements with coordinates $x_a$ and $y_b$ has the coordinates
+  $\sum_{a,b} f_{abc}\, x_a y_b$, and the nine nonzero constants $f_{abc}$ with
+  $a < b < c$ give $54$ products of coordinates in this formula. Because the complex
+  span of $\mathfrak{su}(3)$ is $\mathfrak{sl}_3(\mathbb{C})$, bounds on the bracket
+  of $\mathfrak{sl}_3$ over the complex numbers, such as the lower bounds that
+  Leont'ev proves for the classical simple Lie algebras [@P000541], are bounds for
+  the bracket of $\mathfrak{su}(3)$ over the complex numbers as well.
+
+further_reading:
+  - label: Gell-Mann matrices, Wikipedia
+    url: https://en.wikipedia.org/wiki/Gell-Mann_matrices
+  - label: Special unitary group § Lie algebra (n = 3), Wikipedia
+    url: https://en.wikipedia.org/wiki/Special_unitary_group#Lie_algebra_3
+  - label: Gell-Mann Matrix, Wolfram MathWorld
+    url: https://mathworld.wolfram.com/Gell-MannMatrix.html
+
+# Rows bracket columns on the left, so the entry in row j and column i is [j, i].
+multiplication_table:
+  header: ['T_1', 'T_2', 'T_3', 'T_4', 'T_5', 'T_6', 'T_7', 'T_8']
+  rows:
+    - ['0', 'T_3', '-T_2', '\tfrac12 T_7', '-\tfrac12 T_6', '\tfrac12 T_5', '-\tfrac12 T_4', '0']
+    - ['-T_3', '0', 'T_1', '\tfrac12 T_6', '\tfrac12 T_7', '-\tfrac12 T_4', '-\tfrac12 T_5', '0']
+    - ['T_2', '-T_1', '0', '\tfrac12 T_5', '-\tfrac12 T_4', '-\tfrac12 T_7', '\tfrac12 T_6', '0']
+    - ['-\tfrac12 T_7', '-\tfrac12 T_6', '-\tfrac12 T_5', '0', '\tfrac12 T_3 + \tfrac{\sqrt3}{2} T_8', '\tfrac12 T_2', '\tfrac12 T_1', '-\tfrac{\sqrt3}{2} T_5']
+    - ['\tfrac12 T_6', '-\tfrac12 T_7', '\tfrac12 T_4', '-\tfrac12 T_3 - \tfrac{\sqrt3}{2} T_8', '0', '-\tfrac12 T_1', '\tfrac12 T_2', '\tfrac{\sqrt3}{2} T_4']
+    - ['-\tfrac12 T_5', '\tfrac12 T_4', '\tfrac12 T_7', '-\tfrac12 T_2', '\tfrac12 T_1', '0', '-\tfrac12 T_3 + \tfrac{\sqrt3}{2} T_8', '-\tfrac{\sqrt3}{2} T_7']
+    - ['\tfrac12 T_4', '\tfrac12 T_5', '-\tfrac12 T_6', '-\tfrac12 T_1', '-\tfrac12 T_2', '\tfrac12 T_3 - \tfrac{\sqrt3}{2} T_8', '0', '\tfrac{\sqrt3}{2} T_6']
+    - ['0', '0', '0', '\tfrac{\sqrt3}{2} T_5', '-\tfrac{\sqrt3}{2} T_4', '\tfrac{\sqrt3}{2} T_7', '-\tfrac{\sqrt3}{2} T_6', '0']
+
+references:
+  fritzsch1973:
+    authors: ["Fritzsch, H.", "Gell-Mann, M.", "Leutwyler, H."]
+    year: 1973
+    title: Advantages of the color octet gluon picture
+    journal: Physics Letters B
+    volume: 47
+    issue: 4
+    pages: 365-368
+    doi: 10.1016/0370-2693(73)90625-4
+  neeman1961:
+    authors: ["Ne'eman, Y."]
+    year: 1961
+    title: Derivation of strong interactions from a gauge invariance
+    journal: Nuclear Physics
+    volume: 26
+    issue: 2
+    pages: 222-229
+    doi: 10.1016/0029-5582(61)90134-1
+  wilson1974:
+    authors: ["Wilson, K. G."]
+    year: 1974
+    title: Confinement of quarks
+    journal: Physical Review D
+    volume: 10
+    issue: 8
+    pages: 2445-2459
+    doi: 10.1103/PhysRevD.10.2445

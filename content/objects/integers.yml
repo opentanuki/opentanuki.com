@@ -1,0 +1,58 @@
+# Page content for the object O000950. Text between dollar signs is LaTeX, and
+# [@key] cites an entry of references, or a catalogue reference by its identifier,
+# numbered on the page in order of first use.
+record: O000950
+title_symbol: '\mathbb{Z}'
+figure: rings-reduction
+
+introduction: |
+  The integers $\mathbb{Z} = \{\ldots, -2, -1, 0, 1, 2, \ldots\}$ form the commutative ring with
+  identity that maps in exactly one way to every unital ring, so that every ring is an algebra over
+  $\mathbb{Z}$ and every ring of characteristic $n$ contains the image $\mathbb{Z}/n$ of the
+  integers. Division with remainder makes $\mathbb{Z}$ a Euclidean domain, and hence a principal
+  ideal domain in which every integer other than $0$ and $\pm 1$ factors into primes in essentially
+  one way. As a module over itself the ring is free of rank one with basis $1$, so its product is a
+  bilinear map of rank one, and the questions of complexity concern the rings and algebras built
+  over it.
+
+  Euclid's algorithm for the greatest common divisor rests on division with remainder, but the
+  systematic arithmetic of the integers began with Gauss, whose Disquisitiones Arithmeticae of 1801
+  introduced congruences and gave the first complete proof that factorization into primes is unique
+  [@P001500]. Dedekind then recast this arithmetic in 1871, in the tenth supplement to Dirichlet's
+  lectures on number theory, as the theory of ideals in rings of algebraic integers, with
+  $\mathbb{Z}$ as the model case [@dedekind1871]. The computational question of multiplying large
+  integers changed in 1962, when Karatsuba and Ofman multiplied two $n$-digit numbers with fewer
+  than $n^2$ digit operations [@karatsuba1962], and the line of fast algorithms that followed, through
+  the Fourier transform method of Schönhage and Strassen of 1971 [@P001522], reached $O(n \log n)$
+  bit operations with Harvey and van der Hoeven in 2021 [@P001512].
+
+  Arbitrary-precision integer arithmetic underlies computer algebra, exact linear algebra, and
+  public-key cryptography, whose RSA system computes powers modulo a product of two large primes
+  [@P001513]. Integer coefficients also make algebraic algorithms portable, since an algorithm
+  whose constants are integers specializes to every ring, which is why the structure constants of
+  many algebras and the coefficients of many bilinear algorithms are stated over $\mathbb{Z}$. In
+  algebraic models of computation, an integer is a single coordinate and integer
+  multiplication is one product, while the bit complexity of multiplying long integers belongs to a
+  different model.
+
+further_reading:
+  - label: 'Integer, Wikipedia'
+    url: https://en.wikipedia.org/wiki/Integer
+  - label: 'Integer, Wolfram MathWorld'
+    url: https://mathworld.wolfram.com/Integer.html
+
+references:
+  dedekind1871:
+    authors: ["Dirichlet, P. G. Lejeune", "Dedekind, R."]
+    year: 1871
+    title: 'Vorlesungen über Zahlentheorie, 2nd ed., Supplement X: Ueber die Composition der binären quadratischen Formen'
+    publisher: Friedrich Vieweg und Sohn, Braunschweig
+    pages: 380-497
+  karatsuba1962:
+    authors: ["Karatsuba, A.", "Ofman, Yu."]
+    year: 1962
+    title: 'Multiplication of many-digital numbers by automatic computers'
+    journal: Doklady Akademii Nauk SSSR
+    volume: 145
+    issue: 2
+    pages: 293-294

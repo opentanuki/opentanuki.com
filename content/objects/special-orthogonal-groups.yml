@@ -1,0 +1,44 @@
+# Page content for the object O000854. Text between dollar signs is LaTeX, and
+# [@key] cites an entry of references, or a catalogue reference by its identifier,
+# numbered on the page in order of first use.
+record: O000854
+title_symbol: '\mathrm{SO}_n(R)'
+figure: lie-groups-rotation
+
+introduction: |
+  The special orthogonal group $\mathrm{SO}_n$ assigns to every commutative algebra $S$
+  over a base ring $R$ the group of the $n \times n$ matrices $A$ over $S$ with
+  $A^{\mathsf T}A = I$ and $\det A = 1$. Over the real numbers its points are the
+  rotations of $n$-dimensional Euclidean space, the linear maps that preserve lengths,
+  angles, and orientation, and its best-known member is the rotation group
+  $\mathrm{SO}(3)$ of three-dimensional space [@P000829]. The inverse of a point is its
+  transpose, so that inversion is free in coordinates, while the group law is the matrix
+  product restricted to the group.
+
+  Euler proved in 1776 that every motion of a rigid body with a fixed point is a
+  rotation about an axis through that point [@P001404], and Rodrigues described in 1840
+  how the axes and angles of two rotations determine those of their composite
+  [@P001405]. Cayley found in 1846 a rational parametrization of the orthogonal matrices
+  by the skew-symmetric matrices, the Cayley transform $X \mapsto (I - X)(I + X)^{-1}$,
+  which works in every dimension [@P001438]. Cartan discovered in 1913 the spin
+  representations of the orthogonal Lie algebras, which do not come from tensors
+  [@P001413], and Brauer and Weyl constructed them in every dimension in 1935 through
+  the Clifford algebra [@P001414], whose spin groups cover the special orthogonal groups
+  twice. Weyl then treated the orthogonal groups together with the other classical
+  groups in 1939 [@P001402].
+
+  Orthogonal matrices are the numerically stable transformations of scientific
+  computing, since they preserve the lengths of vectors and hence of errors: Householder
+  triangularized a matrix by a product of reflections in 1958 [@P001441], which is how
+  the QR factorization is computed today. The rotation group $\mathrm{SO}(3)$ describes
+  the orientations of rigid bodies in robotics, computer vision, and computer graphics,
+  where rotations are also stored as unit quaternions and found from measured points in
+  closed form [@P000451]. In coordinates the inverse of a point costs nothing, while the
+  group law is a restricted matrix product and conjugation $(A, B) \mapsto ABA^{\mathsf
+  T}$ is quadratic in $A$.
+
+further_reading:
+  - label: 'Orthogonal group, Wikipedia'
+    url: https://en.wikipedia.org/wiki/Orthogonal_group
+  - label: 'Special Orthogonal Group, Wolfram MathWorld'
+    url: https://mathworld.wolfram.com/SpecialOrthogonalGroup.html

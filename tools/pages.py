@@ -43,7 +43,87 @@ PROPERTIES = {"unital": "Unital", "associative": "Associative", "alternative": "
               "commutative": "Commutative", "division-algebra": "Division algebra", "symmetric": "Symmetric",
               "anticommutative": "Anticommutative", "flexible": "Flexible", "power-associative": "Power-associative",
               "lie": "Lie algebra", "jordan": "Jordan algebra", "simple": "Simple", "semisimple": "Semisimple",
-              "local": "Local", "nilpotent": "Nilpotent", "frobenius": "Frobenius", "field": "Field"}
+              "local": "Local", "nilpotent": "Nilpotent", "frobenius": "Frobenius", "field": "Field",
+              # groups, loops, quasigroups, and other structures with one operation
+              "abelian": "Abelian", "cyclic": "Cyclic", "solvable": "Solvable", "supersolvable": "Supersolvable",
+              "perfect": "Perfect", "p-group": "p-group", "finite": "Finite", "moufang": "Moufang",
+              "left-bol": "Left Bol", "right-bol": "Right Bol", "bruck": "Bruck", "inverse-property": "Inverse property",
+              "c-loop": "C-loop", "cc-loop": "Conjugacy closed", "automorphic": "Automorphic",
+              "diassociative": "Diassociative", "idempotent": "Idempotent", "medial": "Medial",
+              "totally-symmetric": "Totally symmetric", "unipotent": "Unipotent", "connected": "Connected",
+              "compact": "Compact", "reductive": "Reductive",
+              # rings and fields
+              "integral-domain": "Integral domain", "division-ring": "Division ring", "reduced": "Reduced",
+              "artinian": "Artinian", "noetherian": "Noetherian", "principal-ideal-domain": "Principal ideal domain",
+              "unique-factorization-domain": "Unique factorization domain", "euclidean-domain": "Euclidean domain",
+              "dedekind-domain": "Dedekind domain", "perfect-field": "Perfect field", "separable": "Separable",
+              "normal": "Normal", "galois": "Galois", "irreducible": "Irreducible"}
+
+# the order of maps wherever they are listed: an object's defining product first (its multiplication, bracket, or
+# structure operation), then addition, then the other natural maps in this order, then the commutator and the
+# associator, which measure how far the product is from commutative and associative
+MAP_TIERS = [
+    ["multiplication", "bracket", "operation", "group-operation", "loop-operation", "quasigroup-operation",
+     "magma-operation", "matrix-multiplication", "simultaneous-matrix-product", "structured-matrix-product"],
+    ["addition"],
+    ["squaring", "inverse", "inversion", "division", "left-division", "right-division", "conjugation",
+     "conjugation-action", "anti-involution", "reversion", "grade-involution", "clifford-conjugation",
+     "group-involution", "transpose", "conjugate-transpose", "antipode", "norm", "field-norm", "trace",
+     "field-trace", "determinant", "adjugate", "characteristic-polynomial", "permanent", "frobenius",
+     "quadratic-representation", "jordan-triple-product", "p-map", "killing-form", "weight", "evolution-operator",
+     "comultiplication", "fourier-transform", "hadamard-product"],
+    ["commutator", "group-commutator", "associator"],
+]
+_MAP_RANK = {op: (tier, i) for tier, ops in enumerate(MAP_TIERS) for i, op in enumerate(ops)}
+
+
+def map_order(m, variant=False):
+    """The sort key of a map: its tier and place among the natural maps, then catalogue records before previews,
+    then the order of the records' identifiers. A variant of a product (restricted to a subspace, specialized
+    from another map of the same object, or a preview) is one of the other natural maps, after the standard ones."""
+    operation = m.get("operation") or m.get("definition", {}).get("operation") or m.get("type")
+    tier, place = _MAP_RANK.get(operation, (2, len(MAP_TIERS[2])))
+    if tier == 0 and (variant or m.get("preview")):
+        tier, place = 2, len(MAP_TIERS[2])
+    return (tier, place, bool(m.get("preview")), m.get("id", ""), m.get("name", ""))
+
+
+def map_order_among(maps):
+    """The sort key of map_order, which recognizes a variant of a product from the maps it is related to."""
+    owners = {m["id"]: {algebra_of(m), *m.get("objects", [])} - {None} for m in maps}
+
+    def variant(m):
+        for r in m.get("relationships", []):
+            if r["type"] in ("restriction-of", "uses", "derived-from", "diagonal-of"):
+                return True
+            if r["type"] == "specialization-of" and owners.get(r.get("map"), set()) & owners[m["id"]]:
+                return True
+        return False
+    return lambda m: map_order(m, variant(m))
+
+
+# how each kind of structure is named on its page, and how its algebra over a base ring is called
+STRUCTURES = {"algebra": "Algebra", "magma": "Magma", "semigroup": "Semigroup", "monoid": "Monoid", "group": "Group",
+              "quasigroup": "Quasigroup", "loop": "Loop", "quandle": "Quandle", "rack": "Rack", "ring": "Ring",
+              "field": "Field", "field-extension": "Field extension", "algebraic-group": "Lie group",
+              "representation": "Representation"}
+ALGEBRA_NAMES = {"magma": "magma algebra", "semigroup": "semigroup algebra", "monoid": "monoid algebra",
+                 "group": "group algebra", "quasigroup": "quasigroup algebra", "loop": "loop algebra",
+                 "quandle": "quandle algebra", "rack": "rack algebra"}
+# how a relationship reads in the list of related structures when the record gives no sentence for it: the gloss
+# on the page of the record that states it, and the gloss on the target's page, where "{noun}" names the page's
+# own structure and "{kind}" the kind of algebra of a structure, such as group algebra
+OBJECT_RELATIONS = {
+    "algebra-of": ("This is its {kind}.", "Its {kind} over a base ring."),
+    "lie-algebra-of": ("This is its Lie algebra.", "Its Lie algebra."),
+    "representation-of": ("This is one of its representations.", "A representation of this {noun}."),
+    "isomorphic-to": ("Isomorphic to this {noun}.", "Isomorphic to this {noun}."),
+    "subalgebra-of": ("Contains this {noun} as a subalgebra.", "A subalgebra of this {noun}."),
+    "has-subalgebra": ("A subalgebra of this {noun}.", "Contains this {noun} as a subalgebra."),
+    "specialization-of": ("A family of which this {noun} is a member.", "A specialization of this {noun}."),
+    "has-specialization": ("A specialization of this {noun}.", "A family of which this {noun} is a member."),
+    "derived-from": ("The {noun} from which this one is derived.", "Derived from this {noun}."),
+}
 
 
 # Unicode letters for blackboard bold, since browsers ignore mathvariant="double-struck"
@@ -251,7 +331,7 @@ def condition(assumption, domains):
         "characteristic-equal": lambda: rf"\operatorname{{char}}\,{p} = {assumption['value']}",
         "nonzero-ring": lambda: rf"{p} \neq 0",
         "equals-domain": lambda: rf"{p} = {domains[assumption['domain']]['symbol']}",
-        "invertible": lambda: rf"{assumption['value']} \in {p}^\times",
+        "invertible": lambda: rf"{v} \in {p}^\times",
         "field": lambda: rf"{p} \text{{ is a field}}",
         "algebraically-closed": lambda: rf"{p} \text{{ is algebraically closed}}",
         "at-most": lambda: rf"{p} \leq {v}",
@@ -263,6 +343,7 @@ def condition(assumption, domains):
         "nonzero": lambda: rf"{p} \neq 0",
         "positive": lambda: rf"{p} > 0",
         "prime": lambda: rf"{p} \text{{ is prime}}",
+        "congruent": lambda: rf"{p} \equiv {v} \pmod{{{assumption.get('modulus')}}}",
     }
     if predicate in forms:
         return forms[predicate]()
@@ -325,6 +406,9 @@ def map_kind(m):
     if m["kind"] == "rational":
         return "Rational"
     degree = m.get("polynomial", {}).get("degree")
+    # a degree that depends on the parameters, such as n + 1, is shown as its formula
+    if isinstance(degree, dict):
+        degree = degree.get("expression")
     return f"Polynomial of degree {degree}" if degree else "Polynomial"
 
 
@@ -427,6 +511,13 @@ RING_PREDICATES = {"equals-domain", "in-domain", "characteristic-equal", "charac
                    "nonzero-ring", "field", "integral-domain", "algebraically-closed", "custom"}
 
 
+def series(items):
+    """Items joined as an English series with the Oxford comma: 2; 2 and 3; 2, 3, and 5."""
+    if len(items) <= 2:
+        return " and ".join(items)
+    return ", ".join(items[:-1]) + ", and " + items[-1]
+
+
 def ring_words(a, math, cites=None):
     """A condition on the base ring as words that follow the name of a class of rings or fields."""
     if a["predicate"] == "characteristic-not-equal":
@@ -434,11 +525,13 @@ def ring_words(a, math, cites=None):
     if a["predicate"] == "characteristic-equal":
         return f"of characteristic {a['value']}"
     if a["predicate"] == "invertible":
-        return f"in which {math(str(a['value']))} is invertible"
+        return f"in which {math(value_latex(a['value']))} is invertible"
     if a["predicate"] == "square":
-        return f"in which {math(str(a['value']))} is a square"
+        return f"in which {math(value_latex(a['value']))} is a square"
     if a["predicate"] == "custom":
-        return "in which " + (prose(a["condition"], math, cites) if cites else escape(a["condition"]))
+        text = prose(a["condition"], math, cites) if cites else escape(a["condition"])
+        # a condition written as "with ..." reads as it stands, and any other as "in which ..."
+        return text if a["condition"].startswith("with ") else "in which " + text
     return None
 
 
@@ -478,57 +571,168 @@ def row_label(row, domains, math, cites=None):
         if row.get("base") == "finite-field":
             return "Every finite field" + suffix
         return ("Every field" if fields else "Every commutative ring") + suffix
-    words = [ring_words(a, math, cites) or "with " + math(condition(a, domains)) for a in ring]
+    # several excluded characteristics read as one phrase, such as of characteristic other than 2, 3, and 5
+    excluded = [a["value"] for a in ring if a["predicate"] == "characteristic-not-equal"]
+    ring = [a for a in ring if a["predicate"] != "characteristic-not-equal"]
+    words = ([f"of characteristic other than {series([str(v) for v in excluded])}"] if excluded else [])
+    words += [ring_words(a, math, cites) or "with " + math(condition(a, domains)) for a in ring]
     if row["domain"] in domains:
         base = escape(domains[row["domain"]]["name"])
     else:
-        named = any(a["predicate"] == "custom" for a in ring)
+        named = any(a["predicate"] == "custom" and re.search(r"\bR\b", a["condition"]) for a in ring)
         base = ("Fields" if fields else "Rings") + (" " + math("R") if named else "")
-    return base + " " + " and ".join(words) + suffix
+    return base + " " + series(words) + suffix
 
 
-def covers_reals(row):
-    """Whether a row's claim includes the real numbers, so that the object overview can report it. Conditions on
-    size parameters such as n do not matter here, while a row that fixes parameters, such as m = n = 2, covers only a
-    specialization of the map and is left out, as is a row about a map over finite fields."""
-    if row.get("parameters") or row.get("base") == "finite-field":
+# fixed domains that the overview tables reason about by identifier
+REALS, COMPLEX, ORDERED_FIELDS, ODD_FINITE_FIELDS = "D000001", "D000013", "D000011", "D000014"
+ORDERED_MEMBERS = {"D000001", "D000015"}
+FIELD_TYPES = {"field", "finite-field"}
+# every finite field, which the records have no domain for, as a class for the overview of maps over finite fields
+FINITE_FIELDS = "finite-fields"
+EVERY_FINITE_FIELD = {"id": FINITE_FIELDS, "name": "Finite fields", "kind": "class", "type": "finite-field"}
+
+
+def domain_contains(outer, inner, domains):
+    """Whether every member of the domain inner belongs to the domain outer, as the real numbers belong to the
+    fields of characteristic 0 and the field with 4 elements to the fields of characteristic 2."""
+    if outer == inner:
+        return True
+    a, b = domains.get(outer, {}), domains.get(inner, {})
+    if outer == FINITE_FIELDS:
+        return b.get("type") == "finite-field"
+    if a.get("kind") != "class" or not b:
+        return False
+    if outer == ORDERED_FIELDS:
+        return inner in ORDERED_MEMBERS
+    if outer == ODD_FINITE_FIELDS:
+        return b.get("type") == "finite-field" and b.get("characteristic", 2) % 2 == 1
+    return (a.get("characteristic") is not None and b.get("characteristic") == a["characteristic"]
+            and b.get("type") in FIELD_TYPES)
+
+
+def characteristics(field, domains):
+    """The characteristics of the members of a domain, as a set, or as odd or prime for a class of finite fields
+    whose characteristic varies."""
+    if field == ODD_FINITE_FIELDS:
+        return "odd"
+    if field == FINITE_FIELDS:
+        return "prime"
+    c = domains.get(field, {}).get("characteristic")
+    return None if c is None else {c}
+
+
+def field_satisfies(a, field, domains):
+    """Whether every member of a domain satisfies one assumption on the base ring. An assumption that the record
+    of the domain cannot decide, such as that some element is a square, counts as unsatisfied."""
+    p, v = a["predicate"], a.get("value")
+    is_field = domains[field].get("type") in FIELD_TYPES
+    if p == "field":
+        return is_field
+    if p in ("nonzero-ring", "integral-domain"):
+        return True
+    if p == "algebraically-closed":
+        return field == COMPLEX
+    if p in ("equals-domain", "in-domain"):
+        return isinstance(v, str) and domain_contains(v, field, domains)
+    chars = characteristics(field, domains)
+    if chars is None or not isinstance(v, int):
+        return False
+    if p == "characteristic-not-equal":
+        return v % 2 == 0 if chars == "odd" else v == 0 if chars == "prime" else v not in chars
+    if p == "characteristic-equal":
+        return chars == {v}
+    if p == "invertible":
+        if v == 0:
+            return False
+        if not is_field or chars == "prime":
+            return abs(v) == 1
+        if chars == "odd":
+            return abs(v) & (abs(v) - 1) == 0
+        c = next(iter(chars))
+        return c == 0 or v % c != 0
+    return False
+
+
+def covers_field(row, field, domains):
+    """Whether a row's claim includes every member of a domain, so that the object overview can report the row's
+    bounds over that domain. Conditions on size parameters such as n do not matter here, while a row that fixes
+    parameters, such as m = n = 2, covers only a specialization of the map and is left out."""
+    d = domains.get(field)
+    if d is None or row.get("parameters"):
+        return False
+    if row.get("base") == "finite-field" and d.get("type") != "finite-field":
+        return False
+    if row.get("base") in FIELD_TYPES and d.get("type") not in FIELD_TYPES:
         return False
     if row["domain"]:
-        return row["domain"] in REAL_DOMAINS
-    for a in row.get("assumptions", []):
-        predicate, value = a["predicate"], a.get("value")
-        if predicate not in RING_PREDICATES or predicate in IMPLICIT or predicate == "integral-domain":
-            continue
-        if predicate == "characteristic-not-equal" and value != 0:
-            continue
-        if predicate == "characteristic-equal" and value == 0:
-            continue
-        if predicate == "invertible" and isinstance(value, int) and value != 0:
-            continue
-        return False
-    return True
+        return domain_contains(row["domain"], field, domains)
+    return all(field_satisfies(a, field, domains) for a in row.get("assumptions", []) if a["predicate"] in RING_PREDICATES)
+
+
+# the order in which the overview prefers fields that equally many bounds hold over
+FIELD_ORDER = ["D000001", "D000013", "D000015", "D000003", "D000004", "D000005", "D000006", "D000007", "D000008",
+               "D000009", "D000012", "D000011", "D000010", "D000014"]
+# a constraint such as that F contains a primitive root of unity, or an element i with i^2 = -1, points to the complex numbers
+NEEDS_COMPLEX = re.compile(r"root of unity|\bi\^2|\bi\s*with", re.I)
+
+
+def base_parameter(m):
+    return m.get("parameters", {}).get(m.get("base_ring", ""), {})
+
+
+def natural_field(maps, data, prefer=None):
+    """The field that an object's overview reports bounds over, which is the field over which the most recorded
+    bounds on the tensor rank and the total operations of its maps hold. Ties go to a field that the maps are
+    defined over, then to the complex numbers when a map needs roots of unity, and then to the real numbers and
+    the other fields in a fixed order, after the preferred field when one is given. Without recorded bounds, it is
+    the field the maps are defined over, or else the preferred field."""
+    domains = overview_domains(data)
+    bases = [base_parameter(m) for m in maps]
+    fixed = [b.get("domain") for b in bases]
+    order = [d for d in fixed if d in domains]
+    if bases and all(b.get("type") == "finite-field" and not b.get("domain") for b in bases):
+        order.append(FINITE_FIELDS)
+    if any(NEEDS_COMPLEX.search(" ".join(b.get("constraints", []))) for b in bases):
+        order.append(COMPLEX)
+    order = list(dict.fromkeys(order + ([prefer] if prefer in domains else []) + [d for d in FIELD_ORDER if d in domains]))
+    rows = [r for m in maps for slug in ("tensor-rank", *TOTAL_MEASURES) for r in recorded_rows(m, slug, data)]
+    scores = {d: sum(covers_field(r, d, domains) for r in rows) for d in order}
+    best = max(scores.values(), default=0)
+    if best:
+        return next(d for d in order if scores[d] == best)
+    return order[0] if order else REALS
+
+
+def overview_domains(data):
+    """The catalogue's domains together with every finite field as a class."""
+    return {**data["domains"], FINITE_FIELDS: EVERY_FINITE_FIELD}
+
+
+def field_words(field, domains, math):
+    """A field for a table heading: its symbol, F_q for every finite field, or a class in words."""
+    if field == FINITE_FIELDS:
+        return math(r"\mathbb{F}_q")
+    d = domains[field]
+    return math(d["symbol"]) if d.get("symbol") else escape(d["name"][0].lower() + d["name"][1:])
 
 
 def reported_conditions(row, math, cites):
-    """The conditions on the base ring under which the bounds of a row covering the real numbers hold, as words
+    """The conditions on the base ring under which the bounds of a row covering the overview's field hold, as words
     for a note under the object overview, such as 2 is invertible."""
     if row is None:
         return []
     words = []
     for a in row.get("conditions", []):
         if a["predicate"] == "invertible":
-            words.append(f"{math(str(a['value']))} is invertible")
+            words.append(f"{math(value_latex(a['value']))} is invertible")
         elif a["predicate"] == "characteristic-not-equal":
-            words.append(f"the characteristic is not {math(str(a['value']))}")
+            words.append(f"the characteristic is not {math(value_latex(a['value']))}")
         elif a["predicate"] == "characteristic-equal":
-            words.append(f"the characteristic is {math(str(a['value']))}")
+            words.append(f"the characteristic is {math(value_latex(a['value']))}")
         elif a["predicate"] == "custom":
             words.append(prose(a["condition"], math, cites))
     return words
-
-
-# the real numbers, the ordered fields, and the fields of characteristic 0
-REAL_DOMAINS = {"D000001", "D000011", "D000012"}
 
 
 class Bound(str):
@@ -545,6 +749,9 @@ def expression_latex(expression):
     tex = re.sub(r"floor\(([^()]*)\)", r"\\lfloor \1 \\rfloor", tex)
     tex = re.sub(r"ceil\(([^()]*)\)", r"\\lceil \1 \\rceil", tex)
     tex = re.sub(r"\b(min|max)\(", r"\\\1(", tex)
+    tex = re.sub(r"factorial\(([A-Za-z0-9]+)\)", r"\1!", tex)
+    tex = re.sub(r"factorial\(([^()]*)\)", r"(\1)!", tex)
+    tex = re.sub(r"\bgcd\(", r"\\gcd(", tex)
     tex = re.sub(r"\^\(([^()]*)\)", r"^{\1}", tex)
     # a product of a number or variable with a variable or bracket is written by juxtaposition
     # a product with a logarithm keeps a thin space, as in N \, \log N
@@ -726,43 +933,59 @@ def holds_at(a, value):
     v = a.get("value")
     checks = {"at-least": lambda: value >= v, "at-most": lambda: value <= v, "greater-than": lambda: value > v,
               "less-than": lambda: value < v, "equal": lambda: value == v, "not-equal": lambda: value != v,
-              "positive": lambda: value > 0, "nonzero": lambda: value != 0}
+              "positive": lambda: value > 0, "nonzero": lambda: value != 0,
+              "congruent": lambda: value % a["modulus"] == v}
     try:
         return checks[a["predicate"]]() if a["predicate"] in checks else False
     except TypeError:
         return False
 
 
+# pairs (K, L) of scalar domains with K a subfield of L: an algorithm over K is one over L, so a lower bound over L
+# holds over K and an upper bound over K holds over L
+SUBFIELDS = {("D000001", "D000013"), ("D000003", "D000005"), ("D000003", "D000008"), ("D000004", "D000009")}
+BOTH = frozenset({"lower", "upper"})
+
+
 def covers(general, r, base, domains):
-    """Whether the bound of result general holds in the case that result r is about: every ring of r lies in the
-    class of general, r fixes every parameter that general fixes, to the same value, and every condition of general
-    on a size parameter holds for r."""
-    if general.get("domain") and not (r.get("domain") and domain_within(r["domain"], general["domain"], domains)):
-        return False
+    """The cells, lower and upper, in which the bound of result general holds for the case that result r is about:
+    both when every ring of r lies in the class of general, the lower one when the field of r is a subfield of the
+    field of general, and the upper one when it is an extension of it. In every case r must fix every parameter that
+    general fixes, to the same value, and every condition of general on a size parameter must hold for r."""
+    cells, g, d = BOTH, general.get("domain"), r.get("domain")
+    if g and not (d and domain_within(d, g, domains)):
+        if (d, g) in SUBFIELDS:
+            cells = frozenset({"lower"})
+        elif (g, d) in SUBFIELDS:
+            cells = frozenset({"upper"})
+        else:
+            return frozenset()
     fixed, own = r.get("parameters", {}), r.get("parameters", {})
     for k, v in general.get("parameters", {}).items():
         if k not in fixed:
-            return False
+            return frozenset()
         # a link such as m = n holds when the case fixes both parameters to one number
         if fixed[k] != v and not (isinstance(v, dict) and "parameter" in v and isinstance(fixed[k], int)
                                   and fixed.get(v["parameter"]) == fixed[k]):
-            return False
+            return frozenset()
     for a in general.get("assumptions", []):
         if a["predicate"] in RING_PREDICATES:
-            if not satisfies(r, a, base, domains):
-                return False
+            # the assumptions of a result about one field describe that field, which a subfield or an extension
+            # need not share
+            if cells == BOTH and not satisfies(r, a, base, domains):
+                return frozenset()
         elif a in r.get("assumptions", []):
             continue
         elif isinstance(own.get(a["parameter"]), int):
             if not holds_at(a, own[a["parameter"]]):
-                return False
+                return frozenset()
         elif a["predicate"] == "at-least" and isinstance(a.get("value"), int) and any(
                 x["predicate"] == "at-least" and x["parameter"] == a["parameter"] and isinstance(x.get("value"), int)
                 and x["value"] >= a["value"] for x in r.get("assumptions", [])):
             continue
         else:
-            return False
-    return True
+            return frozenset()
+    return cells
 
 
 def specialized(general, fixed, math):
@@ -800,14 +1023,19 @@ def inherit(rows, m, data):
     for i, row in enumerate(rows):
         best = {"lower": (None, None, None), "upper": (None, None, None)}
         for g, j in sources:
-            if j == i or not all(covers(g, r, base, domains) for r in row["results"]):
+            if j == i:
+                continue
+            allowed = BOTH
+            for r in row["results"]:
+                allowed = allowed & covers(g, r, base, domains)
+            if not allowed:
                 continue
             # of two rows that cover each other, the earlier one is the source
-            if j > i and all(covers(r, g2, base, domains) for r in row["results"] for g2 in rows[j]["results"]):
+            if j > i and all(covers(r, g2, base, domains) == BOTH for r in row["results"] for g2 in rows[j]["results"]):
                 continue
             cells, raw = specialized(g, row["fixed"], math)
             for cell, pick in (("lower", max), ("upper", min)):
-                if cells.get(cell) is not None:
+                if cell in allowed and cells.get(cell) is not None:
                     new = tighter(best[cell][0], cells[cell], pick)
                     if new is not best[cell][0]:
                         best[cell] = (new, raw, g["id"])
@@ -822,7 +1050,10 @@ def inherit(rows, m, data):
             if inherited is None:
                 redundant = False
             elif own is None or (isinstance(own, int) and isinstance(inherited, int) and better(inherited, own)):
-                row[cell], row["from"][cell] = inherited, source
+                g = rows[home[source]]["domain"]
+                other = g and g != row["domain"] and not domain_within(row["domain"], g, domains) if row["domain"] else False
+                where = domains.get(g, {}).get("symbol") if other else None
+                row[cell], row["from"][cell] = inherited, (source, f"proved over {math(where)}" if where and math else "proved more generally")
             elif not (row["raw"].get(cell) == raw or (isinstance(own, int) and isinstance(inherited, int) and own == inherited)):
                 redundant = False
         source = best["lower"][2] or best["upper"][2]
@@ -834,7 +1065,11 @@ def inherit(rows, m, data):
     for i, j in target.items():
         while j in target:
             j = target[j]
+        # the removed row's results keep their anchors, sources, and checks in the row that implies them
         rows[j]["ids"] += rows[i]["ids"]
+        rows[j]["references"] += [r for r in rows[i]["references"] if r not in rows[j]["references"]]
+        rows[j]["checks"] += [c for c in rows[i]["checks"] if c not in rows[j]["checks"]]
+        rows[j]["formal"] = rows[j]["formal"] or rows[i]["formal"]
     return [rows[i] for i in keep]
 
 
@@ -866,7 +1101,10 @@ def field_row(row, domains):
 def inherited_note(row, cell):
     """A link from a bound that a row takes from a wider class of rings, or from every n, to the result it comes from."""
     source = row.get("from", {}).get(cell)
-    return f'<a class="limit" href="#{escape(source)}">proved more generally</a>' if source else ""
+    if not source:
+        return ""
+    target, words = source
+    return f'<a class="limit" href="#{escape(target)}">{words}</a>'
 
 
 def values_table(rows, data, math, cites, root, extra=""):
@@ -977,16 +1215,16 @@ MODEL_SHORT = {"separated-dyadic-circuits": "Dyadic circuits", "dyadic-straight-
 TOTAL_MEASURES = ("total-operations", "total-operations-with-divisions")
 
 
-def total_row(m, data):
-    """Bounds over the real numbers on the total number of operations of a map, with the short name of the model in
-    which they hold, preferring the dyadic models without divisions."""
+def total_row(m, data, field=REALS):
+    """Bounds over a field on the total number of operations of a map, with the short name of the model in which
+    they hold, preferring the dyadic models without divisions."""
     models = {}
     for r in data["results"]:
         measure = data["measures"].get((r["measure"]["id"], r["measure"]["version"]), {})
         if r["map"] == m["id"] and measure.get("slug") in TOTAL_MEASURES:
             models.setdefault((r["model"]["id"], r["model"]["version"]), measure["slug"])
     for (key, version), slug in sorted(models.items(), key=lambda x: (x[0][0] not in BASE_MODELS, x[0])):
-        row = combined(r for r in recorded_rows(m, slug, data, {key}) if covers_reals(r))
+        row = combined(r for r in recorded_rows(m, slug, data, {key}) if covers_field(r, field, overview_domains(data)))
         if row:
             model = data["model_records"].get((key, version), {})
             return row, MODEL_SHORT.get(model.get("slug"), model.get("name", key))
@@ -994,7 +1232,7 @@ def total_row(m, data):
 
 
 def combined(rows):
-    """One row from several rows of bounds that all hold over the real numbers, keeping the tightest bounds, the
+    """One row from several rows of bounds that all hold over one field, keeping the tightest bounds, the
     conditions on the base ring of each row without a domain that supplies one of them, and for each bound the
     lower limits, such as n >= 4, on the size parameters of the row that supplies it."""
     out = None
@@ -1171,21 +1409,321 @@ def preview_tag(m):
     return '<span class="preview-mark" title="Preview data, not a catalogue record">◇</span>' if m.get("preview") else ""
 
 
+LEAN_TOKENS = re.compile(r'(?P<doc>/--[\s\S]*?-/)|(?P<cm>/-[\s\S]*?-/|--[^\n]*)|(?P<str>"(?:\\.|[^"\\])*")'
+                         r'|(?P<kw>(?<![\w.])(?:def|abbrev|theorem|lemma|structure|class|instance|inductive|where|fun|let|in|if|then'
+                         r'|else|match|with|by|do|have|show|from|noncomputable|private|protected|deriving|extends|Type|Sort|Prop)(?![\w.]))')
+
+
+def lean_code(source):
+    """Lean source as HTML with its keywords, docstrings, comments, and strings marked for styling."""
+    out, last = [], 0
+    for m in LEAN_TOKENS.finditer(source):
+        out.append(escape(source[last:m.start()]))
+        out.append(f'<span class="{m.lastgroup}">{escape(m.group(0))}</span>')
+        last = m.end()
+    out.append(escape(source[last:]))
+    return "".join(out)
+
+
+def lean_definition(record, data, cites, what, heading=True):
+    """The Lean declarations that define an object or map, with links to their lines at the recorded commit."""
+    f = record.get("formalization")
+    if not f:
+        return []
+    repo = data.get("catalogue_references", {}).get(f["reference"], {}).get("url", "")
+    parts = (["<h3>Lean definition</h3>"] if heading else []) + [
+             f'<p>The module <code>{escape(f["module"])}</code> of the Lean library defines {what} as follows '
+             f'{cites.cite(f["reference"])}.</p>']
+    # the main declaration and an object's basis are shown, and helpers that they use are folded away
+    shown = [d for k, d in enumerate(f["declarations"]) if k == 0 or d["name"].endswith(".basis")]
+    helpers = [d for d in f["declarations"] if d not in shown]
+    blocks = []
+    for d in shown + helpers:
+        link = ""
+        # a declaration from another module, such as the algebra a record is built from, names its own file
+        path = d.get("path", f["path"])
+        if repo and f.get("revision"):
+            a, b = d["lines"]
+            link = (f'<p class="lean-source"><a href="{escape(repo)}/blob/{escape(f["revision"])}/{escape(path)}#L{a}-L{b}">'
+                    f'<code>{escape(d["name"])}</code></a>, lines {a} to {b} of <code>{escape(path)}</code></p>')
+        elif path != f["path"]:
+            link = f'<p class="lean-source"><code>{escape(d["name"])}</code>, from the module <code>{escape(d["module"])}</code></p>'
+        blocks.append(f'<pre class="lean"><code>{lean_code(d["source"])}</code></pre>{link}')
+    parts += blocks[:len(shown)]
+    if helpers:
+        parts.append(f'<details class="lean-helpers"><summary>Supporting definitions ({len(helpers)})</summary>'
+                     f'{"".join(blocks[len(shown):])}</details>')
+    return parts
+
+
+def census_lean(f, data, cites):
+    """The Lean data modules of a census, each with the declarations that check its rows and a link to its file at
+    the recorded commit."""
+    entries = f.get("formalizations", [])
+    if not entries:
+        return []
+    items = []
+    for e in entries:
+        repo = data.get("catalogue_references", {}).get(e["reference"], {}).get("url", "")
+        names = ", ".join(f'<code>{escape(d["name"].rsplit(".", 1)[-1])}</code>' for d in e["declarations"])
+        module = f'<code>{escape(e["module"])}</code>'
+        if repo and e.get("revision"):
+            module = f'<a href="{escape(repo)}/blob/{escape(e["revision"])}/{escape(e["path"])}">{module}</a>'
+        items.append(f"<li>{module}: {names}</li>")
+    return [f'<h3>Lean</h3><p>These modules of the Lean library store the rows and check them '
+            f'{cites.cite(entries[0]["reference"])}.</p><ul class="plain">{"".join(items)}</ul>']
+
+
+def specialization_symbol(family, member, bindings):
+    """The notation of a specialization, such as A_1(R) or Cl_{1,3}(R): the family's symbol with the bound
+    parameters substituted and the base ring appended when the symbol leaves it out, or the member's own symbol
+    when a binding is not a number or a parameter."""
+    symbol = family.get("symbol")
+    if not symbol or not bindings:
+        return member.get("symbol")
+    values = {}
+    for name, value in bindings.items():
+        if isinstance(value, int) and not isinstance(value, bool):
+            values[name] = str(value)
+        elif isinstance(value, dict) and "parameter" in value:
+            values[name] = value["parameter"]
+        else:
+            return member.get("symbol")
+    def substitute(match):
+        value = values[match.group(0)]
+        return value if len(value) == 1 else "{" + value + "}"
+    names = "|".join(sorted(map(re.escape, values), key=len, reverse=True))
+    result = re.sub(rf"(?<![A-Za-z\\])(?:{names})(?![A-Za-z])", substitute, symbol)
+    ring = family.get("base_ring")
+    if ring and ring in values and not re.search(rf"(?<![A-Za-z\\]){re.escape(ring)}(?![A-Za-z])", symbol):
+        result += f"({values[ring]})"
+    return result
+
+
+def related_structures(o, objects, cites, math):
+    """The section of structures related to an object, in two lists: its specializations, each with its
+    notation, and the associated structures, each glossed in at most one sentence. A relationship's own
+    description glosses it on the page of the record that states it; on the target's page a generated gloss
+    replaces a description written about the other record. A Lean theorem that proves a relationship is linked."""
+    noun = STRUCTURES.get(o.get("structure", "algebra"), "Algebra").lower()
+
+    def link(other):
+        return f'<a href="../{escape(other["slug"])}/">{escape(other["name"])}</a>'
+
+    def lean(rel):
+        proof = rel.get("proof")
+        return (f' <span class="property-proof"><a href="../../../{escape(proof["graph"])}/#node-{escape(proof["node"])}">'
+                f'Lean · proof graph</a></span>') if proof else ""
+
+    def generated(rel, side, structure):
+        phrases = OBJECT_RELATIONS.get(rel["type"])
+        if not phrases:
+            return None
+        return escape(phrases[side].format(noun=noun, kind=ALGEBRA_NAMES.get(structure, "algebra")))
+
+    specializations, associated = [], []
+    for rel in o.get("relationships", []):
+        other = objects.get(rel["object"])
+        if not other:
+            continue
+        if rel["type"] == "has-specialization":
+            specializations.append(((), other, other.get("symbol"), rel))
+            continue
+        gloss = prose(rel["description"], math, cites) if rel.get("description") else generated(rel, 0, other.get("structure"))
+        if gloss:
+            associated.append(f"<li>{link(other)}: {gloss}{lean(rel)}</li>")
+    for x in objects.values():
+        for rel in x.get("relationships", []):
+            if rel["object"] != o["id"] or x["id"] == o["id"]:
+                continue
+            if rel["type"] == "specialization-of":
+                bindings = rel.get("bindings") or {}
+                order = tuple(v for v in bindings.values() if isinstance(v, int) and not isinstance(v, bool))
+                specializations.append((order, x, specialization_symbol(o, x, bindings), rel))
+                continue
+            description = rel.get("description", "")
+            neutral = description and not re.match(r"\s*(It|Its|This)\b", description)
+            gloss = prose(description, math, cites) if neutral else generated(rel, 1, o.get("structure"))
+            if gloss:
+                associated.append(f"<li>{link(x)}: {gloss}{lean(rel)}</li>")
+    parts = []
+    if specializations:
+        rows = "".join(f'<tr><th scope="row">{link(x)}{lean(rel)}</th><td>{math(symbol) if symbol else ""}</td></tr>'
+                       for _, x, symbol, rel in sorted(specializations, key=lambda e: (e[0], e[1]["name"])))
+        parts.append(f'<h3>Specializations</h3><table class="data-table properties specializations"><tbody>{rows}</tbody></table>')
+    if associated:
+        parts.append(f'<h3>Associated structures</h3><ul class="map-list">{"".join(associated)}</ul>')
+    if not parts:
+        return ""
+    return f'<section id="related"><h2>Related structures</h2>{"".join(parts)}</section>'
+
+
+def maps_table(listed, content, data, settings, math, cites):
+    """The overview table of some maps of an object: for each map, bounds on its tensor rank and its total operations
+    over the field that suits the maps, with the model of the operation counts. It returns the table, whether any
+    bound is recorded, the marks of conditions on the base ring with their notes, and the field in words."""
+    measures, complexity = settings.get("measures", {}), data.get("complexity", {})
+    rows, recorded, marks = [], False, {}
+    # the table reports bounds over the field that suits the object, which is where most of its bounds hold, and
+    # leaves out the tensor rank when no map in it is bilinear
+    field = content.get("complexity_field") or natural_field(listed, data)
+    over, scope = field_words(field, overview_domains(data), math), overview_domains(data)
+    with_rank = any(map_kind(m) == "Bilinear" for m in listed)
+    for m in listed:
+        entry = complexity.get(m["id"])
+        bilinear = map_kind(m) == "Bilinear"
+        # a rank proved over the field itself, or over a class of fields or rings that contains it
+        rank_row = combined(r for r in recorded_rows(m, "tensor-rank", data) if covers_field(r, field, scope))
+        total, model = total_row(m, data, field)
+        if rank_row or total:
+            tensor = db_triple(rank_row) if rank_row else ["", "", ""]
+            cost = db_triple(total) if total else ["", "", ""]
+        elif entry:
+            symbol = scope.get(field, {}).get("symbol")
+            real = next((r for r in entry.get("tensor_rank", []) if r["field"] == symbol), None)
+            tensor = triple(real, math) if real else ["", "", ""]
+            cost = triple(entry["dyadic"], math) if "dyadic" in entry else ["", "", ""]
+            model = MODEL_SHORT.get(entry.get("dyadic", {}).get("model"), "")
+        else:
+            tensor = bounds(data["results"], m["id"], measures.get("tensor-rank", [])) if bilinear else ["", "", ""]
+            cost = bounds(data["results"], m["id"], measures.get("total-operations", []))
+        recorded = recorded or any([*tensor, *cost])
+        # a dagger marks a map whose bounds hold under a condition on the base ring, explained under the table
+        both = [*(rank_row or {}).get("conditions", []), *(total or {}).get("conditions", [])]
+        # over a field a characteristic other than p means that p is invertible, and over a ring the latter suffices
+        both = [{"parameter": a["parameter"], "predicate": "invertible", "value": a["value"]}
+                if a["predicate"] == "characteristic-not-equal" and a.get("value") else a for a in both]
+        unique = [a for i, a in enumerate(both) if a not in both[:i]]
+        words = reported_conditions({"conditions": unique}, math, cites)
+        key = json.dumps(sorted(json.dumps(a, sort_keys=True) for a in unique)) if words else ""
+        if key and key not in marks:
+            marks[key] = ("†‡§¶"[len(marks)] if len(marks) < 4 else str(len(marks) + 1), "When " + " and ".join(words) + ".")
+        mark = marks[key][0] if key else ""
+        # tensor rank is defined only for bilinear maps
+        tensor, cost = cells(tensor, bilinear), cells(cost)
+        # a bound that holds only from some size on, such as n >= 4, says so in its cell
+        for values, row in ((tensor, rank_row), (cost, total)):
+            for i, cell in enumerate(("lower", "upper", "exact")):
+                limits = [a for a in (row or {}).get("limits", {}).get(cell, []) if isinstance(a.get("value"), int) and a["value"] > 1]
+                if limits and values[i] not in (UNKNOWN, NOT_APPLICABLE):
+                    values[i] += '<span class="limit">' + ", ".join(math(rf"{a['parameter']} \geq {a['value']}") for a in limits) + "</span>"
+        rows.append(f'<tr><th scope="row"><a href="../../maps/{m["slug"]}/">{escape(m["name"])}</a>{preview_tag(m)}'
+                    f'{f"<sup>{mark}</sup>" if mark else ""}</th>'
+                    + "".join(f"<td>{v}</td>" for v in [*(tensor if with_rank else []), *cost])
+                    + f'<td class="model">{escape(model)}</td></tr>')
+    triple_heads = "<th>Lower</th><th>Upper</th><th>Exact</th>"
+    table = (f'<table class="data-table complexity"><thead><tr><th rowspan="2">Map</th>'
+             + (f'<th colspan="3">Tensor rank over {over}</th>' if with_rank else "")
+             + f'<th colspan="3">Total operations over {over}</th><th rowspan="2">Model</th></tr>'
+             f'<tr>{triple_heads * (2 if with_rank else 1)}</tr></thead><tbody>{"".join(rows)}</tbody></table>')
+    return table, recorded, marks, over
+
+
+def degree_list(degrees, math):
+    """Character degrees with their multiplicities, such as 1 (×2), 2 (×(n−1)/2)."""
+    def one(d):
+        m = d["multiplicity"]
+        times = "" if m == 1 else f" (×{math(value_latex(m))})"
+        return math(value_latex(d["degree"])) + times
+    return ", ".join(one(d) for d in degrees)
+
+
+# words in the name of a map derived from a product, which is never the product itself
+DERIVED_WORDS = re.compile(r"commutator|bracket|associator|jordan", re.I)
+
+
+def group_algebra_product(maps):
+    """The multiplication of the group algebra on a finite group's page: the first bilinear map from an algebra to
+    itself, in the site's order of maps, which puts the defining product first."""
+    for m in maps:
+        spaces = {s.get("object") for s in [*m["inputs"], m["output"]]}
+        if map_kind(m) == "Bilinear" and len(spaces) == 1 and None not in spaces and not DERIVED_WORDS.search(m["name"]):
+            return m
+    return None
+
+
+def group_complexity(o, maps, content, data, settings, math, cites):
+    """The complexity section of a finite group, whose operation is measured through its group algebra. The section
+    gives the group's characters, which decide the complex group algebra, the multiplication of the group algebra
+    over each field, the Fourier transform on the group, and the other maps of the group algebra."""
+    domains = data["domains"]
+    group = math(o.get("symbol", "G"))
+    algebra = math(rf"\mathbb{{C}}[{o.get('symbol', 'G')}]")
+    parts = [f'<p>The complexity of {group} is measured through its group algebra. Over {math(r"\mathbb{C}")}, '
+             f"Wedderburn's theorem splits {algebra} into one matrix algebra {math(r'M_d(\mathbb{C})')} for each "
+             f"irreducible character of degree {math('d')}, and the Fourier transform on {group} is such a splitting. "
+             f"The character degrees therefore determine the complex group algebra up to isomorphism.</p>"]
+    cases = o.get("characters", [])
+    if cases:
+        conditional = any(c.get("assumptions") for c in cases)
+        head = ("<th>Condition</th>" if conditional else "") + "<th>Conjugacy classes</th><th>Character degrees</th>"
+        rows, members, notes, references = [], [], [], []
+        for c in cases:
+            when = ", ".join(math(condition(a, domains)) for a in c.get("assumptions", []))
+            if "class_number" in c:
+                rows.append("<tr>" + (f"<td>{when}</td>" if conditional else "")
+                            + f"<td>{math(value_latex(c['class_number']))}</td><td>{degree_list(c['degrees'], math)}</td></tr>")
+            if c.get("description"):
+                notes.append(prose(c["description"], math, cites))
+            for v in c.get("values", []):
+                at = ", ".join(math(f"{k} = {value_latex(x)}") for k, x in v["parameters"].items())
+                members.append(f"<tr><td>{at}</td><td>{math(str(v['class_number']))}</td><td>{degree_list(v['degrees'], math)}</td></tr>")
+            references += c.get("references", [])
+        parts.append("<h3>Characters</h3>")
+        if rows:
+            parts.append(f'<div class="table-scroll"><table class="data-table characters"><thead><tr>{head}</tr></thead>'
+                         f'<tbody>{"".join(rows)}</tbody></table></div>')
+        parts += [f"<p>{n}</p>" for n in notes]
+        if members:
+            parts.append('<div class="table-scroll"><table class="data-table characters"><thead><tr><th>Member</th>'
+                         f'<th>Conjugacy classes</th><th>Character degrees</th></tr></thead><tbody>{"".join(members)}</tbody></table></div>')
+        parts.append(sources_line(references, cites))
+    else:
+        parts.append('<p class="note">The characters of this group are not recorded yet.</p>')
+    product = group_algebra_product(maps)
+    fourier = [m for m in maps if "fourier" in m["name"].lower()]
+    rest = [m for m in maps if m is not product and m not in fourier]
+    if product:
+        parts.append("<h3>Multiplication in the group algebra</h3>")
+        if any(recorded_rows(product, slug, data) for slug, _ in RANK_MEASURES):
+            parts.append(overview_table(product, RANK_MEASURES, data, math, "../../"))
+        else:
+            parts.append(f'<p class="note">No bounds on the rank of <a href="../../maps/{product["slug"]}/">'
+                         f'{escape(in_sentence(product["name"]))}</a> are recorded yet.</p>')
+    notes = []
+    for title, chosen in (("Fourier transform", fourier), ("Other maps of the group algebra", rest)):
+        if not chosen:
+            continue
+        # a group algebra is most naturally measured over the complex numbers when no bound says otherwise
+        field = content.get("complexity_field") or natural_field(chosen, data, prefer=COMPLEX)
+        table, recorded, marks, _ = maps_table(chosen, {**content, "complexity_field": field}, data, settings, math, cites)
+        parts += [f"<h3>{title}</h3>", f'<div class="table-scroll">{table}</div>']
+        if not recorded:
+            parts.append('<p class="note">No complexity results are recorded for these maps yet.</p>')
+        parts += [f'<p class="note"><sup>{mark}</sup> {note}</p>' for mark, note in marks.values()]
+    return "".join(parts)
+
+
 def object_page(o, content, data, settings, math):
     cites = Citations({**data.get("catalogue_references", {}), **data.get("references", {}), **content.get("references", {})})
     domains = data["domains"]
-    maps = [m for m in data["maps"] if algebra_of(m) == o["id"] or o["id"] in m.get("objects", [])
-            or any(s.get("object") == o["id"] for s in [*m["inputs"], m["output"]])]
+    # a structure's page also lists the maps of its algebra R[S], such as the group algebra product, which is how
+    # its operation is measured
+    owners = {o["id"]} | {x["id"] for x in data["objects"]
+                          if any(r["type"] == "algebra-of" and r["object"] == o["id"] for r in x.get("relationships", []))}
+    maps = [m for m in data["maps"] if algebra_of(m) in owners or owners & set(m.get("objects", []))
+            or any(s.get("object") in owners for s in [*m["inputs"], m["output"]])]
     objects = {x["id"]: x for x in data["objects"]}
     parameters = o.get("parameters", {})
     base = parameters.get(o.get("base_ring", ""), {})
     domain_label = scalar_words(base, domains)[1]
     always = [PROPERTIES.get(p["property"], p["property"]) for p in o.get("properties", [])
               if p["value"] is True and not p.get("assumptions")]
-    kind = "Algebra" if "algebra" in o.get("tags", []) else "Loop" if "loop" in o.get("tags", []) else "Object"
+    kind = STRUCTURES.get(o.get("structure", "algebra"), "Algebra")
     tags = [("Domain", escape(domain_label))] if o.get("base_ring") else []
     tags += [("Type", kind),
             *([("Dimension", math(dimension_latex(o["dimension"])))] if "dimension" in o else []),
+            *([("Order", math(dimension_latex(o["order"])))] if "order" in o else []),
             ("Properties", escape(" · ".join(always)) or "–")]
     family_names = {x["id"]: x for x in data.get("families", [])}
     for key in o.get("families", []):
@@ -1193,8 +1731,10 @@ def object_page(o, content, data, settings, math):
 
     # the illustration floats beside the introduction, like a figure in a textbook
     figure = figure_html(figures.for_object(o, content.get("figure"), {x["id"]: x for x in data.get("families", [])},
-                                            settings.get("categories", [])), math)
+                                            settings.get("categories", []), objects,
+                                            {k: c.get("figure") for k, c in data.get("object_content", {}).items()}), math)
 
+    # the opening paragraphs come first, so that their citations are numbered first
     # the opening paragraphs come first, so that their citations are numbered first
     intro, history = content.get("introduction", o.get("summary", "")), content.get("history", "")
     lead = paragraphs(intro, math, cites) + paragraphs(history, math, cites)
@@ -1224,75 +1764,78 @@ def object_page(o, content, data, settings, math):
         header = "".join(f"<th>{math(h)}</th>" for h in table["header"])
         definitions.append(f'<table class="mult-table inline"><caption>Products of basis elements, with the row element on the left</caption>'
                            f'<thead><tr><th>{math(r"\cdot")}</th>{header}</tr></thead><tbody>{rows}</tbody></table>')
+    # the Lean definition closes the construction, before the properties that are proved about it
+    definitions += lean_definition(o, data, cites, "the algebra", heading=False)
+    # a property proved in Lean links to its node, when the graph that holds it has been built
+    built = {graph for graph, _ in data.get("graphs", {}).values()}
+    proofs = [p["proof"] for p in o.get("properties", []) if p.get("proof", {}).get("graph") in built]
     properties = []
     for p in o.get("properties", []):
-        scope = " when " + ", ".join(math(condition(a, domains)) for a in p["assumptions"]) if p.get("assumptions") else ""
+        # a conditional value reads "Yes, when A", "Yes, when A and B", or "Yes, when A, B, and C"
+        # a condition written in words, with its formulas in dollar signs, is set as prose
+        conditions = [prose(a["condition"], math, cites) if a["predicate"] == "custom" and a.get("condition")
+                      else math(condition(a, domains)) for a in p.get("assumptions", [])]
+        listed = (" and ".join(conditions) if len(conditions) < 3
+                  else ", ".join(conditions[:-1]) + ", and " + conditions[-1])
+        scope = ", when " + listed if conditions else ""
         verdict = "Yes" if p["value"] else "No"
+        proof = p.get("proof") if p.get("proof", {}).get("graph") in built else None
+        external = p.get("proof") if "url" in p.get("proof", {}) else None
+        lean = (f' <span class="property-proof"><a href="../../../{escape(proof["graph"])}/#node-{escape(proof["node"])}">'
+                f'Lean · proof graph</a></span>') if proof else ""
+        # a theorem of an external formalization links to the page that shows its proof
+        if external:
+            lean = (f' <span class="property-proof"><a href="{escape(external["url"])}" title="{escape(external["declaration"])}">'
+                    f'Lean · {escape(external["label"])}</a></span>')
         properties.append(f'<tr><th scope="row">{escape(PROPERTIES.get(p["property"], p["property"]))}</th>'
                           f'<td class="verdict {verdict.lower()}">{verdict}{scope}</td><td>{prose(p.get("justification", ""), math, cites)}'
-                          f'{"".join(" " + cites.cite(k) for k in p.get("references", []))}</td></tr>')
-    definitions += ["<h3>Properties</h3>", f'<table class="data-table properties"><tbody>{"".join(properties)}</tbody></table>']
+                          f'{"".join(" " + cites.cite(k) for k in p.get("references", []))}{lean}</td></tr>')
+    definitions.append("<h3>Properties</h3>")
+    if proofs:
+        graphs = sorted({q["graph"] for q in proofs})
+        links = " and ".join(f'<a href="../../../{escape(g)}/">Lean proof graph</a>' for g in graphs)
+        every = "every property below" if len(proofs) == len(properties) else "the properties marked Lean below"
+        definitions.append(f'<p class="proof-link">The {links} proves {every} from the Lean definition above.</p>')
+    elif data.get("property_graphs", {}).get(o["id"]) in built:
+        # the family's graph proves special cases of these properties, but no claim in full yet
+        g = data["property_graphs"][o["id"]]
+        definitions.append(f'<p class="proof-link">The <a href="../../../{escape(g)}/">Lean proof graph</a> of this family proves '
+                           f'some of the properties below in special cases; none is yet proved in the generality stated.</p>')
+    externals = [p["proof"] for p in o.get("properties", []) if "url" in p.get("proof", {})]
+    for label in dict.fromkeys(e["label"] for e in externals):
+        source = next(e for e in externals if e["label"] == label)
+        definitions.append(f'<p class="proof-link">The links marked {escape(label)} lead to Lean proofs in an external '
+                           f'formalization {cites.cite(source["reference"])}, which proves these properties for its own '
+                           f'Lean definitions of the groups.</p>')
+    definitions.append(f'<table class="data-table properties"><tbody>{"".join(properties)}</tbody></table>')
 
     map_list = "".join(f'<li><a href="../../maps/{m["slug"]}/">{escape(m["name"])}</a>{preview_tag(m)}: '
                        f'{prose(m.get("summary", ""), math, cites)}</li>' for m in maps)
-    measures, complexity = settings.get("measures", {}), data.get("complexity", {})
     # maps with recorded rank results get one table each, with a row for every field
     ranked = [m for m in maps if any(recorded_rows(m, slug, data) for slug, _ in RANK_MEASURES)] if content.get("complexity_layout") == "by-field" else []
-    rows, recorded, marks = [], False, {}
-    for m in [m for m in maps if m not in ranked]:
-        entry = complexity.get(m["id"])
-        bilinear = map_kind(m) == "Bilinear"
-        # a rank proved over the reals, the ordered fields, or every field of characteristic other than some p
-        real_rank = combined(r for r in recorded_rows(m, "tensor-rank", data) if covers_reals(r))
-        total, model = total_row(m, data)
-        if real_rank or total:
-            tensor = db_triple(real_rank) if real_rank else ["", "", ""]
-            cost = db_triple(total) if total else ["", "", ""]
-        elif entry:
-            real = next((r for r in entry.get("tensor_rank", []) if r["field"] == r"\mathbb{R}"), None)
-            tensor = triple(real, math) if real else ["", "", ""]
-            cost = triple(entry["dyadic"], math) if "dyadic" in entry else ["", "", ""]
-            model = MODEL_SHORT.get(entry.get("dyadic", {}).get("model"), "")
-        else:
-            tensor = bounds(data["results"], m["id"], measures.get("tensor-rank", [])) if bilinear else ["", "", ""]
-            cost = bounds(data["results"], m["id"], measures.get("total-operations", []))
-        recorded = recorded or any([*tensor, *cost])
-        # a dagger marks a map whose bounds hold under a condition on the base ring, explained under the table
-        both = [*(real_rank or {}).get("conditions", []), *(total or {}).get("conditions", [])]
-        # over a field a characteristic other than p means that p is invertible, and over a ring the latter suffices
-        both = [{"parameter": a["parameter"], "predicate": "invertible", "value": a["value"]}
-                if a["predicate"] == "characteristic-not-equal" and a.get("value") else a for a in both]
-        unique = [a for i, a in enumerate(both) if a not in both[:i]]
-        words = reported_conditions({"conditions": unique}, math, cites)
-        key = json.dumps(sorted(json.dumps(a, sort_keys=True) for a in unique)) if words else ""
-        if key and key not in marks:
-            marks[key] = ("†‡§¶"[len(marks)] if len(marks) < 4 else str(len(marks) + 1), "When " + " and ".join(words) + ".")
-        mark = marks[key][0] if key else ""
-        # tensor rank is defined only for bilinear maps
-        tensor, cost = cells(tensor, bilinear), cells(cost)
-        # a bound that holds only from some size on, such as n >= 4, says so in its cell
-        for values, row in ((tensor, real_rank), (cost, total)):
-            for i, cell in enumerate(("lower", "upper", "exact")):
-                limits = [a for a in (row or {}).get("limits", {}).get(cell, []) if isinstance(a.get("value"), int) and a["value"] > 1]
-                if limits and values[i] not in (UNKNOWN, NOT_APPLICABLE):
-                    values[i] += '<span class="limit">' + ", ".join(math(rf"{a['parameter']} \geq {a['value']}") for a in limits) + "</span>"
-        rows.append(f'<tr><th scope="row"><a href="../../maps/{m["slug"]}/">{escape(m["name"])}</a>{preview_tag(m)}'
-                    f'{f"<sup>{mark}</sup>" if mark else ""}</th>'
-                    + "".join(f"<td>{v}</td>" for v in [*tensor, *cost]) + f'<td class="model">{escape(model)}</td></tr>')
-    table = (f'<table class="data-table complexity"><thead><tr><th rowspan="2">Map</th><th colspan="3">Tensor rank over {math(r"\mathbb{R}")}</th>'
-             f'<th colspan="3">Total operations</th><th rowspan="2">Model</th></tr><tr><th>Lower</th><th>Upper</th><th>Exact</th>'
-             f'<th>Lower</th><th>Upper</th><th>Exact</th></tr></thead><tbody>{"".join(rows)}</tbody></table>')
+    listed = [m for m in maps if m not in ranked]
+    table, recorded, marks, over = maps_table(listed, content, data, settings, math, cites)
     after = []
     if ranked:
         overview = "".join(overview_table(m, RANK_MEASURES, data, math, "../../") for m in ranked)
         if content.get("complexity"):
             overview = paragraphs(content["complexity"], math, cites) + overview
-        table = "" if not rows else table
+        table = "" if not listed else table
     if not recorded and not ranked:
-        after.append('<p class="note">No complexity results are recorded for these maps yet.</p>')
+        elsewhere = any(r["map"] in {m["id"] for m in maps} for r in data["results"])
+        after.append('<p class="note">' + (f"The recorded bounds hold over other fields than {over}, and the pages "
+                                           "of the maps list them." if elsewhere else
+                                           "No complexity results are recorded for these maps yet.") + '</p>')
     after += [f'<p class="note"><sup>{mark}</sup> {note}</p>' for mark, note in marks.values()]
     if data.get("notes", {}).get(o["id"]):
         after.append(paragraphs(data["notes"][o["id"]], math, cites))
+
+    # a finite group is measured through its group algebra, so its section starts from the group's characters
+    if o.get("structure") == "group" and o.get("order") is not None and group_algebra_product(maps):
+        complexity_body = group_complexity(o, maps, content, data, settings, math, cites)
+    else:
+        complexity_body = ((overview if ranked else "")
+                           + (f'<div class="table-scroll">{table}</div>' if table else "") + "".join(after))
 
     reading = further_reading(o, content)
     title_symbol = math(content.get("title_symbol", o.get("symbol", "")))
@@ -1306,8 +1849,9 @@ def object_page(o, content, data, settings, math):
 </div>
 {reading}
 <section id="definitions"><h2>Definitions and conventions</h2>{"".join(definitions)}</section>
+{related_structures(o, objects, cites, math)}
 {f'<section id="maps"><h2>Maps</h2><ul class="map-list">{map_list}</ul></section>' if maps else ""}
-{f'<section id="complexity"><h2>Computational complexity</h2>{overview if ranked else ""}{chr(60) + "div class=" + chr(34) + "table-scroll" + chr(34) + chr(62) + table + "</div>" if table else ""}{"".join(after)}</section>' if maps else ""}
+{f'<section id="complexity"><h2>Computational complexity</h2>{complexity_body}</section>' if maps else ""}
 {cites.section()}
 </article>"""
     return page(o["name"], body, None, preview, root="../../")
@@ -1346,11 +1890,25 @@ def map_page(m, content, object_content, data, settings, math):
         where = f"{math(space_symbol(first, objects, m.get('base_ring', 'R')))}, built from the {owner_link} over a base ring {ring}"
     definition = m["definition"]
     symbol = m.get("symbol", "")
+    # inputs that lie in other spaces than the first, such as a point acted on by a dual quaternion, are named with their own spaces
+    groups = {}
+    for s in m["inputs"]:
+        groups.setdefault(space_symbol(s, objects, m.get("base_ring", "R")), []).append(s.get("symbol"))
+    first_space = space_symbol(first, objects, m.get("base_ring", "R"))
+    if len(groups) > 1:
+        items = [f"{', '.join(math(x) for x in syms if x)} in {where if space == first_space else math(space)}"
+                 for space, syms in groups.items()]
+        # the first item ends in a description of its space, so even two items are separated by a comma
+        spaces = ", and ".join(items) if len(items) == 2 else series(items)
+    else:
+        spaces = f"{spaces} in {where}"
     if r"\mapsto" in symbol:
         # a symbol such as q ↦ q² already names the inputs, so the sentence states the spaces in words
-        inputs = f"<p>The map {math(symbol)} takes {spaces} in {where}, and its values lie in {math(space_symbol(m['output'], objects, m.get('base_ring', 'R')))}.</p>"
+        values = math(space_symbol(m['output'], objects, m.get('base_ring', 'R')))
+        inputs = (f"<p>The map {math(symbol)} takes {spaces}. Its values lie in {values}.</p>" if len(groups) > 1
+                  else f"<p>The map {math(symbol)} takes {spaces}, and its values lie in {values}.</p>")
     else:
-        inputs = f"<p>The map {map_signature(m, objects, math)} takes {spaces} in {where}.</p>"
+        inputs = f"<p>The map {map_signature(m, objects, math)} takes {spaces}.</p>"
     parts = [
         "<h3>Inputs and output</h3>",
         inputs,
@@ -1364,8 +1922,12 @@ def map_page(m, content, object_content, data, settings, math):
                   f'<p class="display">{math(content["coordinates"], display=True)}</p>']
     if m["kind"] == "polynomial":
         poly = m.get("polynomial", {})
-        parts.append(f"<p>The coordinates are {'homogeneous ' if poly.get('homogeneous') else ''}polynomials of total degree "
-                     f"{poly.get('degree')}, and two such maps are equal when their polynomials have the same coefficients "
+        degree = poly.get("degree")
+        # a degree that depends on the parameters is typeset, and a map without a recorded degree says nothing of it
+        degree_text = (f" of total degree {math(value_latex(degree))}" if isinstance(degree, dict)
+                       else f" of total degree {degree}" if degree is not None else "")
+        parts.append(f"<p>The coordinates are {'homogeneous ' if poly.get('homogeneous') else ''}polynomials{degree_text}"
+                     f", and two such maps are equal when their polynomials have the same coefficients "
                      f"{'(formal equality)' if poly.get('equality') == 'formal' else '(equality as functions)'}.</p>")
     if m["kind"] == "rational":
         parts.append("<p>The coordinates are quotients of polynomials, and the map is defined at the inputs where their "
@@ -1445,7 +2007,7 @@ def map_page(m, content, object_content, data, settings, math):
 {f'<section class="lead">{lead}</section>' if lead else ""}
 </div>
 {further_reading(m, content)}
-<section id="definitions"><h2>Definitions and conventions</h2>{"".join(parts)}</section>
+<section id="definitions"><h2>Definitions and conventions</h2>{"".join(parts + lean_definition(m, data, cites, "the map"))}</section>
 <section id="complexity"><h2>Computational complexity</h2>{"".join(complexity)}</section>
 {cites.section()}
 </article>"""
@@ -1453,6 +2015,11 @@ def map_page(m, content, object_content, data, settings, math):
 
 
 FIELD_SYMBOL = r"\mathbb{{F}}_{{{q}}}"
+
+
+def census_field_label(q, math):
+    """The scalars of a census table: the field with q elements, or each row's own prime ring for finite rings."""
+    return "each prime ring" if q == "prime-ring" else math(FIELD_SYMBOL.format(q=q))
 
 
 def distribution(stat, math):
@@ -1503,7 +2070,7 @@ def family_page(f, data, stats, math, content=None, settings=None):
     if "dimension" in f:
         tags.append(("Dimension", str(f["dimension"])))
     if censuses:
-        tags.append(("Fields", math(", ".join(FIELD_SYMBOL.format(q=c["field"]) for c in censuses))))
+        tags.append(("Fields", ", ".join(census_field_label(c["field"], math) for c in censuses)))
         tags.append(("Classes", f"{classes:,}"))
     if chain:
         tags.append(("Within", f'<a href="{root}families/{chain[-1]["slug"]}/">{escape(chain[-1]["name"])}</a>'))
@@ -1513,6 +2080,8 @@ def family_page(f, data, stats, math, content=None, settings=None):
     else:
         lead = paragraphs(f.get("summary", ""), math, cites) + paragraphs(f.get("description", ""), math, cites)
     lead += sources_line(f.get("references", []), cites)
+    if f["slug"] == "finite-simple-groups" and (ROOT / "content" / "periodic-table.yml").is_file():
+        lead += f'<p><a href="{root}periodic-table.html">Periodic table of the finite simple groups</a></p>'
 
     sections = []
     children = [x for x in data["families"] if x.get("parent") == f["id"]]
@@ -1524,7 +2093,37 @@ def family_page(f, data, stats, math, content=None, settings=None):
                          for o in members)
         sections.append(f'<section id="members"><h2>Members</h2><ul class="map-list">{items}</ul></section>')
 
-    if censuses:
+    if censuses and "dimension" not in f:
+        # a census of structures: classes over each field, by the tensor rank of the algebra where it is known
+        parts = []
+        ranks = sorted({tr for s in stats for tr, _ in s["counts"] if tr != ""}, key=int)
+        head = "".join(f"<th>{r}</th>" for r in ranks)
+        body = "".join(
+            f'<tr><th scope="row">{census_field_label(s["census"]["field"], math)}</th>'
+            + "".join(f'<td>{sum(n for (tr, _), n in s["counts"].items() if tr == r):,}</td>' for r in ranks)
+            + f'<td>{sum(n for (tr, _), n in s["counts"].items() if tr == ""):,}</td><td>{s["classes"]:,}</td></tr>'
+            for s in stats)
+        parts.append("<p>Number of isomorphism classes over each field by the tensor rank of the algebra, where it is "
+                     "known exactly; the table gives bounds for the others.</p>"
+                     f'<div class="table-scroll"><table class="data-table distribution"><thead>'
+                     f'<tr><th rowspan="2">Field</th><th colspan="{max(len(ranks), 1)}" class="span">Tensor rank</th>'
+                     f'<th rowspan="2">Bounds only</th><th rowspan="2">Classes</th></tr>'
+                     f"<tr>{head or '<th></th>'}</tr></thead><tbody>{body}</tbody></table></div>")
+        columns = censuses[0]["columns"]
+        meanings = "".join(f"<dt><code>{escape(name)}</code></dt><dd>{prose(c['description'], math, cites)}</dd>"
+                           for name, c in columns.items())
+        parts.append(f'<h3>Columns</h3><dl class="columns">{meanings}</dl>')
+        downloads = "".join(
+            f'<tr><th scope="row">{census_field_label(c["field"], math)}</th><td><a href="{escape(c["table"])}">{escape(c["table"])}</a></td>'
+            f'<td>{c["members"]:,}</td><td><code class="digest">{c["sha256"]}</code></td></tr>' for c in censuses)
+        generators = ", ".join(sorted({f'<a href="{escape(c["generator"])}">{escape(c["generator"])}</a>' for c in censuses}))
+        checks = "".join(paragraphs(c["checks"], math, cites) for c in censuses if c.get("checks"))
+        parts.append(f'<h3>Tables</h3><div class="table-scroll"><table class="data-table"><thead><tr><th>Field</th><th>Table</th>'
+                     f'<th>Rows</th><th>SHA-256</th></tr></thead><tbody>{downloads}</tbody></table></div>'
+                     f'<p>Generated by {generators}.</p>{checks}')
+        parts += census_lean(f, data, cites)
+        sections.append(f'<section id="census"><h2>Census</h2>{"".join(parts)}</section>')
+    elif censuses:
         single = len(stats) == 1
         parts = []
         if single:
@@ -1536,7 +2135,7 @@ def family_page(f, data, stats, math, content=None, settings=None):
             ranks = sorted({tr for s in stats for tr, _ in s["counts"]}, key=int)
             head = "".join(f"<th>{r}</th>" for r in ranks)
             body = "".join(
-                f'<tr><th scope="row">{math(FIELD_SYMBOL.format(q=s["census"]["field"]))}</th>'
+                f'<tr><th scope="row">{census_field_label(s["census"]["field"], math)}</th>'
                 + "".join(f'<td>{sum(n for (tr, _), n in s["counts"].items() if tr == r):,}</td>' for r in ranks)
                 + f'<td>{s["classes"]:,}</td></tr>' for s in stats)
             parts.append(f"<p>Number of isomorphism classes over each field by the tensor rank of the product.</p>"
@@ -1566,7 +2165,7 @@ Or enter a census code, or all {d ** 3} coefficients in code order, such as <cod
                            for name, c in columns.items())
         parts.append(f'<h3>Columns</h3><dl class="columns">{meanings}</dl>')
         downloads = "".join(
-            f'<tr><th scope="row">{math(FIELD_SYMBOL.format(q=c["field"]))}</th><td><a href="{escape(c["table"])}">{escape(c["table"])}</a></td>'
+            f'<tr><th scope="row">{census_field_label(c["field"], math)}</th><td><a href="{escape(c["table"])}">{escape(c["table"])}</a></td>'
             f'<td>{c["members"]:,}</td><td><code class="digest">{c["sha256"]}</code></td></tr>' for c in censuses)
         generators = ", ".join(sorted({f'<a href="{escape(c["generator"])}">{escape(c["generator"])}</a>' for c in censuses}))
         checks = "".join(paragraphs(c["checks"], math, cites) for c in censuses if c.get("checks"))
@@ -1595,3 +2194,87 @@ Or enter a census code, or all {d ** 3} coefficients in code order, such as <cod
 </article>
 {'<script src="' + root + 'assets/census.js"></script>' if censuses else ""}"""
     return page(f["name"], body, None, False, root=root)
+
+
+# the columns of the periodic table of the finite simple groups that show five members in rows 2 to 6, while the
+# columns of the exceptional families show three members in rows 4 to 6, below the key
+PERIODIC_WIDE = {1, 2, 13, 14, 15, 16, 17, 18}
+PERIODIC_CLASSES = [
+    ("cyclic", "Cyclic"), ("alternating", "Alternating"), ("classical-chevalley", "Classical Chevalley"),
+    ("chevalley", "Exceptional Chevalley"), ("classical-steinberg", "Classical Steinberg"),
+    ("steinberg", "Exceptional Steinberg"), ("suzuki", "Suzuki"), ("ree-tits", "Ree and Tits"),
+    ("mathieu", "Mathieu"), ("leech-lattice", "Leech lattice"), ("monster-section", "Monster sections"),
+    ("pariah", "Pariahs")]
+
+
+def periodic_order(order, math):
+    """A group order for a cell: in full up to ten digits, and otherwise rounded to three significant digits."""
+    digits = str(order).replace(",", "").strip()
+    if len(digits) <= 10:
+        return f"{int(digits):,}"
+    mantissa = f"{int(digits[:3]) / 100:.2f}"
+    return math(rf"{mantissa} \times 10^{{{len(digits) - 1}}}")
+
+
+def periodic_table_page(table, data, math):
+    """The periodic table of the finite simple groups: the 18 infinite families as columns with their smallest
+    members, the generic member of each family in the seventh row, and the sporadic groups in two rows below, each
+    cell linked to its record."""
+    objects = {o["id"]: o for o in data["objects"]}
+
+    def href(record):
+        o = objects.get(record)
+        return f"objects/{escape(o['slug'])}/" if o else None
+
+    def cell(entry, kind, column, row, generic=False, record=None):
+        target = href(record or entry.get("record"))
+        alternates = ", ".join(math(a) for a in entry.get("alternates", []))
+        order = entry.get("generic_order") if generic else entry.get("order")
+        order_html = (math(order) if generic else periodic_order(order, math)) if order else ""
+        title = escape(f"order {entry['order']}" if entry.get("order") and not generic else "")
+        inner = (f'<span class="pt-alt">{alternates}</span><span class="pt-symbol">{math(entry["label"])}</span>'
+                 f'<span class="pt-order">{order_html}</span>')
+        style = f"grid-column: {column}; grid-row: {row};"
+        classes = f"pt-cell pt-{kind}{' pt-generic' if generic else ''}"
+        if target:
+            return f'<a class="{classes}" style="{style}" href="{target}" title="{title}">{inner}</a>'
+        return f'<div class="{classes}" style="{style}" title="{title}">{inner}</div>'
+
+    cells = []
+    c2_label = (table.get("c2") or {}).get("label")
+    for column, family in enumerate(table["columns"], 1):
+        members = [m for m in family.get("members", []) if m.get("label") != c2_label]
+        if column == 11 and table.get("tits"):
+            # the Tits group stands at the head of the column of the Ree groups of type 2F4, as its derived group
+            members = [table["tits"]] + members
+            first_row, shown = 4, members[:3]
+            cells += [cell(m, "ree-tits", column, first_row + i, record=m.get("record") or family["record"])
+                      for i, m in enumerate(shown)]
+        else:
+            first_row, count = (2, 5) if column in PERIODIC_WIDE else (4, 3)
+            cells += [cell(m, family["class"], column, first_row + i, record=family["record"])
+                      for i, m in enumerate(members[:count])]
+        cells.append(cell(family, family["class"], column, 7, generic=True))
+    if table.get("trivial"):
+        cells.append(cell(table["trivial"], "trivial", 1, 1))
+    if table.get("c2"):
+        cells.append(cell(table["c2"], "cyclic", 18, 1, record=table["columns"][-1]["record"]))
+    for i, group in enumerate(table.get("sporadic", [])):
+        row, column = (9, 4 + i) if i < 13 else (10, 4 + i - 13)
+        cells.append(cell(group, group["class"], column, row))
+    key = "".join(f'<li><span class="pt-swatch pt-{kind}"></span>{escape(label)}</li>' for kind, label in PERIODIC_CLASSES)
+    cells.append(f'<div class="pt-title" style="grid-column: 3 / 17; grid-row: 1;">Finite simple groups</div>')
+    cells.append(f'<div class="pt-key" style="grid-column: 3 / 13; grid-row: 2 / 4;"><ul>{key}</ul></div>')
+    cells.append('<div class="pt-label" style="grid-column: 1 / 4; grid-row: 9 / 11;">Sporadic groups</div>')
+    body = f"""<section class="hero"><h1>Periodic table of the finite simple groups</h1>
+<p class="lede">By the classification of finite simple groups, every finite simple group is a cyclic group of prime
+order, an alternating group of degree at least five, a group of Lie type in one of sixteen families, or one of
+twenty-six sporadic groups. This table arranges the eighteen infinite families as columns, each with its smallest
+members above the generic member in the seventh row, places the twenty-six sporadic groups in the two rows below, and
+shows at the upper left of a cell its isomorphic copies in other families, apart from
+{math(r"B_n(2^m) \cong C_n(2^m)")}.</p></section>
+<p class="lede">The finiteness and simplicity of every group in this table, and the classification itself, are proved
+in Lean by the formalization of the classification of finite simple groups by Axiom Math, for the definitions of
+TauCeti, and its <a href="https://cfsg.axiommath.ai/proof-map">proof map</a> shows the whole proof.</p>
+<div class="table-scroll pt-scroll"><div class="periodic-table">{"".join(cells)}</div></div>"""
+    return page("Periodic table of the finite simple groups", body, None, False, root="")

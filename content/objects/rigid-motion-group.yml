@@ -1,0 +1,42 @@
+# Page content for the object O000870. Text between dollar signs is LaTeX, and
+# [@key] cites an entry of references, or a catalogue reference by its identifier,
+# numbered on the page in order of first use.
+record: O000870
+title_symbol: '\mathrm{SE}(3)_R'
+figure: lie-groups-rigid-motion
+
+introduction: |
+  The rigid motion group $\mathrm{SE}(3)$ consists of the motions $p \mapsto Ap + t$ of
+  three-dimensional space, a rotation $A$ followed by a translation $t$, realized by the
+  $4 \times 4$ homogeneous transformation matrices with blocks $A$, $t$, $0$, and $1$.
+  Its points are the poses of a rigid body, and its Lie algebra $\mathfrak{se}(3)$
+  consists of the twists, the pairs $(\omega, v)$ of an angular and a linear velocity
+  [@P000833].
+
+  Euler proved in 1776 that every motion of a rigid body with a fixed point is a
+  rotation about an axis [@P001404], and Chasles proved in 1830 that every displacement
+  of a free rigid body is a screw motion, a rotation about an axis together with a
+  translation along it [@P001442]. Ball developed this observation into the theory of
+  screws, twists, and wrenches in 1900 [@P001443]. In 1984 Brockett wrote the forward
+  kinematics of a robot manipulator as a product of exponentials of twists in the Lie
+  algebra of $\mathrm{SE}(3)$ [@P001444], and the group of rigid motions with its twists
+  and its adjoint map became the standard language of robot kinematics and dynamics
+  [@P001445].
+
+  Robotics, computer vision, and computer graphics compute with rigid motions
+  constantly: the pose of each link of a robot arm is a product of homogeneous
+  transformations, and dynamics algorithms transform velocities and forces between
+  frames by the $6 \times 6$ matrices of rigid motions [@P001446]. State estimation in
+  robotics works in the Lie algebra coordinates of $\mathrm{SE}(3)$, with its
+  exponential map and adjoint matrices [@P001448]. In coordinates the group law $(A,
+  t)(A', t') = (AA', At' + t)$ multiplies the rotations by the matrix product and adds the
+  rotated translation $At'$ to $t$, and the inverse
+  $(A^{\mathsf T}, -A^{\mathsf T}t)$ is a polynomial of degree $2$.
+
+further_reading:
+  - label: 'Rigid transformation, Wikipedia'
+    url: https://en.wikipedia.org/wiki/Rigid_transformation
+  - label: 'Euclidean group, Wikipedia'
+    url: https://en.wikipedia.org/wiki/Euclidean_group
+  - label: 'Euclidean Group, Wolfram MathWorld'
+    url: https://mathworld.wolfram.com/EuclideanGroup.html

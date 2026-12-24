@@ -1,0 +1,64 @@
+# Page content for the object O000310. Text between dollar signs is LaTeX, and
+# [@key] cites an entry of references, or a catalogue reference by its identifier,
+# numbered on the page in order of first use.
+record: O000310
+title_symbol: '\mathbb{H}^{\mathrm{s}}'
+figure: split-quaternion-square
+
+introduction: |
+  The split quaternions over a commutative ring $R$ form the four-dimensional
+  associative algebra with basis $1$, $i$, $j$, and $k \coloneqq ij$, in which
+  $i^2 = -1$, $j^2 = k^2 = 1$, and distinct imaginary units anticommute. For
+  $q \coloneqq a + bi + cj + dk$ the conjugate $\bar{q} \coloneqq a - bi - cj - dk$
+  gives the norm $q\bar{q} = a^2 + b^2 - c^2 - d^2$, which is multiplicative but
+  indefinite, so that the split quaternions have zero divisors, such as $1 + j$ and
+  $1 - j$. When $2$ is invertible, sending $q$ to the matrix
+  $\left(\begin{smallmatrix} a + d & b + c \\ c - b & a - d
+  \end{smallmatrix}\right)$ is an isomorphism onto the algebra of $2 \times 2$
+  matrices, under which the norm becomes the determinant and the conjugate the
+  adjugate. Over the real numbers the unit $i$ then turns the plane by a quarter
+  turn, while $j$ and $k$ reflect it, as in the figure.
+
+  Cockle introduced the coquaternions in 1849, as the quadruple algebra with
+  $\alpha^2 = -1$ and $\beta^2 = \gamma^2 = 1$ for imaginaries $\alpha$, $\beta$,
+  and $\gamma \coloneqq \alpha\beta$, and he compared it with the quaternions and
+  his tessarines [@P000804]. The modern theory of quaternion algebras later
+  explained Cockle's algebra as the split quaternion algebra over the real numbers,
+  isomorphic to the $2 \times 2$ matrices [@P000450], and Clifford algebras
+  recovered it as $Cl_{1,1}(\mathbb{R})$, which is isomorphic to
+  $Cl_{2,0}(\mathbb{R})$ [@P000334].
+
+  Through the matrix form, computations with real split quaternions are computations
+  with real $2 \times 2$ matrices, and the split quaternions of norm $1$ form the
+  group $\mathrm{SL}_2(\mathbb{R})$, which acts on the hyperbolic plane. The matrix
+  form also decides the cost of multiplication, since after a change of coordinates
+  that uses only additions a product of split quaternions is a product of
+  $2 \times 2$ matrices, which Strassen's algorithm computes with $7$
+  multiplications instead of $8$ [@strassen1969]. Winograd shows that $7$ is the
+  least number possible [@P000612], while in characteristic $2$ the algebra becomes
+  commutative and the matrix form no longer applies.
+
+further_reading:
+  - label: Split-quaternion, Wikipedia
+    url: https://en.wikipedia.org/wiki/Split-quaternion
+
+# Rows multiply columns on the left, so the entry in row j and column i is ji.
+multiplication_table:
+  header: ['1', 'i', 'j', 'k']
+  rows:
+    - ['1', 'i', 'j', 'k']
+    - ['i', '-1', 'k', '-j']
+    - ['j', '-k', '1', '-i']
+    - ['k', 'j', 'i', '1']
+
+# Bibliographic entries, formatted in APA style on the page.
+references:
+  strassen1969:
+    authors: ["Strassen, V."]
+    year: 1969
+    title: Gaussian elimination is not optimal
+    journal: Numerische Mathematik
+    volume: 13
+    issue: 4
+    pages: 354-356
+    doi: 10.1007/BF02165411

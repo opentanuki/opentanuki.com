@@ -1,0 +1,81 @@
+# Page content for the object O000325. Text between dollar signs is LaTeX, and
+# [@key] cites an entry of references, or a catalogue reference by its identifier,
+# numbered on the page in order of first use.
+record: O000325
+title_symbol: '\mathfrak{so}(1,3)'
+figure: lorentz-boost
+
+introduction: |
+  The Lorentz algebra $\mathfrak{so}(1,3)$ is the Lie algebra of the Lorentz group,
+  the linear transformations of spacetime that preserve the Minkowski form $\eta
+  \coloneqq \operatorname{diag}(-1, 1, 1, 1)$, and it consists of the $4 \times 4$
+  matrices $X$ with $X^{\mathsf T}\eta + \eta X = 0$. In its basis of three
+  rotations $J_1, J_2, J_3$ and three boosts $K_1, K_2, K_3$, the bracket of two
+  rotations is a rotation, that of a rotation and a boost is a boost, and that of
+  two boosts is a rotation [@P000832]. The last relation is why two boosts in
+  different directions compose to a boost followed by a rotation. Over the real
+  numbers the algebra is simple and isomorphic to $\mathfrak{sl}_2(\mathbb{C})$
+  regarded as a real Lie algebra, while over the complex numbers the combinations
+  $J_a \pm \mathrm{i}K_a$ split it into two commuting copies of $\mathfrak{sl}_2$.
+
+  Lorentz and Poincaré found the transformations of space and time that leave the
+  equations of electrodynamics unchanged, and Poincaré showed in 1906 that they form
+  a group, which he named after Lorentz, and studied its infinitesimal
+  transformations [@poincare1906]. Minkowski then interpreted the group as the
+  symmetries of a four-dimensional spacetime with the form $\eta$. In 1939 Wigner
+  classified the unitary representations of the inhomogeneous Lorentz group, which
+  adds the translations of spacetime, and so identified elementary particles by
+  their mass and spin [@wigner1939]. Weinberg later derived the Lorentz algebra and
+  its representations as the foundation of quantum field theory [@P000832].
+
+  Because the complexified algebra is two copies of $\mathfrak{sl}_2$, its
+  finite-dimensional representations are labelled by pairs of spins, which gives the
+  scalars, the Weyl and Dirac spinors, and the four-vectors of relativistic quantum
+  field theory [@P000832]. Particle physics, relativistic kinematics in simulations,
+  and computations with spinors all evaluate Lorentz transformations and their
+  generators. For elements $(a_1, b_1)$ and $(a_2, b_2)$ written in the coordinates
+  of the rotations and the boosts, the bracket is $(a_1 \times a_2 - b_1 \times
+  b_2,\ a_1 \times b_2 - a_2 \times b_1)$, four cross products with $24$
+  multiplications in the textbook formulas. Since each cross product has tensor rank
+  $5$ over every field [@P000004], the bracket has tensor rank at most $20$, and
+  over the complex numbers, where the algebra is a direct sum of two copies of
+  $\mathfrak{so}(3)$, at most $10$.
+
+further_reading:
+  - label: Lorentz group § Lie algebra, Wikipedia
+    url: https://en.wikipedia.org/wiki/Lorentz_group#Lie_algebra
+  - label: Representation theory of the Lorentz group, Wikipedia
+    url: https://en.wikipedia.org/wiki/Representation_theory_of_the_Lorentz_group
+  - label: Lorentz Group, Wolfram MathWorld
+    url: https://mathworld.wolfram.com/LorentzGroup.html
+
+# Rows bracket columns on the left, so the entry in row j and column i is [j, i].
+multiplication_table:
+  header: ['J_1', 'J_2', 'J_3', 'K_1', 'K_2', 'K_3']
+  rows:
+    - ['0', 'J_3', '-J_2', '0', 'K_3', '-K_2']
+    - ['-J_3', '0', 'J_1', '-K_3', '0', 'K_1']
+    - ['J_2', '-J_1', '0', 'K_2', '-K_1', '0']
+    - ['0', 'K_3', '-K_2', '0', '-J_3', 'J_2']
+    - ['-K_3', '0', 'K_1', 'J_3', '0', '-J_1']
+    - ['K_2', '-K_1', '0', '-J_2', 'J_1', '0']
+
+references:
+  poincare1906:
+    authors: ["Poincaré, H."]
+    year: 1906
+    title: Sur la dynamique de l'électron
+    journal: Rendiconti del Circolo Matematico di Palermo
+    volume: 21
+    issue: 1
+    pages: 129-175
+    doi: 10.1007/BF03013466
+  wigner1939:
+    authors: ["Wigner, E."]
+    year: 1939
+    title: On unitary representations of the inhomogeneous Lorentz group
+    journal: Annals of Mathematics
+    volume: 40
+    issue: 1
+    pages: 149-204
+    doi: 10.2307/1968551

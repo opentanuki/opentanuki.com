@@ -1,0 +1,73 @@
+# Page content for the object O000356. Text between dollar signs is LaTeX, and
+# [@key] cites an entry of references, or a catalogue reference by its identifier,
+# numbered on the page in order of first use.
+record: O000356
+title_symbol: 'R[C_{n_1} \times \cdots \times C_{n_d}]'
+figure: abelian-torus
+
+introduction: |
+  Every finite abelian group is a product $A \coloneqq \mathbb{Z}_{n_1} \times
+  \cdots \times \mathbb{Z}_{n_d}$ of cyclic groups, and its group algebra $R[A]$
+  over a unital commutative ring $R$ has a basis element $e_a$ for each index vector
+  $a \in A$, with the product $e_ae_b \coloneqq e_{a+b}$. An element is thus a
+  $d$-dimensional array of coefficients, the product of two arrays is their
+  $d$-dimensional cyclic convolution, and the algebra is the tensor product of the
+  cyclic group algebras $R[C_{n_i}]$. For principal roots of unity $\omega_i$ of
+  orders $n_i$, the characters of $A$ send $e_a$ to
+  $\omega_1^{a_1b_1} \cdots \omega_d^{a_db_d}$, one for each $b \in A$, and together
+  they form the multidimensional discrete Fourier transform. Whenever the orders
+  $n_i$ are units of $R$, this transform is an isomorphism onto $R^{n_1 \cdots n_d}$
+  with the coordinatewise product, and it factors into one-dimensional transforms
+  along each axis of the array.
+
+  Walsh introduced the functions that carry his name in 1923 as a complete
+  orthonormal system of step functions on the unit interval [@walsh1923], and their
+  discrete form is the Fourier transform of the groups $C_2^d$, the Walsh-Hadamard
+  transform. In 1958 Good observed that a transform of length $n_1n_2 \cdots n_d$
+  with pairwise coprime factors becomes a multidimensional transform after
+  reindexing by the Chinese remainder theorem, which is the prime factor algorithm
+  and needs no multiplications between its stages [@good1958]. Transforming along
+  each axis in turn then extended the fast Fourier transform of Cooley and Tukey of
+  1965 at once to arrays [@P000855], and Nussbaumer developed polynomial transforms
+  and other algorithms for multidimensional convolutions and Fourier transforms in
+  the 1970s and early 1980s [@P000858].
+
+  Multidimensional transforms and convolutions are standard tools of image
+  processing [@P000858], and when every $n_i$ is $2$ the group is $\mathbb{F}_2^d$,
+  the transform is the Walsh-Hadamard transform of the analysis of Boolean
+  functions, and the product is the dyadic convolution [@P000453]. Applying fast
+  one-dimensional transforms along every axis computes the transform of an array of
+  $N \coloneqq n_1 \cdots n_d$ entries with $O(N \log N)$ operations, and so a
+  product in $R[A]$ costs $O(N \log N)$ operations whenever the transform is an
+  isomorphism. Nussbaumer's polynomial transforms compute multidimensional
+  convolutions with fewer multiplications than such transforms, and the least
+  numbers of additions and multiplications for these maps remain open in most cases
+  [@P000858].
+
+further_reading:
+  - label: Abelian group § Finite abelian groups, Wikipedia
+    url: https://en.wikipedia.org/wiki/Abelian_group#Finite_abelian_groups
+  - label: Discrete Fourier transform § Multidimensional DFT, Wikipedia
+    url: https://en.wikipedia.org/wiki/Discrete_Fourier_transform#Multidimensional_DFT
+  - label: Abelian Group, Wolfram MathWorld
+    url: https://mathworld.wolfram.com/AbelianGroup.html
+
+references:
+  walsh1923:
+    authors: ["Walsh, J. L."]
+    year: 1923
+    title: A closed set of normal orthogonal functions
+    journal: American Journal of Mathematics
+    volume: 45
+    issue: 1
+    pages: 5-24
+    doi: 10.2307/2387224
+  good1958:
+    authors: ["Good, I. J."]
+    year: 1958
+    title: The interaction algorithm and practical Fourier analysis
+    journal: Journal of the Royal Statistical Society, Series B
+    volume: 20
+    issue: 2
+    pages: 361-372
+    doi: 10.1111/j.2517-6161.1958.tb00300.x

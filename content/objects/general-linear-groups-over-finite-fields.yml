@@ -1,0 +1,39 @@
+# Page content for the object O000729. Text between dollar signs is LaTeX, and
+# [@key] cites an entry of references, or a catalogue reference by its identifier,
+# numbered on the page in order of first use.
+record: O000729
+title_symbol: '\mathrm{GL}_n(q)'
+figure: groups-gl-columns
+
+introduction: |
+  The general linear group $\mathrm{GL}_n(q)$ is the group of the invertible $n \times
+  n$ matrices over the finite field $\mathbb{F}_q$ with $q$ elements, the automorphism
+  group of the vector space $\mathbb{F}_q^n$. Counting the choices of the columns of an
+  invertible matrix one at a time gives its order $q^{n(n-1)/2}(q - 1)(q^2 - 1) \cdots
+  (q^n - 1)$, and its normal subgroup $\mathrm{SL}_n(q)$ of the matrices of determinant
+  one leads, after division by the scalar matrices, to the projective special linear
+  groups $\mathrm{PSL}_n(q)$, one of the infinite families of finite simple groups.
+
+  Jordan's treatise of 1870 studied the linear groups over the fields of prime order,
+  computed their orders, and found simple groups among their quotients [@P001023].
+  Dickson extended this work in 1901 to the finite fields of every prime-power order,
+  developing the theory of these fields along the way [@P001319], and in 1955 Chevalley
+  constructed the finite groups of Lie type uniformly from the simple Lie algebras, with
+  the groups $\mathrm{PSL}_n(q)$ as those of type $A_{n-1}$ [@P001004]. In the same year
+  Green determined all irreducible complex characters of $\mathrm{GL}_n(q)$ [@P001308],
+  which completed the description of its complex representations.
+
+  Invertible matrices over finite fields are the linear maps of coding theory and
+  cryptography: a linear code of dimension $k$ determines its generator matrix up to the
+  action of $\mathrm{GL}_k(q)$, and the diffusion layers of block ciphers such as AES
+  are invertible linear maps over $\mathbb{F}_2$. In computation, the complex group
+  algebra of $\mathrm{GL}_n(q)$ splits into matrix blocks whose sizes are the degrees of
+  Green's characters, and Hsu and Umans compute its Fourier transform, like that of
+  every finite group of Lie type $G$, with $O(|G|^{\omega/2 + \varepsilon})$ operations,
+  where $\omega$ is the exponent of matrix multiplication [@P001025].
+
+further_reading:
+  - label: 'General linear group, Wikipedia'
+    url: https://en.wikipedia.org/wiki/General_linear_group
+  - label: 'General Linear Group, Wolfram MathWorld'
+    url: https://mathworld.wolfram.com/GeneralLinearGroup.html

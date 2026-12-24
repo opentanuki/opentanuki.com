@@ -1,0 +1,59 @@
+# Page content for the object O000377. Text between dollar signs is LaTeX, and
+# [@key] cites an entry of references, or a catalogue reference by its identifier,
+# numbered on the page in order of first use.
+record: O000377
+title_symbol: '\mathrm{GF}(2^{128})'
+figure: ghash-horner
+
+introduction: |
+  The GHASH field is the field with $2^{128}$ elements in the presentation
+  $\mathbb{F}_2[y]/(g)$ with the irreducible pentanomial
+  $g \coloneqq y^{128} + y^7 + y^2 + y + 1$, which the Galois/Counter Mode of
+  operation uses to authenticate messages [@P000877]. A 128-bit block stands for a
+  polynomial of degree less than $128$, with the leftmost bit as the constant
+  coefficient. Addition is then the exclusive or of blocks, and the product of two
+  blocks is their carry-less product, a binary polynomial of degree at most $254$,
+  reduced modulo $g$.
+
+  McGrew and Viega designed the Galois/Counter Mode in 2004, combining counter mode
+  encryption with a polynomial hash over $\mathrm{GF}(2^{128})$ whose
+  multiplications can run in parallel or be precomputed with tables
+  [@mcgrewviega2004]. The National Institute of Standards and Technology
+  standardized the mode in 2007 [@P000877], and it became a common choice of
+  authenticated encryption in network protocols. Processors then gained instructions
+  for carry-less multiplication of 64-bit words, which Gueron and Kounavis used for
+  a fast implementation of GHASH [@P000878].
+
+  The function GHASH splits the data into blocks $X_1, \ldots, X_m$ and, starting
+  from $Y_0 \coloneqq 0$, computes $Y_i \coloneqq (Y_{i-1} + X_i)H$ for a secret
+  hash key $H$ in the field. By Horner's rule $Y_m$ is the value at $H$ of the
+  polynomial whose coefficients are the blocks, and so GHASH costs one field
+  multiplication for every sixteen bytes of data [@P000877]. Fast implementations
+  split each factor into two 64-bit halves, form three carry-less products of halves
+  with the processor instruction by Karatsuba's method, and then reduce modulo $g$
+  with a few shifts and exclusive ors, since $g$ has only five terms [@P000878].
+  Other implementations precompute powers of $H$ and combine several blocks before a
+  single reduction. These implementations raise the complexity questions of the
+  field: the tensor rank and the operation counts of its bilinear multiplication of
+  dimension $128$ over $\mathbb{F}_2$, and the number of word-sized carry-less
+  products from which a product of 128-bit polynomials can be assembled. For
+  extensions of finite fields of this size, the tensor rank is known only up to
+  constant factors [@P000326].
+
+further_reading:
+  - label: Galois/Counter Mode, Wikipedia
+    url: https://en.wikipedia.org/wiki/Galois/Counter_Mode
+  - label: Carry-less product, Wikipedia
+    url: https://en.wikipedia.org/wiki/Carry-less_product
+  - label: Finite Field, Wolfram MathWorld
+    url: https://mathworld.wolfram.com/FiniteField.html
+
+references:
+  mcgrewviega2004:
+    authors: ["McGrew, D. A.", "Viega, J."]
+    year: 2004
+    title: The security and performance of the Galois/Counter Mode (GCM) of operation
+    book: Progress in Cryptology - INDOCRYPT 2004
+    pages: 343-355
+    source: Springer
+    doi: 10.1007/978-3-540-30556-9_27

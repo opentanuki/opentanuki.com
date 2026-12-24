@@ -1,0 +1,47 @@
+# Page content for the object O000850. Text between dollar signs is LaTeX, and
+# [@key] cites an entry of references, or a catalogue reference by its identifier,
+# numbered on the page in order of first use.
+record: O000850
+title_symbol: '\mathrm{GL}_n(R)'
+figure: lie-groups-square
+
+introduction: |
+  The general linear group $\mathrm{GL}_n$ assigns to every commutative algebra $S$ over
+  a base ring $R$ the group $\mathrm{GL}_n(S)$ of the invertible $n \times n$ matrices
+  over $S$, the units of the matrix algebra $M_n(S)$, under matrix multiplication. As an
+  affine algebraic group it has as coordinates the entries $x_{11}, \ldots, x_{nn}$
+  together with a coordinate $\delta$ for the inverse of the determinant, subject to the
+  single equation $\delta\det(x_{ij}) = 1$, and in these coordinates both the group law
+  and the inverse $(A, \delta)^{-1} = (\delta\operatorname{adj}(A), \det A)$ are
+  polynomial. Every affine algebraic group over a field is a closed subgroup of some
+  general linear group [@P001400], and over the real and complex numbers the general
+  linear groups are the basic examples of Lie groups [@P000829].
+
+  Cayley introduced the algebra of matrices in 1858, with their products and their
+  inverses [@P001439]. Jordan studied the groups of invertible linear substitutions over
+  the fields of prime order in his treatise of 1870 [@P001023], and Lie developed the
+  theory of continuous transformation groups through their infinitesimal transformations
+  in three volumes that appeared between 1888 and 1893 [@P001403]. Dickson then studied
+  the linear groups over all finite fields in 1901, with their orders and their simple
+  quotients [@P001319], and Weyl gathered the general linear group with its special
+  linear, orthogonal, symplectic, and unitary subgroups under the name of the classical
+  groups in 1939 [@P001402]. In the twentieth century the theory of linear algebraic
+  groups made them groups of matrices cut out by polynomial equations over an arbitrary
+  field [@P001400], and later functors from algebras to groups with finitely generated
+  coordinate rings [@P001401].
+
+  Invertible matrices are the changes of coordinates of linear algebra, so computing
+  with them lies at the core of numerical linear algebra and computer graphics. The
+  group law of $\mathrm{GL}_n$ in coordinates is the product of $n \times n$ matrices,
+  so its algebraic complexity is governed by the matrix multiplication tensor, and
+  inverting a matrix through an LU factorization costs a constant multiple of the
+  operations of a matrix product [@P000826]. In algebraic complexity theory the
+  representations of the general linear group appear next to the determinant and its
+  relatives: Bürgisser gives fast algorithms for evaluating these representations and
+  determines the complexity of the immanants [@P001453].
+
+further_reading:
+  - label: 'General linear group, Wikipedia'
+    url: https://en.wikipedia.org/wiki/General_linear_group
+  - label: 'General Linear Group, Wolfram MathWorld'
+    url: https://mathworld.wolfram.com/GeneralLinearGroup.html

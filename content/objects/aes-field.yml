@@ -1,0 +1,93 @@
+# Page content for the object O000375. Text between dollar signs is LaTeX, and
+# [@key] cites an entry of references, or a catalogue reference by its identifier,
+# numbered on the page in order of first use.
+record: O000375
+title_symbol: '\mathrm{GF}(2^8)'
+figure: aes-xtime
+
+introduction: |
+  The AES field is the field with $256$ elements in the presentation
+  $\mathbb{F}_2[y]/(m)$ with $m \coloneqq y^8 + y^4 + y^3 + y + 1$, in which a byte
+  stands for a polynomial of degree less than $8$ over $\mathbb{F}_2$ [@P000875].
+  Addition of two bytes is their exclusive or, and multiplication is the product of
+  polynomials reduced modulo $m$, which makes the byte the unit of arithmetic of the
+  block cipher AES. All fields with $256$ elements are isomorphic, so that the AES
+  field differs from any other presentation of $\mathrm{GF}(2^8)$ only by the choice
+  of $m$, which fixes how the eight bits of a byte correspond to field elements.
+
+  Nyberg showed that the inversion map of a binary field has low differential
+  uniformity and high nonlinearity, the two properties that resist differential and
+  linear cryptanalysis [@nyberg1994]. When the National Institute of Standards and
+  Technology opened a competition in 1997 to replace DES, Daemen and Rijmen
+  submitted the cipher Rijndael, whose S-box is inversion in the field with $256$
+  elements followed by an affine map over $\mathbb{F}_2$ [@P000876]. Rijndael, which
+  uses the same field again to mix the four bytes of each column, was selected in
+  2000 and published as the Advanced Encryption Standard in FIPS 197 in 2001
+  [@P000876]. The editorial update of the standard in 2023 kept the field and its
+  polynomial unchanged [@P000875].
+
+  Every AES encryption computes in the field in two places, inverting bytes in the
+  S-box and multiplying them by the constants $\{02\}$ and $\{03\}$ in the
+  MixColumns step [@P000875]. Software often reads the S-box from a table, but
+  implementations that must run in constant time, or that mask their data against
+  side channels, compute it with a Boolean circuit derived from the arithmetic of
+  the field. Hardware designs represent the field instead through the tower of
+  quadratic extensions $\mathbb{F}_2 \subset \mathbb{F}_4 \subset \mathbb{F}_{16}
+  \subset \mathbb{F}_{256}$, in which inversion takes far fewer gates
+  [@canright2005]. These implementations raise complexity questions of two kinds.
+  The multiplication of the field is a bilinear map of dimension $8$ over
+  $\mathbb{F}_2$, whose tensor rank and number of additions bound the cost of a
+  multiplier, as for every extension of a finite field [@P000326]. The S-box, a
+  vectorial Boolean function of algebraic degree $7$, is measured instead by its
+  multiplicative complexity, the number of AND gates it needs, which sets the cost
+  of masked implementations and of AES inside zero-knowledge proofs and secure
+  computation. Boyar and Peralta build a circuit for the S-box with $32$ AND gates
+  and $83$ exclusive or gates [@boyarperalta2010], and whether fewer AND gates
+  suffice is open.
+
+further_reading:
+  - label: Finite field arithmetic § Rijndael's (AES) finite field, Wikipedia
+    url: "https://en.wikipedia.org/wiki/Finite_field_arithmetic#Rijndael's_(AES)_finite_field"
+  - label: Rijndael S-box, Wikipedia
+    url: https://en.wikipedia.org/wiki/Rijndael_S-box
+  - label: Finite Field, Wolfram MathWorld
+    url: https://mathworld.wolfram.com/FiniteField.html
+
+# Rows multiply columns on the left, so the entry in row j and column i is ji.
+multiplication_table:
+  header: ['1', 'y', 'y^2', 'y^3', 'y^4', 'y^5', 'y^6', 'y^7']
+  rows:
+    - ['1', 'y', 'y^2', 'y^3', 'y^4', 'y^5', 'y^6', 'y^7']
+    - ['y', 'y^2', 'y^3', 'y^4', 'y^5', 'y^6', 'y^7', 'y^4 + y^3 + y + 1']
+    - ['y^2', 'y^3', 'y^4', 'y^5', 'y^6', 'y^7', 'y^4 + y^3 + y + 1', 'y^5 + y^4 + y^2 + y']
+    - ['y^3', 'y^4', 'y^5', 'y^6', 'y^7', 'y^4 + y^3 + y + 1', 'y^5 + y^4 + y^2 + y', 'y^6 + y^5 + y^3 + y^2']
+    - ['y^4', 'y^5', 'y^6', 'y^7', 'y^4 + y^3 + y + 1', 'y^5 + y^4 + y^2 + y', 'y^6 + y^5 + y^3 + y^2', 'y^7 + y^6 + y^4 + y^3']
+    - ['y^5', 'y^6', 'y^7', 'y^4 + y^3 + y + 1', 'y^5 + y^4 + y^2 + y', 'y^6 + y^5 + y^3 + y^2', 'y^7 + y^6 + y^4 + y^3', 'y^7 + y^5 + y^3 + y + 1']
+    - ['y^6', 'y^7', 'y^4 + y^3 + y + 1', 'y^5 + y^4 + y^2 + y', 'y^6 + y^5 + y^3 + y^2', 'y^7 + y^6 + y^4 + y^3', 'y^7 + y^5 + y^3 + y + 1', 'y^6 + y^3 + y^2 + 1']
+    - ['y^7', 'y^4 + y^3 + y + 1', 'y^5 + y^4 + y^2 + y', 'y^6 + y^5 + y^3 + y^2', 'y^7 + y^6 + y^4 + y^3', 'y^7 + y^5 + y^3 + y + 1', 'y^6 + y^3 + y^2 + 1', 'y^7 + y^4 + y^3 + y']
+
+references:
+  canright2005:
+    authors: ["Canright, D."]
+    year: 2005
+    title: A very compact S-box for AES
+    book: Cryptographic Hardware and Embedded Systems - CHES 2005
+    pages: 441-455
+    source: Springer
+    doi: 10.1007/11545262_32
+  boyarperalta2010:
+    authors: ["Boyar, J.", "Peralta, R."]
+    year: 2010
+    title: A new combinational logic minimization technique with applications to cryptology
+    book: Experimental Algorithms (SEA 2010)
+    pages: 178-189
+    source: Springer
+    doi: 10.1007/978-3-642-13193-6_16
+  nyberg1994:
+    authors: ["Nyberg, K."]
+    year: 1994
+    title: Differentially uniform mappings for cryptography
+    book: Advances in Cryptology - EUROCRYPT '93
+    pages: 55-64
+    source: Springer
+    doi: 10.1007/3-540-48285-7_6

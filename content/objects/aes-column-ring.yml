@@ -1,0 +1,28 @@
+# Page content for the object O000376. Text between dollar signs is LaTeX, and
+# [@key] cites an entry of references, or a catalogue reference by its identifier,
+# numbered on the page in order of first use.
+record: O000376
+title_symbol: '\mathrm{GF}(2^8)[x]/(x^4 + 1)'
+figure: aes-mixcolumns
+
+introduction: |
+  The AES column ring is the quotient $F[x]/(x^4 + 1)$ of the polynomial ring over
+  the AES field $F$ with $256$ elements, whose elements are the four-byte columns of
+  the state of the block cipher AES. The MixColumns step of the cipher multiplies
+  every column by a fixed unit of this ring, and decryption multiplies by its
+  inverse [@fips2001].
+
+further_reading:
+  - label: Rijndael MixColumns, Wikipedia
+    url: https://en.wikipedia.org/wiki/Rijndael_MixColumns
+  - label: Advanced Encryption Standard, Wikipedia
+    url: https://en.wikipedia.org/wiki/Advanced_Encryption_Standard
+
+references:
+  fips2001:
+    authors: ["National Institute of Standards and Technology"]
+    year: 2001
+    title: Advanced Encryption Standard (AES)
+    report: Federal Information Processing Standards Publication 197
+    source: National Institute of Standards and Technology
+    doi: 10.6028/NIST.FIPS.197

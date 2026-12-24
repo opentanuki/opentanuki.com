@@ -1,0 +1,66 @@
+# Page content for the object O000322. Text between dollar signs is LaTeX, and
+# [@key] cites an entry of references, or a catalogue reference by its identifier,
+# numbered on the page in order of first use.
+record: O000322
+title_symbol: '\mathfrak{su}(2)'
+figure: pauli-cycle
+
+introduction: |
+  The Lie algebra $\mathfrak{su}(2)$ of the group $SU(2)$ of unitary $2 \times 2$
+  matrices with determinant $1$ is the real vector space of traceless skew-Hermitian
+  $2 \times 2$ complex matrices with the commutator as its bracket. With the Pauli
+  matrices $\sigma_1, \sigma_2, \sigma_3$, its standard basis consists of $u_a
+  \coloneqq -\tfrac{\mathrm{i}}{2}\sigma_a$, which satisfy $[u_1, u_2] = u_3$,
+  $[u_2, u_3] = u_1$, and $[u_3, u_1] = u_2$, while physics writes instead the spin
+  operators $J_a \coloneqq \tfrac12\sigma_a = \mathrm{i}\,u_a$, whose commutators
+  $[J_a, J_b] = \mathrm{i}\sum_c \varepsilon_{abc} J_c$ are the commutation
+  relations of angular momentum [@P000831]. These structure constants are those of
+  the cross product, and so $u_a \mapsto L_a$ is an isomorphism onto
+  $\mathfrak{so}(3)$, the derivative of the two-to-one map from $SU(2)$ onto the
+  rotation group [@P000829]. Since $SU(2)$ is also the group of unit quaternions,
+  $\mathfrak{su}(2)$ is the space of pure quaternions with the commutator, and its
+  complex span is $\mathfrak{sl}_2(\mathbb{C})$.
+
+  Pauli introduced his three matrices in 1927 to describe the spin of the electron,
+  and their commutators reproduce the commutation relations of angular momentum
+  [@P000831]. Lie theory then explained the role of spin through the double cover of
+  the rotation group by $SU(2)$, which makes $\mathfrak{su}(2)$ and
+  $\mathfrak{so}(3)$ isomorphic while the groups differ, so that the representations
+  of $SU(2)$ of half-integer spin do not come from representations of the rotation
+  group [@P000829]. Quantum information later made the Pauli matrices and the
+  identity the standard basis of all $2 \times 2$ matrices, in which single-qubit
+  gates, measurements, and noise are written [@nielsen2010].
+
+  In quantum mechanics the algebra describes spin, and in quantum computing every
+  gate on a single qubit is, up to a phase, the exponential of an element of
+  $\mathfrak{su}(2)$, so that quantum compilers and simulators compute constantly
+  with sums and commutators of Pauli matrices [@nielsen2010]. In the basis
+  $u_1, u_2, u_3$ the bracket is the cross product, whose tensor rank is $5$ over
+  every field [@P000004], so that five real multiplications suffice for the bracket
+  of two elements given by their coordinates. Products in the group cost more, since
+  multiplying two matrices of $SU(2)$ amounts to multiplying two quaternions, and
+  quaternion multiplication has tensor rank $8$ over the real numbers [@P000004].
+
+further_reading:
+  - label: Special unitary group § Lie algebra (n = 2), Wikipedia
+    url: https://en.wikipedia.org/wiki/Special_unitary_group#Lie_algebra_2
+  - label: Pauli matrices, Wikipedia
+    url: https://en.wikipedia.org/wiki/Pauli_matrices
+  - label: Pauli Matrices, Wolfram MathWorld
+    url: https://mathworld.wolfram.com/PauliMatrices.html
+
+# Rows bracket columns on the left, so the entry in row j and column i is [j, i].
+multiplication_table:
+  header: ['u_1', 'u_2', 'u_3']
+  rows:
+    - ['0', 'u_3', '-u_2']
+    - ['-u_3', '0', 'u_1']
+    - ['u_2', '-u_1', '0']
+
+references:
+  nielsen2010:
+    authors: ["Nielsen, M. A.", "Chuang, I. L."]
+    year: 2010
+    title: 'Quantum computation and quantum information: 10th anniversary edition'
+    publisher: Cambridge University Press
+    doi: 10.1017/CBO9780511976667

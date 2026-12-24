@@ -1,0 +1,226 @@
+# The periodic table of the finite simple groups: 18 columns, one for each infinite family, in the
+# order of Andrus's poster, then the 26 sporadic groups in its two bottom rows, the Tits group, and
+# the two cells of row 1. Labels are LaTeX. Every order is computed from the order formula of its
+# family (or, for a sporadic group, checked against its factorization) and compared with GAP for the
+# small members. Each column lists the five smallest members of its family that are simple and not
+# isomorphic to a member shown in another column; alternates are the isomorphic members of other
+# families. Departures from the poster are noted in comments; in general the poster shows three
+# members of each Lie-type column below the Dynkin panel, while every column here lists five.
+columns:
+  - record: O000501
+    label: 'A_n'
+    class: alternating
+    generic_order: '\frac{n!}{2}'
+    members:
+      - {label: 'A_5', parameters: {n: 5}, order: '60', alternates: ['A_1(4)', 'A_1(5)']}
+      - {label: 'A_6', parameters: {n: 6}, order: '360', alternates: ['A_1(9)', 'B_2(2)''']}
+      - {label: 'A_7', parameters: {n: 7}, order: '2520', alternates: []}
+      - {label: 'A_8', parameters: {n: 8}, order: '20160', alternates: ['A_3(2)']}
+      - {label: 'A_9', parameters: {n: 9}, order: '181440', alternates: []}
+  - record: O000502
+    label: 'A_n(q)'
+    class: classical-chevalley
+    generic_order: '\frac{q^{n(n+1)/2}\prod_{i=1}^{n}(q^{i+1}-1)}{\gcd(n+1,\,q-1)}'
+    members:
+      - {label: 'A_1(7)', parameters: {n: 1, q: 7}, order: '168', alternates: ['A_2(2)']}
+      - {label: 'A_1(8)', parameters: {n: 1, q: 8}, order: '504', alternates: ['{}^2G_2(3)''']}
+      - {label: 'A_1(11)', parameters: {n: 1, q: 11}, order: '660', alternates: []}
+      - {label: 'A_1(13)', parameters: {n: 1, q: 13}, order: '1092', alternates: []}
+      - {label: 'A_1(17)', parameters: {n: 1, q: 17}, order: '2448', alternates: []}
+  - record: O000506
+    label: 'E_6(q)'
+    class: chevalley
+    generic_order: '\frac{q^{36}(q^{12}-1)(q^9-1)(q^8-1)(q^6-1)(q^5-1)(q^2-1)}{\gcd(3,\,q-1)}'
+    members:
+      - {label: 'E_6(2)', parameters: {q: 2}, order: '214841575522005575270400', alternates: []}
+      - {label: 'E_6(3)', parameters: {q: 3}, order: '14515406695082926420056516790429286400', alternates: []}
+      - {label: 'E_6(4)', parameters: {q: 4}, order: '28509570260447546701277873018380921822248960000', alternates: []}
+      - {label: 'E_6(5)', parameters: {q: 5}, order: '3175144122737732284276405334472656250000000000000000000', alternates: []}
+      - {label: 'E_6(7)', parameters: {q: 7}, order: '270110461720161042958835405095208790085699581743351150908538880000', alternates: []}
+  - record: O000507
+    label: 'E_7(q)'
+    class: chevalley
+    generic_order: '\frac{q^{63}(q^{18}-1)(q^{14}-1)(q^{12}-1)(q^{10}-1)(q^8-1)(q^6-1)(q^2-1)}{\gcd(2,\,q-1)}'
+    members:
+      - {label: 'E_7(2)', parameters: {q: 2}, order: '7997476042075799759100487262680802918400', alternates: []}
+      - {label: 'E_7(3)', parameters: {q: 3}, order: '1271375236818136742240479751139021644554379203770766254617395200', alternates: []}
+      - {label: 'E_7(4)', parameters: {q: 4}, order: '111131458114940385379597233477884941280664199527155056307251745263504588800000000', alternates: []}
+      - {label: 'E_7(5)', parameters: {q: 5}, order: '440780994277832969387778006571432402648396418953780084848403930664062500000000000000000000000', alternates: []}
+      - {label: 'E_7(7)', parameters: {q: 7}, order: '12247592135203322184848409030406996169342939910156496184267542744277955031669861615239976947034426360694046720000', alternates: []}
+  - record: O000508
+    label: 'E_8(q)'
+    class: chevalley
+    generic_order: 'q^{120}(q^{30}-1)(q^{24}-1)(q^{20}-1)(q^{18}-1)(q^{14}-1)(q^{12}-1)(q^8-1)(q^2-1)'
+    members:
+      - {label: 'E_8(2)', parameters: {q: 2}, order: '337804753143634806261388190614085595079991692242467651576160959909068800000', alternates: []}
+      - {label: 'E_8(3)', parameters: {q: 3}, order: '18830052912953932311099032439972660332140886784940152038522449391826616580150109878711243949982163694448626420940800000', alternates: []}
+      - {label: 'E_8(4)', parameters: {q: 4}, order: '191797292142671717754639757897512906421357507604216557533558287598236977154127870984484770345340348298409697395609822849492217656441474908160000000000', alternates: []}
+      - {label: 'E_8(5)', parameters: {q: 5}, order: '212241934165081789939135106539938909320143178249948373703932419194549992287718687106371625640393677463164945340423628294956870377063751220703125000000000000000000000000000000', alternates: []}
+      - {label: 'E_8(7)', parameters: {q: 7}, order: '376148215248095389133358074178456411447718649446159089846368817464139666110552124277277657253907505574024710254454070961333968951221933756762561037697851131523125987160406575432350359465269798830604288000000000', alternates: []}
+  - record: O000509
+    label: 'F_4(q)'
+    class: chevalley
+    generic_order: 'q^{24}(q^{12}-1)(q^8-1)(q^6-1)(q^2-1)'
+    members:
+      - {label: 'F_4(2)', parameters: {q: 2}, order: '3311126603366400', alternates: []}
+      - {label: 'F_4(3)', parameters: {q: 3}, order: '5734420792816671844761600', alternates: []}
+      - {label: 'F_4(4)', parameters: {q: 4}, order: '19009825523840945451297669120000', alternates: []}
+      - {label: 'F_4(5)', parameters: {q: 5}, order: '2131486317725501953125000000000000000', alternates: []}
+      - {label: 'F_4(7)', parameters: {q: 7}, order: '86325573304608766361629193317905069834240000', alternates: []}
+  - record: O000510
+    label: 'G_2(q)'
+    class: chevalley
+    generic_order: 'q^6(q^6-1)(q^2-1)'
+    members:
+      - {label: 'G_2(3)', parameters: {q: 3}, order: '4245696', alternates: []}
+      - {label: 'G_2(4)', parameters: {q: 4}, order: '251596800', alternates: []}
+      - {label: 'G_2(5)', parameters: {q: 5}, order: '5859000000', alternates: []}
+      - {label: 'G_2(7)', parameters: {q: 7}, order: '664376138496', alternates: []}
+      - {label: 'G_2(8)', parameters: {q: 8}, order: '4329310519296', alternates: []}
+  - record: O000514
+    label: '{}^3D_4(q^3)'
+    class: steinberg
+    generic_order: 'q^{12}(q^8+q^4+1)(q^6-1)(q^2-1)'
+    members:
+      - {label: '{}^3D_4(2^3)', parameters: {q: 2}, order: '211341312', alternates: []}
+      - {label: '{}^3D_4(3^3)', parameters: {q: 3}, order: '20560831566912', alternates: []}
+      - {label: '{}^3D_4(4^3)', parameters: {q: 4}, order: '67802350642790400', alternates: []}
+      - {label: '{}^3D_4(5^3)', parameters: {q: 5}, order: '35817806390625000000', alternates: []}
+      - {label: '{}^3D_4(7^3)', parameters: {q: 7}, order: '450782974156649555296512', alternates: []}
+  - record: O000513
+    label: '{}^2E_6(q^2)'
+    class: steinberg
+    generic_order: '\frac{q^{36}(q^{12}-1)(q^9+1)(q^8-1)(q^6-1)(q^5+1)(q^2-1)}{\gcd(3,\,q+1)}'
+    members:
+      - {label: '{}^2E_6(2^2)', parameters: {q: 2}, order: '76532479683774853939200', alternates: []}
+      - {label: '{}^2E_6(3^2)', parameters: {q: 3}, order: '14636855916969695633965120680532377600', alternates: []}
+      - {label: '{}^2E_6(4^2)', parameters: {q: 4}, order: '85696576147617709485896772387584983695360000000', alternates: []}
+      - {label: '{}^2E_6(5^2)', parameters: {q: 5}, order: '1059060039628243201724264144897460937500000000000000000', alternates: []}
+      - {label: '{}^2E_6(7^2)', parameters: {q: 7}, order: '810427858908275920215893492665043303236034279841715875332751360000', alternates: []}
+  - record: O000515
+    label: '{}^2B_2(2^{2n+1})'
+    class: suzuki
+    generic_order: 'q^2(q^2+1)(q-1),\ q = 2^{2n+1}'
+    members:
+      - {label: '{}^2B_2(2^3)', parameters: {n: 1}, order: '29120', alternates: []}
+      - {label: '{}^2B_2(2^5)', parameters: {n: 2}, order: '32537600', alternates: []}
+      - {label: '{}^2B_2(2^7)', parameters: {n: 3}, order: '34093383680', alternates: []}
+      - {label: '{}^2B_2(2^9)', parameters: {n: 4}, order: '35115786567680', alternates: []}
+      - {label: '{}^2B_2(2^{11})', parameters: {n: 5}, order: '36011213418659840', alternates: []}
+  # The Tits group 2F4(2)', which the poster places at the head of this column, is the entry tits below.
+  - record: O000517
+    label: '{}^2F_4(2^{2n+1})'
+    class: ree-tits
+    generic_order: 'q^{12}(q^6+1)(q^4-1)(q^3+1)(q-1),\ q = 2^{2n+1}'
+    members:
+      - {label: '{}^2F_4(2^3)', parameters: {n: 1}, order: '264905352699586176614400', alternates: []}
+      - {label: '{}^2F_4(2^5)', parameters: {n: 2}, order: '1318633155799591447702161609782722560000', alternates: []}
+      - {label: '{}^2F_4(2^7)', parameters: {n: 3}, order: '6082094555322622967641341883296948240189833427183206400', alternates: []}
+      - {label: '{}^2F_4(2^9)', parameters: {n: 4}, order: '27553065698713340677402960424984119640445544581637086693954488264294400', alternates: []}
+      - {label: '{}^2F_4(2^{11})', parameters: {n: 5}, order: '124270100714024486336082151164778648282667807904331482703587621226371097161732037017600', alternates: []}
+  - record: O000516
+    label: '{}^2G_2(3^{2n+1})'
+    class: ree-tits
+    generic_order: 'q^3(q^3+1)(q-1),\ q = 3^{2n+1}'
+    members:
+      - {label: '{}^2G_2(3^3)', parameters: {n: 1}, order: '10073444472', alternates: []}
+      - {label: '{}^2G_2(3^5)', parameters: {n: 2}, order: '49825657439340552', alternates: []}
+      - {label: '{}^2G_2(3^7)', parameters: {n: 3}, order: '239189910264352349332632', alternates: []}
+      - {label: '{}^2G_2(3^9)', parameters: {n: 4}, order: '1144503123693984541835958820392', alternates: []}
+      - {label: '{}^2G_2(3^{11})', parameters: {n: 5}, order: '5474370186265837734230137135972625592', alternates: []}
+  # Members B_n(2^m) with n >= 3 list C_n(2^m) as an alternate; the poster omits this family of isomorphisms.
+  - record: O000503
+    label: 'B_n(q)'
+    class: classical-chevalley
+    generic_order: '\frac{q^{n^2}\prod_{i=1}^{n}(q^{2i}-1)}{\gcd(2,\,q-1)}'
+    members:
+      - {label: 'B_2(3)', parameters: {n: 2, q: 3}, order: '25920', alternates: ['{}^2A_3(2^2)']}
+      - {label: 'B_2(4)', parameters: {n: 2, q: 4}, order: '979200', alternates: []}
+      - {label: 'B_3(2)', parameters: {n: 3, q: 2}, order: '1451520', alternates: ['C_3(2)']}
+      - {label: 'B_2(5)', parameters: {n: 2, q: 5}, order: '4680000', alternates: []}
+      - {label: 'B_2(7)', parameters: {n: 2, q: 7}, order: '138297600', alternates: []}
+  - record: O000504
+    label: 'C_n(q)'
+    class: classical-chevalley
+    generic_order: '\frac{q^{n^2}\prod_{i=1}^{n}(q^{2i}-1)}{\gcd(2,\,q-1)}'
+    members:
+      - {label: 'C_3(3)', parameters: {n: 3, q: 3}, order: '4585351680', alternates: []}
+      - {label: 'C_3(5)', parameters: {n: 3, q: 5}, order: '228501000000000', alternates: []}
+      - {label: 'C_4(3)', parameters: {n: 4, q: 3}, order: '65784756654489600', alternates: []}
+      - {label: 'C_3(7)', parameters: {n: 3, q: 7}, order: '273457218604953600', alternates: []}
+      - {label: 'C_3(9)', parameters: {n: 3, q: 9}, order: '54025731402499584000', alternates: []}
+  # The poster shows D_4(5) and D_5(3) last; D_4(4) is smaller than both, so this column ends with D_4(4) and D_4(5).
+  - record: O000505
+    label: 'D_n(q)'
+    class: classical-chevalley
+    generic_order: '\frac{q^{n(n-1)}(q^n-1)\prod_{i=1}^{n-1}(q^{2i}-1)}{\gcd(4,\,q^n-1)}'
+    members:
+      - {label: 'D_4(2)', parameters: {n: 4, q: 2}, order: '174182400', alternates: []}
+      - {label: 'D_4(3)', parameters: {n: 4, q: 3}, order: '4952179814400', alternates: []}
+      - {label: 'D_5(2)', parameters: {n: 5, q: 2}, order: '23499295948800', alternates: []}
+      - {label: 'D_4(4)', parameters: {n: 4, q: 4}, order: '67010895544320000', alternates: []}
+      - {label: 'D_4(5)', parameters: {n: 4, q: 5}, order: '8911539000000000000', alternates: []}
+  - record: O000512
+    label: '{}^2D_n(q^2)'
+    class: classical-steinberg
+    generic_order: '\frac{q^{n(n-1)}(q^n+1)\prod_{i=1}^{n-1}(q^{2i}-1)}{\gcd(4,\,q^n+1)}'
+    members:
+      - {label: '{}^2D_4(2^2)', parameters: {n: 4, q: 2}, order: '197406720', alternates: []}
+      - {label: '{}^2D_4(3^2)', parameters: {n: 4, q: 3}, order: '10151968619520', alternates: []}
+      - {label: '{}^2D_5(2^2)', parameters: {n: 5, q: 2}, order: '25015379558400', alternates: []}
+      - {label: '{}^2D_4(4^2)', parameters: {n: 4, q: 4}, order: '67536471195648000', alternates: []}
+      - {label: '{}^2D_4(5^2)', parameters: {n: 4, q: 5}, order: '17880203250000000000', alternates: []}
+  - record: O000511
+    label: '{}^2A_n(q^2)'
+    class: classical-steinberg
+    generic_order: '\frac{q^{n(n+1)/2}\prod_{i=1}^{n}(q^{i+1}-(-1)^{i+1})}{\gcd(n+1,\,q+1)}'
+    members:
+      - {label: '{}^2A_2(3^2)', parameters: {n: 2, q: 3}, order: '6048', alternates: ['G_2(2)''']}
+      - {label: '{}^2A_2(4^2)', parameters: {n: 2, q: 4}, order: '62400', alternates: []}
+      - {label: '{}^2A_2(5^2)', parameters: {n: 2, q: 5}, order: '126000', alternates: []}
+      - {label: '{}^2A_3(3^2)', parameters: {n: 3, q: 3}, order: '3265920', alternates: []}
+      - {label: '{}^2A_2(8^2)', parameters: {n: 2, q: 8}, order: '5515776', alternates: []}
+  - record: O000500
+    label: 'C_p'
+    class: cyclic
+    generic_order: 'p'
+    members:
+      - {label: 'C_3', parameters: {p: 3}, order: '3', alternates: []}
+      - {label: 'C_5', parameters: {p: 5}, order: '5', alternates: []}
+      - {label: 'C_7', parameters: {p: 7}, order: '7', alternates: []}
+      - {label: 'C_{11}', parameters: {p: 11}, order: '11', alternates: []}
+      - {label: 'C_{13}', parameters: {p: 13}, order: '13', alternates: []}
+# The sporadic groups in the poster's order: M11 to Ru in the first row and Suz to M in the second.
+# A sporadic group is isomorphic to no member of a family, so its alternates are its other names.
+sporadic:
+  - {record: O000519, label: 'M_{11}', order: '7920', alternates: [], class: mathieu}
+  - {record: O000520, label: 'M_{12}', order: '95040', alternates: [], class: mathieu}
+  - {record: O000521, label: 'M_{22}', order: '443520', alternates: [], class: mathieu}
+  - {record: O000522, label: 'M_{23}', order: '10200960', alternates: [], class: mathieu}
+  - {record: O000523, label: 'M_{24}', order: '244823040', alternates: [], class: mathieu}
+  - {record: O000524, label: 'J_1', order: '175560', alternates: ['J(1)', 'J(11)'], class: pariah}
+  - {record: O000525, label: 'J_2', order: '604800', alternates: ['\mathrm{HJ}'], class: leech-lattice}
+  - {record: O000526, label: 'J_3', order: '50232960', alternates: ['\mathrm{HJM}'], class: pariah}
+  - {record: O000527, label: 'J_4', order: '86775571046077562880', alternates: [], class: pariah}
+  - {record: O000528, label: '\mathrm{HS}', order: '44352000', alternates: [], class: leech-lattice}
+  - {record: O000529, label: '\mathrm{McL}', order: '898128000', alternates: [], class: leech-lattice}
+  - {record: O000530, label: '\mathrm{He}', order: '4030387200', alternates: ['F_7', '\mathrm{HHM}', '\mathrm{HTH}'], class: monster-section}
+  - {record: O000531, label: '\mathrm{Ru}', order: '145926144000', alternates: [], class: pariah}
+  - {record: O000532, label: '\mathrm{Suz}', order: '448345497600', alternates: ['\mathrm{Sz}'], class: leech-lattice}
+  - {record: O000533, label: '\mathrm{O''N}', order: '460815505920', alternates: ['\mathrm{O''NS}', '\mathrm{O{-}S}'], class: pariah}
+  - {record: O000534, label: '\mathrm{Co}_3', order: '495766656000', alternates: ['{\cdot}3'], class: leech-lattice}
+  - {record: O000535, label: '\mathrm{Co}_2', order: '42305421312000', alternates: ['{\cdot}2'], class: leech-lattice}
+  - {record: O000536, label: '\mathrm{Co}_1', order: '4157776806543360000', alternates: ['{\cdot}1'], class: leech-lattice}
+  - {record: O000537, label: '\mathrm{HN}', order: '273030912000000', alternates: ['F_5', 'D'], class: monster-section}
+  - {record: O000538, label: '\mathrm{Ly}', order: '51765179004000000', alternates: ['\mathrm{LyS}'], class: pariah}
+  - {record: O000539, label: '\mathrm{Th}', order: '90745943887872000', alternates: ['F_3', 'E'], class: monster-section}
+  - {record: O000540, label: '\mathrm{Fi}_{22}', order: '64561751654400', alternates: ['M(22)'], class: monster-section}
+  - {record: O000541, label: '\mathrm{Fi}_{23}', order: '4089470473293004800', alternates: ['M(23)'], class: monster-section}
+  - {record: O000542, label: '\mathrm{Fi}_{24}''', order: '1255205709190661721292800', alternates: ['M(24)''', 'F_{3+}'], class: monster-section}
+  - {record: O000543, label: '\mathbb{B}', order: '4154781481226426191177580544000000', alternates: ['F_2'], class: monster-section}
+  - {record: O000544, label: '\mathbb{M}', order: '808017424794512875886459904961710757005754368000000000', alternates: ['F_1', 'M_1'], class: monster-section}
+# The Tits group, the derived subgroup of index 2 of 2F4(2).
+tits: {record: O000518, label: '{}^2F_4(2)''', order: '17971200', alternates: [], class: ree-tits}
+# Row 1: the trivial group, which is not simple and has no record, and the cyclic group of order 2.
+trivial: {record: null, label: '1', order: '1', alternates: [], class: cyclic}
+c2: {record: O000500, label: 'C_2', order: '2', alternates: [], class: cyclic}

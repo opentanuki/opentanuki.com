@@ -1,0 +1,51 @@
+# Page content for the object O000959. Text between dollar signs is LaTeX, and
+# [@key] cites an entry of references, or a catalogue reference by its identifier,
+# numbered on the page in order of first use.
+record: O000959
+title_symbol: '\mathbb{Z}[i]'
+figure: rings-gaussian
+
+introduction: |
+  The Gaussian integers are the complex numbers $a + bi$ with integer coordinates $a$ and $b$, the
+  points of the square lattice in the plane, and they form the ring of integers $\mathbb{Z}[i]$ of
+  the field $\mathbb{Q}(i)$. The norm $N(a + bi) \coloneqq a^2 + b^2$ is multiplicative and allows
+  division with remainder, so that $\mathbb{Z}[i]$ is a Euclidean domain with unique factorization
+  and with the four units $\pm 1$ and $\pm i$, in which an odd prime $p$ of $\mathbb{Z}$ stays prime
+  when $p \equiv 3 \pmod 4$ and splits as $(a + bi)(a - bi) = a^2 + b^2$ when $p \equiv 1 \pmod 4$.
+
+  Gauss introduced these numbers in 1832, in his second memoir on biquadratic residues, because the
+  law of biquadratic reciprocity could be stated only after the integers were enlarged by $i$, and
+  he proved there that they factor uniquely into primes [@gauss1832]. His success made rings of
+  algebraic integers an object of study in their own right: Kummer turned in 1847 to the rings of
+  cyclotomic integers, where unique factorization fails and had to be restored with ideal numbers
+  [@P001511], and Dedekind's theory of ideals of 1871 placed $\mathbb{Z}[i]$ among the rings of
+  integers of all number fields [@dedekind1871].
+
+  The splitting of primes in $\mathbb{Z}[i]$ explains which integers are sums of two squares and
+  parametrizes the Pythagorean triples, while the signal constellations of quadrature amplitude
+  modulation in digital communication are finite pieces of this square lattice. Multiplying
+  $a + bi$ by $c + ei$ is complex multiplication over the integers, which needs the three integer
+  products $ac$, $be$, and $(a + b)(c + e)$, since the result is
+  $(ac - be) + ((a + b)(c + e) - ac - be)\,i$, and no fewer, because the rank of multiplication in
+  a field of degree two over $\mathbb{Q}$ is already three [@P000003].
+
+further_reading:
+  - label: 'Gaussian integer, Wikipedia'
+    url: https://en.wikipedia.org/wiki/Gaussian_integer
+  - label: 'Gaussian Integer, Wolfram MathWorld'
+    url: https://mathworld.wolfram.com/GaussianInteger.html
+
+references:
+  gauss1832:
+    authors: ["Gauss, C. F."]
+    year: 1832
+    title: Theoria residuorum biquadraticorum. Commentatio secunda
+    journal: Commentationes Societatis Regiae Scientiarum Gottingensis Recentiores
+    volume: 7
+    pages: 89-148
+  dedekind1871:
+    authors: ["Dirichlet, P. G. Lejeune", "Dedekind, R."]
+    year: 1871
+    title: 'Vorlesungen über Zahlentheorie, 2nd ed., Supplement X: Ueber die Composition der binären quadratischen Formen'
+    publisher: Friedrich Vieweg und Sohn, Braunschweig
+    pages: 380-497

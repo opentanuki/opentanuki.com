@@ -1,0 +1,39 @@
+# Page content for the object O001050. Text between dollar signs is LaTeX, and [@key] cites a
+# catalogue reference by its identifier, numbered on the page in order of first use.
+record: O001050
+title_symbol: 'V_l'
+figure: spherical-harmonic
+
+introduction: |
+  The irreducible representation $V_l$ of the rotation group $SO(3)$ is the space of harmonic
+  homogeneous polynomials of degree $l$ in $x$, $y$, and $z$, of dimension $2l + 1$, on which a
+  rotation $g$ acts by $(g \cdot p)(v) \coloneqq p(g^{-1} v)$. Restricted to the unit sphere, these
+  polynomials are the spherical harmonics of degree $l$, and every function on the sphere expands
+  into one component in each $V_l$ [@P001603]. In the basis of real solid harmonics with rational
+  coefficients, the representation, its Lie algebra $\mathfrak{so}(3)$, and the maps that couple
+  two of its members are all defined over the rational numbers.
+
+  The coupling of two representations became a practical question when quantum mechanics described
+  the angular momenta of atoms. In 1929 Gaunt evaluated the integral of a product of three
+  associated Legendre functions, the coefficients of a product of two spherical harmonics, in his
+  study of the triplet states of helium [@P001602]. In 1935 Condon and Shortley fixed the phases of
+  the standard bases of angular momentum in their treatise on atomic spectra, which fixed the signs
+  of the coupling coefficients [@P001600], and in 1942 Racah gave a closed formula for these
+  Clebsch-Gordan coefficients as a single alternating sum of factorials [@P001601].
+
+  Rotation-equivariant neural networks for molecules and materials use the representations $V_l$ as
+  the types of their features and combine them by Clebsch-Gordan tensor products, as tensor field
+  networks and the e3nn library do [@P001606] [@P001605]. These tensor products dominate the cost
+  of such networks, which has led to faster methods: aligning one factor with an axis
+  [@P001608], and computing products of spherical harmonics through Fourier transforms
+  [@P001607] [@P001610].
+
+further_reading:
+  - label: 'Spherical harmonics, Wikipedia'
+    url: https://en.wikipedia.org/wiki/Spherical_harmonics
+  - label: 'Solid harmonics, Wikipedia'
+    url: https://en.wikipedia.org/wiki/Solid_harmonics
+  - label: 'Spherical Harmonic, Wolfram MathWorld'
+    url: https://mathworld.wolfram.com/SphericalHarmonic.html
+  - label: 'Solid Harmonic, Wolfram MathWorld'
+    url: https://mathworld.wolfram.com/SolidHarmonic.html

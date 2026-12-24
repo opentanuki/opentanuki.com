@@ -1,0 +1,78 @@
+# Page content for the object O000382. Text between dollar signs is LaTeX, and
+# [@key] cites an entry of references, or a catalogue reference by its identifier,
+# numbered on the page in order of first use.
+record: O000382
+title_symbol: 'R_q = \mathbb{Z}_{3329}[X]/(X^{256} + 1)'
+figure: ntt-tree-kem
+
+introduction: |
+  The ML-KEM polynomial ring is the quotient $R_q \coloneqq \mathbb{Z}_q[X]/(X^{256}
+  + 1)$ with the prime $q \coloneqq 3329$, whose elements are polynomials with $256$
+  coefficients modulo $q$ and whose product is the negacyclic convolution, in which
+  the terms that wrap around change sign, since $X^{256} = -1$. Since
+  $q - 1 = 2^8 \cdot 13$, the element $\zeta \coloneqq 17$ is a primitive 256-th
+  root of unity modulo $q$, but there is no primitive 512-th root of unity, and so
+  $X^{256} + 1$ factors into the $128$ irreducible quadratics $X^2 - \gamma_i$ with
+  $\gamma_i \coloneqq \zeta^{2\,\mathrm{BitRev}_7(i)+1}$ rather than into linear
+  factors [@P000884]. By the Chinese remainder theorem the ring is therefore a
+  product of $128$ fields with $q^2$ elements.
+
+  Regev introduced the learning with errors problem in 2005 and based a public-key
+  cryptosystem on it [@regev2005]. Lyubashevsky, Peikert, and Regev then moved the
+  problem to rings of polynomials modulo a cyclotomic polynomial such as $X^n + 1$,
+  which shortened keys and allowed multiplication by fast transforms [@lpr2010].
+  CRYSTALS-Kyber used modules over the ring $\mathbb{Z}_{3329}[X]/(X^{256} + 1)$
+  [@bos2018], and after its selection in the post-quantum standardization process
+  the National Institute of Standards and Technology published it in 2024 as ML-KEM
+  in FIPS 203 [@P000884].
+
+  The key-encapsulation mechanism ML-KEM works with vectors and $k \times k$
+  matrices over $R_q$, with $k = 2$, $3$, or $4$ for its three parameter sets, so
+  that its key generation, encapsulation, and decapsulation consist mostly of
+  products in $R_q$ [@P000884]. The number-theoretic transform maps an element to
+  its $128$ residues modulo the quadratics $X^2 - \gamma_i$ in seven layers of $128$
+  butterflies, and in this representation a product consists of $128$ products of
+  linear polynomials modulo these quadratics [@P000884]. Implementations keep
+  vectors and matrices in transformed form, so that most products avoid the
+  transforms altogether. Over $\mathbb{Z}_q$ the multiplication is a bilinear map of
+  dimension $256$, and the lower bound of Alder and Strassen, twice the dimension
+  minus the number of maximal ideals, gives at least $384$ multiplications. The
+  transform followed by three multiplications in each factor uses exactly $384$
+  [@P000003]. A practical count must however include the $896$ multiplications by
+  constants in the forward transform and at least as many in the inverse, which
+  raises the question of the cheapest transform and of the best way to trade
+  transforms against Karatsuba-like products.
+
+further_reading:
+  - label: ML-KEM, Wikipedia
+    url: https://en.wikipedia.org/wiki/ML-KEM
+  - label: Discrete Fourier transform over a ring § Number-theoretic transform, Wikipedia
+    url: https://en.wikipedia.org/wiki/Discrete_Fourier_transform_over_a_ring#Number-theoretic_transform
+  - label: Number Theoretic Transform, Wolfram MathWorld
+    url: https://mathworld.wolfram.com/NumberTheoreticTransform.html
+
+references:
+  regev2005:
+    authors: ["Regev, O."]
+    year: 2005
+    title: On lattices, learning with errors, random linear codes, and cryptography
+    book: Proceedings of the 37th Annual ACM Symposium on Theory of Computing
+    pages: 84-93
+    source: Association for Computing Machinery
+    doi: 10.1145/1060590.1060603
+  lpr2010:
+    authors: ["Lyubashevsky, V.", "Peikert, C.", "Regev, O."]
+    year: 2010
+    title: On ideal lattices and learning with errors over rings
+    book: Advances in Cryptology - EUROCRYPT 2010
+    pages: 1-23
+    source: Springer
+    doi: 10.1007/978-3-642-13190-5_1
+  bos2018:
+    authors: ["Bos, J.", "Ducas, L.", "Kiltz, E.", "Lepoint, T.", "Lyubashevsky, V.", "Schanck, J. M.", "Schwabe, P.", "Seiler, G.", "Stehlé, D."]
+    year: 2018
+    title: 'CRYSTALS - Kyber: A CCA-secure module-lattice-based KEM'
+    book: 2018 IEEE European Symposium on Security and Privacy (EuroS&P)
+    pages: 353-367
+    source: IEEE
+    doi: 10.1109/EuroSP.2018.00032

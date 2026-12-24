@@ -1,0 +1,82 @@
+# Page content for the object O000324. Text between dollar signs is LaTeX, and
+# [@key] cites an entry of references, or a catalogue reference by its identifier,
+# numbered on the page in order of first use.
+record: O000324
+title_symbol: '\mathfrak{se}(3)'
+figure: se3-screw
+
+introduction: |
+  The Lie algebra $\mathfrak{se}(3)$ of the group $SE(3)$ of rigid motions of space
+  consists of the twists $(\omega, v)$, which pair an angular velocity
+  $\omega \in R^3$ with a linear velocity $v \in R^3$, and a twist moves each point
+  $p$ of a rigid body with the velocity $v + \omega \times p$. Written as the
+  $4 \times 4$ matrix $\begin{pmatrix} [\omega]_\times & v \\ 0 & 0 \end{pmatrix}$,
+  where $[\omega]_\times$ is the matrix of the cross product with $\omega$, a twist
+  is an element of $\mathfrak{gl}_4$, and the commutator of two such matrices gives
+  the bracket $[(\omega_1, v_1), (\omega_2, v_2)] = (\omega_1 \times \omega_2,\
+  \omega_1 \times v_2 - \omega_2 \times v_1)$ [@P000833]. The rotations span a copy
+  of $\mathfrak{so}(3)$ and the translations an abelian ideal on which the rotations
+  act by the cross product, so that $\mathfrak{se}(3)$ is the semidirect product of
+  $\mathfrak{so}(3)$ with $R^3$.
+
+  Screw theory, which Ball developed in his treatise of 1900, describes every rigid
+  motion as a screw motion, a rotation about an axis combined with a translation
+  along it, and every velocity of a rigid body as an infinitesimal screw, a twist
+  [@ball1900]. In the language of Lie theory these twists are the elements of
+  $\mathfrak{se}(3)$, and the motion along a screw is the exponential of a twist.
+  Brockett introduced the product of exponentials formula for the kinematics of
+  robot manipulators in 1984 [@brockett1984], and Featherstone built the recursive
+  dynamics algorithms of robotics on spatial vectors, which are twists and their
+  duals [@featherstone2008]. Lynch and Park then wrote a modern account of robot
+  mechanics in these terms [@P000833].
+
+  Robot kinematics writes the motion of a chain of joints as a product of
+  exponentials of twists [@brockett1984], and the recursive algorithms of rigid-body
+  dynamics compute with twists and their brackets, which spatial vector algebra
+  calls the spatial cross product of motion vectors [@featherstone2008]. The bracket
+  consists of three cross products of vectors in $R^3$, and so the textbook formulas
+  use $18$ multiplications. Since each cross product has tensor rank $5$ over every
+  field [@P000004], the bracket has tensor rank at most $15$. Its exact rank is a
+  natural question, and so is the least number of operations for the spatial cross
+  products that the recursive dynamics algorithms evaluate at every joint
+  [@featherstone2008].
+
+further_reading:
+  - label: Screw theory § Twists as elements of a Lie algebra, Wikipedia
+    url: https://en.wikipedia.org/wiki/Screw_theory#Twists_as_elements_of_a_Lie_algebra
+  - label: Euclidean group, Wikipedia
+    url: https://en.wikipedia.org/wiki/Euclidean_group
+
+# Rows bracket columns on the left, so the entry in row j and column i is [j, i].
+multiplication_table:
+  header: ['J_1', 'J_2', 'J_3', 'P_1', 'P_2', 'P_3']
+  rows:
+    - ['0', 'J_3', '-J_2', '0', 'P_3', '-P_2']
+    - ['-J_3', '0', 'J_1', '-P_3', '0', 'P_1']
+    - ['J_2', '-J_1', '0', 'P_2', '-P_1', '0']
+    - ['0', 'P_3', '-P_2', '0', '0', '0']
+    - ['-P_3', '0', 'P_1', '0', '0', '0']
+    - ['P_2', '-P_1', '0', '0', '0', '0']
+
+references:
+  ball1900:
+    authors: ["Ball, R. S."]
+    year: 1900
+    title: A treatise on the theory of screws
+    publisher: Cambridge University Press
+    doi: 10.5962/bhl.title.18548
+  brockett1984:
+    authors: ["Brockett, R. W."]
+    year: 1984
+    title: Robotic manipulators and the product of exponentials formula
+    book: Mathematical Theory of Networks and Systems
+    editors: ["P. A. Fuhrmann"]
+    pages: 120-129
+    source: Springer
+    doi: 10.1007/BFb0031048
+  featherstone2008:
+    authors: ["Featherstone, R."]
+    year: 2008
+    title: Rigid body dynamics algorithms
+    publisher: Springer
+    doi: 10.1007/978-1-4899-7560-7

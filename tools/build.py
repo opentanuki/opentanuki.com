@@ -43,6 +43,18 @@ def graph_links(graphs):
     return links
 
 
+def property_graph_links(graphs):
+    """For each object that a property graph covers, the graph's slug (graphs named *-properties)."""
+    links = {}
+    for directory in sorted((graphs / "graphs").glob("*-properties/")) if graphs.is_dir() else []:
+        manifest = directory / "manifest.json"
+        if manifest.is_file():
+            for node in json.loads(manifest.read_text(encoding="utf-8"))["nodes"]:
+                for key in node.get("catalogue", []):
+                    links.setdefault(key, directory.name)
+    return links
+
+
 def records(database, kind, with_paths=False):
     """Records of one type, stored as id.yml or slug.yml, or as kind.yml in a directory at any depth."""
     directory = database / ("families" if kind == "family" else f"{kind}s")
@@ -71,7 +83,9 @@ def publish_census(family, path, out):
     folder = out / "families" / family["slug"]
     stats = []
     for census in family.get("censuses", []):
-        q, d = census["field"], family["dimension"]
+        # a census of algebras of one dimension is keyed by law codes, which its page can look up; a census of
+        # structures of several orders is keyed by the identifiers of its data source and is published as a table
+        q, d = census["field"], family.get("dimension")
         data = folder / "census" / f"f{q}"
         data.mkdir(parents=True, exist_ok=True)
         for name in (census["table"], census["generator"]):
@@ -85,8 +99,11 @@ def publish_census(family, path, out):
         tr = position.get("tensor-rank")
         br = position.get("border-rank", position.get("border-rank-upper-bound"))
         orbit = position.get("orbit-size")
-        counts = Counter((row[tr], row[br] if br is not None else "") for row in rows)
+        counts = Counter((row[tr] if tr is not None else "", row[br] if br is not None else "") for row in rows)
         laws = sum(int(row[orbit]) for row in rows) if orbit is not None else None
+        if d is None:
+            stats.append({"census": census, "classes": len(rows), "laws": None, "counts": counts, "structures": True})
+            continue
         key = header.index(census["key"])
         values = [census_code_value(census, d, row[key]) for row in rows]
         if values != sorted(values):
@@ -123,6 +140,9 @@ def load_database(database):
     """Objects, maps, results, and references from the catalogue, in the page's own terms."""
     model = {"objects": [], "maps": [], "results": [], "references": [], "families": []}
     objects = records(database, "object")
+    # the structure whose algebra R[S] each algebra is, so that a structure counts the maps of its algebra
+    model["algebra_owner"] = {o["id"]: r["object"] for o in objects for r in o.get("relationships", [])
+                              if r["type"] == "algebra-of"}
     dimensions = {o["id"]: o.get("dimension") for o in objects}
     results = records(database, "result")
     accepted = defaultdict(list)
@@ -136,6 +156,7 @@ def load_database(database):
         model["objects"].append({
             "id": o["id"], "slug": o["slug"], "name": o["name"], "symbol": o.get("symbol", ""), "summary": o.get("summary", ""),
             "dimension": pages.dimension_text(o.get("dimension")), "aliases": o.get("aliases", []), "tags": o.get("tags", []),
+            "structure": o.get("structure", "algebra"),
             "status": o.get("complexity_assessment", {}).get("status", derived), "preview": False})
     for m in maps:
         objects_used = uses(m)
@@ -352,19 +373,27 @@ def catalogue_page(model, settings, preview):
     maps_by_object = defaultdict(list)
     for m in maps:
         maps_by_object[m["object"]].append(m)
+        # a structure lists the maps of its algebra R[S] as its own
+        if m["object"] in model.get("algebra_owner", {}):
+            maps_by_object[model["algebra_owner"][m["object"]]].append(m)
     censuses = [f for f in model["families"] if f["classes"]]
-    stats = (f'{len(objects):,} algebras · {sum(f["classes"] for f in censuses):,} classified small algebras in {len(censuses)} censuses · '
+    stats = (f'{len(objects):,} distinct objects · {sum(f["classes"] for f in censuses):,} classified members of families · '
              f'{len(maps):,} maps · {sum(r["exact"] for r in results):,} exact results · '
-             f'{sum(r["verification"] == "lean" for r in results):,} Lean-verified')
+             f'{sum(r["verification"] == "lean" for r in results):,} Lean proofs')
 
     families = []
+    # a category with kinds collects structures of those kinds, and one without collects algebras and families of
+    # algebras, so that a loop and its loop algebra fall in different categories
+    def fits(o, category):
+        return o.get("structure", "algebra") in category.get("kinds", ["algebra"])
+
     # an algebra whose tags match no category is listed under the category tagged other
     listed = {o["id"] for o in [*model["families"], *objects]
-              if any(set(o["tags"]) & set(c["tags"]) for c in settings["categories"] if "other" not in c["tags"])}
+              if any(set(o["tags"]) & set(c["tags"]) and fits(o, c) for c in settings["categories"] if "other" not in c["tags"])}
     for category in settings["categories"]:
-        members = sorted((o for o in [*model["families"], *objects]
-                          if set(o["tags"]) & set(category["tags"])
-                          or ("other" in category["tags"] and o["id"] not in listed and "classes" not in o)),
+        members = sorted((o for o in [*model["families"], *objects] if fits(o, category)
+                          and (set(o["tags"]) & set(category["tags"])
+                               or ("other" in category["tags"] and o["id"] not in listed and "classes" not in o))),
                          key=lambda o: (not o.get("classes"), o["name"]))
         if not members:
             continue
@@ -375,6 +404,10 @@ def catalogue_page(model, settings, preview):
              f'<span class="entry-symbol">{escape(o["symbol"])}</span>'
              f'<span class="entry-meta">{len(maps_by_object[o["id"]])} map{"" if len(maps_by_object[o["id"]]) == 1 else "s"}</span></li>')
             for o in members[:CARD_ENTRIES]) + show_all(len(members), f"family={slug(category['title'])}")
+        # the simple groups lead with their periodic table
+        if "simple-group" in category["tags"] and (ROOT / "content" / "periodic-table.yml").is_file():
+            rows = ('<li><a href="periodic-table.html">Periodic table of the finite simple groups</a>'
+                    '<span class="entry-meta">all families</span></li>') + rows
         body = f'<ul class="entry-list">{rows}</ul>' if members else '<p class="empty">No entries yet.</p>'
         # a small icon drawn from the category's figure leads each card
         icon = figures.category_icon(category)
@@ -388,7 +421,7 @@ def catalogue_page(model, settings, preview):
         f'<details class="family"><summary><span class="family-title">{escape(label)}</span><span class="family-count">{len(group):,}</span>'
         f'{status_bar([m["status"] for m in group])}</summary><ul class="entry-list">'
         + "".join(f'<li>{dot(m["status"])}<a href="{href("map", m)}">{escape(m["name"])}</a>{preview_mark(m)}'
-                  f'<span class="entry-meta">{escape(m["format"])}</span></li>' for m in sorted(group, key=lambda m: m["name"])[:CARD_ENTRIES])
+                  f'<span class="entry-meta">{escape(m["format"])}</span></li>' for m in sorted(group, key=pages.map_order)[:CARD_ENTRIES])
         + show_all(len(group), f"type={slug(label)}") + "</ul></details>" for label, group in sorted(types.items()))
 
     recent = sorted((r for r in results if r.get("date")), key=lambda r: (r["date"], r["title"]), reverse=True)[:8]
@@ -452,7 +485,7 @@ def all_page(model, preview):
         "Maps": [(anchor("map", m["id"]), m, f'{dot(m["status"])}<strong>{escape(m["name"])}</strong>{preview_mark(m)}'
                   f'<span class="entry-meta">{escape(m["format"])}</span>'
                   f'<p>{on_line(m, objects)}</p>')
-                 for m in sorted(model["maps"], key=lambda m: m["name"])],
+                 for m in sorted(model["maps"], key=lambda m: (objects[m["object"]]["name"] if m.get("object") in objects else m["name"], pages.map_order(m)))],
         "Results": [(anchor("result", r["id"]), r, f'<strong>{escape(r["title"])}</strong>{preview_mark(r)}'
                      f'<span class="entry-meta">{escape(r.get("format") or "")}{" · " + r["date"] if r.get("date") else ""}</span>'
                      f'<p>{escape(maps[r["map"]]["name"]) if r["map"] in maps else ""} <span class="badges">{verification_badge(r)}</span></p>')
@@ -468,6 +501,51 @@ def all_page(model, preview):
     body = (f'<section class="hero"><h1>All entries</h1><p class="lede">Every algebra, map, result, and reference in the catalogue. '
             f'Use your browser\'s find command to search this page.</p></section>{sections}')
     return page("All entries", body, "all", preview)
+
+
+def graphs_page(graphs, preview):
+    """Every proof graph: the overview of the lean-proofs framework with its chapters, then the graphs of each paper
+    or repository, then the graphs of catalogue results proved in the lean-proofs library."""
+    entries = []
+    for directory in sorted((graphs / "graphs").glob("*/")) if graphs.is_dir() else []:
+        if not (directory / "graph.yml").is_file() or not (directory / "manifest.json").is_file():
+            continue
+        info = read_yaml(directory / "graph.yml")
+        manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
+        project = read_yaml(graphs / "projects" / info["project"] / "project.yml")
+        entries.append({"slug": info["slug"], "id": info["id"], "title": manifest["title"], "project": info["project"],
+                        "project_name": project["name"], "summary": " ".join(info.get("summary", "").split()),
+                        "statements": len(manifest["nodes"]), "definitions": len(manifest.get("definitions", []))})
+
+    def item(e, note=""):
+        size = f'{e["statements"]} statements' + (f' and {e["definitions"]} definitions' if e["definitions"] else "")
+        return (f'<li id="{escape(e["slug"])}"><strong><a href="../{escape(e["slug"])}/">{escape(e["title"])}</a></strong>'
+                f'<span class="entry-meta">{escape(e["id"])} · {size}{note}</span><p>{escape(e["summary"])}</p></li>')
+
+    overview = [e for e in entries if e["slug"] == "lean-proofs-framework"]
+    chapters = sorted((e for e in entries if e["slug"].startswith("lean-proofs-") and e not in overview), key=lambda e: e["id"])
+    results = [e for e in entries if e["project"] == "lean-proofs" and e not in overview and e not in chapters]
+    sections = []
+    if overview or chapters:
+        sections.append(
+            '<section class="block"><h2>The lean-proofs framework</h2><p class="lede">The lean-proofs library holds the shared '
+            'framework on which the Lean proofs of the catalogue rest. The overview shows every documented theorem of the '
+            'framework with the definitions it uses, several hundred nodes that take a while to load, and the chapters show '
+            'the same statements one area at a time.</p><ul class="all-list">'
+            + "".join(item(e, " · overview") for e in overview) + "".join(item(e) for e in chapters) + "</ul></section>")
+    for project in sorted({e["project"] for e in entries} - {"lean-proofs"}):
+        group = sorted((e for e in entries if e["project"] == project), key=lambda e: e["id"])
+        sections.append(f'<section class="block"><h2>{escape(group[0]["project_name"])}</h2><ul class="all-list">'
+                        + "".join(item(e) for e in group) + "</ul></section>")
+    if results:
+        sections.append('<section class="block"><h2>Catalogue results in the lean-proofs library</h2><ul class="all-list">'
+                        + "".join(item(e) for e in sorted(results, key=lambda e: e["id"])) + "</ul></section>")
+    body = ('<section class="hero"><h1>Proof graphs</h1><p class="lede">A proof graph shows the statements of a group of '
+            'Lean proofs, from the definitions at the bottom to the results at the top. Every statement is given in words '
+            'above its Lean form, a solid arrow means that one proof uses another statement, and a dotted arrow leads from '
+            'a definition to the statements that are about it. Selecting a statement shows what it uses and what uses it.'
+            f'</p></section>{"".join(sections)}')
+    return page("Proof graphs", body, "graphs", preview)
 
 
 def search_index(model, settings):
@@ -542,12 +620,17 @@ def write_record_pages(database, settings, out, extra, graphs, release=False):
             "complexity": extra.get("complexity", {}), "models": extra.get("models", {}), "notes": extra.get("notes", {}),
             "references": extra.get("references", {}), "measures": versioned(database, "measure"),
             "model_records": versioned(database, "model"),
-            "verifications": {v["id"]: v for v in records(database, "verification")}, "graphs": graph_links(graphs),
+            "verifications": {v["id"]: v for v in records(database, "verification")}, "graphs": graph_links(graphs), "property_graphs": property_graph_links(graphs),
             "catalogue_references": {p["id"]: pages.reference_entry(p) for p in records(database, "reference")}}
     object_content, map_content, family_content = content_for("objects"), content_for("maps"), content_for("families")
     math = pages.MathML()
     # tables typeset formulas such as 7n and O(N log N) in their bounds
     data["math"] = math
+    # an algebra R[S] without a figure of its own shows the figure of its structure S
+    data["object_content"] = object_content
+    # every page lists maps in the site-wide order: the defining product, addition, the other natural maps, and the
+    # commutator and associator
+    data["maps"].sort(key=pages.map_order_among(data["maps"]))
     documents = {}
     for o in data["objects"]:
         documents[f"objects/{o['slug']}/index.html"] = pages.object_page(o, object_content.get(o["id"], {}), data, settings, math)
@@ -558,6 +641,10 @@ def write_record_pages(database, settings, out, extra, graphs, release=False):
     for f, path in records(database, "family", with_paths=True):
         stats = publish_census(f, path, out) if f.get("censuses") else []
         documents[f"families/{f['slug']}/index.html"] = pages.family_page(f, data, stats, math, family_content.get(f["id"]), settings)
+    # the periodic table of the finite simple groups, drawn from its column data once the groups are recorded
+    table_path = ROOT / "content" / "periodic-table.yml"
+    if table_path.is_file():
+        documents["periodic-table.html"] = pages.periodic_table_page(read_yaml(table_path), data, math)
     for path, text in math.finish(documents).items():
         (out / path).parent.mkdir(parents=True, exist_ok=True)
         (out / path).write_text(text, encoding="utf-8")
@@ -589,13 +676,14 @@ def main():
     (out / "assets").mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(catalogue_page(model, settings, preview), encoding="utf-8")
     (out / "all.html").write_text(all_page(model, preview), encoding="utf-8")
+    (out / "graphs.html").write_text(graphs_page(args.graphs.resolve(), preview), encoding="utf-8")
     write_record_pages(args.database.resolve(), settings, out, extra, args.graphs.resolve(), args.release)
     (out / "assets/search-index.js").write_text(search_index(model, settings), encoding="utf-8")
     (out / "search.html").write_text(search_page(preview), encoding="utf-8")
     for name in ("site.css", "search.js", "census.js", "opentanuki.png", "star-chart.jpg"):
         shutil.copyfile(ROOT / "assets" / name, out / "assets" / name)
     shutil.copytree(ROOT / "assets/fonts", out / "assets/fonts", dirs_exist_ok=True)
-    print(f"Built {out} with {len(model['objects'])} algebras, {len(model['maps'])} maps, and {len(model['results'])} results")
+    print(f"Built {out} with {len(model['objects'])} objects, {len(model['maps'])} maps, and {len(model['results'])} results")
 
 
 if __name__ == "__main__":

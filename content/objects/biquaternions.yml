@@ -1,0 +1,70 @@
+# Page content for the object O000311. Text between dollar signs is LaTeX, and
+# [@key] cites an entry of references, or a catalogue reference by its identifier,
+# numbered on the page in order of first use.
+record: O000311
+title_symbol: '\mathbb{H} \otimes \mathbb{C}'
+figure: biquaternion-matrix
+
+introduction: |
+  The biquaternions over a commutative ring $R$ are the quaternions
+  $q \coloneqq W + Xi + Yj + Zk$ whose coefficients $W$, $X$, $Y$, and $Z$ are
+  complex numbers in a unit $h$ that commutes with $i$, $j$, and $k$, and they form
+  the eight-dimensional algebra $\mathbb{H}_R \otimes_R \mathbb{C}_R$. The
+  quaternion conjugate $\bar{q}$ gives the complex semi-norm
+  $q\bar{q} = W^2 + X^2 + Y^2 + Z^2$, and the biquaternions whose semi-norm vanishes
+  are exactly the divisors of zero, while all others have the inverse
+  $\bar{q}/(q\bar{q})$ [@P000813]. Over the real numbers the algebra is isomorphic
+  to the algebra of $2 \times 2$ complex matrices, as the figure shows, and to the
+  Clifford algebra $Cl_{3,0}(\mathbb{R})$ of three-dimensional space.
+
+  Hamilton himself first studied quaternions with complex coefficients and coined
+  the word biquaternion for them, a word that Clifford later gave to a different
+  algebra, the dual quaternions [@P000813]. Physicists then rediscovered Hamilton's
+  algebra twice, as the algebra of the Pauli matrices that describe spin and as a
+  language for special relativity, in which the biquaternions of semi-norm $1$
+  represent the Lorentz transformations. Sangwine, Ell, and Le Bihan finally
+  collected the representations of biquaternions, their conjugates and semi-norms,
+  and their divisors of zero in one consistent notation, with an emphasis on their
+  use as an applied algebra in science and engineering [@P000813].
+
+  In special relativity the biquaternions of semi-norm $1$ act on Minkowski space as
+  Lorentz transformations, so that composing two such transformations is one product
+  of biquaternions. As an algebra over the real numbers the biquaternions are simple
+  of dimension $8$, and so the Alder-Strassen bound requires at least
+  $2 \cdot 8 - 1 = 15$ real multiplications for a product [@P000501]. The matrix
+  form with Strassen's $7$ products of complex numbers [@strassen1969], each made of
+  three real multiplications, uses $21$, against $64$ for the direct formula. Over
+  the complex numbers the unit $h$ splits instead, the algebra becomes two copies of
+  the $2 \times 2$ complex matrices, and two applications of Strassen's algorithm
+  multiply with $14$ products.
+
+further_reading:
+  - label: Biquaternion, Wikipedia
+    url: https://en.wikipedia.org/wiki/Biquaternion
+  - label: Biquaternion, Wolfram MathWorld
+    url: https://mathworld.wolfram.com/Biquaternion.html
+
+# Rows multiply columns on the left, so the entry in row j and column i is ji.
+multiplication_table:
+  header: ['1', 'i', 'j', 'k', 'h', 'hi', 'hj', 'hk']
+  rows:
+    - ['1', 'i', 'j', 'k', 'h', 'hi', 'hj', 'hk']
+    - ['i', '-1', 'k', '-j', 'hi', '-h', 'hk', '-hj']
+    - ['j', '-k', '-1', 'i', 'hj', '-hk', '-h', 'hi']
+    - ['k', 'j', '-i', '-1', 'hk', 'hj', '-hi', '-h']
+    - ['h', 'hi', 'hj', 'hk', '-1', '-i', '-j', '-k']
+    - ['hi', '-h', 'hk', '-hj', '-i', '1', '-k', 'j']
+    - ['hj', '-hk', '-h', 'hi', '-j', 'k', '1', '-i']
+    - ['hk', 'hj', '-hi', '-h', '-k', '-j', 'i', '1']
+
+# Bibliographic entries, formatted in APA style on the page.
+references:
+  strassen1969:
+    authors: ["Strassen, V."]
+    year: 1969
+    title: Gaussian elimination is not optimal
+    journal: Numerische Mathematik
+    volume: 13
+    issue: 4
+    pages: 354-356
+    doi: 10.1007/BF02165411

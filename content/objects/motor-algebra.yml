@@ -1,0 +1,35 @@
+# Page content for the object O000346. Text between dollar signs is LaTeX, and
+# [@key] cites an entry of references, or a catalogue reference by its identifier,
+# numbered on the page in order of first use.
+record: O000346
+title_symbol: 'Cl^{+}_{3,0,1}'
+figure: screw-motion
+
+introduction: |
+  The motor algebra is the eight-dimensional even subalgebra $Cl^{+}_{3,0,1}$ of
+  projective geometric algebra, spanned by the scalar $1$, the six bivectors, and
+  the pseudoscalar $e_{0123}$, whose elements $M$ with $M\tilde{M} = 1$, the motors,
+  represent the rigid motions of Euclidean space by sandwich products [@P000847].
+  Sending the quaternion units to $-e_{23}$, $e_{13}$, and $-e_{12}$ and the dual
+  unit $\varepsilon$ to $e_{0123}$ identifies it with the dual quaternions.
+
+further_reading:
+  - label: Dual quaternion, Wikipedia
+    url: https://en.wikipedia.org/wiki/Dual_quaternion
+  - label: Clifford algebra § Dual quaternions, Wikipedia
+    url: https://en.wikipedia.org/wiki/Clifford_algebra#Dual_quaternions
+  - label: Dual Quaternion, Wolfram MathWorld
+    url: https://mathworld.wolfram.com/DualQuaternion.html
+
+# Rows multiply columns on the left, so the entry in row j and column i is ji.
+multiplication_table:
+  header: ['1', 'e_{01}', 'e_{02}', 'e_{12}', 'e_{03}', 'e_{13}', 'e_{23}', 'e_{0123}']
+  rows:
+    - ['1', 'e_{01}', 'e_{02}', 'e_{12}', 'e_{03}', 'e_{13}', 'e_{23}', 'e_{0123}']
+    - ['e_{01}', '0', '0', 'e_{02}', '0', 'e_{03}', 'e_{0123}', '0']
+    - ['e_{02}', '0', '0', '-e_{01}', '0', '-e_{0123}', 'e_{03}', '0']
+    - ['e_{12}', '-e_{02}', 'e_{01}', '-1', 'e_{0123}', '-e_{23}', 'e_{13}', '-e_{03}']
+    - ['e_{03}', '0', '0', 'e_{0123}', '0', '-e_{01}', '-e_{02}', '0']
+    - ['e_{13}', '-e_{03}', '-e_{0123}', 'e_{23}', 'e_{01}', '-1', '-e_{12}', 'e_{02}']
+    - ['e_{23}', 'e_{0123}', '-e_{03}', '-e_{13}', 'e_{02}', 'e_{12}', '-1', '-e_{01}']
+    - ['e_{0123}', '0', '0', '-e_{03}', '0', 'e_{02}', '-e_{01}', '0']

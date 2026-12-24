@@ -1,0 +1,67 @@
+# Page content for the object O000383. Text between dollar signs is LaTeX, and
+# [@key] cites an entry of references, or a catalogue reference by its identifier,
+# numbered on the page in order of first use.
+record: O000383
+title_symbol: 'R_q = \mathbb{Z}_{8380417}[X]/(X^{256} + 1)'
+figure: ntt-tree-dsa
+
+introduction: |
+  The ML-DSA polynomial ring is the quotient $R_q \coloneqq \mathbb{Z}_q[X]/(X^{256}
+  + 1)$ with the prime $q \coloneqq 8380417 = 2^{23} - 2^{13} + 1$, whose elements
+  are polynomials with $256$ coefficients modulo $q$ and whose product is the
+  negacyclic convolution, since $X^{256} = -1$. Unlike the ring of ML-KEM, this ring
+  splits completely: since $512$ divides $q - 1$, the element $\zeta \coloneqq 1753$
+  is a primitive 512-th root of unity, and $X^{256} + 1$ has the $256$ distinct
+  roots $\zeta^{2\,\mathrm{BitRev}_8(i)+1}$ [@P000885]. The ring is therefore
+  isomorphic to $\mathbb{Z}_q^{256}$, a product of $256$ copies of the field
+  $\mathbb{Z}_q$.
+
+  The ring descends from the ring variant of learning with errors, which
+  Lyubashevsky, Peikert, and Regev introduced in 2010 [@lpr2010], and from its
+  generalization to modules. Ducas, Kiltz, Lepoint, Lyubashevsky, Schwabe, Seiler,
+  and Stehlé built the signature scheme CRYSTALS-Dilithium on modules over this
+  ring, with the modulus $8380417$ chosen so that the transform splits $X^{256} + 1$
+  into linear factors [@ducas2018]. The National Institute of Standards and
+  Technology selected the scheme in its post-quantum standardization process and
+  published it in 2024 as ML-DSA in FIPS 204 [@P000885].
+
+  ML-DSA works with vectors and matrices over $R_q$, and its key generation,
+  signing, and verification are dominated by products of a public matrix with
+  vectors of short polynomials [@P000885]. The number-theoretic transform evaluates
+  a polynomial at the $256$ roots of $X^{256} + 1$ in eight layers of $128$
+  butterflies, and in this representation the product of two elements is the
+  coordinatewise product of their values [@P000885]. As a bilinear map over
+  $\mathbb{Z}_q$, the multiplication therefore has tensor rank $256$, since the
+  lower bound of Alder and Strassen for a product of $256$ fields, twice the
+  dimension minus the number of maximal ideals, is $256$, and the transform attains
+  it [@P000003]. The practical cost lies in the transforms, with $1024$
+  multiplications by constants in the forward direction and at least as many in the
+  inverse, and in the reductions modulo $q$, so that fast transforms, Montgomery or
+  Barrett reduction, and vectorization decide the speed of implementations.
+
+further_reading:
+  - label: ML-DSA, Wikipedia
+    url: https://en.wikipedia.org/wiki/ML-DSA
+  - label: Discrete Fourier transform over a ring § Number-theoretic transform, Wikipedia
+    url: https://en.wikipedia.org/wiki/Discrete_Fourier_transform_over_a_ring#Number-theoretic_transform
+  - label: Number Theoretic Transform, Wolfram MathWorld
+    url: https://mathworld.wolfram.com/NumberTheoreticTransform.html
+
+references:
+  lpr2010:
+    authors: ["Lyubashevsky, V.", "Peikert, C.", "Regev, O."]
+    year: 2010
+    title: On ideal lattices and learning with errors over rings
+    book: Advances in Cryptology - EUROCRYPT 2010
+    pages: 1-23
+    source: Springer
+    doi: 10.1007/978-3-642-13190-5_1
+  ducas2018:
+    authors: ["Ducas, L.", "Kiltz, E.", "Lepoint, T.", "Lyubashevsky, V.", "Schwabe, P.", "Seiler, G.", "Stehlé, D."]
+    year: 2018
+    title: 'CRYSTALS-Dilithium: A lattice-based digital signature scheme'
+    journal: IACR Transactions on Cryptographic Hardware and Embedded Systems
+    volume: 2018
+    issue: 1
+    pages: 238-268
+    doi: 10.46586/tches.v2018.i1.238-268

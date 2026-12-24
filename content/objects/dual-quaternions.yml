@@ -1,0 +1,82 @@
+# Page content for the object O000312. Text between dollar signs is LaTeX, and
+# [@key] cites an entry of references, or a catalogue reference by its identifier,
+# numbered on the page in order of first use.
+record: O000312
+title_symbol: '\mathbb{H}[\varepsilon]'
+figure: rigid-motion
+
+introduction: |
+  The dual quaternions over a commutative ring $R$ are the quaternions with
+  dual-number coefficients, that is, the elements
+  $\sigma \coloneqq p + \varepsilon q$ with quaternions $p$ and $q$ and a central
+  unit $\varepsilon$ with $\varepsilon^2 = 0$. Three conjugations act on them, the
+  quaternion conjugate $\bar{\sigma} \coloneqq \bar{p} + \varepsilon\bar{q}$, the
+  dual conjugate $\sigma^{\circ} \coloneqq p - \varepsilon q$, and their composition
+  $\sigma^{\sharp} \coloneqq \bar{p} - \varepsilon\bar{q}$, and the norm
+  $\sigma\bar{\sigma} = p\bar{p} + \varepsilon(p\bar{q} + q\bar{p})$ is a dual
+  number, so that $\sigma$ is invertible exactly when $p$ is. A unit dual quaternion
+  $\sigma = p + \tfrac{1}{2}\varepsilon tp$, with a unit quaternion $p$ and a pure
+  quaternion $t$, represents the rigid motion that rotates space by $p$ and then
+  translates it by $t$, as the figure shows [@P000814]. A point $x$, written as
+  $1 + \varepsilon x$, moves to $\sigma(1 + \varepsilon x)\sigma^{\sharp} = 1 +
+  \varepsilon(px\bar{p} + t)$, and composing two motions multiplies their dual
+  quaternions.
+
+  Clifford introduced a unit $\omega$ with $\omega^2 = 0$ in 1873 and wrote the
+  ratio of two motors as $q + \omega r$ with quaternions $q$ and $r$, which he
+  called a biquaternion [@P000802]. Study recognized in 1891 that these numbers
+  describe the group of motions of three-dimensional space [@study1891], and they
+  became a standard tool of spatial kinematics. From the 1990s on, this compact and
+  singularity-free form of rigid motions entered robotics, where it solved the
+  calibration of a camera mounted on a robot hand [@daniilidis1999], and computer
+  graphics, where dual quaternion skinning blends rigid transformations without the
+  artifacts of blending matrices [@P000814].
+
+  In both fields the work consists of composing motions and moving points, and so of
+  products of dual quaternions. A product consists of the three quaternion products
+  $pp'$, $pq'$, and $qp'$, so that with eight real multiplications for each
+  quaternion product [@P000005] it takes $24$, against $64$ for the direct formula.
+  Over the real numbers the algebra is local of dimension $8$, and the
+  Alder-Strassen bound requires at least $2 \cdot 8 - 1 = 15$ multiplications
+  [@P000501]. Transforming a point needs neither the full product nor a matrix,
+  since a formula with three cross products moves it directly [@P000814].
+
+further_reading:
+  - label: Dual quaternion, Wikipedia
+    url: https://en.wikipedia.org/wiki/Dual_quaternion
+  - label: Dual Quaternion, Wolfram MathWorld
+    url: https://mathworld.wolfram.com/DualQuaternion.html
+
+# Rows multiply columns on the left, so the entry in row j and column i is ji.
+multiplication_table:
+  header: ['1', 'i', 'j', 'k', '\varepsilon', '\varepsilon i', '\varepsilon j', '\varepsilon k']
+  rows:
+    - ['1', 'i', 'j', 'k', '\varepsilon', '\varepsilon i', '\varepsilon j', '\varepsilon k']
+    - ['i', '-1', 'k', '-j', '\varepsilon i', '-\varepsilon', '\varepsilon k', '-\varepsilon j']
+    - ['j', '-k', '-1', 'i', '\varepsilon j', '-\varepsilon k', '-\varepsilon', '\varepsilon i']
+    - ['k', 'j', '-i', '-1', '\varepsilon k', '\varepsilon j', '-\varepsilon i', '-\varepsilon']
+    - ['\varepsilon', '\varepsilon i', '\varepsilon j', '\varepsilon k', '0', '0', '0', '0']
+    - ['\varepsilon i', '-\varepsilon', '\varepsilon k', '-\varepsilon j', '0', '0', '0', '0']
+    - ['\varepsilon j', '-\varepsilon k', '-\varepsilon', '\varepsilon i', '0', '0', '0', '0']
+    - ['\varepsilon k', '\varepsilon j', '-\varepsilon i', '-\varepsilon', '0', '0', '0', '0']
+
+# Bibliographic entries, formatted in APA style on the page.
+references:
+  daniilidis1999:
+    authors: ["Daniilidis, K."]
+    year: 1999
+    title: Hand-eye calibration using dual quaternions
+    journal: The International Journal of Robotics Research
+    volume: 18
+    issue: 3
+    pages: 286-298
+    doi: 10.1177/02783649922066213
+  study1891:
+    authors: ["Study, E."]
+    year: 1891
+    title: Von den Bewegungen und Umlegungen
+    journal: Mathematische Annalen
+    volume: 39
+    issue: 4
+    pages: 441-565
+    doi: 10.1007/BF01199824

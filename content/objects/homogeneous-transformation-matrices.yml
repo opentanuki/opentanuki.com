@@ -1,0 +1,65 @@
+# Page content for the object O000326. Text between dollar signs is LaTeX, and
+# [@key] cites an entry of references, or a catalogue reference by its identifier,
+# numbered on the page in order of first use.
+record: O000326
+title_symbol: 'T_{3,1}'
+figure: homogeneous-matrix
+
+introduction: |
+  A homogeneous transformation matrix is a $4 \times 4$ matrix $\begin{pmatrix} A &
+  t \\ 0 & 1 \end{pmatrix}$, with a $3 \times 3$ block $A$ and a column $t$, which
+  represents the affine map $p \mapsto Ap + t$ of three-dimensional space. Writing a
+  point $p$ in homogeneous coordinates as $(p, 1)$ turns the affine map into a
+  matrix product, since the matrix sends $(p, 1)$ to $(Ap + t, 1)$, and the
+  composition of two affine maps into the product of their matrices [@P000835]. When
+  the corner entry is allowed to vary, these matrices span the $13$-dimensional
+  algebra $T_{3,1}(R)$ of block upper triangular matrices, whose invertible elements
+  with corner entry $1$ form the affine group, and whose elements with $A$ a
+  rotation matrix form the group of rigid motions.
+
+  Homogeneous coordinates came from projective geometry, in which a point of space
+  has four coordinates that are defined only up to a common factor, so that
+  translations and perspective maps become linear [@P000835]. Denavit and Hartenberg
+  described the links of a mechanism by $4 \times 4$ matrices acting on such
+  coordinates in 1955, and their convention for the joints of a robot arm remains in
+  use [@P000834]. Computer graphics adopted the same matrices for modelling and
+  viewing, and in 1982 Clark's Geometry Engine implemented the transformation of
+  points by $4 \times 4$ matrices, together with clipping and scaling, in a single
+  chip [@clark1982].
+
+  Computer graphics, robotics, and computer vision move every object, joint, and
+  camera through chains of such matrices. A renderer multiplies the vertices of a
+  scene by a matrix that composes the transformations of the model and the camera, a
+  robot arm finds the pose of its hand by composing one matrix for each joint
+  [@P000834], [@P000833], and vision systems describe the position of a camera by
+  the same kind of matrix [@P000835]. Only perspective projection needs the full
+  algebra of $4 \times 4$ matrices, since it changes the last row. The fixed last
+  row makes the products of homogeneous transformation matrices cheaper than general
+  $4 \times 4$ products. Composing two transformations takes $36$ multiplications
+  and $27$ additions, $27$ and $18$ for the product $AA'$ of the linear parts and
+  $9$ and $9$ for the translation $At' + t$, instead of the $64$ multiplications and
+  $48$ additions of a full product. Transforming a point takes $9$ multiplications
+  and $9$ additions. Laderman's algorithm computes $AA'$ with $23$ multiplications
+  [@P000543], and the tensor rank of the product in $T_{3,1}(R)$ and the least cost
+  of composition are the natural complexity questions.
+
+further_reading:
+  - label: Affine transformation § Augmented matrix, Wikipedia
+    url: https://en.wikipedia.org/wiki/Affine_transformation#Augmented_matrix
+  - label: Transformation matrix § Affine transformations, Wikipedia
+    url: https://en.wikipedia.org/wiki/Transformation_matrix#Affine_transformations
+  - label: Affine Transformation, Wolfram MathWorld
+    url: https://mathworld.wolfram.com/AffineTransformation.html
+  - label: Homogeneous Coordinates, Wolfram MathWorld
+    url: https://mathworld.wolfram.com/HomogeneousCoordinates.html
+
+references:
+  clark1982:
+    authors: ["Clark, J. H."]
+    year: 1982
+    title: 'The Geometry Engine: A VLSI geometry system for graphics'
+    journal: ACM SIGGRAPH Computer Graphics
+    volume: 16
+    issue: 3
+    pages: 127-133
+    doi: 10.1145/965145.801272

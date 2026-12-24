@@ -1,0 +1,35 @@
+# Page content for the object O000380. Text between dollar signs is LaTeX, and
+# [@key] cites an entry of references, or a catalogue reference by its identifier,
+# numbered on the page in order of first use.
+record: O000380
+title_symbol: '\mathbb{F}_{p^6}'
+figure: pairing-tower-6
+
+introduction: |
+  The sextic pairing field is the extension $F[v]/(v^3 - \xi)$ of the quadratic
+  pairing field $F \coloneqq \mathbb{F}_p[u]/(u^2 - \beta)$ by a cube root $v$ of an
+  element $\xi \in F$ that is neither a square nor a cube. It is the middle step of
+  the tower $\mathbb{F}_p \subset \mathbb{F}_{p^2} \subset \mathbb{F}_{p^6} \subset
+  \mathbb{F}_{p^{12}}$ in which pairings of embedding degree $12$ compute, and the
+  recommended curves BLS12-381 and BN462 take $\xi = u + 1$ and $\xi = u + 2$
+  [@P000883].
+
+further_reading:
+  - label: Pairing-based cryptography, Wikipedia
+    url: https://en.wikipedia.org/wiki/Pairing-based_cryptography
+  - label: Field extension, Wikipedia
+    url: https://en.wikipedia.org/wiki/Field_extension
+  - label: Extension Field, Wolfram MathWorld
+    url: https://mathworld.wolfram.com/ExtensionField.html
+
+# Rows multiply columns on the left, so the entry in row j and column i is ji.
+# The entries beta and xi are elements of F, with u^2 = beta and v^3 = xi.
+multiplication_table:
+  header: ['1', 'u', 'v', 'uv', 'v^2', 'uv^2']
+  rows:
+    - ['1', 'u', 'v', 'uv', 'v^2', 'uv^2']
+    - ['u', '\beta', 'uv', '\beta v', 'uv^2', '\beta v^2']
+    - ['v', 'uv', 'v^2', 'uv^2', '\xi', '\xi u']
+    - ['uv', '\beta v', 'uv^2', '\beta v^2', '\xi u', '\beta\xi']
+    - ['v^2', 'uv^2', '\xi', '\xi u', '\xi v', '\xi uv']
+    - ['uv^2', '\beta v^2', '\xi u', '\beta\xi', '\xi uv', '\beta\xi v']

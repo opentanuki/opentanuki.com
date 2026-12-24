@@ -14,6 +14,9 @@
   --green: #8fc7a0;
   --yellow: #e5c76b;
   --red: #e07a6b;
+  --orange: #e8a27a;
+  --violet: #c1a7e6;
+  --teal: #7cc4c4;
   --white: #e3eaf4;
   --mono: "DejaVu Sans Mono", Consolas, monospace;
   --sans: "Inter", "Segoe UI", "Noto Sans", sans-serif;
@@ -219,6 +222,8 @@ math { font-family: "STIX Two Math", math; font-size: 1.12em; }
 }
 .proof-link { margin: 4px 0 10px; font-size: 14px; }
 .proof-link a::after { content: " \2197"; }
+.property-proof { white-space: nowrap; font-size: 0.85rem; }
+.property-proof a::after { content: " \2197"; }
 
 /* A page's illustration floats from the top of the article: the title and tags sit to its left,
    and the opening text starts below them and wraps around the rest of it, as in a textbook. */
@@ -295,3 +300,48 @@ dl.columns dd { margin: 2px 0 0 0; color: #d4dcea; }
 .svg-figure svg { display: block; }
 .family.with-icon > summary { grid-template-columns: auto 1fr auto; align-items: center; }
 .category-icon { display: block; width: 34px; height: 34px; }
+
+/* Lean definitions on object and map pages */
+pre.lean { margin: 12px 0 4px; padding: 12px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+  overflow-x: auto; font-family: var(--mono); font-size: 0.84rem; line-height: 1.5; color: var(--ink); white-space: pre; }
+pre.lean .kw { color: var(--heading); }
+pre.lean .doc, pre.lean .cm { color: var(--muted); font-style: italic; }
+pre.lean .str { color: var(--green); }
+.lean-source { margin: 0 0 14px; font-size: 0.85rem; color: var(--muted); }
+details.lean-helpers { margin: 4px 0 14px; }
+details.lean-helpers > summary { cursor: pointer; color: var(--accent); font-size: 0.92rem; }
+
+/* the periodic table of the finite simple groups: an 18-column grid, one hue per class of families */
+/* the table leaves the text column and spans the window, scrolling sideways only on a narrow screen */
+.pt-scroll { position: relative; left: 50%; width: min(calc(100vw - 48px), 1640px); transform: translateX(-50%);
+  margin: 8px 0 32px; }
+.periodic-table { display: grid; grid-template-columns: repeat(18, minmax(62px, 1fr)); grid-auto-rows: minmax(64px, auto);
+  gap: 4px; min-width: 1184px; }
+.pt-cell { --c: var(--line-strong); display: flex; flex-direction: column; justify-content: space-between; min-width: 0;
+  padding: 4px 5px; border: 1px solid color-mix(in srgb, var(--c) 60%, var(--line)); border-radius: 6px;
+  background: color-mix(in srgb, var(--c) 13%, var(--panel)); color: var(--ink); text-decoration: none; }
+a.pt-cell:hover, a.pt-cell:focus-visible { border-color: var(--c); background: color-mix(in srgb, var(--c) 24%, var(--panel)); }
+.pt-generic { border-width: 2px; background: color-mix(in srgb, var(--c) 22%, var(--panel)); }
+.pt-alt { min-height: 1em; font-size: 10px; line-height: 1.2; color: var(--muted); overflow-wrap: anywhere; }
+.pt-symbol { align-self: center; font-size: 14px; line-height: 1.2; text-align: center; white-space: nowrap; }
+.pt-order { align-self: center; font-size: 10px; color: var(--muted); white-space: nowrap; }
+.pt-title { align-self: center; justify-self: center; font: 400 26px/1.2 var(--serif); color: var(--heading); }
+.pt-label { align-self: center; font: 400 15px/1.3 var(--serif); color: var(--muted); padding-right: 8px; text-align: right; }
+.pt-key ul { display: grid; grid-template-columns: repeat(4, max-content); gap: 6px 18px; list-style: none; margin: 0;
+  padding: 10px 12px; font-size: 13px; color: var(--muted); }
+.pt-key li { display: flex; align-items: center; gap: 7px; }
+.pt-swatch { --c: var(--line-strong); width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--c);
+  background: color-mix(in srgb, var(--c) 35%, var(--panel)); }
+.pt-trivial { --c: var(--line); }
+.pt-cyclic { --c: var(--muted); }
+.pt-alternating { --c: var(--yellow); }
+.pt-classical-chevalley { --c: var(--accent); }
+.pt-chevalley { --c: var(--violet); }
+.pt-classical-steinberg { --c: var(--green); }
+.pt-steinberg { --c: var(--teal); }
+.pt-suzuki { --c: var(--red); }
+.pt-ree-tits { --c: var(--orange); }
+.pt-mathieu, .pt-leech-lattice, .pt-monster-section, .pt-pariah { --c: var(--heading); }
+.pt-leech-lattice { --c: color-mix(in srgb, var(--heading) 70%, var(--red)); }
+.pt-monster-section { --c: color-mix(in srgb, var(--heading) 60%, var(--violet)); }
+.pt-pariah { --c: color-mix(in srgb, var(--heading) 45%, var(--muted)); }

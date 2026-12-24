@@ -1,0 +1,72 @@
+# Page content for the object O000381. Text between dollar signs is LaTeX, and
+# [@key] cites an entry of references, or a catalogue reference by its identifier,
+# numbered on the page in order of first use.
+record: O000381
+title_symbol: '\mathbb{F}_{p^{12}}'
+figure: pairing-tower-12
+
+introduction: |
+  The degree-12 pairing field is the field with $p^{12}$ elements in the
+  presentation $E[w]/(w^2 - v)$, the quadratic extension of the sextic pairing field
+  $E$ by a square root $w$ of its generator $v$. It is thus the top of the tower
+  $\mathbb{F}_p \subset \mathbb{F}_{p^2} \subset \mathbb{F}_{p^6} \subset
+  \mathbb{F}_{p^{12}}$ of extensions of degrees $2$, $3$, and $2$. Its elements are
+  pairs $g + hw$ with $g, h \in E$, twelve coordinates over $\mathbb{F}_p$, and
+  multiplying by $w^2 = v$ only shifts the coefficients of an element of $E$ and
+  multiplies one of them by the element $\xi = v^3$ of the quadratic pairing field.
+  Pairings of embedding degree $12$, such as those on Barreto-Naehrig and BLS12
+  curves, take their values in the group of $r$-th roots of unity of this field, for
+  the large prime $r$ that divides the order of the curve [@P000881].
+
+  The pairings of Weil and Tate became constructive tools of cryptography around
+  2000, with identity-based encryption by Boneh and Franklin as a landmark
+  [@bonehfranklin2001]. Barreto and Naehrig then gave the curves of prime order and
+  embedding degree $12$ that made this field the standard target of pairings
+  [@P000881], and efficient implementations computed in it through the tower of
+  extensions of degrees $2$, $3$, and $2$ [@beuchat2010]. Granger and Scott
+  published their squaring in the cyclotomic subgroup in 2010 [@P000882], and a
+  draft of the Internet Research Task Force fixed the tower for the recommended
+  curves BLS12-381 and BN462 [@P000883].
+
+  A pairing computation has two parts, both carried out in this field. The Miller
+  loop squares an accumulator and multiplies it by sparse line values once for each
+  bit of a loop parameter, and the final exponentiation then raises the result to
+  the power $(p^{12} - 1)/r$. The easy part of the exponentiation uses one inversion
+  and Frobenius maps, among them the conjugation $g + hw \mapsto g - hw$, which is
+  $x \mapsto x^{p^6}$, and it leaves the value in the cyclotomic subgroup of
+  elements with $x^{p^4 - p^2 + 1} = 1$. On that subgroup Granger and Scott square
+  with three squarings in the subfield with $p^4$ elements, much less than a general
+  squaring, which speeds up the hard part of the exponentiation [@P000882]. Over
+  $\mathbb{F}_p$ the multiplication has tensor rank $23$, twice the degree minus
+  one, once $p$ is large enough for interpolation [@P000326]. Karatsuba's method
+  along the tower uses more multiplications, $3$ in $E$ and thus $54$ in
+  $\mathbb{F}_p$, but far fewer additions and reductions than interpolation would
+  need [@beuchat2010]. Which of these costs can be lowered, and by how much the
+  cyclotomic structure helps, are the complexity questions behind the speed of
+  pairings.
+
+further_reading:
+  - label: Pairing-based cryptography, Wikipedia
+    url: https://en.wikipedia.org/wiki/Pairing-based_cryptography
+  - label: BLS digital signature, Wikipedia
+    url: https://en.wikipedia.org/wiki/BLS_digital_signature
+  - label: Extension Field, Wolfram MathWorld
+    url: https://mathworld.wolfram.com/ExtensionField.html
+
+references:
+  bonehfranklin2001:
+    authors: ["Boneh, D.", "Franklin, M."]
+    year: 2001
+    title: Identity-based encryption from the Weil pairing
+    book: Advances in Cryptology - CRYPTO 2001
+    pages: 213-229
+    source: Springer
+    doi: 10.1007/3-540-44647-8_13
+  beuchat2010:
+    authors: ["Beuchat, J.-L.", "González-Díaz, J. E.", "Mitsunari, S.", "Okamoto, E.", "Rodríguez-Henríquez, F.", "Teruya, T."]
+    year: 2010
+    title: High-speed software implementation of the optimal ate pairing over Barreto-Naehrig curves
+    book: Pairing-Based Cryptography - Pairing 2010
+    pages: 21-39
+    source: Springer
+    doi: 10.1007/978-3-642-17455-1_2

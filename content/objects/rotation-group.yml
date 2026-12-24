@@ -1,0 +1,42 @@
+# Page content for the object O000855. Text between dollar signs is LaTeX, and
+# [@key] cites an entry of references, or a catalogue reference by its identifier,
+# numbered on the page in order of first use.
+record: O000855
+title_symbol: '\mathrm{SO}(3)_R'
+figure: lie-groups-rotation
+
+introduction: |
+  The rotation group $\mathrm{SO}(3)$ assigns to every commutative algebra $S$ over a
+  base ring $R$ the group of the $3 \times 3$ matrices $A$ over $S$ with $A^{\mathsf T}A
+  = I$ and $\det A = 1$, and over the real numbers its points are the rotations of
+  three-dimensional space, each turning the space by an angle about an axis through the
+  origin. Its Lie algebra is $\mathfrak{so}(3)$, the alternating $3 \times 3$ matrices
+  $[\omega]_\times$ with the cross product as bracket, and a rotation $A$ acts on it by
+  $A[\omega]_\times A^{\mathsf T} = [A\omega]_\times$, so that the adjoint action of $A$
+  is its action on the vector $\omega$ [@P000829].
+
+  Euler proved in 1776 that every motion of a rigid body with a fixed point is a
+  rotation about an axis through that point [@P001404], and Rodrigues gave in 1840 an
+  explicit formula for the axis and angle of the composite of two rotations [@P001405].
+  Hamilton found the quaternions in 1843 [@P000300], and the unit quaternions turned out
+  to compose rotations: a unit quaternion $q$ rotates the imaginary quaternions by $v
+  \mapsto qv\bar{q}$, and $q$ and $-q$ give the same rotation, so that the unit
+  quaternions cover $\mathrm{SO}(3)$ twice [@P000829]. In 1927 Pauli described the spin
+  of the electron by two-component wave functions and the $2 \times 2$ Pauli matrices
+  [@P000831], a representation of this double cover rather than of $\mathrm{SO}(3)$
+  itself.
+
+  Rotations describe the orientation of every rigid body, from the links of a robot arm
+  and the attitude of a spacecraft to the cameras of computer vision and the objects of
+  computer graphics. Horn finds in closed form the rotation that best aligns two sets of
+  measured points, through unit quaternions [@P000451], and Shoemake interpolates
+  rotations along great arcs of the unit quaternions for computer animation [@P001447].
+  Composing two rotations as $3 \times 3$ matrices takes a restricted matrix product,
+  while composing them as unit quaternions takes a quaternion product, whose bilinear
+  rank over the real numbers is $8$ [@P000004].
+
+further_reading:
+  - label: '3D rotation group, Wikipedia'
+    url: https://en.wikipedia.org/wiki/3D_rotation_group
+  - label: 'Rotation Group, Wolfram MathWorld'
+    url: https://mathworld.wolfram.com/RotationGroup.html

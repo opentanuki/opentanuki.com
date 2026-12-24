@@ -1,0 +1,90 @@
+# Page content for the object O000378. Text between dollar signs is LaTeX, and
+# [@key] cites an entry of references, or a catalogue reference by its identifier,
+# numbered on the page in order of first use.
+record: O000378
+title_symbol: '\mathrm{GF}(2^n)'
+figure: binary-trinomial
+
+introduction: |
+  A binary field is the field with $2^n$ elements, written as the quotient
+  $\mathbb{F}_2[y]/(g)$ by a monic irreducible polynomial $g$ of degree $n$, so that
+  an element is a string of $n$ bits and addition is their exclusive or [@P000325].
+  A product takes two steps, the carry-less product of the two strings, which is a
+  binary polynomial of degree at most $2n - 2$, and its reduction modulo $g$, which
+  is cheap when $g$ is a trinomial or a pentanomial [@P000879]. Squaring, by
+  contrast, is linear over $\mathbb{F}_2$, since
+  $(\sum_i a_iy^i)^2 = \sum_i a_iy^{2i}$, and it only spreads the bits apart before
+  the reduction.
+
+  Binary fields entered public-key cryptography in 1978, when McEliece proposed a
+  cryptosystem that hides a binary Goppa code, whose decoding computes in a binary
+  field [@mceliece1978]. Ten years later Itoh and Tsujii showed how to invert an
+  element $a$ as the power $a^{2^n - 2}$ with few multiplications, exploiting the
+  cheap squarings [@itohtsujii1988]. In 1991 Koblitz proposed elliptic curves over
+  binary fields with complex multiplication by the Frobenius map, which are called
+  Koblitz curves [@koblitz1992]. Binary curves then entered the standards of the
+  following decades, until SP 800-186 of the National Institute of Standards and
+  Technology deprecated them in 2023 in favor of curves over prime fields
+  [@P000879]. Binary fields remain in post-quantum cryptography, however, through
+  Classic McEliece, a modern form of McEliece's system that was submitted to the
+  post-quantum standardization process of the same institute [@P000880].
+
+  In practice binary fields carry elliptic curve cryptography and coding theory. The
+  deprecated standard curves live over $\mathrm{GF}(2^{233})$,
+  $\mathrm{GF}(2^{283})$, $\mathrm{GF}(2^{409})$, and $\mathrm{GF}(2^{571})$
+  [@P000879], and among them the Koblitz curves allow a fast scalar multiplication
+  through the Frobenius map [@koblitz1992]. In coding theory, BCH codes and binary
+  Goppa codes are defined through binary fields, and Classic McEliece computes in
+  $\mathrm{GF}(2^{12})$ and $\mathrm{GF}(2^{13})$ with the field polynomials
+  $y^{12} + y^3 + 1$ and $y^{13} + y^4 + y^3 + y + 1$ [@P000880]. All of these
+  computations rest on the multiplication, whose tensor rank over $\mathbb{F}_2$
+  grows linearly in $n$, with known upper and lower bounds that differ by constant
+  factors and exact values known only for small $n$ [@P000326]. In software the cost
+  splits into the multiplication of binary polynomials, for which Karatsuba-like
+  formulas reduce the number of word products [@montgomery2005], and the reduction,
+  whose cost depends on the number of terms of $g$ and on their positions.
+
+further_reading:
+  - label: Finite field arithmetic, Wikipedia
+    url: https://en.wikipedia.org/wiki/Finite_field_arithmetic
+  - label: McEliece cryptosystem, Wikipedia
+    url: https://en.wikipedia.org/wiki/McEliece_cryptosystem
+  - label: BCH code, Wikipedia
+    url: https://en.wikipedia.org/wiki/BCH_code
+  - label: Finite Field, Wolfram MathWorld
+    url: https://mathworld.wolfram.com/FiniteField.html
+
+references:
+  koblitz1992:
+    authors: ["Koblitz, N."]
+    year: 1992
+    title: CM-curves with good cryptographic properties
+    book: Advances in Cryptology - CRYPTO '91
+    pages: 279-287
+    source: Springer
+    doi: 10.1007/3-540-46766-1_22
+  itohtsujii1988:
+    authors: ["Itoh, T.", "Tsujii, S."]
+    year: 1988
+    title: A fast algorithm for computing multiplicative inverses in GF(2^m) using normal bases
+    journal: Information and Computation
+    volume: 78
+    issue: 3
+    pages: 171-177
+    doi: 10.1016/0890-5401(88)90024-7
+  montgomery2005:
+    authors: ["Montgomery, P. L."]
+    year: 2005
+    title: Five, six, and seven-term Karatsuba-like formulae
+    journal: IEEE Transactions on Computers
+    volume: 54
+    issue: 3
+    pages: 362-369
+    doi: 10.1109/TC.2005.49
+  mceliece1978:
+    authors: ["McEliece, R. J."]
+    year: 1978
+    title: A public-key cryptosystem based on algebraic coding theory
+    report: DSN Progress Report 42-44, pages 114-116
+    source: Jet Propulsion Laboratory
+    url: https://ipnpr.jpl.nasa.gov/progress_report2/42-44/44N.PDF

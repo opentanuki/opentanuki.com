@@ -1,0 +1,64 @@
+# Page content for the object O000306. Text between dollar signs is LaTeX, and
+# [@key] cites an entry of references, or a catalogue reference by its identifier,
+# numbered on the page in order of first use.
+record: O000306
+title_symbol: '\mathbb{C}^{\mathrm{s}}'
+figure: split-hyperbola
+
+introduction: |
+  The split-complex numbers over a commutative ring $R$ form the two-dimensional
+  algebra $R[j]/(j^2 - 1)$ with basis $1$ and $j$, in which $j$ squares to $1$
+  without being $\pm 1$. For $z \coloneqq a + bj$ the conjugate
+  $\bar{z} \coloneqq a - bj$ gives the norm $z\bar{z} = a^2 - b^2$, an indefinite
+  quadratic form, and the nonzero elements $1 + j$ and $1 - j$ have the product $0$,
+  so that the norm vanishes on the null lines $a = \pm b$ of the figure. When $2$ is
+  invertible, the elements $(1 + j)/2$ and $(1 - j)/2$ are orthogonal idempotents,
+  and the map $a + bj \mapsto (a + b, a - b)$ identifies the algebra with the
+  product $R \times R$, in which multiplication acts coordinate by coordinate.
+
+  Cockle introduced an imaginary $j$ with $j^2 = 1$ in 1848, as one of the units of
+  his tessarines [@P000803], whose real span of $1$ and $j$ is the split-complex
+  plane. The same algebra later reappeared as the Clifford algebra $Cl_{1,0}(R)$ of
+  a single generator of square $1$ [@P000334] and as the group algebra of the cyclic
+  group of order $2$. Kantor and Solodovnikov, who called these the double numbers,
+  showed that they are one of only three two-dimensional unital algebras over the
+  real numbers, beside the complex and the dual numbers [@P000342]. Sobczyk then
+  developed the geometry of the hyperbolic number plane, in which the unit hyperbola
+  plays the part of the unit circle [@sobczyk1995].
+
+  Over the real numbers the elements $\cosh\theta + j\sinh\theta$ of norm $1$ form
+  the unit hyperbola, and multiplying by them preserves the norm, so that they act
+  on the plane as the Lorentz boosts of a two-dimensional spacetime. The splitting
+  into $R \times R$ also settles the cost of the product. The direct formula
+  $zw = (ac + bd) + (ad + bc)j$ for $w \coloneqq c + dj$ uses four products of
+  coordinates, while the two products $(a + b)(c + d)$ and $(a - b)(c - d)$ give
+  $ac + bd$ and $ad + bc$ as half their sum and half their difference. Two
+  multiplications therefore suffice whenever $2$ is invertible, and no algorithm can
+  use fewer than the dimension. In characteristic $2$, by contrast, the element
+  $1 + j$ squares to zero, the algebra becomes isomorphic to the dual numbers, and
+  three multiplications are needed [@P000501].
+
+further_reading:
+  - label: Split-complex number, Wikipedia
+    url: https://en.wikipedia.org/wiki/Split-complex_number
+  - label: Split-Complex Number, Wolfram MathWorld
+    url: https://mathworld.wolfram.com/Split-ComplexNumber.html
+
+# Rows multiply columns on the left, so the entry in row j and column i is ji.
+multiplication_table:
+  header: ['1', 'j']
+  rows:
+    - ['1', 'j']
+    - ['j', '1']
+
+# Bibliographic entries, formatted in APA style on the page.
+references:
+  sobczyk1995:
+    authors: ["Sobczyk, G."]
+    year: 1995
+    title: The hyperbolic number plane
+    journal: The College Mathematics Journal
+    volume: 26
+    issue: 4
+    pages: 268-280
+    doi: 10.1080/07468342.1995.11973712

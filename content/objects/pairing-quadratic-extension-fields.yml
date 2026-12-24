@@ -1,0 +1,30 @@
+# Page content for the object O000379. Text between dollar signs is LaTeX, and
+# [@key] cites an entry of references, or a catalogue reference by its identifier,
+# numbered on the page in order of first use.
+record: O000379
+title_symbol: '\mathbb{F}_{p^2}'
+figure: pairing-tower-2
+
+introduction: |
+  The quadratic pairing field is the extension $\mathbb{F}_p[u]/(u^2 - \beta)$ of a
+  prime field $\mathbb{F}_p$ with $p > 3$ by a square root $u$ of a non-square
+  $\beta$, the first step of the tower $\mathbb{F}_p \subset \mathbb{F}_{p^2}
+  \subset \mathbb{F}_{p^6} \subset \mathbb{F}_{p^{12}}$ in which pairings of
+  embedding degree $12$ compute. When $p \equiv 3 \pmod 4$, as for the curves
+  BLS12-381 and BN462, the choice $\beta \coloneqq -1$ makes the field the complex
+  numbers over $\mathbb{F}_p$ [@P000883].
+
+further_reading:
+  - label: Pairing-based cryptography, Wikipedia
+    url: https://en.wikipedia.org/wiki/Pairing-based_cryptography
+  - label: Field extension, Wikipedia
+    url: https://en.wikipedia.org/wiki/Field_extension
+  - label: Extension Field, Wolfram MathWorld
+    url: https://mathworld.wolfram.com/ExtensionField.html
+
+# Rows multiply columns on the left, so the entry in row j and column i is ji.
+multiplication_table:
+  header: ['1', 'u']
+  rows:
+    - ['1', 'u']
+    - ['u', '\beta']

@@ -33,7 +33,7 @@ def status_bar(statuses):
 def page(title, body, current, preview, root=""):
     """A complete page, where root is the path from the page back to the site root, such as ../../."""
     links = [("index.html", "Catalogue", "catalogue"), ("index.html#recent", "Recent results", "recent"),
-             ("all.html", "All entries", "all")]
+             ("all.html", "All entries", "all"), ("graphs.html", "Proof graphs", "graphs")]
     marker = ' aria-current="page"'
     nav = "".join(f'<a href="{root}{href}"{marker if key == current else ""}>{label}</a>' for href, label, key in links)
     banner = ('<div class="preview-banner">Preview: entries marked ◇ summarize results from the research repositories and are not '

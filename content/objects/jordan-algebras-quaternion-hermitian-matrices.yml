@@ -1,0 +1,114 @@
+# Page content for the object O000411. Text between dollar signs is LaTeX, and
+# [@key] cites an entry of references, or a catalogue reference by its identifier,
+# numbered on the page in order of first use.
+record: O000411
+title_symbol: 'H_n(\mathbb{H})'
+figure: quaternion-hermitian-matrix
+
+introduction: |
+  The algebra $H_n(\mathbb{H})$ consists of the $n \times n$ quaternion matrices
+  that equal their conjugate transpose, with the Jordan product
+  $x \circ y \coloneqq \tfrac12 (xy + yx)$, which keeps such matrices Hermitian
+  although the matrix product does not. It has the real dimension $n(2n - 1)$ that
+  the figure shows for $n = 3$, and its product is commutative but not associative
+  for $n \geq 2$ and satisfies the Jordan identity $(x \circ y) \circ (x \circ x) =
+  x \circ (y \circ (x \circ x))$. Like the real symmetric and the complex Hermitian
+  matrices, $H_n(\mathbb{H})$ is a Euclidean Jordan algebra of rank $n$, in which
+  every element is diagonalized by a unitary quaternion matrix with $n$ real
+  eigenvalues [@P000913]. Its positive semidefinite elements form a symmetric cone,
+  and it is one of the families of simple Euclidean Jordan algebras in the
+  classification of such cones [@P000910].
+
+  Moore introduced the determinant of a Hermitian quaternion matrix in 1922, fixing
+  an order for the noncommuting factors of each term of the classical expansion,
+  which for a Hermitian matrix makes the sum a real number [@moore1922]. Jordan, von
+  Neumann, and Wigner then introduced their algebras in 1934 as a setting for the
+  observables of quantum mechanics [@jordan1934]. They showed that every formally
+  real Jordan algebra is built from the Hermitian matrices over the real numbers,
+  the complex numbers, and the quaternions, the spin factors, and the Hermitian
+  $3 \times 3$ octonion matrices [@jordan1934]. Dyson's threefold way of 1962 sorted
+  the symmetries of quantum systems into a real, a complex, and a quaternion type,
+  and the quaternion type, which includes the time-reversal invariant systems with
+  half-integer spin, led to ensembles of quaternion Hermitian matrices [@dyson1962].
+  In optimization the algebra entered through the theory of symmetric cones, which
+  Faraut and Korányi developed in their monograph [@P000910] and which Schmieta and
+  Alizadeh used to run primal-dual interior-point methods over all symmetric cones
+  at once [@P000912]. Aslaksen and Alesker meanwhile returned to the Moore
+  determinant, comparing it with the determinants of Study and Dieudonné and
+  establishing its behavior under the congruences $x \mapsto c^*xc$ [@aslaksen1996],
+  [@P000931].
+
+  Interior-point methods over quaternion semidefinite matrices compute in each
+  iteration Jordan products, traces, determinants, inverses, and the quadratic
+  representation $U_xy = xyx$ [@P000912]. Quaternion Hermitian matrices also arise
+  in the eigenanalysis of color images, where a quaternion Karhunen-Loève transform
+  diagonalizes the covariance matrix of the pixels [@lebihan2003], and as the random
+  Hamiltonians of the Gaussian symplectic ensemble [@dyson1962]. For the cost of
+  these computations, the identity $yx = (xy)^*$ for Hermitian $x$ and $y$ shows
+  that $x \circ y$ is the Hermitian part of the single quaternion matrix product
+  $xy$, of which only the entries on and above the diagonal are needed. The bilinear
+  rank of the Jordan product over $\mathbb{R}$ is therefore at most that of the
+  product of $n \times n$ quaternion matrices. The Moore determinant, the product of
+  the eigenvalues, is a real polynomial of degree $n$ in the coordinates [@P000931].
+  When no pivot vanishes, as for a positive definite matrix, Gaussian elimination
+  computes it as the product of the $n$ real pivots with $O(n^3)$ arithmetic
+  operations.
+
+further_reading:
+  - label: Quaternionic matrix, Wikipedia
+    url: https://en.wikipedia.org/wiki/Quaternionic_matrix
+  - label: Moore determinant of a Hermitian matrix, Wikipedia
+    url: https://en.wikipedia.org/wiki/Moore_determinant_of_a_Hermitian_matrix
+  - label: Symmetric cone, Wikipedia
+    url: https://en.wikipedia.org/wiki/Symmetric_cone
+  - label: Jordan algebra, Wikipedia
+    url: https://en.wikipedia.org/wiki/Jordan_algebra
+  - label: Jordan Algebra, Wolfram MathWorld
+    url: https://mathworld.wolfram.com/JordanAlgebra.html
+  - label: Hermitian Matrix, Wolfram MathWorld
+    url: https://mathworld.wolfram.com/HermitianMatrix.html
+
+# Bibliographic entries, formatted in APA style on the page.
+references:
+  aslaksen1996:
+    authors: ["Aslaksen, H."]
+    year: 1996
+    title: Quaternionic determinants
+    journal: The Mathematical Intelligencer
+    volume: 18
+    issue: 3
+    pages: 57-65
+    doi: 10.1007/BF03024312
+  dyson1962:
+    authors: ["Dyson, F. J."]
+    year: 1962
+    title: The threefold way. Algebraic structure of symmetry groups and ensembles in quantum mechanics
+    journal: Journal of Mathematical Physics
+    volume: 3
+    issue: 6
+    pages: 1199-1215
+    doi: 10.1063/1.1703863
+  jordan1934:
+    authors: ["Jordan, P.", "von Neumann, J.", "Wigner, E."]
+    year: 1934
+    title: On an algebraic generalization of the quantum mechanical formalism
+    journal: Annals of Mathematics
+    volume: 35
+    issue: 1
+    pages: 29-64
+    doi: 10.2307/1968117
+  lebihan2003:
+    authors: ["Le Bihan, N.", "Sangwine, S. J."]
+    year: 2003
+    title: Quaternion principal component analysis of color images
+    book: Proceedings of the 2003 International Conference on Image Processing
+    pages: I-809-I-812
+    source: IEEE
+    doi: 10.1109/ICIP.2003.1247085
+  moore1922:
+    authors: ["Moore, E. H."]
+    year: 1922
+    title: On the determinant of an hermitian matrix of quaternionic elements
+    journal: Bulletin of the American Mathematical Society
+    volume: 28
+    pages: 161-162

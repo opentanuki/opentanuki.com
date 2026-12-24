@@ -1,0 +1,80 @@
+# Page content for the object O000304. Text between dollar signs is LaTeX, and
+# [@key] cites an entry of references, or a catalogue reference by its identifier,
+# numbered on the page in order of first use.
+record: O000304
+title_symbol: '\mathbb{C}'
+figure: complex-product
+
+introduction: |
+  The complex numbers over a commutative ring $R$ form the two-dimensional algebra
+  $\mathbb{C}_R \coloneqq R[i]/(i^2 + 1)$ with basis $1$ and $i$, which is the first
+  Cayley-Dickson doubling of $R$ [@P000304] and the Clifford algebra $Cl_{0,1}(R)$
+  [@P000334]. For an element $z \coloneqq a + bi$, the conjugate
+  $\bar{z} \coloneqq a - bi$ turns the product $z\bar{z} = a^2 + b^2$ into a scalar,
+  so that over the real numbers every nonzero element is invertible and
+  $\mathbb{C}_{\mathbb{R}}$ is the field $\mathbb{C}$. In this field multiplication
+  by a complex number $w$ scales the plane by the modulus of $w$ and turns it by the
+  angle of $w$, as the figure shows. Up to isomorphism, $\mathbb{C}$ is one of only
+  three two-dimensional unital algebras over the real numbers, beside the dual and
+  the split-complex numbers [@P000342].
+
+  Square roots of negative numbers appeared in the sixteenth-century formulas of
+  Cardano and Bombelli for cubic equations, and Wessel, Argand, and Gauss later
+  interpreted complex numbers as points of the plane [@remmert1991]. Hamilton
+  finally defined them in 1837 as pairs of real numbers with the product
+  $(a, b)(c, d) = (ac - bd, ad + bc)$ [@remmert1991], and his search for a similar
+  product on triples led him to the quaternions in 1843 [@P000300]. Repeated
+  doubling of the same kind later gave the whole Cayley-Dickson tower [@P000304]. In
+  computation the complex numbers gained a central place in 1965 with the fast
+  Fourier transform of Cooley and Tukey, which evaluates a complex Fourier series of
+  length $N$ with $O(N \log N)$ operations [@cooley1965].
+
+  Complex arithmetic is the working language of signal processing, control, and
+  quantum mechanics, since complex multiplication describes oscillations and
+  rotations so economically, and Fourier transforms, filters, and state vectors all
+  reduce to sums of products of complex numbers. For $w \coloneqq c + di$, the
+  direct formula $zw = (ac - bd) + (ad + bc)i$ takes four products of real numbers,
+  but three suffice, since $ad + bc = (a + b)(c + d) - ac - bd$. No bilinear
+  algorithm over the real numbers does better, because the Alder-Strassen bound
+  gives at least $2 \cdot 2 - 1 = 3$ products for a two-dimensional division algebra
+  [@P000501]. The count depends on the scalars, however, since over a field that
+  contains a square root of $-1$ and in which $2$ is invertible the algebra splits
+  as a product of two copies of the field, and two products suffice. The same
+  three-product identity, applied to the real and imaginary parts of matrices,
+  multiplies complex matrices with three real matrix products instead of four.
+
+further_reading:
+  - label: Complex number, Wikipedia
+    url: https://en.wikipedia.org/wiki/Complex_number
+  - label: Complex Number, Wolfram MathWorld
+    url: https://mathworld.wolfram.com/ComplexNumber.html
+  - label: Complex Multiplication, Wolfram MathWorld
+    url: https://mathworld.wolfram.com/ComplexMultiplication.html
+
+# Rows multiply columns on the left, so the entry in row j and column i is ji.
+multiplication_table:
+  header: ['1', 'i']
+  rows:
+    - ['1', 'i']
+    - ['i', '-1']
+
+# Bibliographic entries, formatted in APA style on the page.
+references:
+  remmert1991:
+    authors: ["Remmert, R."]
+    year: 1991
+    title: Complex numbers
+    book: Numbers
+    editors: ["Ebbinghaus, H.-D.", "Hermes, H.", "Hirzebruch, F.", "Koecher, M.", "Mainzer, K.", "Neukirch, J.", "Prestel, A.", "Remmert, R."]
+    source: Springer
+    pages: 55-96
+    doi: 10.1007/978-1-4612-1005-4_4
+  cooley1965:
+    authors: ["Cooley, J. W.", "Tukey, J. W."]
+    year: 1965
+    title: An algorithm for the machine calculation of complex Fourier series
+    journal: Mathematics of Computation
+    volume: 19
+    issue: 90
+    pages: 297-301
+    doi: 10.1090/S0025-5718-1965-0178586-1

@@ -1,0 +1,78 @@
+# Page content for the object O000355. Text between dollar signs is LaTeX, and
+# [@key] cites an entry of references, or a catalogue reference by its identifier,
+# numbered on the page in order of first use.
+record: O000355
+title_symbol: 'R[C_n]'
+figure: cyclic-fft
+
+introduction: |
+  The cyclic group algebra $R[C_n]$ over a unital commutative ring $R$ has the basis
+  $e_0, e_1, \ldots, e_{n-1}$, indexed by the residues modulo $n$, with the product
+  $e_ie_j \coloneqq e_{(i+j) \bmod n}$. The product of two elements is therefore the
+  cyclic convolution of their coefficient sequences, and sending $e_i$ to $x^i$
+  identifies the algebra with the quotient $R[x]/(x^n - 1)$ [@P000319]. Let $\omega$
+  be a principal $n$-th root of unity in $R$, such as $e^{-2\pi i/n}$ in the complex
+  numbers, and suppose that $n$ is a unit of $R$. The discrete Fourier transform,
+  which sends $x \coloneqq \sum_j x_je_j$ to the values
+  $\hat{x}_k \coloneqq \sum_j \omega^{jk}x_j$ of the polynomial $\sum_j x_jt^j$ at
+  the powers of $\omega$, is then an isomorphism of $R[C_n]$ onto $R^n$ with the
+  coordinatewise product, and thus it turns a cyclic convolution into $n$
+  independent products.
+
+  Gauss computed trigonometric interpolations of asteroid orbits around 1805 with a
+  method that already split a transform of composite length into shorter ones,
+  although his notes remained unpublished during his lifetime [@heideman1984].
+  Cooley and Tukey rediscovered the method in 1965 for the complex Fourier series of
+  sampled data [@P000855], and the fast Fourier transform quickly became a standard
+  tool of signal processing and numerical computation. In 1971 Schönhage and
+  Strassen carried the transform over to rings of residues, where it computed the
+  convolutions that multiply integers of $N$ digits with $O(N \log N \log\log N)$
+  bit operations [@ss1971]. Winograd then studied the multiplicative complexity of
+  convolution and of the discrete Fourier transform, and in 1978 he combined short
+  transforms with few multiplications into the Winograd Fourier transform algorithm
+  [@P000856].
+
+  Over the complex numbers the transform is the basic tool of digital signal
+  processing, used for filtering and spectral analysis, and over finite fields it is
+  the number-theoretic transform, while fast convolution in such rings underlies the
+  multiplication of large integers [@ss1971]. The fast Fourier transform computes
+  the transform of length $n$ with $O(n \log n)$ operations when $n$ has only small
+  prime factors [@P000855], and Morgenstern shows that a linear algorithm whose
+  constants have modulus at most $1$ needs at least $\frac{1}{2}n\log_2 n$ additions
+  [@P000507]. The bilinear complexity of the multiplication depends on the field,
+  and over the complex numbers the transform shows that $n$ products suffice. Over
+  the rationals, by contrast, Winograd proves that the least number of
+  multiplications of two quantities that both depend on the inputs is $2n - d(n)$,
+  where $d(n)$ is the number of divisors of $n$ [@P000866]. The exact operation
+  counts of the short transforms of lengths up to $16$, which fast algorithms use as
+  building blocks, remain a practical question of their own [@P000856].
+
+further_reading:
+  - label: Circular convolution, Wikipedia
+    url: https://en.wikipedia.org/wiki/Circular_convolution
+  - label: Discrete Fourier transform, Wikipedia
+    url: https://en.wikipedia.org/wiki/Discrete_Fourier_transform
+  - label: Circular Convolution, Wolfram MathWorld
+    url: https://mathworld.wolfram.com/CircularConvolution.html
+  - label: Discrete Fourier Transform, Wolfram MathWorld
+    url: https://mathworld.wolfram.com/DiscreteFourierTransform.html
+
+references:
+  heideman1984:
+    authors: ["Heideman, M. T.", "Johnson, D. H.", "Burrus, C. S."]
+    year: 1984
+    title: Gauss and the history of the fast Fourier transform
+    journal: IEEE ASSP Magazine
+    volume: 1
+    issue: 4
+    pages: 14-21
+    doi: 10.1109/MASSP.1984.1162257
+  ss1971:
+    authors: ["Schönhage, A.", "Strassen, V."]
+    year: 1971
+    title: Schnelle Multiplikation großer Zahlen
+    journal: Computing
+    volume: 7
+    issue: 3-4
+    pages: 281-292
+    doi: 10.1007/BF02242355

@@ -1,0 +1,103 @@
+# Page content for the object O000395. Text between dollar signs is LaTeX, and
+# [@key] cites an entry of references, or a catalogue reference by its identifier,
+# numbered on the page in order of first use.
+record: O000395
+title_symbol: 'R[x]/(f)'
+figure: companion-matrix
+
+introduction: |
+  For a commutative ring $R$ with identity and a monic polynomial $f \coloneqq x^n +
+  f_{n-1}x^{n-1} + \cdots + f_1x + f_0$ of degree $n$ over $R$, the algebra
+  $R[x]/(f)$ consists of the residues of polynomials modulo $f$, each of which has
+  exactly one representative of degree less than $n$. Two elements multiply as
+  polynomials and are then reduced modulo $f$, so that multiplication by $x$ acts as
+  the companion matrix of $f$, and for the cubic $f = x^3 - ax^2 - bx - c$ of the
+  table below the reduction uses $x^3 = ax^2 + bx + c$. Over a field $K$ the
+  factorization $f = p_1^{e_1} \cdots p_t^{e_t}$ into distinct monic irreducible
+  polynomials and the Chinese remainder theorem split the algebra into the product
+  of the local algebras $K[x]/(p_i^{e_i})$ [@P000319]. The algebra is therefore a
+  field exactly when $f$ is irreducible, as for the complex numbers
+  $\mathbb{R}[x]/(x^2 + 1)$ and the finite fields $\mathbb{F}_p[x]/(f)$, and local
+  when $f$ is a power of a single irreducible polynomial, as for the truncated power
+  series $K[x]/(x^n)$.
+
+  Fiduccia and Zalcstein laid the foundations of a theory of the multiplicative
+  complexity of algebras in 1977, in which the products of polynomials, of matrices,
+  and of quaternions appear as instances [@fiduccia1977]. In the same year Winograd
+  determined the number of multiplications for every modulus $f$ from its
+  factorization over the field of constants [@P000904]. Multiplication modulo a
+  polynomial thus became one of the few bilinear problems whose multiplicative
+  complexity over large enough fields is known exactly for every size. Brent and
+  Kung composed power series with the help of fast matrix multiplication in 1978
+  [@P000901], and their method stayed the fastest known for modular composition
+  until Kedlaya and Umans gave algorithms over finite fields whose running time is
+  almost linear in the degree [@P000902]. Meanwhile the same quotients entered
+  cryptography. Hoffstein, Pipher, and Silverman based the NTRU cryptosystem on the
+  ring of polynomials modulo $x^N - 1$ with integer coefficients reduced modulo $q$
+  [@hoffstein1998], and in 2024 NIST standardized the key-encapsulation mechanism
+  ML-KEM over the negacyclic quotient $\mathbb{Z}_{3329}[x]/(x^{256} + 1)$
+  [@nist2024].
+
+  Finite fields are computed as $\mathbb{F}_p[x]/(f)$ for an irreducible $f$
+  throughout coding theory and cryptography, the quotient by $x^n - 1$ is the
+  algebra of cyclic convolution, and the negacyclic quotients by $x^n + 1$ carry the
+  fast Fourier transforms of fast multiplication algorithms [@P000319]. ML-KEM, for
+  instance, multiplies through a number-theoretic transform that splits its ring by
+  the Chinese remainder theorem into $128$ quotients modulo quadratic polynomials
+  [@nist2024]. In all of these uses a product in $R[x]/(f)$ costs one multiplication
+  of polynomials with $n$ coefficients and one reduction modulo $f$, which takes two
+  further polynomial products once the power series inverse of the reversed
+  polynomial of $f$ is known [@P000319]. The exact number of essential
+  multiplications depends on $f$ and on the field. Over a field with enough
+  elements, multiplication modulo $f$ needs $2n - t$ of them, where $t$ is the
+  number of distinct irreducible factors of $f$, and every algorithm attaining this
+  number multiplies the residues modulo the factors separately [@P000904]. Other
+  computations include inversion by the extended Euclidean algorithm and, over a
+  finite field $\mathbb{F}_q$, the powers $x^{q^i}$ modulo $f$ that drive the
+  factorization of polynomials [@P000319], in which modular composition, the
+  substitution of one element into a polynomial, is the bottleneck of the fastest
+  algorithms [@P000902].
+
+further_reading:
+  - label: Polynomial ring § Quotient ring, Wikipedia
+    url: https://en.wikipedia.org/wiki/Polynomial_ring#Quotient_ring
+  - label: Quotient ring, Wikipedia
+    url: https://en.wikipedia.org/wiki/Quotient_ring
+  - label: Quotient Ring, Wolfram MathWorld
+    url: https://mathworld.wolfram.com/QuotientRing.html
+
+# The products for the cubic f = x^3 - a x^2 - b x - c, so that x^3 = a x^2 + b x + c.
+# Rows multiply columns on the left, so the entry in row j and column i is ji.
+multiplication_table:
+  header: ['1', 'x', 'x^2']
+  rows:
+    - ['1', 'x', 'x^2']
+    - ['x', 'x^2', 'ax^2 + bx + c']
+    - ['x^2', 'ax^2 + bx + c', '(a^2 + b)x^2 + (ab + c)x + ac']
+
+# Bibliographic entries, formatted in APA style on the page.
+references:
+  fiduccia1977:
+    authors: ["Fiduccia, C. M.", "Zalcstein, Y."]
+    year: 1977
+    title: Algebras having linear multiplicative complexities
+    journal: Journal of the ACM
+    volume: 24
+    issue: 2
+    pages: 311-331
+    doi: 10.1145/322003.322014
+  hoffstein1998:
+    authors: ["Hoffstein, J.", "Pipher, J.", "Silverman, J. H."]
+    year: 1998
+    title: 'NTRU: A ring-based public key cryptosystem'
+    book: Algorithmic Number Theory
+    pages: 267-288
+    source: Lecture Notes in Computer Science, Springer
+    doi: 10.1007/BFb0054868
+  nist2024:
+    authors: ["National Institute of Standards and Technology"]
+    year: 2024
+    title: Module-lattice-based key-encapsulation mechanism standard
+    report: FIPS 203
+    publisher: U.S. Department of Commerce
+    doi: 10.6028/NIST.FIPS.203
