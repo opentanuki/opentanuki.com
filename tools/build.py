@@ -689,7 +689,7 @@ def main():
                        args.circuit_graph.resolve())
     (out / "assets/search-index.js").write_text(search_index(model, settings), encoding="utf-8")
     (out / "search.html").write_text(search_page(preview), encoding="utf-8")
-    for name in ("site.css", "search.js", "census.js", "opentanuki.png", "star-chart.jpg"):
+    for name in ("site.css", "search.js", "census.js", "opentanuki.png", "open-tanuki-celestial-atlas.svg"):
         shutil.copyfile(ROOT / "assets" / name, out / "assets" / name)
     shutil.copytree(ROOT / "assets/fonts", out / "assets/fonts", dirs_exist_ok=True)
     print(f"Built {out} with {len(model['objects'])} objects, {len(model['maps'])} maps, and {len(model['results'])} results")
