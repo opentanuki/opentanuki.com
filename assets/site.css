@@ -346,6 +346,44 @@ a.pt-cell:hover, a.pt-cell:focus-visible { border-color: var(--c); background: c
 .pt-monster-section { --c: color-mix(in srgb, var(--heading) 60%, var(--violet)); }
 .pt-pariah { --c: color-mix(in srgb, var(--heading) 45%, var(--muted)); }
 
+/* the tensor nonadditivity frontier: one tile per range of summand ranks, in the hues of the periodic table */
+.af-article { max-width: 1120px; }
+.af-article p { max-width: 760px; }
+.af-scroll { overflow-x: auto; margin: 16px 0 8px; }
+.af-grid { display: grid; gap: 4px; min-width: 860px; }
+.af-corner { align-self: end; font: 400 13px/1.3 var(--serif); color: var(--muted); padding: 0 8px 6px 0; white-space: nowrap; }
+.af-head { align-self: end; justify-self: center; font-size: 11px; color: var(--muted); text-align: center; padding-bottom: 4px; }
+.af-head.af-row { justify-self: end; align-self: center; padding: 0 8px 0 0; white-space: nowrap; }
+.af-cell { --c: var(--line); display: flex; flex-direction: column; justify-content: space-between; min-height: 52px;
+  padding: 3px 5px; border: 1px solid color-mix(in srgb, var(--c) 60%, var(--line)); border-radius: 6px;
+  background: color-mix(in srgb, var(--c) 13%, var(--panel)); }
+.af-cell:hover { border-color: var(--c); background: color-mix(in srgb, var(--c) 24%, var(--panel)); }
+.af-tag { min-height: 1em; font-size: 10px; line-height: 1.2; color: var(--muted); white-space: nowrap; }
+.af-symbol { align-self: center; font: 400 18px/1.1 var(--serif); color: var(--heading); padding-bottom: 6px; }
+.af-add { --c: var(--green); }
+.af-counter { --c: var(--red); }
+.af-possible { --c: var(--orange); }
+.af-open { --c: var(--line); }
+.af-open .af-symbol { color: var(--muted); }
+.af-lean { border-width: 2px; background: color-mix(in srgb, var(--c) 22%, var(--panel)); }
+.af-key ul { display: grid; grid-template-columns: repeat(3, max-content); gap: 6px 18px; list-style: none; margin: 0 0 14px;
+  padding: 10px 12px; font-size: 13px; color: var(--muted); }
+.af-key li { display: flex; align-items: center; gap: 7px; }
+.af-key-symbol { min-width: 1.4em; font-family: var(--serif); color: var(--heading); text-align: center; }
+.af-swatch { --c: var(--line); width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--c);
+  background: color-mix(in srgb, var(--c) 35%, var(--panel)); }
+.af-swatch.af-lean { border-width: 2px; }
+.af-theorems td { font-size: 13.5px; }
+.af-id { display: block; color: var(--muted); font: 12px var(--mono); }
+.af-verdict { white-space: nowrap; }
+.af-verdict.af-add { color: var(--green); }
+.af-verdict.af-counter { color: var(--red); }
+.af-proof a { overflow-wrap: anywhere; font: 12px var(--mono); }
+.af-notes { padding-left: 22px; font-size: 14px; color: #d4dcea; }
+.af-notes li { scroll-margin-top: 16px; }
+.af-notes li:target { background: rgba(227, 202, 145, 0.08); border-radius: 4px; }
+@media (max-width: 700px) { .af-key ul { grid-template-columns: 1fr; } }
+
 /* The Circuits section of map pages; the circuit pages themselves use the circuit-graph tool's stylesheet */
 .cg-compare td:nth-child(n+2) { font-family: var(--mono); }
 
@@ -379,7 +417,10 @@ a.pt-cell:hover, a.pt-cell:focus-visible { border-color: var(--c); background: c
 .result-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; color: var(--muted); font-size: 13px; }
 .result-meta a { font: 13px var(--mono); }
 .original .result-meta span { color: var(--heading); }
-.statement { font-size: 16px; line-height: 1.65; margin: 7px 0; overflow-x: auto; }
+/* A statement scrolls sideways only when a formula is wider than the row. Setting overflow-x alone would make
+   overflow-y scroll too, so a superscript reaching past the line box would show a scroll bar with nothing to scroll;
+   the padding keeps sub- and superscripts and the overhang of a final italic glyph inside the box. */
+.statement { font-size: 16px; line-height: 1.65; margin: 3px 0; padding: 4px 3px 4px 0; overflow-x: auto; overflow-y: hidden; }
 .result-details, .result-map, .result-more { font-size: 14px; }
 .result-details { text-align: right; color: var(--muted); }
 .result-details div { margin-top: 4px; }

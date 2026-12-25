@@ -1,10 +1,12 @@
 /* Catalogue search. On the catalogue page it shows the best matches below the form; on the
    search page it lists every match, or every member of a family or map type named in the
-   address, such as search.html?family=lie-algebras. Without JavaScript the catalogue form
+   address, such as catalogue/search/?family=lie-algebras. Without JavaScript the catalogue form
    opens the search page, which points to the page listing every entry. */
 "use strict";
 (() => {
   const index = window.SEARCH_INDEX;
+  // links in the index are relative to the site root, which this script finds from its own address
+  const root = document.currentScript.getAttribute("src").replace(/assets\/search\.js$/, "");
   const groups = window.SEARCH_GROUPS || {family: {}, type: {}};
   const form = document.querySelector("form.search");
   const input = document.getElementById("q");
@@ -46,7 +48,7 @@
   }
 
   const row = e => `<li>${e.status ? `<span class="dot ${esc(e.status)}"></span>` : '<span class="dot-space"></span>'}<span class="kind">${esc(e.kind)}</span>` +
-    `<a href="${esc(e.href)}">${esc(e.name)}</a><span class="entry-meta">${esc(e.detail)}</span></li>`;
+    `<a href="${esc(root + e.href)}">${esc(e.name)}</a><span class="entry-meta">${esc(e.detail)}</span></li>`;
 
   let shown = PAGE;
   function render() {
@@ -60,7 +62,7 @@
     if (found.length > limit) {
       html += full
         ? `<button type="button" class="show-more">Show ${Math.min(PAGE, found.length - limit).toLocaleString("en")} more</button>`
-        : `<p class="show-all"><a href="search.html?q=${encodeURIComponent(input.value.trim())}">See all ${found.length.toLocaleString("en")} matches</a></p>`;
+        : `<p class="show-all"><a href="${root}catalogue/search/?q=${encodeURIComponent(input.value.trim())}">See all ${found.length.toLocaleString("en")} matches</a></p>`;
     }
     output.innerHTML = html;
   }

@@ -444,7 +444,7 @@ def triple(entry, math):
 def graph_href(entry, root):
     """The proof graph of an entry, opened at its node when one is named."""
     node = f'#node-{escape(entry["node"])}' if entry.get("node") else ""
-    return f'{root}../{escape(entry["proof"])}/{node}'
+    return f'{root}../graphs/{escape(entry["proof"])}/{node}'
 
 
 def checked(row, root):
@@ -1079,7 +1079,7 @@ def check_cell(checks, root):
     for v, graph in checks:
         label = v.get("checker", {}).get("name") if v.get("method") == "proof-assistant" else v.get("method", "").replace("-", " ").capitalize()
         if graph:
-            cells.append(f'<a href="{root}../{escape(graph[0])}/#node-{escape(graph[1])}">{escape(label)} · proof graph</a>')
+            cells.append(f'<a href="{root}../graphs/{escape(graph[0])}/#node-{escape(graph[1])}">{escape(label)} · proof graph</a>')
         else:
             cells.append(escape(label))
     return "<br>".join(dict.fromkeys(cells))
@@ -1512,7 +1512,7 @@ def related_structures(o, objects, cites, math):
 
     def lean(rel):
         proof = rel.get("proof")
-        return (f' <span class="property-proof"><a href="../../../{escape(proof["graph"])}/#node-{escape(proof["node"])}">'
+        return (f' <span class="property-proof"><a href="../../../graphs/{escape(proof["graph"])}/#node-{escape(proof["node"])}">'
                 f'Lean · proof graph</a></span>') if proof else ""
 
     def generated(rel, side, structure):
@@ -1665,7 +1665,7 @@ def group_complexity(o, maps, content, data, settings, math, cites):
         for c, proof in zip(cases, proved):
             when = ", ".join(math(condition(a, domains)) for a in c.get("assumptions", []))
             if "class_number" in c:
-                lean = (f'<td><a href="../../../{escape(proof["graph"])}/#node-{escape(proof["node"])}">Lean · proof graph</a></td>'
+                lean = (f'<td><a href="../../../graphs/{escape(proof["graph"])}/#node-{escape(proof["node"])}">Lean · proof graph</a></td>'
                         if proof else ("<td></td>" if any(proved) else ""))
                 rows.append("<tr>" + (f"<td>{when}</td>" if conditional else "")
                             + f"<td>{math(value_latex(c['class_number']))}</td><td>{degree_list(c['degrees'], math)}</td>{lean}</tr>")
@@ -1787,7 +1787,7 @@ def object_page(o, content, data, settings, math):
         verdict = "Yes" if p["value"] else "No"
         proof = p.get("proof") if p.get("proof", {}).get("graph") in built else None
         external = p.get("proof") if "url" in p.get("proof", {}) else None
-        lean = (f' <span class="property-proof"><a href="../../../{escape(proof["graph"])}/#node-{escape(proof["node"])}">'
+        lean = (f' <span class="property-proof"><a href="../../../graphs/{escape(proof["graph"])}/#node-{escape(proof["node"])}">'
                 f'Lean · proof graph</a></span>') if proof else ""
         # a theorem of an external formalization links to the page that shows its proof
         if external:
@@ -1799,13 +1799,13 @@ def object_page(o, content, data, settings, math):
     definitions.append("<h3>Properties</h3>")
     if proofs:
         graphs = sorted({q["graph"] for q in proofs})
-        links = " and ".join(f'<a href="../../../{escape(g)}/">Lean proof graph</a>' for g in graphs)
+        links = " and ".join(f'<a href="../../../graphs/{escape(g)}/">Lean proof graph</a>' for g in graphs)
         every = "every property below" if len(proofs) == len(properties) else "the properties marked Lean below"
         definitions.append(f'<p class="proof-link">The {links} proves {every} from the Lean definition above.</p>')
     elif data.get("property_graphs", {}).get(o["id"]) in built:
         # the family's graph proves special cases of these properties, but no claim in full yet
         g = data["property_graphs"][o["id"]]
-        definitions.append(f'<p class="proof-link">The <a href="../../../{escape(g)}/">Lean proof graph</a> of this family proves '
+        definitions.append(f'<p class="proof-link">The <a href="../../../graphs/{escape(g)}/">Lean proof graph</a> of this family proves '
                            f'some of the properties below in special cases; none is yet proved in the generality stated.</p>')
     externals = [p["proof"] for p in o.get("properties", []) if "url" in p.get("proof", {})]
     for label in dict.fromkeys(e["label"] for e in externals):
@@ -1847,7 +1847,7 @@ def object_page(o, content, data, settings, math):
     title_symbol = math(content.get("title_symbol", o.get("symbol", "")))
     preview = any(m.get("preview") for m in maps)
     body = f"""<article class="article">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Catalogue</a> › {escape(o["name"])}</nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Catalogue</a> › {escape(o["name"])}</nav>
 <div class="article-top">{figure}
 {article_head(o["name"], title_symbol, f"Object {escape(o['id'])}")}
 {tag_list(tags)}
@@ -1860,7 +1860,7 @@ def object_page(o, content, data, settings, math):
 {f'<section id="complexity"><h2>Computational complexity</h2>{complexity_body}</section>' if maps else ""}
 {cites.section()}
 </article>"""
-    return page(o["name"], body, None, preview, root="../../")
+    return page(o["name"], body, None, preview, root="../../../")
 
 
 def map_page(m, content, object_content, data, settings, math):
@@ -2006,7 +2006,7 @@ def map_page(m, content, object_content, data, settings, math):
     title_symbol = math(symbol) if symbol and r"\mapsto" not in symbol else ""
     record = f"Map {escape(m['id'])}" if not m.get("preview") else "Preview map, not yet a catalogue record"
     body = f"""<article class="article">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="{root}index.html">Catalogue</a> › {f'<a href="{root}objects/{owner["slug"]}/">{escape(owner["name"])}</a> › ' if owner else ""}{escape(m["name"])}</nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="{root}">Catalogue</a> › {f'<a href="{root}objects/{owner["slug"]}/">{escape(owner["name"])}</a> › ' if owner else ""}{escape(m["name"])}</nav>
 <div class="article-top">{figure}
 {article_head(m["name"], title_symbol, record)}
 {tag_list(tags)}
@@ -2018,7 +2018,7 @@ def map_page(m, content, object_content, data, settings, math):
 {data.get("circuit_sections", {}).get(m["id"], "")}
 {cites.section()}
 </article>"""
-    return page(m["name"], body, None, bool(m.get("preview") or entry), root=root)
+    return page(m["name"], body, None, bool(m.get("preview") or entry), root=root + "../")
 
 
 FIELD_SYMBOL = r"\mathbb{{F}}_{{{q}}}"
@@ -2088,7 +2088,7 @@ def family_page(f, data, stats, math, content=None, settings=None):
         lead = paragraphs(f.get("summary", ""), math, cites) + paragraphs(f.get("description", ""), math, cites)
     lead += sources_line(f.get("references", []), cites)
     if f["slug"] == "finite-simple-groups" and (ROOT / "content" / "periodic-table.yml").is_file():
-        lead += f'<p><a href="{root}periodic-table.html">Periodic table of the finite simple groups</a></p>'
+        lead += f'<p><a href="{root}../results/periodic-table/">Periodic table of the finite simple groups</a></p>'
 
     sections = []
     children = [x for x in data["families"] if x.get("parent") == f["id"]]
@@ -2190,7 +2190,7 @@ Or enter a census code, or all {d ** 3} coefficients in code order, such as <cod
     if links:
         sections.append(f'<section id="sources"><h2>Sources</h2><ul class="link-list">{links}</ul></section>')
     body = f"""<article class="article">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="{root}index.html">Catalogue</a>{crumbs} › {escape(f["name"])}</nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="{root}">Catalogue</a>{crumbs} › {escape(f["name"])}</nav>
 <div class="article-top">{figure}
 {article_head(f["name"], math(f["symbol"]) if f.get("symbol") else "", f"Family {escape(f['id'])}")}
 {tag_list(tags)}
@@ -2199,8 +2199,8 @@ Or enter a census code, or all {d ** 3} coefficients in code order, such as <cod
 {"".join(sections)}
 {cites.section()}
 </article>
-{'<script src="' + root + 'assets/census.js"></script>' if censuses else ""}"""
-    return page(f["name"], body, None, False, root=root)
+{'<script src="' + root + '../assets/census.js"></script>' if censuses else ""}"""
+    return page(f["name"], body, None, False, root=root + "../")
 
 
 # the columns of the periodic table of the finite simple groups that show five members in rows 2 to 6, while the
@@ -2231,7 +2231,7 @@ def periodic_table_page(table, data, math):
 
     def href(record):
         o = objects.get(record)
-        return f"objects/{escape(o['slug'])}/" if o else None
+        return f"../../catalogue/objects/{escape(o['slug'])}/" if o else None
 
     def cell(entry, kind, column, row, generic=False, record=None):
         target = href(record or entry.get("record"))
@@ -2284,4 +2284,4 @@ shows at the upper left of a cell its isomorphic copies in other families, apart
 in Lean by the formalization of the classification of finite simple groups by Axiom Math, for the definitions of
 TauCeti, and its <a href="https://cfsg.axiommath.ai/proof-map">proof map</a> shows the whole proof.</p>
 <div class="table-scroll pt-scroll"><div class="periodic-table">{"".join(cells)}</div></div>"""
-    return page("Periodic table of the finite simple groups", body, None, False, root="")
+    return page("Periodic table of the finite simple groups", body, "results", False, root="../../")

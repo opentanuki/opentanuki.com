@@ -26,7 +26,7 @@ def build(tool, database, out, math):
     with tempfile.TemporaryDirectory() as folder:
         built = Path(folder)
         run = subprocess.run([sys.executable, str(script), str(database), "--all", "--fragments",
-                              "--link-root", "../../", "--asset-root", "../../assets/", "--output", str(built)],
+                              "--link-root", "../../", "--asset-root", "../../../assets/", "--output", str(built)],
                              capture_output=True, text=True)
         if run.returncode:
             raise SystemExit(run.stderr or run.stdout)
@@ -34,9 +34,9 @@ def build(tool, database, out, math):
         for item in manifest:
             body = re.sub(r'<span class="cg-tex">(.*?)</span>', lambda m: math(unescape(m[1])),
                           (built / item["fragment"]).read_text(encoding="utf-8"))
-            head = '<link rel="stylesheet" href="../../assets/circuit.css">\n' + (built / item["head"]).read_text(encoding="utf-8")
-            documents[f"circuits/{item['slug']}/index.html"] = page(item["name"], body, None, False, root="../../", head=head)
-            folder_out = out / "circuits" / item["slug"]
+            head = '<link rel="stylesheet" href="../../../assets/circuit.css">\n' + (built / item["head"]).read_text(encoding="utf-8")
+            documents[f"catalogue/circuits/{item['slug']}/index.html"] = page(item["name"], body, None, False, root="../../../", head=head)
+            folder_out = out / "catalogue" / "circuits" / item["slug"]
             folder_out.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(built / item["slug"] / item["file"], folder_out / item["file"])
         for name in ("circuit.css", "circuit.js"):

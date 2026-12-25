@@ -7,6 +7,7 @@ import re
 import subprocess
 from urllib.parse import quote
 
+import frontier
 from layout import page
 import pages
 
@@ -76,7 +77,8 @@ def entry(record, maps, refs, graphs, dates, origins, formula):
         author, label = formalizers, "Formalization"
     origin = origins.get(key, "literature" if paper else "")
     graph = graphs.get(key)
-    graph_url = f"../{quote(graph[0])}/#node-{quote(graph[1])}" if graph else ""
+    # relative to the site root, which the feed script prefixes
+    graph_url = f"graphs/{quote(graph[0])}/#node-{quote(graph[1])}" if graph else ""
     # Store each formula once, even if thousands of statements share it.
     parts = re.split(r"(\$\$.*?\$\$|\$[^$]+\$)", statement, flags=re.S)
     for i in range(1, len(parts), 2):
@@ -86,7 +88,7 @@ def entry(record, maps, refs, graphs, dates, origins, formula):
                 origin=origin, proof=proof, graph=graph_url, credit=author, label=label)
 
 
-def publish(out, database, data, references, settings, has_table):
+def publish(out, database, data, references, settings, has_table, release=False):
     maps = {m["id"]: m for m in data["maps"] if not m.get("preview")}
     refs = {p["id"]: p for p in references}
     dates = additions(database)
@@ -102,27 +104,19 @@ def publish(out, database, data, references, settings, has_table):
     index = dict(rows=rows, tex=list(formula), math=list(rendered.values()))
     (out / "assets/results-index.js").write_text("window.RESULTS_INDEX=" + json.dumps(
         index, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
-    (out / "results.html").write_text(page("Results", feed(has_table), "results", False), encoding="utf-8")
-    (out / "tensor-nonadditivity.html").write_text(page(
-        "Tensor nonadditivity frontier", FRONTIER, "results", False), encoding="utf-8")
-
-
-FRONTIER = """<article class="article">
-<nav class="crumbs"><a href="results.html">Results</a> › Research projects</nav>
-<header class="article-head"><h1>Tensor nonadditivity frontier</h1></header>
-<p>Can two independent bilinear maps be computed together with fewer products than they require separately?</p>
-<p>The tensor rank of a bilinear map is the smallest number of products of linear forms needed to evaluate it.
-The direct sum of two maps evaluates both on separate inputs and returns both outputs.
-Computing them separately gives an upper bound on the rank of their direct sum.</p>
-<p>The frontier concerns the smallest examples where that bound is strict.
-To compare examples, fix the field and record the dimensions and ranks of the two summands,
-together with the best upper bound for the direct sum.</p>
-<p><a href="https://github.com/algebraity/tensor-nonadditivity">Project repository ↗</a></p>
-</article>"""
+    # the frontier page is drawn from the question and theorem records, and typesets its own formulas
+    body, frontier_math = frontier.page_body(database, data, references, release)
+    frontier_page = frontier_math.finish({"page": page("Tensor nonadditivity frontier", body, "results", False,
+                                                       root="../../")})["page"]
+    # each page is the index of its own folder, so that its address is results/ rather than a file
+    for name, text in (("results", page("Results", feed(has_table), "results", False, root="../")),
+                       ("results/tensor-nonadditivity", frontier_page)):
+        (out / name).mkdir(parents=True, exist_ok=True)
+        (out / name / "index.html").write_text(text, encoding="utf-8")
 
 
 def feed(has_table):
-    groups = """<a class="project-card" href="periodic-table.html">
+    groups = """<a class="project-card" href="periodic-table/">
 <svg viewBox="0 0 106 68" aria-hidden="true">""" + "".join(
         f'<rect x="{4+12*x}" y="{4+12*y}" width="9" height="9" rx="1" fill="{color}"/>'
         for y, line in enumerate(["1      1", "12  2233", "12222233", "12222233", "  333333"])
@@ -133,7 +127,7 @@ def feed(has_table):
 <h1>Results</h1>
 <div id="projects" aria-label="Research projects">
 {groups if has_table else ""}
-<a class="project-card" href="tensor-nonadditivity.html">
+<a class="project-card" href="tensor-nonadditivity/">
 <svg viewBox="0 0 106 68" aria-hidden="true" fill="none" stroke-width="1.6" stroke-linejoin="round">
 <g stroke="var(--accent)" fill="var(--accent-soft)"><path d="M5 15 21 4 51 4 51 31 35 42 5 42Z"/>
 <path d="M5 15H35V42M35 15 51 4"/></g>
@@ -142,18 +136,18 @@ def feed(has_table):
 <span>Tensor nonadditivity frontier<small>When can two maps share products?</small></span></a>
 </div>
 <div class="result-search">
-<form class="search" action="results.html" method="get" role="search">
+<form class="search" action="./" method="get" role="search">
 <label class="sr-only" for="q">Search result statements</label>
 <input id="q" type="search" name="q" autocomplete="off" placeholder="Search result statements or IDs" aria-controls="search-results">
 <button type="submit">Search</button></form>
 <div class="search-results" id="search-results" hidden></div></div>
 </section>
-<noscript><a href="all.html">Browse all entries without JavaScript</a></noscript>
+<noscript><a href="../catalogue/all/">Browse all entries without JavaScript</a></noscript>
 <section id="feed" aria-label="Results by date">
 <div class="result-controls"><span id="found" role="status"></span>
 <label>Per page <select id="size"><option>10</option><option>25</option><option>50</option><option>100</option></select></label></div>
 <ol id="result-list"></ol>
 <nav id="result-pages" aria-label="Results pages"></nav>
-<p class="result-more"><a href="graphs.html">Proof graphs</a> · <a href="all.html">All entries</a></p>
+<p class="result-more"><a href="../graphs/">Proof graphs</a> · <a href="../catalogue/all/">All entries</a></p>
 </section>
-<script src="assets/results-index.js"></script><script src="assets/results.js"></script>"""
+<script src="../assets/results-index.js"></script><script src="../assets/results.js"></script>"""

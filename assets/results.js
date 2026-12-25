@@ -2,6 +2,8 @@
 "use strict";
 (() => {
   const {rows, tex, math} = window.RESULTS_INDEX;
+  // links in the index are relative to the site root, which this script finds from its own address
+  const root = document.currentScript.getAttribute("src").replace(/assets\/results\.js$/, "");
   const byId = id => document.getElementById(id);
   const input = byId("q"), popup = byId("search-results"), size = byId("size");
   const list = byId("result-list"), nav = byId("result-pages");
@@ -28,20 +30,22 @@
     if (q) p.set("q", q);
     if (size.value !== "10") p.set("size", size.value);
     if (page > 1) p.set("page", page);
-    return "results.html" + (p.size ? "?" + p : "");
+    // the page's own file name when opened from file://, where a folder address would list the folder
+    const self = location.pathname.endsWith("/") ? "./" : location.pathname.split("/").pop();
+    return self + (p.size ? "?" + p : "");
   };
   function row(r) {
     const original = r.origin === "original", literature = r.origin === "literature";
     const origin = original ? "First on Open TANUKI" : literature ? "Literature" : "";
     const links = [];
     if (r.proof) links.push('<a href="' + esc(r.proof) + '">Lean proof ↗</a>');
-    if (r.graph) links.push('<a href="' + esc(r.graph) + '">Proof graph</a>');
+    if (r.graph) links.push('<a href="' + esc(root + r.graph) + '">Proof graph</a>');
     return '<li class="result-row' + (original ? " original" : literature ? " literature" : "") + '">' +
-      '<div><div class="result-meta"><a href="all.html#result-' + esc(r.id) + '">' + esc(r.id) + '</a>' +
+      '<div><div class="result-meta"><a href="' + root + 'catalogue/all/#result-' + esc(r.id) + '">' + esc(r.id) + '</a>' +
       (origin ? '<span>' + origin + '</span>' : '') +
       (r.date ? '<time title="Added to the database" datetime="' + r.date + '">' + r.date + '</time>' : '') +
       '</div><div class="statement">' + statement(r) + '</div>' +
-      '<a class="result-map" href="maps/' + esc(r.slug) + '/index.html">' + esc(r.map) + '</a></div>' +
+      '<a class="result-map" href="' + root + 'catalogue/maps/' + esc(r.slug) + '/">' + esc(r.map) + '</a></div>' +
       '<div class="result-details">' + links.join(" · ") +
       (r.credit ? '<div>' + esc(r.label) + ' · ' + esc(r.credit) + '</div>' : '') + '</div></li>';
   }
@@ -75,7 +79,7 @@
     const hits = matches(q);
     popup.innerHTML = '<p class="search-count">' + hits.length.toLocaleString("en") +
       (hits.length === 1 ? " match" : " matches") + '</p>' +
-      hits.slice(0, 5).map(r => '<a class="suggestion" href="all.html#result-' + esc(r.id) + '">' +
+      hits.slice(0, 5).map(r => '<a class="suggestion" href="' + root + 'catalogue/all/#result-' + esc(r.id) + '">' +
         '<span>' + esc(r.id) + '</span> ' + statement(r) + '</a>').join("") +
       (hits.length ? '<a class="show-all" href="' + esc(url(q)) + '">See all matches →</a>' : "");
   }

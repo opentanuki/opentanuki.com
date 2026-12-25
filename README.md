@@ -16,9 +16,13 @@ When reusing CC BY 4.0 material, credit Open TANUKI and the identified creators,
 ## Results
 
 Run `python tools/build.py --database ../database` to refresh the preview from a local database checkout.
-Open `public/results.html` to browse the records. The build reads the same results as the map pages,
+Open `public/results/index.html` to browse the records. The build reads the same results as the map pages,
 excludes sample entries and applies the same Lean filter with `--release`.
 Search and pagination run locally. Use `--graphs` to point to a proof-graphs checkout.
+
+The tensor nonadditivity frontier at `results/tensor-nonadditivity/` is drawn by `tools/frontier.py` from the
+question record `QM000001` and the theorem records that answer it, so its rank ranges, marks, and table all come
+from the database. Under `--release` it uses only the theorems whose evidence cites a finished Lean proof.
 
 Dates show when each record first entered the database according to its Git history (UTC).
 Ties use descending result ID. A shallow checkout or an archive uses IDs alone.

@@ -7,6 +7,7 @@ import csv
 import gzip
 from html import escape
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -340,7 +341,7 @@ def href(kind, record):
     folder = {"algebra": "objects", "map": "maps"}.get(kind)
     if folder and record.get("slug") and (not record["preview"] or record.get("page")):
         return f"{folder}/{record['slug']}/"
-    return "all.html#" + anchor(kind, record["id"])
+    return "all/#" + anchor(kind, record["id"])
 
 
 def anchor(kind, record_id):
@@ -362,7 +363,7 @@ def map_type_label(settings, kind):
 def show_all(count, query):
     if count <= CARD_ENTRIES:
         return ""
-    return f'<li class="show-all"><a href="search.html?{query}">Show all {count:,}</a></li>'
+    return f'<li class="show-all"><a href="search/?{query}">Show all {count:,}</a></li>'
 
 
 def family_meta(family):
@@ -408,7 +409,7 @@ def catalogue_page(model, settings, preview):
             for o in members[:CARD_ENTRIES]) + show_all(len(members), f"family={slug(category['title'])}")
         # the simple groups lead with their periodic table
         if "simple-group" in category["tags"] and (ROOT / "content" / "periodic-table.yml").is_file():
-            rows = ('<li><a href="periodic-table.html">Periodic table of the finite simple groups</a>'
+            rows = ('<li><a href="../results/periodic-table/">Periodic table of the finite simple groups</a>'
                     '<span class="entry-meta">all families</span></li>') + rows
         body = f'<ul class="entry-list">{rows}</ul>' if members else '<p class="empty">No entries yet.</p>'
         # a small icon drawn from the category's figure leads each card
@@ -428,14 +429,14 @@ def catalogue_page(model, settings, preview):
 
     recent = sorted((r for r in results if r.get("date")), key=lambda r: (r["date"], r["title"]), reverse=True)[:8]
     recent_rows = "".join(
-        f'<li><time datetime="{r["date"]}">{r["date"]}</time><a href="all.html#{anchor("result", r["id"])}">{escape(r["title"])}</a>{preview_mark(r)}'
-        f'<span class="badges">{verification_badge(r)}</span></li>' for r in recent)
+        f'<li><time datetime="{r["date"]}">{r["date"]}</time><a href="all/#{anchor("result", r["id"])}">{escape(r["title"])}</a>{preview_mark(r)}'
+        f'<span class="badges">{verification_badge(r, "../")}</span></li>' for r in recent)
 
     legend = "".join(f'<li>{dot(s)}{label}</li>' for s, (label, _) in STATUSES.items())
     body = f"""<section class="hero">
 <h1>Catalogue</h1>
 <p class="lede">What is known about computing multilinear and polynomial maps: algebras, the maps they define, and the bounds on their complexity.</p>
-<form class="search" action="search.html" method="get" role="search">
+<form class="search" action="search/" method="get" role="search">
 <label class="sr-only" for="q">Search the catalogue</label>
 <input id="q" name="q" type="search" placeholder="Search algebras, maps, IDs such as P000002, or formats such as 4×4×4" autocomplete="off">
 <button type="submit">Search</button>
@@ -454,19 +455,22 @@ def catalogue_page(model, settings, preview):
 </section>
 <section class="block" id="recent" aria-labelledby="recent-title">
 <h2 id="recent-title">Recent results</h2>
-<p><a href="results.html">Browse all results →</a></p>
+<p><a href="../results/">Browse all results →</a></p>
 <ul class="recent-list">{recent_rows}</ul>
 </section>
-<script src="assets/search-index.js"></script>
-<script src="assets/search.js"></script>"""
-    return page("Catalogue", body, "catalogue", preview)
+<script src="../assets/search-index.js"></script>
+<script src="../assets/search.js"></script>"""
+    return page("Catalogue", body, "catalogue", preview, root="../")
 
 
-def verification_badge(result):
+def verification_badge(result, root=""):
+    """The verification of a result, linked to its proof graph, where root leads from the page to the site root."""
     label = VERIFICATION.get(result["verification"], result["verification"])
     badge = f'<span class="badge {result["verification"]}">{label}</span>'
     if result.get("proof"):
-        return f'<a class="badge {result["verification"]}" href="{escape(result["proof"])}">{label} · proof graph</a>'
+        # a proof given as a relative address names a proof graph, which lives in the graphs folder of the site
+        target = result["proof"] if "://" in result["proof"] else f'{root}graphs/{result["proof"].removeprefix("../")}'
+        return f'<a class="badge {result["verification"]}" href="{escape(target)}">{label} · proof graph</a>'
     return badge
 
 
@@ -491,7 +495,7 @@ def all_page(model, preview):
                  for m in sorted(model["maps"], key=lambda m: (objects[m["object"]]["name"] if m.get("object") in objects else m["name"], pages.map_order(m)))],
         "Results": [(anchor("result", r["id"]), r, f'<strong>{escape(r["title"])}</strong>{preview_mark(r)}'
                      f'<span class="entry-meta">{escape(r.get("format") or "")}{" · " + r["date"] if r.get("date") else ""}</span>'
-                     f'<p>{escape(maps[r["map"]]["name"]) if r["map"] in maps else ""} <span class="badges">{verification_badge(r)}</span></p>')
+                     f'<p>{escape(maps[r["map"]]["name"]) if r["map"] in maps else ""} <span class="badges">{verification_badge(r, "../../")}</span></p>')
                     for r in sorted(model["results"], key=lambda r: r["title"])],
         "References": [(anchor("reference", p["id"]), p, f'<strong>{escape(p["title"])}</strong>'
                         f'<span class="entry-meta">{escape(p["id"])}</span><p>{escape(p["authors"])} {escape(p["year"])}</p>')
@@ -503,7 +507,7 @@ def all_page(model, preview):
         for kind, entries in rows.items())
     body = (f'<section class="hero"><h1>All entries</h1><p class="lede">Every algebra, map, result, and reference in the catalogue. '
             f'Use your browser\'s find command to search this page.</p></section>{sections}')
-    return page("All entries", body, "all", preview)
+    return page("All entries", body, "all", preview, root="../../")
 
 
 def graphs_page(graphs, preview):
@@ -522,7 +526,7 @@ def graphs_page(graphs, preview):
 
     def item(e, note=""):
         size = f'{e["statements"]} statements' + (f' and {e["definitions"]} definitions' if e["definitions"] else "")
-        return (f'<li id="{escape(e["slug"])}"><strong><a href="../{escape(e["slug"])}/">{escape(e["title"])}</a></strong>'
+        return (f'<li id="{escape(e["slug"])}"><strong><a href="{escape(e["slug"])}/">{escape(e["title"])}</a></strong>'
                 f'<span class="entry-meta">{escape(e["id"])} · {size}{note}</span><p>{escape(e["summary"])}</p></li>')
 
     overview = [e for e in entries if e["slug"] == "lean-proofs-framework"]
@@ -548,11 +552,12 @@ def graphs_page(graphs, preview):
             'above its Lean form, a solid arrow means that one proof uses another statement, and a dotted arrow leads from '
             'a definition to the statements that are about it. Selecting a statement shows what it uses and what uses it.'
             f'</p></section>{"".join(sections)}')
-    return page("Proof graphs", body, "graphs", preview)
+    return page("Proof graphs", body, "graphs", preview, root="../")
 
 
 def search_index(model, settings):
-    """Entries for the client-side search, each with the text that a query can match."""
+    """Entries for the client-side search, each with the text that a query can match and its address relative to the
+    site root."""
     def normalize(text):
         text = str(text).lower()
         return re.sub(r"\s*[×x*]\s*", "×", text)
@@ -560,24 +565,24 @@ def search_index(model, settings):
     entries = []
     for o in model["objects"]:
         entries.append({"kind": "Algebra", "id": o["id"], "name": o["name"], "detail": o["symbol"], "status": STATUSES[o["status"]][1],
-                        "href": href("algebra", o), "tags": o["tags"],
+                        "href": "catalogue/" + href("algebra", o), "tags": o["tags"],
                         "text": normalize(" ".join([o["name"], o["id"], o["symbol"], *o["aliases"], *o["tags"], o["summary"]]))})
     for m in model["maps"]:
         entries.append({"kind": "Map", "id": m["id"], "name": m["name"], "detail": m["format"], "status": STATUSES[m["status"]][1],
-                        "href": href("map", m), "type": slug(map_type_label(settings, m["type"])),
+                        "href": "catalogue/" + href("map", m), "type": slug(map_type_label(settings, m["type"])),
                         "text": normalize(" ".join([m["name"], m["id"], m["type"], m["format"], *m["aliases"], *m["tags"]]))})
     for r in model["results"]:
         entries.append({"kind": "Result", "id": r["id"], "name": r["title"], "detail": r.get("format") or "", "status": "",
-                        "href": "all.html#" + anchor("result", r["id"]),
+                        "href": "catalogue/all/#" + anchor("result", r["id"]),
                         "text": normalize(" ".join([r["title"], r["id"], r.get("format") or "", r["map"], r["verification"]]))})
     for f in model["families"]:
         entries.append({"kind": "Family", "id": f["id"], "name": f["name"],
                         "detail": f'{f["classes"]:,} classes' if f["classes"] else "", "status": STATUSES[f["status"]][1],
-                        "href": f"families/{f['slug']}/", "tags": f["tags"],
+                        "href": f"catalogue/families/{f['slug']}/", "tags": f["tags"],
                         "text": normalize(" ".join([f["name"], f["id"], *f["tags"], f["summary"]]))})
     for p in model["references"]:
         entries.append({"kind": "Reference", "id": p["id"], "name": p["title"], "detail": p["id"], "status": "",
-                        "href": "all.html#" + anchor("reference", p["id"]),
+                        "href": "catalogue/all/#" + anchor("reference", p["id"]),
                         "text": normalize(" ".join([p["title"], p["id"], p["authors"], p["year"]]))})
     groups = {"family": {slug(c["title"]): {"title": c["title"], "tags": c["tags"]} for c in settings["categories"]},
               "type": {slug(label): {"title": label} for label in sorted({map_type_label(settings, m["type"]) for m in model["maps"]})}}
@@ -589,17 +594,17 @@ def search_page(preview):
     """Full search results, and every member of a family, for the links on the catalogue page."""
     body = """<section class="hero">
 <h1>Search</h1>
-<form class="search" action="search.html" method="get" role="search">
+<form class="search" action="./" method="get" role="search">
 <label class="sr-only" for="q">Search the catalogue</label>
 <input id="q" name="q" type="search" placeholder="Search algebras, maps, IDs such as P000002, or formats such as 4×4×4" autocomplete="off">
 <button type="submit">Search</button>
 </form>
-<noscript><p class="lede">Search needs JavaScript. Every entry is listed on <a href="all.html">All entries</a>.</p></noscript>
+<noscript><p class="lede">Search needs JavaScript. Every entry is listed on <a href="../all/">All entries</a>.</p></noscript>
 <div id="search-results" class="search-results full" hidden></div>
 </section>
-<script src="assets/search-index.js"></script>
-<script src="assets/search.js"></script>"""
-    return page("Search", body, None, preview)
+<script src="../../assets/search-index.js"></script>
+<script src="../../assets/search.js"></script>"""
+    return page("Search", body, None, preview, root="../../")
 
 
 def content_for(kind):
@@ -616,7 +621,10 @@ def lean_backed(result):
 def write_record_pages(database, settings, out, extra, graphs, release=False, circuit_tool=None):
     """An article for every object and map in the catalogue, with formulas typeset by KaTeX.
 
-    extra holds previewed maps, complexity entries, notes, and references, which are empty without the preview."""
+    extra holds previewed maps, complexity entries, notes, and references, which are empty without the preview. The
+    record pages go to the catalogue folder of the site, and the results feed and the periodic table to the results
+    folder."""
+    catalogue = out / "catalogue"
     references = records(database, "reference")
     data = {"objects": records(database, "object"), "families": records(database, "family"),
             "maps": records(database, "map") + [{**m, "preview": True} for m in extra.get("maps", [])],
@@ -642,22 +650,52 @@ def write_record_pages(database, settings, out, extra, graphs, release=False, ci
         documents.update(circuit_documents)
         data["circuit_sections"] = circuit_pages.map_sections(manifest)
     for o in data["objects"]:
-        documents[f"objects/{o['slug']}/index.html"] = pages.object_page(o, object_content.get(o["id"], {}), data, settings, math)
+        documents[f"catalogue/objects/{o['slug']}/index.html"] = pages.object_page(o, object_content.get(o["id"], {}), data, settings, math)
     for m in data["maps"]:
         owner = pages.algebra_of(m)
-        documents[f"maps/{m['slug']}/index.html"] = pages.map_page(
+        documents[f"catalogue/maps/{m['slug']}/index.html"] = pages.map_page(
             m, map_content.get(m["id"], {}), object_content.get(owner, {}), data, settings, math)
     for f, path in records(database, "family", with_paths=True):
-        stats = publish_census(f, path, out) if f.get("censuses") else []
-        documents[f"families/{f['slug']}/index.html"] = pages.family_page(f, data, stats, math, family_content.get(f["id"]), settings)
+        stats = publish_census(f, path, catalogue) if f.get("censuses") else []
+        documents[f"catalogue/families/{f['slug']}/index.html"] = pages.family_page(f, data, stats, math, family_content.get(f["id"]), settings)
     # the periodic table of the finite simple groups, drawn from its column data once the groups are recorded
     table_path = ROOT / "content" / "periodic-table.yml"
     if table_path.is_file():
-        documents["periodic-table.html"] = pages.periodic_table_page(read_yaml(table_path), data, math)
-    results.publish(out, database, data, references, settings, table_path.is_file())
+        documents["results/periodic-table/index.html"] = pages.periodic_table_page(read_yaml(table_path), data, math)
+    results.publish(out, database, data, references, settings, table_path.is_file(), release)
     for path, text in math.finish(documents).items():
         (out / path).parent.mkdir(parents=True, exist_ok=True)
         (out / path).write_text(text, encoding="utf-8")
+
+
+def home_page():
+    """A placeholder for the home page, which the logo and name in the header lead to."""
+    sections = [("catalogue/", "Catalogue", "Algebras, the maps they define, and the bounds on their complexity."),
+                ("results/", "Results", "Every result by date, with its proof."),
+                ("graphs/", "Proof graphs", "The statements of the Lean proofs and how they depend on each other."),
+                ("algorithms/", "Algorithms", ""), ("resources/", "Resources", ""), ("about/", "About", "")]
+    items = "".join(f'<li><a href="{href}">{label}</a>{f"<p>{text}</p>" if text else ""}</li>' for href, label, text in sections)
+    body = (f'<section class="hero"><h1>Open TANUKI</h1><p class="lede">The complexity of multilinear and polynomial '
+            f'maps.</p></section><ul class="all-list">{items}</ul>')
+    return page("Home", body, None, False)
+
+
+def link_graphs(graphs, folder):
+    """Link each built proof graph into the graphs folder of the site, so that its address is graphs/slug/."""
+    folder.mkdir(parents=True, exist_ok=True)
+    for built in sorted((graphs / "build").glob("*/")) if (graphs / "build").is_dir() else []:
+        if not (built / "index.html").is_file():
+            continue
+        link = folder / built.name
+        if link.is_symlink() or not link.exists():
+            link.unlink(missing_ok=True)
+            link.symlink_to(os.path.relpath(built, folder), target_is_directory=True)
+
+
+def write_page(out, name, text):
+    """A top-level page, written as the index of its own folder so that its address is name/ rather than a file."""
+    (out / name).mkdir(parents=True, exist_ok=True)
+    (out / name / "index.html").write_text(text, encoding="utf-8")
 
 
 def main():
@@ -686,16 +724,17 @@ def main():
         add_algebra_search(model, read_yaml(ROOT / "preview/algebra-search.yml"))
     out = args.output
     (out / "assets").mkdir(parents=True, exist_ok=True)
-    (out / "index.html").write_text(catalogue_page(model, settings, preview), encoding="utf-8")
-    (out / "all.html").write_text(all_page(model, preview), encoding="utf-8")
-    (out / "graphs.html").write_text(graphs_page(args.graphs.resolve(), preview), encoding="utf-8")
+    (out / "index.html").write_text(home_page(), encoding="utf-8")
+    write_page(out, "catalogue", catalogue_page(model, settings, preview))
+    write_page(out, "catalogue/all", all_page(model, preview))
+    write_page(out, "graphs", graphs_page(args.graphs.resolve(), preview))
+    link_graphs(args.graphs.resolve(), out / "graphs")
     write_record_pages(args.database.resolve(), settings, out, extra, args.graphs.resolve(), args.release,
                        args.circuit_graph.resolve())
     (out / "assets/search-index.js").write_text(search_index(model, settings), encoding="utf-8")
-    (out / "search.html").write_text(search_page(preview), encoding="utf-8")
+    write_page(out, "catalogue/search", search_page(preview))
     for title in ("Algorithms", "Resources", "About"):
-        stub = page(title, f'<section class="hero"><h1>{title}</h1></section>', title.lower(), False)
-        (out / f"{title.lower()}.html").write_text(stub, encoding="utf-8")
+        write_page(out, title.lower(), page(title, f'<section class="hero"><h1>{title}</h1></section>', title.lower(), False, root="../"))
     for name in ("results.js", "site.css", "search.js", "census.js", "opentanuki.png", "open-tanuki-celestial-atlas.svg"):
         shutil.copyfile(ROOT / "assets" / name, out / "assets" / name)
     shutil.copytree(ROOT / "assets/fonts", out / "assets/fonts", dirs_exist_ok=True)

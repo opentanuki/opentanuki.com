@@ -32,12 +32,15 @@ def status_bar(statuses):
 
 def page(title, body, current, preview, root="", head=""):
     """A complete page, where root is the path from the page back to the site root, such as ../../, and head holds
-    extra elements for the document head, such as a page's own style rules."""
-    links = [("index.html", "Catalogue", "catalogue"), ("results.html", "Results", "results"),
-             ("algorithms.html", "Algorithms", "algorithms"), ("resources.html", "Resources", "resources"),
-             ("about.html", "About", "about")]
+    extra elements for the document head, such as a page's own style rules. The site root holds the home page, the
+    shared assets, and one folder for each section: catalogue, results, algorithms, resources, about, and graphs."""
+    # every page is the index of its own folder, so links name the folder and the address shows no file name
+    home = root or "./"
+    links = [(f"{root}catalogue/", "Catalogue", "catalogue"), (f"{root}results/", "Results", "results"),
+             (f"{root}algorithms/", "Algorithms", "algorithms"), (f"{root}resources/", "Resources", "resources"),
+             (f"{root}about/", "About", "about")]
     marker = ' aria-current="page"'
-    nav = "".join(f'<a href="{root}{href}"{marker if key == current else ""}>{label}</a>' for href, label, key in links)
+    nav = "".join(f'<a href="{href}"{marker if key == current else ""}>{label}</a>' for href, label, key in links)
     banner = ('<div class="preview-banner">Preview: entries marked ◇ summarize results from the research repositories and are not '
               'catalogue records yet, and their colors are derived from those results rather than assessed.</div>') if preview else ""
     return f"""<!doctype html>
@@ -52,7 +55,7 @@ def page(title, body, current, preview, root="", head=""):
 {head}</head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header"><a class="brand" href="{root}index.html"><img src="{root}assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main">{nav}</nav></header>
+<header class="site-header"><a class="brand" href="{home}"><img src="{root}assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main">{nav}</nav></header>
 {banner}
 <main id="main">
 {body}
