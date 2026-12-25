@@ -611,7 +611,7 @@ def lean_backed(result):
     return any(e.get("role") in ("formalization", "verification") for e in result.get("evidence", []))
 
 
-def write_record_pages(database, settings, out, extra, graphs, release=False):
+def write_record_pages(database, settings, out, extra, graphs, release=False, circuit_tool=None):
     """An article for every object and map in the catalogue, with formulas typeset by KaTeX.
 
     extra holds previewed maps, complexity entries, notes, and references, which are empty without the preview."""
@@ -635,13 +635,9 @@ def write_record_pages(database, settings, out, extra, graphs, release=False):
     documents = {}
     # circuit pages, and the circuit sections of map pages, appear in the preview only until the release includes them
     if not release:
-        circuits = circuit_pages.Circuits(database, data, records(database, "circuit", with_paths=True),
-                                          records(database, "algorithm"))
-        data["circuit_sections"] = {m["id"]: circuit_pages.map_section(m, circuits) for m in data["maps"]
-                                    if m["id"] in circuits.by_map}
-        for entry in circuits.entries:
-            documents[f"circuits/{entry['record']['slug']}/index.html"] = circuit_pages.circuit_page(entry, circuits, data, math)
-        circuit_pages.publish(circuits, out)
+        circuit_documents, manifest = circuit_pages.build(circuit_tool, database, out, math)
+        documents.update(circuit_documents)
+        data["circuit_sections"] = circuit_pages.map_sections(manifest)
     for o in data["objects"]:
         documents[f"objects/{o['slug']}/index.html"] = pages.object_page(o, object_content.get(o["id"], {}), data, settings, math)
     for m in data["maps"]:
@@ -665,6 +661,8 @@ def main():
     parser.add_argument("--database", type=Path, default=ROOT.parent / "database", help="checkout of the database repository")
     parser.add_argument("--output", type=Path, default=ROOT / "public", help="directory for the built site")
     parser.add_argument("--graphs", type=Path, default=ROOT.parent / "proof-graphs", help="checkout of the proof-graphs repository")
+    parser.add_argument("--circuit-graph", type=Path, default=ROOT.parent / "circuit-graph",
+                        help="checkout of the circuit-graph tool, which draws the circuit pages of the preview")
     parser.add_argument("--no-preview", action="store_true", help="leave out the preview data")
     parser.add_argument("--release", action="store_true",
                         help="build the public site: no preview data, and only the results that have a Lean proof")
@@ -687,10 +685,11 @@ def main():
     (out / "index.html").write_text(catalogue_page(model, settings, preview), encoding="utf-8")
     (out / "all.html").write_text(all_page(model, preview), encoding="utf-8")
     (out / "graphs.html").write_text(graphs_page(args.graphs.resolve(), preview), encoding="utf-8")
-    write_record_pages(args.database.resolve(), settings, out, extra, args.graphs.resolve(), args.release)
+    write_record_pages(args.database.resolve(), settings, out, extra, args.graphs.resolve(), args.release,
+                       args.circuit_graph.resolve())
     (out / "assets/search-index.js").write_text(search_index(model, settings), encoding="utf-8")
     (out / "search.html").write_text(search_page(preview), encoding="utf-8")
-    for name in ("site.css", "search.js", "census.js", "circuit.js", "opentanuki.png", "star-chart.jpg"):
+    for name in ("site.css", "search.js", "census.js", "opentanuki.png", "star-chart.jpg"):
         shutil.copyfile(ROOT / "assets" / name, out / "assets" / name)
     shutil.copytree(ROOT / "assets/fonts", out / "assets/fonts", dirs_exist_ok=True)
     print(f"Built {out} with {len(model['objects'])} objects, {len(model['maps'])} maps, and {len(model['results'])} results")
