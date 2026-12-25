@@ -14,6 +14,7 @@ import shutil
 import yaml
 
 from layout import STATUSES, dot, page, preview_mark, status_bar
+import circuit_pages
 import figures
 import pages
 
@@ -632,6 +633,15 @@ def write_record_pages(database, settings, out, extra, graphs, release=False):
     # commutator and associator
     data["maps"].sort(key=pages.map_order_among(data["maps"]))
     documents = {}
+    # circuit pages, and the circuit sections of map pages, appear in the preview only until the release includes them
+    if not release:
+        circuits = circuit_pages.Circuits(database, data, records(database, "circuit", with_paths=True),
+                                          records(database, "algorithm"))
+        data["circuit_sections"] = {m["id"]: circuit_pages.map_section(m, circuits) for m in data["maps"]
+                                    if m["id"] in circuits.by_map}
+        for entry in circuits.entries:
+            documents[f"circuits/{entry['record']['slug']}/index.html"] = circuit_pages.circuit_page(entry, circuits, data, math)
+        circuit_pages.publish(circuits, out)
     for o in data["objects"]:
         documents[f"objects/{o['slug']}/index.html"] = pages.object_page(o, object_content.get(o["id"], {}), data, settings, math)
     for m in data["maps"]:
@@ -680,7 +690,7 @@ def main():
     write_record_pages(args.database.resolve(), settings, out, extra, args.graphs.resolve(), args.release)
     (out / "assets/search-index.js").write_text(search_index(model, settings), encoding="utf-8")
     (out / "search.html").write_text(search_page(preview), encoding="utf-8")
-    for name in ("site.css", "search.js", "census.js", "opentanuki.png", "star-chart.jpg"):
+    for name in ("site.css", "search.js", "census.js", "circuit.js", "opentanuki.png", "star-chart.jpg"):
         shutil.copyfile(ROOT / "assets" / name, out / "assets" / name)
     shutil.copytree(ROOT / "assets/fonts", out / "assets/fonts", dirs_exist_ok=True)
     print(f"Built {out} with {len(model['objects'])} objects, {len(model['maps'])} maps, and {len(model['results'])} results")

@@ -1656,13 +1656,19 @@ def group_complexity(o, maps, content, data, settings, math, cites):
     cases = o.get("characters", [])
     if cases:
         conditional = any(c.get("assumptions") for c in cases)
-        head = ("<th>Condition</th>" if conditional else "") + "<th>Conjugacy classes</th><th>Character degrees</th>"
+        # an entry proved in Lean links to its node, once the graph that holds it has been built
+        built = {graph for graph, _ in data.get("graphs", {}).values()}
+        proved = [c.get("proof") if c.get("proof", {}).get("graph") in built else None for c in cases]
+        head = (("<th>Condition</th>" if conditional else "") + "<th>Conjugacy classes</th><th>Character degrees</th>"
+                + ("<th>Proof</th>" if any(proved) else ""))
         rows, members, notes, references = [], [], [], []
-        for c in cases:
+        for c, proof in zip(cases, proved):
             when = ", ".join(math(condition(a, domains)) for a in c.get("assumptions", []))
             if "class_number" in c:
+                lean = (f'<td><a href="../../../{escape(proof["graph"])}/#node-{escape(proof["node"])}">Lean · proof graph</a></td>'
+                        if proof else ("<td></td>" if any(proved) else ""))
                 rows.append("<tr>" + (f"<td>{when}</td>" if conditional else "")
-                            + f"<td>{math(value_latex(c['class_number']))}</td><td>{degree_list(c['degrees'], math)}</td></tr>")
+                            + f"<td>{math(value_latex(c['class_number']))}</td><td>{degree_list(c['degrees'], math)}</td>{lean}</tr>")
             if c.get("description"):
                 notes.append(prose(c["description"], math, cites))
             for v in c.get("values", []):
@@ -2009,6 +2015,7 @@ def map_page(m, content, object_content, data, settings, math):
 {further_reading(m, content)}
 <section id="definitions"><h2>Definitions and conventions</h2>{"".join(parts + lean_definition(m, data, cites, "the map"))}</section>
 <section id="complexity"><h2>Computational complexity</h2>{"".join(complexity)}</section>
+{data.get("circuit_sections", {}).get(m["id"], "")}
 {cites.section()}
 </article>"""
     return page(m["name"], body, None, bool(m.get("preview") or entry), root=root)

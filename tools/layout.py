@@ -30,8 +30,9 @@ def status_bar(statuses):
     return f'<span class="status-bar" aria-hidden="true">{segments}</span>'
 
 
-def page(title, body, current, preview, root=""):
-    """A complete page, where root is the path from the page back to the site root, such as ../../."""
+def page(title, body, current, preview, root="", head=""):
+    """A complete page, where root is the path from the page back to the site root, such as ../../, and head holds
+    extra elements for the document head, such as a page's own style rules."""
     links = [("index.html", "Catalogue", "catalogue"), ("index.html#recent", "Recent results", "recent"),
              ("all.html", "All entries", "all"), ("graphs.html", "Proof graphs", "graphs")]
     marker = ' aria-current="page"'
@@ -47,7 +48,7 @@ def page(title, body, current, preview, root=""):
 <title>{escape(title)} | Open TANUKI</title>
 <link rel="icon" href="{root}assets/opentanuki.png" type="image/png">
 <link rel="stylesheet" href="{root}assets/site.css">
-</head>
+{head}</head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><a class="brand" href="{root}index.html"><img src="{root}assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main">{nav}</nav></header>
