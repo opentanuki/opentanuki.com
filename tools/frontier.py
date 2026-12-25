@@ -325,10 +325,10 @@ def page_body(database, data, references, release):
     pair_tex, small = "(T, T')", rf"\min({symbols[x]}, {symbols[y]}) \le {everywhere}"
     holds_over = f"each of {fields_math(grid, domains, scalars, math)}" if grid else f"every {scalars}"
     lede = (f"<p>Each tile of the grid stands for the pairs of tensors {math(pair_tex)} whose ranks lie in its row "
-            f"and column, with {math(symbols[x])} read along the rows and {math(symbols[y])} along the columns, and "
-            f"its mark holds over {holds_over}. A tile shows = when every such pair is additive, &lt; when some such "
-            "pair is not, and ? when neither is known. The corner of a tile names the first source that decides it, "
-            "and hovering over the tile names the theorem.")
+            f"and column, with {math(symbols[x])} read along the rows and {math(symbols[y])} along the columns. Over "
+            f"{holds_over}, a tile shows = when every such pair is additive, &lt; when some such pair is not, and ? "
+            "when neither is known. The corner of a tile names the first source that decides it, and hovering over "
+            "the tile names the theorem.")
     if everywhere >= question["variables"][x]["minimum"]:
         lede += f" Additivity holds over every {scalars} whenever {math(small)}"
         if counterexamples:
