@@ -15,6 +15,7 @@ import yaml
 
 from layout import STATUSES, dot, page, preview_mark, status_bar
 import circuit_pages
+import results
 import figures
 import pages
 
@@ -453,6 +454,7 @@ def catalogue_page(model, settings, preview):
 </section>
 <section class="block" id="recent" aria-labelledby="recent-title">
 <h2 id="recent-title">Recent results</h2>
+<p><a href="results.html">Browse all results →</a></p>
 <ul class="recent-list">{recent_rows}</ul>
 </section>
 <script src="assets/search-index.js"></script>
@@ -615,6 +617,7 @@ def write_record_pages(database, settings, out, extra, graphs, release=False, ci
     """An article for every object and map in the catalogue, with formulas typeset by KaTeX.
 
     extra holds previewed maps, complexity entries, notes, and references, which are empty without the preview."""
+    references = records(database, "reference")
     data = {"objects": records(database, "object"), "families": records(database, "family"),
             "maps": records(database, "map") + [{**m, "preview": True} for m in extra.get("maps", [])],
             "results": [r for r in records(database, "result") if lean_backed(r) or not release], "domains": {d["id"]: d for d in records(database, "domain")},
@@ -622,7 +625,7 @@ def write_record_pages(database, settings, out, extra, graphs, release=False, ci
             "references": extra.get("references", {}), "measures": versioned(database, "measure"),
             "model_records": versioned(database, "model"),
             "verifications": {v["id"]: v for v in records(database, "verification")}, "graphs": graph_links(graphs), "property_graphs": property_graph_links(graphs),
-            "catalogue_references": {p["id"]: pages.reference_entry(p) for p in records(database, "reference")}}
+            "catalogue_references": {p["id"]: pages.reference_entry(p) for p in references}}
     object_content, map_content, family_content = content_for("objects"), content_for("maps"), content_for("families")
     math = pages.MathML()
     # tables typeset formulas such as 7n and O(N log N) in their bounds
@@ -651,6 +654,7 @@ def write_record_pages(database, settings, out, extra, graphs, release=False, ci
     table_path = ROOT / "content" / "periodic-table.yml"
     if table_path.is_file():
         documents["periodic-table.html"] = pages.periodic_table_page(read_yaml(table_path), data, math)
+    results.publish(out, database, data, references, settings, table_path.is_file())
     for path, text in math.finish(documents).items():
         (out / path).parent.mkdir(parents=True, exist_ok=True)
         (out / path).write_text(text, encoding="utf-8")
@@ -689,7 +693,10 @@ def main():
                        args.circuit_graph.resolve())
     (out / "assets/search-index.js").write_text(search_index(model, settings), encoding="utf-8")
     (out / "search.html").write_text(search_page(preview), encoding="utf-8")
-    for name in ("site.css", "search.js", "census.js", "opentanuki.png", "open-tanuki-celestial-atlas.svg"):
+    for title in ("Algorithms", "Resources", "About"):
+        stub = page(title, f'<section class="hero"><h1>{title}</h1></section>', title.lower(), False)
+        (out / f"{title.lower()}.html").write_text(stub, encoding="utf-8")
+    for name in ("results.js", "site.css", "search.js", "census.js", "opentanuki.png", "open-tanuki-celestial-atlas.svg"):
         shutil.copyfile(ROOT / "assets" / name, out / "assets" / name)
     shutil.copytree(ROOT / "assets/fonts", out / "assets/fonts", dirs_exist_ok=True)
     print(f"Built {out} with {len(model['objects'])} objects, {len(model['maps'])} maps, and {len(model['results'])} results")

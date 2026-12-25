@@ -8,10 +8,11 @@ process.stdin.setEncoding("utf8");
 process.stdin.on("data", chunk => { input += chunk; });
 process.stdin.on("end", () => {
   const formulas = JSON.parse(input);
-  const output = formulas.map(({tex, display}) => {
+  const output = formulas.map(({tex, display, fallback}) => {
     try {
       return katex.renderToString(tex, {output: "mathml", displayMode: display, throwOnError: true, strict: "error"});
     } catch (error) {
+      if (fallback) return katex.renderToString(tex, {output: "mathml", throwOnError: false, strict: "ignore"});
       process.stderr.write(`Cannot typeset ${JSON.stringify(tex)}: ${error.message}\n`);
       process.exit(1);
     }

@@ -12,3 +12,17 @@ Open TANUKI uses two licenses.
 In files that combine both, the prose, artwork, and mathematical content remain under CC BY 4.0 and the code remains under MIT. For example, a chart's artwork and explanatory text use CC BY 4.0, while the code that renders it uses MIT.
 
 When reusing CC BY 4.0 material, credit Open TANUKI and the identified creators, retain supplied notices, link to the [source](https://opentanuki.com/) and [license](https://creativecommons.org/licenses/by/4.0/), and indicate any changes. Third-party materials retain their own licenses and attribution requirements.
+
+## Results
+
+Run `python tools/build.py --database ../database` to refresh the preview from a local database checkout.
+Open `public/results.html` to browse the records. The build reads the same results as the map pages,
+excludes sample entries and applies the same Lean filter with `--release`.
+Search and pagination run locally. Use `--graphs` to point to a proof-graphs checkout.
+
+Dates show when each record first entered the database according to its Git history (UTC).
+Ties use descending result ID. A shallow checkout or an archive uses IDs alone.
+
+Under `result_origins` in `site.yml`, set a result ID to `original` to highlight a first publication
+on Open TANUKI, or `literature` for a previously published result. Otherwise a scholarly source
+cited as proof or source earns the literature label. Unclassified records stay neutral.
