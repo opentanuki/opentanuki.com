@@ -375,8 +375,8 @@ def page_body(database, data, references, release):
                 link = escape(lean_link(c, refs[c["reference"]]))
                 if "declaration" in c:
                     # a proof in an external repository that was not rebuilt for the catalogue is tagged
-                    tag = pages.external_tag() if c.get("external") else ""
-                    lean = f'<a href="{link}">{escape(c["declaration"].rsplit(".", 1)[-1])}</a>{tag}'
+                    mark = pages.external_tag() if c.get("external") else ""
+                    lean = f'<a href="{link}">{escape(c["declaration"].rsplit(".", 1)[-1])}</a>{mark}'
                     break
                 lean = f'<a href="{link}">Not yet complete</a>'
         verdict = "add" if t["verdict"] == "holds" else "counter"
