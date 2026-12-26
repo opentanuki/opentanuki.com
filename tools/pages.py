@@ -332,9 +332,14 @@ def value_latex(value):
     return str(value)
 
 
+GREEK = {"alpha", "beta", "gamma", "delta", "epsilon", "zeta", "eta", "theta", "lambda", "mu", "nu", "xi", "pi",
+         "rho", "sigma", "tau", "phi", "chi", "psi", "omega"}
+
+
 def condition(assumption, domains):
-    """An assumption as LaTeX, such as char R ≠ 2."""
+    """An assumption as LaTeX, such as char R ≠ 2, with a parameter named after a Greek letter written as one."""
     p, predicate = assumption["parameter"], assumption["predicate"]
+    p = "\\" + p if p in GREEK else p
     v = value_latex(assumption.get("value"))
     forms = {
         "characteristic-not-equal": lambda: rf"\operatorname{{char}}\,{p} \neq {assumption['value']}",
@@ -1250,17 +1255,24 @@ def further_reading(record, content):
     return f'<section id="further-reading"><h2>Further reading</h2><ul class="link-list">{"".join(items)}</ul></section>' if items else ""
 
 
-# how a relationship reads in a sentence about the map whose record states it
-RELATION_PHRASES = {
-    "restriction-of": "This map is a restriction of {}",
-    "diagonal-of": "This map is the diagonal of {}",
-    "specialization-of": "This map is a specialization of the {}",
-    "subalgebra-of": "This map is the multiplication of a subalgebra of {}",
-    "isomorphic-to": "This map is isomorphic to the {}",
-    "uses": "This map uses the {}",
-    "derived-from": "This map is derived from {}",
-    "subfield-of": "This map comes from a subfield of {}",
+# how a relationship reads in the list of associated maps when the record gives no sentence for it: the gloss on
+# the page of the map that states it, and the gloss on the target's page
+MAP_RELATIONS = {
+    "specialization-of": ("A family of maps of which this map is a member.", "A specialization of this map."),
+    "has-specialization": ("A specialization of this map.", "A family of maps of which this map is a member."),
+    "restriction-of": ("A map of which this map is a restriction.", "A restriction of this map."),
+    "has-restriction": ("A restriction of this map.", "A map of which this map is a restriction."),
+    "diagonal-of": ("The map of which this map is the diagonal.", "The diagonal of this map, with equal inputs."),
+    "derived-from": ("The map from which this map is derived.", "A map derived from this map."),
+    "uses": ("A map that this map uses.", "A map that uses this map."),
+    "subalgebra-of": ("The same operation on an algebra containing this map's algebra.",
+                      "The same operation on a subalgebra."),
+    "subfield-of": ("The same operation on a field containing this map's field.", "The same operation on a subfield."),
 }
+# how an equivalence of maps identifies their coordinates
+IDENTIFICATIONS = {"identical": "Identical coordinates.",
+                   "signed-permutation": "Coordinates identified up to order and sign.",
+                   "basis-change": "Coordinates identified by a change of basis."}
 
 
 RANK_MEASURES = [("tensor-rank", "Tensor rank"), ("border-rank", "Border rank")]
@@ -1618,6 +1630,99 @@ def related_structures(o, objects, cites, math):
     if not parts:
         return ""
     return f'<section id="related"><h2>Related structures</h2>{"".join(parts)}</section>'
+
+
+def binding_values(bindings, math):
+    """The parameter values that a relationship fixes, such as n = 2, c = −1, without the parameters it passes on."""
+    items = []
+    for name, value in (bindings or {}).items():
+        if isinstance(value, bool) or isinstance(value, dict) and "parameter" in value:
+            continue
+        if isinstance(value, (int, float)):
+            items.append(math(f"{name} = {value}"))
+        elif isinstance(value, dict) and "expression" in value:
+            items.append(math(f"{name} = {value_latex(value)}"))
+        elif isinstance(value, dict) and "literal" in value:
+            items.append(f"{math(name)}: {escape(value['literal'])}")
+    return ", ".join(items)
+
+
+def related_maps(m, data, cites, math, root):
+    """The section of maps related to a map, in three lists: the equivalent maps, with the base rings over which
+    they agree and how their coordinates are identified; the specializations, each with its parameter values; and
+    the associated maps, each glossed in at most one sentence. A relationship is declared on one of its maps and
+    shown on both pages. A relationship's own description glosses it on the page of the record that states it,
+    and on the target's page when it names its subject, while a generated gloss replaces a description that starts
+    from the other record. A Lean theorem cited for an equivalence is named."""
+    maps = {x["id"]: x for x in data["maps"]}
+    domains = data["domains"]
+
+    def link(other):
+        return f'<a href="{root}maps/{escape(other["slug"])}/">{escape(other["name"])}</a>'
+
+    def lean(rel):
+        names = [e["citation"]["declaration"] for e in rel.get("evidence", [])
+                 if e.get("role") == "formalization" and "declaration" in e.get("citation", {})]
+        return "".join(f' Lean theorem <code>{escape(n)}</code>.' for n in names)
+
+    def scope(declaring, rel):
+        base = declaring.get("parameters", {}).get(declaring.get("base_ring", ""), {})
+        words = [escape(scalar_words(base, domains)[1])]
+        words += [math(condition(a, domains)) for a in rel.get("assumptions", [])]
+        return ", ".join(words)
+
+    def generated(rel, side):
+        phrases = MAP_RELATIONS.get(rel["type"])
+        return escape(phrases[side]) if phrases else None
+
+    # every relationship that touches this map, as (declaring map, relationship, other map, side), where side 0
+    # means that this map states it
+    links = [(m, rel, maps[rel["map"]], 0) for rel in m.get("relationships", []) if rel["map"] in maps]
+    links += [(x, rel, x, 1) for x in data["maps"] if x["id"] != m["id"]
+              for rel in x.get("relationships", []) if rel["map"] == m["id"]]
+    # a specialization that is also an equivalence with the same parameter values is listed once, as an equivalence
+    same = {(d["id"], rel["map"], json.dumps(rel.get("bindings", {}), sort_keys=True))
+            for d, rel, _, _ in links if rel["type"] == "isomorphic-to"}
+    equivalent, specializations, associated = [], [], []
+    for declaring, rel, other, side in links:
+        key = (declaring["id"], rel["map"], json.dumps(rel.get("bindings", {}), sort_keys=True))
+        if rel["type"] != "isomorphic-to" and key in same:
+            continue
+        description = rel.get("description", "")
+        neutral = description and not re.match(r"\s*(It|Its|This)\b", description)
+        if rel["type"] == "isomorphic-to":
+            values = binding_values(rel.get("bindings"), math)
+            name = link(other) + (f" ({values})" if values and side == 0 else "")
+            where = scope(declaring, rel)
+            if values and side == 1:
+                where = f"{values}; {where[0].lower()}{where[1:]}"
+            how = IDENTIFICATIONS.get(rel.get("identification", {}).get("type"), "")
+            gloss = prose(description, math, cites) if side == 0 or neutral else ""
+            text = " ".join(t for t in (how, gloss) if t)
+            equivalent.append(f'<tr><th scope="row">{name}</th><td>{where}</td><td>{text}{lean(rel)}</td></tr>')
+        elif (rel["type"], side) in (("has-specialization", 0), ("specialization-of", 1)):
+            specializations.append((other["name"], f'<tr><th scope="row">{link(other)}</th>'
+                                                   f'<td>{binding_values(rel.get("bindings"), math)}</td></tr>'))
+        else:
+            gloss = prose(description, math, cites) if side == 0 or neutral else generated(rel, side)
+            if gloss:
+                associated.append(f"<li>{link(other)}: {gloss}</li>")
+    parts = []
+    if equivalent:
+        parts.append('<h3>Equivalent maps</h3><p>Each of these maps is isomorphic to this map over the stated base '
+                     'rings: invertible linear changes of the coordinates of the inputs and the output carry one '
+                     'map to the other.</p><div class="table-scroll"><table class="data-table properties '
+                     'equivalences"><thead><tr><th>Map</th><th>Scope</th><th>Identification</th></tr></thead>'
+                     f'<tbody>{"".join(equivalent)}</tbody></table></div>')
+    if specializations:
+        rows = "".join(row for _, row in sorted(specializations))
+        parts.append(f'<h3>Specializations</h3><table class="data-table properties specializations"><tbody>{rows}'
+                     '</tbody></table>')
+    if associated:
+        parts.append(f'<h3>Associated maps</h3><ul class="map-list">{"".join(associated)}</ul>')
+    if not parts:
+        return ""
+    return f'<section id="related"><h2>Related maps</h2>{"".join(parts)}</section>'
 
 
 def maps_table(listed, content, data, settings, math, cites):
@@ -2006,15 +2111,6 @@ def map_page(m, content, object_content, data, settings, math):
     if m["kind"] == "rational":
         parts.append("<p>The coordinates are quotients of polynomials, and the map is defined at the inputs where their "
                      "denominators are invertible. Two such maps are equal when they agree as rational functions.</p>")
-    for rel in m.get("relationships", []):
-        target = next((x for x in data["maps"] if x["id"] == rel["map"]), None)
-        if target:
-            link = f'<a href="{root}maps/{target["slug"]}/">{escape(in_sentence(target["name"]))}</a>'
-            scope = (" when " + ", ".join(math(condition(a, data["domains"])) for a in rel["assumptions"])
-                     if rel.get("assumptions") else "")
-            parts.append(f'<p>{RELATION_PHRASES.get(rel["type"], "This map is related to {}").format(link)}{scope}. '
-                         f'{prose(rel.get("description", ""), math, cites)}</p>')
-
     entry = data.get("complexity", {}).get(m["id"], {})
     models = data.get("models", {})
 
@@ -2082,6 +2178,7 @@ def map_page(m, content, object_content, data, settings, math):
 </div>
 {further_reading(m, content)}
 <section id="definitions"><h2>Definitions and conventions</h2>{"".join(parts + lean_definition(m, data, cites, "the map"))}</section>
+{related_maps(m, data, cites, math, root)}
 <section id="complexity"><h2>Computational complexity</h2>{"".join(complexity)}</section>
 {data.get("circuit_sections", {}).get(m["id"], "")}
 {cites.section()}
