@@ -169,13 +169,15 @@ def load_database(database):
             "type": m.get("operation") or m["definition"].get("operation", "other"),
             "format": tensor_format(m, dimensions), "aliases": m.get("aliases", []), "tags": m.get("tags", []),
             "status": m.get("complexity_assessment", {}).get("status", derived), "preview": False})
-    methods = {v["id"]: v["method"] for v in records(database, "verification")}
+    verifications = {v["id"]: v for v in records(database, "verification")}
     for r in results:
-        checked = [methods.get(e["verification"]) for e in r["evidence"] if "verification" in e]
+        checked = [verifications.get(e["verification"], {}).get("method") for e in r["evidence"] if "verification" in e]
         model["results"].append({
             "id": r["id"], "title": r.get("statement", r["id"]).split("\n")[0], "map": r["map"], "format": "",
             "date": None, "exact": r["relation"] == "exact", "preview": False,
-            "verification": "lean" if "proof-assistant" in checked else "sat" if "sat-certificate" in checked else "literature"})
+            "verification": "lean" if "proof-assistant" in checked else "sat" if "sat-certificate" in checked else "literature",
+            # a Lean proof that lives in an external repository, not rebuilt for the catalogue, is tagged as such
+            "external": pages.lean_external(r, verifications)})
     # a family is listed among the algebras when an algebra belongs to it or it holds a census; families of
     # maps and umbrella families whose members are other families have their own pages only
     member_of = {fid for o in objects for fid in o.get("families", [])}
@@ -464,8 +466,11 @@ def catalogue_page(model, settings, preview):
 
 
 def verification_badge(result, root=""):
-    """The verification of a result, linked to its proof graph, where root leads from the page to the site root."""
+    """The verification of a result, linked to its proof graph, where root leads from the page to the site root, and
+    tagged when its Lean proofs lie in an external repository."""
     label = VERIFICATION.get(result["verification"], result["verification"])
+    if result["verification"] == "lean" and result.get("external"):
+        label += pages.external_tag()
     badge = f'<span class="badge {result["verification"]}">{label}</span>'
     if result.get("proof"):
         # a proof given as a relative address names a proof graph, which lives in the graphs folder of the site
@@ -485,6 +490,8 @@ def all_page(model, preview):
     """Every entry on one page, which the search form falls back to without JavaScript."""
     objects = {o["id"]: o for o in model["objects"]}
     maps = {m["id"]: m for m in model["maps"]}
+    # the formulas in reference titles are typeset as on the record pages
+    math = pages.MathML()
     rows = {
         "Algebras": [(anchor("algebra", o["id"]), o, f'{dot(o["status"])}<strong>{escape(o["name"])}</strong>{preview_mark(o)}'
                       f'<span class="entry-symbol">{escape(o["symbol"])}</span><span class="entry-meta">{"dimension " + escape(o["dimension"]) if o["dimension"] else ""}</span>'
@@ -497,7 +504,7 @@ def all_page(model, preview):
                      f'<span class="entry-meta">{escape(r.get("format") or "")}{" · " + r["date"] if r.get("date") else ""}</span>'
                      f'<p>{escape(maps[r["map"]]["name"]) if r["map"] in maps else ""} <span class="badges">{verification_badge(r, "../../")}</span></p>')
                     for r in sorted(model["results"], key=lambda r: r["title"])],
-        "References": [(anchor("reference", p["id"]), p, f'<strong>{escape(p["title"])}</strong>'
+        "References": [(anchor("reference", p["id"]), p, f'<strong>{pages.title_html(p["title"], math)}</strong>'
                         f'<span class="entry-meta">{escape(p["id"])}</span><p>{escape(p["authors"])} {escape(p["year"])}</p>')
                        for p in model["references"]],
     }
@@ -507,7 +514,7 @@ def all_page(model, preview):
         for kind, entries in rows.items())
     body = (f'<section class="hero"><h1>All entries</h1><p class="lede">Every algebra, map, result, and reference in the catalogue. '
             f'Use your browser\'s find command to search this page.</p></section>{sections}')
-    return page("All entries", body, "all", preview, root="../../")
+    return math.finish({"page": page("All entries", body, "all", preview, root="../../")})["page"]
 
 
 def graphs_page(graphs, preview):
@@ -633,7 +640,9 @@ def write_record_pages(database, settings, out, extra, graphs, release=False, ci
             "references": extra.get("references", {}), "measures": versioned(database, "measure"),
             "model_records": versioned(database, "model"),
             "verifications": {v["id"]: v for v in records(database, "verification")}, "graphs": graph_links(graphs), "property_graphs": property_graph_links(graphs),
-            "catalogue_references": {p["id"]: pages.reference_entry(p) for p in references}}
+            "catalogue_references": {p["id"]: pages.reference_entry(p) for p in references},
+            # the questions that name a map or an object link its page to their research page under results/
+            "questions": records(database, "question"), "question_pages": results.PROJECTS}
     object_content, map_content, family_content = content_for("objects"), content_for("maps"), content_for("families")
     math = pages.MathML()
     # tables typeset formulas such as 7n and O(N log N) in their bounds

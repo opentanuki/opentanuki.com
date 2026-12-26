@@ -207,7 +207,7 @@ def page_body(database, data, references, release):
     symbols = {name: v["symbol"] for name, v in question["variables"].items()}
     x, y = question["coordinates"]
     math = pages.MathML()
-    cites = pages.Citations(data["catalogue_references"])
+    cites = pages.Citations(data["catalogue_references"], math)
 
     # the opening and the question come first, so that the references are numbered in the order of the page
     first_summand, second_summand, direct_sum = "T", "T'", r"T \oplus T'"
@@ -374,7 +374,9 @@ def page_body(database, data, references, release):
                 c = e["citation"]
                 link = escape(lean_link(c, refs[c["reference"]]))
                 if "declaration" in c:
-                    lean = f'<a href="{link}">{escape(c["declaration"].rsplit(".", 1)[-1])}</a>'
+                    # a proof in an external repository that was not rebuilt for the catalogue is tagged
+                    tag = pages.external_tag() if c.get("external") else ""
+                    lean = f'<a href="{link}">{escape(c["declaration"].rsplit(".", 1)[-1])}</a>{tag}'
                     break
                 lean = f'<a href="{link}">Not yet complete</a>'
         verdict = "add" if t["verdict"] == "holds" else "counter"

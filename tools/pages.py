@@ -173,10 +173,11 @@ class MathML:
 
 
 class Citations:
-    """Numbers references in order of first citation and formats them in APA style."""
+    """Numbers references in order of first citation and formats them in APA style, typesetting the formulas in
+    their titles with the page's MathML collector when one is given."""
 
-    def __init__(self, entries):
-        self.entries, self.order = entries, []
+    def __init__(self, entries, math=None):
+        self.entries, self.order, self.math = entries, [], math
 
     def cite(self, key):
         if key not in self.entries:
@@ -189,12 +190,21 @@ class Citations:
     def section(self):
         if not self.order:
             return ""
-        items = "".join(f'<li id="ref-{n}">{apa(self.entries[key])}</li>' for n, key in enumerate(self.order, 1))
+        items = "".join(f'<li id="ref-{n}">{apa(self.entries[key], self.math)}</li>' for n, key in enumerate(self.order, 1))
         return f'<section id="references"><h2>References</h2><ol class="references">{items}</ol></section>'
 
 
-def apa(entry):
+def title_html(title, math=None):
+    """A title as HTML, with its $...$ formulas typeset by the MathML collector when one is given."""
+    if math is None:
+        return escape(title)
+    return "".join(math(part[1:-1]) if len(part) > 2 and part.startswith("$") and part.endswith("$") else escape(part)
+                   for part in re.split(r"(\$[^$]+\$)", title))
+
+
+def apa(entry, math=None):
     authors = entry["authors"]
+    title = title_html(entry["title"], math)
     names = authors[0] if len(authors) == 1 else ", ".join(authors[:-1]) + ", & " + authors[-1]
     # a group author such as Open TANUKI takes a period of its own, as initials already end in one
     text = f"{escape(names)}{'' if names.endswith('.') else '.'} ({entry['year']}). "
@@ -208,16 +218,16 @@ def apa(entry):
             source += f", {escape(str(entry['pages']))}"
         elif "article" in entry:
             source += f", Article {escape(str(entry['article']))}"
-        text += f"{escape(entry['title'])}. {source}."
+        text += f"{title}. {source}."
     elif "book" in entry:
         editors = entry.get("editors", [])
         eds = (", ".join(editors) + (" (Eds.)," if len(editors) > 1 else " (Ed.),")) if editors else ""
         pages = f" (pp. {escape(str(entry['pages']))})" if "pages" in entry else ""
-        text += f"{escape(entry['title'])}. In {escape(eds)} <i>{escape(entry['book'])}</i>{pages}."
+        text += f"{title}. In {escape(eds)} <i>{escape(entry['book'])}</i>{pages}."
         if entry.get("source"):
             text += f" {escape(entry['source'])}."
     else:
-        text += f"<i>{escape(entry['title'])}</i>"
+        text += f"<i>{title}</i>"
         if entry.get("report"):
             text += f" ({escape(entry['report'])})"
         if entry.get("note"):
@@ -829,10 +839,14 @@ def recorded_rows(m, slug, data, models=None):
                                     "parameters": parameter_conditions(fixed, m.get("parameters", {})),
                                     "base": m.get("parameters", {}).get(m.get("base_ring", ""), {}).get("type"),
                                     "lower": None, "upper": None, "exact": None, "references": [], "checks": [],
-                                    "ids": [], "formal": False, "results": [], "fixed": fixed, "raw": {}, "from": {}})
+                                    "ids": [], "formal": False, "results": [], "fixed": fixed, "raw": {}, "from": {},
+                                    "lean_internal": False, "lean_external": False})
         row["ids"].append(r["id"])
         row["results"].append(r)
         row["formal"] = row["formal"] or any(e.get("role") == "formalization" for e in r["evidence"])
+        # a row is tagged external when every Lean proof behind it lies in an external repository
+        if lean_backed(r, data["verifications"]):
+            row["lean_external" if lean_external(r, data["verifications"]) else "lean_internal"] = True
         for cell, pick in (("lower", max), ("upper", min), ("exact", max)):
             new = tighter(row[cell], contribution.get(cell), pick)
             if new is not row[cell]:
@@ -1070,25 +1084,65 @@ def inherit(rows, m, data):
         rows[j]["references"] += [r for r in rows[i]["references"] if r not in rows[j]["references"]]
         rows[j]["checks"] += [c for c in rows[i]["checks"] if c not in rows[j]["checks"]]
         rows[j]["formal"] = rows[j]["formal"] or rows[i]["formal"]
+        for flag in ("lean_internal", "lean_external"):
+            rows[j][flag] = rows[j][flag] or rows[i][flag]
     return [rows[i] for i in keep]
 
 
-def check_cell(checks, root):
-    """Who or what checked a row, linking a Lean proof to its node in the proof graph."""
+# the tooltip of the tag that marks a Lean proof as external
+EXTERNAL_NOTE = "The proof lives in an external repository and was not rebuilt for this catalogue."
+
+
+def external_tag():
+    """The small tag that follows a Lean label or link for a proof that the database marks external."""
+    return f' <span class="lean-external" title="{EXTERNAL_NOTE}">(external)</span>'
+
+
+def lean_backed(record, verifications):
+    """Whether a record has a Lean proof, through a formalization it cites or a proof-assistant verification."""
+    return any(e.get("role") == "formalization" or verifications.get(e.get("verification"), {}).get("method")
+               == "proof-assistant" for e in record.get("evidence", []))
+
+
+def lean_external(record, verifications):
+    """Whether every Lean proof of a record lies in an external repository: it cites a formalization marked external,
+    and neither a formalization without the mark nor a verification from another source."""
+    evidence = record.get("evidence", [])
+    marked = {e["citation"]["reference"] for e in evidence
+              if e.get("role") == "formalization" and e.get("citation", {}).get("external")}
+    if not marked:
+        return False
+    for e in evidence:
+        citation = e.get("citation", {})
+        if e.get("role") == "formalization" and "declaration" in citation and not citation.get("external"):
+            return False
+        if "verification" in e and verifications.get(e["verification"], {}).get("source", {}).get("reference") not in marked:
+            return False
+    return True
+
+
+def check_cell(checks, root, external=False):
+    """Who or what checked a row, linking a Lean proof to its node in the proof graph and tagging it when every Lean
+    proof of the row lies in an external repository."""
     cells = []
     for v, graph in checks:
-        label = v.get("checker", {}).get("name") if v.get("method") == "proof-assistant" else v.get("method", "").replace("-", " ").capitalize()
+        lean = v.get("method") == "proof-assistant"
+        label = v.get("checker", {}).get("name") if lean else v.get("method", "").replace("-", " ").capitalize()
+        tag = external_tag() if lean and external else ""
         if graph:
-            cells.append(f'<a href="{root}../graphs/{escape(graph[0])}/#node-{escape(graph[1])}">{escape(label)} · proof graph</a>')
+            cells.append(f'<a href="{root}../graphs/{escape(graph[0])}/#node-{escape(graph[1])}">{escape(label)} · proof graph</a>{tag}')
         else:
-            cells.append(escape(label))
+            cells.append(escape(label) + tag)
     return "<br>".join(dict.fromkeys(cells))
 
 
 def checked_by(row, root):
     """The checks of a row of results: its verification records, else Lean for a cited formalization, else Published
-    for results that rest on the literature alone."""
-    return check_cell(row["checks"], root) or ("Lean" if row.get("formal") else ("Published" if row["references"] else ""))
+    for results that rest on the literature alone. A row whose Lean proofs all lie in external repositories is tagged
+    as such."""
+    external = row.get("lean_external") and not row.get("lean_internal")
+    lean = "Lean" + (external_tag() if external else "")
+    return check_cell(row["checks"], root, external) or (lean if row.get("formal") else ("Published" if row["references"] else ""))
 
 
 def field_row(row, domains):
@@ -1174,6 +1228,14 @@ def sources_line(keys, cites, what="Sources"):
 
 # labels of record links that belong under further reading, rather than among a record's sources
 READING_SUFFIXES = (", Wikipedia", ", Wolfram MathWorld")
+
+
+def question_links(record, field, data, root):
+    """Links to the research pages of the questions that name the record in their field maps or objects, where
+    root leads from the page to the site root."""
+    found = data.get("question_pages", {})
+    return "".join(f'<p class="project-link"><a href="{root}results/{found[q["id"]][0]}/">{escape(found[q["id"]][1])}'
+                   "</a></p>" for q in data.get("questions", []) if record["id"] in q.get(field, []) and q["id"] in found)
 
 
 def further_reading(record, content):
@@ -1287,7 +1349,7 @@ def frontier_sections(m, data, math, cites, root):
         parts += [f'<h4>{"".join(f"<span id={chr(34)}{i}{chr(34)}></span>" for i in ids)}{escape(model.get("name", key))}</h4>',
                   paragraphs(model.get("definition", ""), math, cites),
                   f'<p class="table-intro">Every pair of products and additions with which a computation of this kind computes the map '
-                  f'is at least one of the pairs below in both counts. {least} Sources: {sources}. Checked by: {check_cell(checks, root)}.</p>',
+                  f'is at least one of the pairs below in both counts. {least} Sources: {sources}. Checked by: {check_cell(checks, root, lean_external(front, data["verifications"]))}.</p>',
                   f'<div class="table-scroll"><table class="data-table results"><thead><tr><th>Products</th><th>Additions</th>'
                   f'<th>Total</th></tr></thead><tbody>{rows}</tbody></table></div>']
     return parts
@@ -1711,7 +1773,8 @@ def group_complexity(o, maps, content, data, settings, math, cites):
 
 
 def object_page(o, content, data, settings, math):
-    cites = Citations({**data.get("catalogue_references", {}), **data.get("references", {}), **content.get("references", {})})
+    cites = Citations({**data.get("catalogue_references", {}), **data.get("references", {}), **content.get("references", {})},
+                      math)
     domains = data["domains"]
     # a structure's page also lists the maps of its algebra R[S], such as the group algebra product, which is how
     # its operation is measured
@@ -1744,6 +1807,7 @@ def object_page(o, content, data, settings, math):
     # the opening paragraphs come first, so that their citations are numbered first
     intro, history = content.get("introduction", o.get("summary", "")), content.get("history", "")
     lead = paragraphs(intro, math, cites) + paragraphs(history, math, cites)
+    lead += question_links(o, "objects", data, "../../../")
 
     # Definitions and conventions
     construction = o["construction"]
@@ -1789,10 +1853,11 @@ def object_page(o, content, data, settings, math):
         external = p.get("proof") if "url" in p.get("proof", {}) else None
         lean = (f' <span class="property-proof"><a href="../../../graphs/{escape(proof["graph"])}/#node-{escape(proof["node"])}">'
                 f'Lean · proof graph</a></span>') if proof else ""
-        # a theorem of an external formalization links to the page that shows its proof
+        # a theorem of an external formalization links to the page that shows its proof, tagged when it was not rebuilt
         if external:
+            tag = external_tag() if external.get("external") else ""
             lean = (f' <span class="property-proof"><a href="{escape(external["url"])}" title="{escape(external["declaration"])}">'
-                    f'Lean · {escape(external["label"])}</a></span>')
+                    f'Lean{tag} · {escape(external["label"])}</a></span>')
         properties.append(f'<tr><th scope="row">{escape(PROPERTIES.get(p["property"], p["property"]))}</th>'
                           f'<td class="verdict {verdict.lower()}">{verdict}{scope}</td><td>{prose(p.get("justification", ""), math, cites)}'
                           f'{"".join(" " + cites.cite(k) for k in p.get("references", []))}{lean}</td></tr>')
@@ -1810,9 +1875,11 @@ def object_page(o, content, data, settings, math):
     externals = [p["proof"] for p in o.get("properties", []) if "url" in p.get("proof", {})]
     for label in dict.fromkeys(e["label"] for e in externals):
         source = next(e for e in externals if e["label"] == label)
+        rebuilt = (" These proofs have not been rebuilt for this catalogue."
+                   if all(e.get("external") for e in externals if e["label"] == label) else "")
         definitions.append(f'<p class="proof-link">The links marked {escape(label)} lead to Lean proofs in an external '
                            f'formalization {cites.cite(source["reference"])}, which proves these properties for its own '
-                           f'Lean definitions of the groups.</p>')
+                           f'Lean definitions of the groups.{rebuilt}</p>')
     definitions.append(f'<table class="data-table properties"><tbody>{"".join(properties)}</tbody></table>')
 
     map_list = "".join(f'<li><a href="../../maps/{m["slug"]}/">{escape(m["name"])}</a>{preview_tag(m)}: '
@@ -1866,7 +1933,7 @@ def object_page(o, content, data, settings, math):
 def map_page(m, content, object_content, data, settings, math):
     root = "../../"
     cites = Citations({**data.get("catalogue_references", {}), **data.get("references", {}),
-                       **object_content.get("references", {}), **content.get("references", {})})
+                       **object_content.get("references", {}), **content.get("references", {})}, math)
     objects = {x["id"]: x for x in data["objects"]}
     # maps on spaces of matrices or vectors belong to no algebra
     owner = objects.get(algebra_of(m))
@@ -1883,6 +1950,7 @@ def map_page(m, content, object_content, data, settings, math):
     figure = map_figure(m, content, object_content, math, owner["slug"] if owner else None)
 
     lead = paragraphs(content.get("introduction", m.get("summary", "")), math, cites)
+    lead += question_links(m, "maps", data, root + "../")
     symbols = [s.get("symbol") for s in m["inputs"]]
     spaces = ", ".join(f"{math(sym)}" for sym in symbols if sym)
     first = m["inputs"][0]
@@ -2065,7 +2133,7 @@ def family_page(f, data, stats, math, content=None, settings=None):
     families = {x["id"]: x for x in data["families"]}
     figure = figure_html(figures.figure(content["figure"]) if content.get("figure") else
                          figures.for_family(f, families, (settings or {}).get("categories", [])), math)
-    cites = Citations({**data.get("catalogue_references", {}), **content.get("references", {})})
+    cites = Citations({**data.get("catalogue_references", {}), **content.get("references", {})}, math)
     chain, cursor = [], f.get("parent")
     while cursor:
         chain.insert(0, families[cursor])

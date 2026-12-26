@@ -7,9 +7,14 @@ import re
 import subprocess
 from urllib.parse import quote
 
+import exponent
 import frontier
 from layout import page
 import pages
+
+# the research pages drawn from question records: each question's folder under results/ and the title of its page
+PROJECTS = {frontier.QUESTION: ("tensor-nonadditivity", "Tensor nonadditivity frontier"),
+            exponent.QUESTION: ("matrix-multiplication-exponent", "Exponent of matrix multiplication")}
 
 
 def additions(database):
@@ -104,13 +109,15 @@ def publish(out, database, data, references, settings, has_table, release=False)
     index = dict(rows=rows, tex=list(formula), math=list(rendered.values()))
     (out / "assets/results-index.js").write_text("window.RESULTS_INDEX=" + json.dumps(
         index, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
-    # the frontier page is drawn from the question and theorem records, and typesets its own formulas
-    body, frontier_math = frontier.page_body(database, data, references, release)
-    frontier_page = frontier_math.finish({"page": page("Tensor nonadditivity frontier", body, "results", False,
-                                                       root="../../")})["page"]
+    # the research pages are drawn from the question and theorem records, and each typesets its own formulas
+    documents = [("results", page("Results", feed(has_table), "results", False, root="../"))]
+    for module in (frontier, exponent):
+        slug, title = PROJECTS[module.QUESTION]
+        body, math_ = module.page_body(database, data, references, release)
+        documents.append((f"results/{slug}", math_.finish({"page": page(title, body, "results", False,
+                                                                         root="../../")})["page"]))
     # each page is the index of its own folder, so that its address is results/ rather than a file
-    for name, text in (("results", page("Results", feed(has_table), "results", False, root="../")),
-                       ("results/tensor-nonadditivity", frontier_page)):
+    for name, text in documents:
         (out / name).mkdir(parents=True, exist_ok=True)
         (out / name / "index.html").write_text(text, encoding="utf-8")
 
@@ -134,6 +141,15 @@ def feed(has_table):
 <g stroke="var(--heading)" fill="#e3ca911a"><path d="M45 37 61 26 93 26 93 53 77 64 45 64Z"/>
 <path d="M45 37H77V64M77 37 93 26"/></g></svg>
 <span>Tensor nonadditivity frontier<small>When can two maps share products?</small></span></a>
+<a class="project-card" href="matrix-multiplication-exponent/">
+<svg viewBox="0 0 106 68" aria-hidden="true" fill="none" stroke-width="1.6" stroke-linejoin="round">
+<path d="M6 8V62H100" stroke="var(--line-strong)"/>
+<path d="M12 14H30V24H48V36H62V40H80V42H88" stroke="var(--heading)"/>
+<path d="M88 42V54H98" stroke="var(--orange)" stroke-dasharray="3 2"/>
+<g fill="var(--heading)" stroke="none"><circle cx="12" cy="14" r="2.4"/><circle cx="30" cy="24" r="2.4"/>
+<circle cx="48" cy="36" r="2.4"/><circle cx="62" cy="40" r="2.4"/><circle cx="80" cy="42" r="2.4"/></g>
+<circle cx="88" cy="54" r="2.4" fill="var(--panel)" stroke="var(--orange)"/></svg>
+<span>Exponent of matrix multiplication<small>How fast can two matrices be multiplied?</small></span></a>
 </div>
 <div class="result-search">
 <form class="search" action="./" method="get" role="search">

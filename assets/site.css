@@ -224,6 +224,8 @@ math { font-family: "STIX Two Math", math; font-size: 1.12em; }
 .proof-link a::after { content: " \2197"; }
 .property-proof { white-space: nowrap; font-size: 0.85rem; }
 .property-proof a::after { content: " \2197"; }
+/* A Lean proof that lives in an external repository and was not rebuilt for the catalogue */
+.lean-external { color: var(--muted); font-size: 0.85em; white-space: nowrap; cursor: help; }
 
 /* A page's illustration floats from the top of the article: the title and tags sit to its left,
    and the opening text starts below them and wraps around the rest of it, as in a textbook. */
@@ -383,6 +385,19 @@ a.pt-cell:hover, a.pt-cell:focus-visible { border-color: var(--c); background: c
 .af-notes { padding-left: 22px; font-size: 14px; color: #d4dcea; }
 .af-notes li { scroll-margin-top: 16px; }
 .af-notes li:target { background: rgba(227, 202, 145, 0.08); border-radius: 4px; }
+
+/* The exponent of matrix multiplication: the step plot of its upper bounds, the key, and the theorem table */
+.ex-figure { margin: 16px 0 8px; }
+.ex-scroll { overflow-x: auto; }
+.ex-figure svg.chart { width: 100%; min-width: 560px; height: auto; }
+.ex-figure figcaption { margin-top: 6px; color: var(--muted); font-size: 12px; line-height: 1.5; text-align: center; }
+.ex-swatch { display: inline-block; width: 22px; height: 0; border-top: 2px solid var(--heading); }
+.ex-swatch.ex-preprint { border-top: 2px dashed var(--orange); }
+.ex-bound { white-space: nowrap; }
+.ex-bound.ex-upper { color: var(--heading); }
+.ex-bound.ex-lower { color: var(--teal); }
+.ex-bound.ex-exact { color: var(--green); }
+.project-link a::after { content: " \2192"; }
 
 /* The Circuits section of map pages; the circuit pages themselves use the circuit-graph tool's stylesheet */
 .cg-compare td:nth-child(n+2) { font-family: var(--mono); }
