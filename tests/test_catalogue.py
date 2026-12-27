@@ -102,8 +102,12 @@ class Catalogue(unittest.TestCase):
         self.assertEqual([e["id"] for e in index if "other" in e.get("families", [])], ["O4"])
         self.assertEqual(index[1]["detail"], "2 maps")
         self.assertIn('class="see-more" href="search/"', html)
-        self.assertIn(build.SLOGAN, html)
-        self.assertIn(build.SLOGAN, build.home_page())
+        self.assertIn("Browse the objects and maps indexed in the Open TANUKI database and learn about "
+                      "their computational complexity.", html.split("</form>")[0])
+        self.assertIn(build.SLOGAN, build.home_page().split("</main>")[0])
         footer = build.search_page(False, settings).split("<footer")[1]
+        self.assertIn(build.SLOGAN, footer)
+        self.assertIn("Content CC BY 4.0 · code MIT", footer)
         self.assertEqual(re.findall(r'href="([^"]+)"', footer),
-                         ["../../about/", "../../resources/", "https://github.com/orgs/opentanuki/repositories"])
+                         ["../../catalogue/", "../../resources/", "../../about/",
+                          "https://github.com/orgs/opentanuki/repositories"])

@@ -503,8 +503,8 @@ def catalogue_page(model, settings, preview):
     legend = "".join(f'<li>{dot(s)}{label}</li>' for s, (label, _) in STATUSES.items())
     body = f"""<section class="hero">
 <h1>Catalogue</h1>
-<p class="lede">{SLOGAN}</p>
-<form class="search" action="search/" method="get" role="search">
+<form class="search catalogue-search" action="search/" method="get" role="search">
+<p class="lede">Browse the objects and maps indexed in the Open TANUKI database and learn about their computational complexity.</p>
 <label class="sr-only" for="q">Search the catalogue</label>
 <input id="q" name="q" type="search" placeholder="Search objects, maps, IDs or formats such as 4×4×4" autocomplete="off">
 <button type="submit">Search</button>

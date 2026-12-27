@@ -63,8 +63,10 @@ def page(title, body, current, preview, root="", head=""):
 {body}
 </main>
 <footer class="site-footer">
-<nav aria-label="Footer"><a href="{root}about/">About</a><a href="{root}resources/">Resources</a><a href="https://github.com/orgs/opentanuki/repositories">GitHub</a></nav>
-<span>Open TANUKI - open database for algebraic complexity theory and algorithms</span><span>Content CC BY 4.0 · code MIT</span></footer>
+<div class="footer-brand"><span class="brand-wordmark">Open TANUKI</span>{SLOGAN}</div>
+<nav aria-label="Footer"><a href="{root}catalogue/">Catalogue</a><a href="{root}resources/">Resources</a><a href="{root}about/">About</a><a href="https://github.com/orgs/opentanuki/repositories">GitHub</a></nav>
+<span class="footer-license">Content CC BY 4.0 · code MIT</span>
+</footer>
 </body>
 </html>
 """
