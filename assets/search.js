@@ -41,11 +41,13 @@
   }
 
   function card(e) {
+    const icon = e.icon ? '<svg class="catalogue-icon" aria-hidden="true" focusable="false">' +
+      '<use href="#family-' + esc(e.icon) + '"></use></svg>' : "";
     const status = window.SEARCH_STATUSES[e.status];
     const dot = status ? '<span class="dot ' + esc(status[1]) + '" title="' + esc(status[0]) +
       '"><span class="sr-only">' + esc(status[0]) + '</span></span>' : "";
     const date = e.date ? '<time datetime="' + esc(e.date) + '">' + esc(e.date) + '</time>' : "";
-    return '<li><a class="catalogue-card" href="' + esc(root + e.href) + '">' +
+    return '<li><a class="catalogue-card' + (icon ? ' with-icon' : '') + '" href="' + esc(root + e.href) + '">' + icon +
       '<div><div class="result-meta">' + dot + '<span>' + esc(e.kind) + '</span><code>' + esc(e.id) +
       '</code>' + (e.label ? '<span>' + esc(e.label) + '</span>' : '') + (e.preview ? ' ◇' : '') + '</div>' +
       '<h2>' + esc(e.name) + '</h2>' + (e.summary ? '<p>' + esc(e.summary) + '</p>' : '') + '</div>' +

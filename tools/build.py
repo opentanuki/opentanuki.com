@@ -190,7 +190,7 @@ def load_database(database, objects, maps, result_records, verifications):
         classes = sum(c["members"] for c in f.get("censuses", []))
         model["families"].append({
             "id": f["id"], "slug": f["slug"], "name": f["name"], "summary": f["summary"],
-            "tags": f.get("tags", []) if classes or f["id"] in member_of else [],
+            "tags": f.get("tags", []), "listed": bool(classes or f["id"] in member_of),
             "classes": classes, "status": "well-understood" if classes else "unassessed", "preview": False})
     for p in records(database, "reference"):
         authors = ", ".join(f'{a.get("given", "")} {a.get("family", "")}'.strip() for a in p.get("authors", []))
@@ -422,6 +422,8 @@ def family_groups(model, settings):
     """Use identical category membership for the cards and their Show all links."""
     groups = [(c, []) for c in settings["categories"]]
     for o in [*model["families"], *model["objects"]]:
+        if not o.get("listed", True):
+            continue
         tags = set(o["tags"])
         eligible = [(c, rows) for c, rows in groups if o.get("structure", "algebra") in c.get("kinds", ["algebra"])]
         matched = [(c, rows) for c, rows in eligible if tags.intersection(c["tags"])]
@@ -625,6 +627,38 @@ def graphs_page(graphs, preview):
     return page("Proof graphs", body, "graphs", preview, root="../")
 
 
+def search_icons(model, settings, categories):
+    """Choose by configured category order, independent of changing family sizes."""
+    priority = {slug(c["title"]): i for i, c in enumerate(settings["categories"])
+                if (figure := figures.for_category(c)) and figure.icon}
+    icons = {}
+
+    def from_tags(record):
+        category = figures.category_for(record, settings["categories"])
+        if category and (name := slug(category["title"])) in priority:
+            icons[record["id"]] = name
+
+    for key, memberships in categories.items():
+        choices = [name for name in memberships if name in priority]
+        if choices:
+            icons[key] = min(choices, key=priority.get)
+    # Family pages can be searchable even when they are not themselves category members.
+    for family in model["families"]:
+        if family["id"] not in icons:
+            from_tags(family)
+    # A group algebra represents its underlying group in the catalogue, including its maps.
+    for algebra, owner in model.get("algebra_owner", {}).items():
+        if owner in icons:
+            icons[algebra] = icons[owner]
+    for m in model["maps"]:
+        owner = next((key for key in (m["object"], *m.get("related", [])) if key in icons), None)
+        if owner:
+            icons[m["id"]] = icons[owner]
+        else:
+            from_tags(m)
+    return icons
+
+
 def search_index(model, settings):
     """Store pages in the order of Recent additions, then searchable secondary records."""
     entries = []
@@ -637,9 +671,13 @@ def search_index(model, settings):
         groups["family"][key] = category["title"]
         for o in members:
             categories[o["id"]].append(key)
+    icons = search_icons(model, settings, categories)
 
     def entry(r, kind, name, path, detail, terms, **extra):
         summary = r.get("summary", "")
+        icon = icons.get(r["map"] if kind == "Result" else r["id"])
+        if icon:
+            extra["icon"] = icon
         text = " ".join([*terms, *r.get("aliases", []), *r.get("tags", [])])
         entries.append(dict(kind=kind, id=r["id"], name=name, href="catalogue/" + path, detail=detail,
                             status=r.get("status"), summary=summary, text=text,
@@ -671,7 +709,11 @@ def search_index(model, settings):
             f"window.SEARCH_STATUSES = {json.dumps(STATUSES)};\n")
 
 
-def search_page(preview):
+def search_page(preview, settings):
+    # Keep one copy of each drawing on the directory page, outside the shared search index.
+    symbols = "".join(f'<symbol id="family-{slug(c["title"])}">{icon}</symbol>'
+                      for c in settings["categories"] if (icon := figures.category_icon(c)))
+    sprite = f'<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>{symbols}</defs></svg>'
     body = """<section class="hero results-head">
 <h1>Catalogue search</h1>
 <div class="result-search">
@@ -697,7 +739,7 @@ def search_page(preview):
 <nav id="result-pages" aria-label="Catalogue pages"></nav></section>
 <script src="../../assets/search-index.js"></script>
 <script src="../../assets/search.js"></script>"""
-    return page("Catalogue search", body, "catalogue", preview, root="../../")
+    return page("Catalogue search", sprite + body, "catalogue", preview, root="../../")
 
 
 def content_for(kind):
@@ -856,7 +898,7 @@ def main():
     write_record_pages(database, settings, out, extra, args.graphs.resolve(), objects, maps, result_records,
                        verifications, verified_theorems, release, args.circuit_graph.resolve())
     (out / "assets/search-index.js").write_text(search_index(model, settings), encoding="utf-8")
-    write_page(out, "catalogue/search", search_page(preview))
+    write_page(out, "catalogue/search", search_page(preview, settings))
     for title in ("Resources", "About"):
         write_page(out, title.lower(), page(title, f'<section class="hero"><h1>{title}</h1></section>', title.lower(), False, root="../"))
     for name in ("results.js", "algorithms.js", "algorithm-cards.js", "copy-call.js", "site.css", "search.js", "census.js", "opentanuki.png", "open-tanuki-celestial-atlas.svg"):

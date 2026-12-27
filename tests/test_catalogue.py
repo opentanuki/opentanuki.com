@@ -15,6 +15,34 @@ import build
 
 
 class Catalogue(unittest.TestCase):
+    def test_family_icons_follow_the_object_and_its_maps(self):
+        settings = build.read_yaml(build.ROOT / "site.yml")
+
+        def record(key, **fields):
+            return dict(id=key, slug=key.lower(), name=key, status="nothing-known", preview=False, **fields)
+
+        # Groups is larger, and the generic tag comes first on O1. The specific category still wins.
+        objects = [record("O1", structure="group", tags=["group", "simple-group"]),
+                   record("O2", structure="group", tags=["group"]),
+                   record("O3", structure="algebra", tags=["group-algebra"])]
+        maps = [record("M1", object="O1", type="multiplication"),
+                record("M2", object="O3", type="convolution"),
+                record("M3", object="O2", type="multiplication")]
+        family = record("F1", tags=["group", "simple-group"], classes=0, listed=False)
+        model = dict(objects=objects, maps=maps, families=[family], references=[], results=[],
+                     algebra_owner={"O3": "O1"})
+        source = build.search_index(model, settings)
+        entries = json.loads(source.split(" = ", 1)[1].split(";\n", 1)[0])
+        icons = {e["id"]: e["icon"] for e in entries}
+        for key in ("O1", "O3", "M1", "M2", "F1"):
+            self.assertEqual(icons[key], "finite-simple-groups")
+        for key in ("O2", "M3"):
+            self.assertEqual(icons[key], "groups")
+        self.assertNotIn("<svg", source)
+        html = build.search_page(False, settings)
+        self.assertEqual(html.count('id="family-finite-simple-groups"'), 1)
+        self.assertIn(build.figures.category_icon(settings["categories"][0]), html)
+
     def test_additions_follow_renames_and_ignore_edits(self):
         with TemporaryDirectory() as directory:
             db = Path(directory)
@@ -76,6 +104,6 @@ class Catalogue(unittest.TestCase):
         self.assertIn('class="see-more" href="search/"', html)
         self.assertIn(build.SLOGAN, html)
         self.assertIn(build.SLOGAN, build.home_page())
-        footer = build.search_page(False).split("<footer")[1]
+        footer = build.search_page(False, settings).split("<footer")[1]
         self.assertEqual(re.findall(r'href="([^"]+)"', footer),
                          ["../../about/", "../../resources/", "https://github.com/orgs/opentanuki/repositories"])

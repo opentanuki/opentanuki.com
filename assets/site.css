@@ -311,7 +311,7 @@ dl.columns dd { margin: 2px 0 0 0; color: #d4dcea; }
 /* Figures drawn at build time as inline SVG, and the icons that the category cards take from them */
 .svg-figure svg { display: block; }
 .family.with-icon > summary { grid-template-columns: auto 1fr auto; align-items: center; }
-.category-icon { display: block; width: 34px; height: 34px; }
+.family .category-icon { display: block; width: 34px; height: 34px; }
 
 /* Lean definitions on object and map pages */
 pre.lean { margin: 12px 0 4px; padding: 12px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
@@ -623,6 +623,8 @@ a.pt-cell:hover, a.pt-cell:focus-visible { border-color: var(--c); background: c
   border: 1px solid var(--line); border-radius: 13px; background: linear-gradient(108deg, #1d2c41, #192639 68%);
   margin: 0 0 12px; padding: 17px 20px; color: var(--ink); overflow-wrap: anywhere;
 }
+.catalogue-card.with-icon { grid-template-columns: auto minmax(0, 1fr) minmax(110px, auto); }
+.catalogue-icon { display: block; width: 56px; height: 56px; }
 .catalogue-card:hover, .catalogue-card:focus-visible { text-decoration: none; border-color: #758bba; }
 .catalogue-card h2 { font-size: 23px; color: var(--ink); margin-top: 5px; }
 .catalogue-card:hover h2 { color: var(--heading); }
@@ -633,6 +635,9 @@ a.pt-cell:hover, a.pt-cell:focus-visible { border-color: var(--c); background: c
 .catalogue-facts time { display: block; color: var(--muted); font: 12px var(--mono); margin-top: 6px; }
 @media (max-width: 690px) {
   .catalogue-card { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 14px; }
+  .catalogue-card.with-icon { grid-template-columns: auto minmax(0, 1fr); }
+  .catalogue-icon { width: 36px; height: 36px; align-self: start; margin-top: 4px; }
+  .catalogue-card.with-icon .catalogue-facts { grid-column: 2; }
   .catalogue-facts { max-width: none; display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: space-between; align-items: center; text-align: left; }
   .catalogue-facts time { margin: 0; }
   .catalogue-controls #found { flex-basis: 100%; }
