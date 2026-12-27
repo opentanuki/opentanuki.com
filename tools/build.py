@@ -16,6 +16,7 @@ import yaml
 
 from layout import STATUSES, dot, page, preview_mark, status_bar
 import circuit_pages
+import quaternion_cards
 import results
 import figures
 import frontier
@@ -647,11 +648,18 @@ def write_record_pages(database, settings, out, extra, graphs, objects, maps, re
     # commutator and associator
     data["maps"].sort(key=pages.map_order_among(data["maps"]))
     documents = {}
-    # circuit pages, and the circuit sections of map pages, appear in the preview only until the release includes them
-    if not release:
-        circuit_documents, manifest = circuit_pages.build(circuit_tool, database, out, math)
+    # Only the measured quaternion circuits have dedicated pages in the release.
+    quaternion = any(m["id"] == "M000001" for m in maps)
+    manifest = []
+    if quaternion:
+        snapshot = json.loads(quaternion_cards.SNAPSHOT.read_text(encoding="utf-8"))
+    if not release or (quaternion and circuit_tool and (circuit_tool / "circuit_graph.py").is_file()):
+        keys = list(snapshot["circuits"]) if release else None
+        circuit_documents, manifest = circuit_pages.build(circuit_tool, database, out, math, keys)
         documents.update(circuit_documents)
-        data["circuit_sections"] = circuit_pages.map_sections(manifest)
+    data["circuit_sections"] = circuit_pages.map_sections([item for item in manifest if item["map"] != "M000001"])
+    if quaternion:
+        data["circuit_sections"]["M000001"] = quaternion_cards.section(database, documents, manifest, snapshot)
     for o in data["objects"]:
         documents[f"catalogue/objects/{o['slug']}/index.html"] = pages.object_page(o, object_content.get(o["id"], {}), data, settings, math)
     for m in data["maps"]:
@@ -765,7 +773,7 @@ def main():
     write_page(out, "catalogue/search", search_page(preview))
     for title in ("Algorithms", "Resources", "About"):
         write_page(out, title.lower(), page(title, f'<section class="hero"><h1>{title}</h1></section>', title.lower(), False, root="../"))
-    for name in ("results.js", "site.css", "search.js", "census.js", "opentanuki.png", "open-tanuki-celestial-atlas.svg"):
+    for name in ("results.js", "quaternion-cards.js", "site.css", "search.js", "census.js", "opentanuki.png", "open-tanuki-celestial-atlas.svg"):
         shutil.copyfile(ROOT / "assets" / name, out / "assets" / name)
     shutil.copytree(ROOT / "assets/fonts", out / "assets/fonts", dirs_exist_ok=True)
     print(f"Built {out} with {len(model['objects'])} objects, {len(model['maps'])} maps, and {len(model['results'])} results")

@@ -30,3 +30,33 @@ Ties use descending result ID. A shallow checkout or an archive uses IDs alone.
 Under `result_origins` in `site.yml`, set a result ID to `original` to highlight a first publication
 on Open TANUKI, or `literature` for a previously published result. Otherwise a scholarly source
 cited as proof or source earns the literature label. Unclassified records stay neutral.
+
+## Quaternion multiplication cards
+
+The map page uses a checked-in snapshot from [kernels](https://github.com/opentanuki/kernels).
+The website build needs no native benchmark runner. The direct circuit comes first, followed by
+the other circuits in ascending order of unrounded median time. Speedup divides the compiled
+direct time by the circuit time for the same 4,096 pairs of double-precision inputs in row
+layout on AVX2. Error is the largest observed relative Euclidean error across the double-precision
+test groups with nonzero reference output. Operation counts use the database's exact
+straight-line cost (MOD000009), including multiplications by constants.
+
+To refresh the snapshot, build the benchmark executable and install the Python extension
+from the same clean kernels checkout. Run these commands from that checkout.
+
+```sh
+python benchmarks/run.py --exe build/ot_bench --map quaternion-multiplication \
+  --batch 1 17 4096 --blocks 12 --ms 10 --json timings.json --markdown timings.md
+python -m stability --map quaternion-multiplication --output accuracy.json --samples 512
+```
+
+Then run the importer and tests from the website checkout.
+
+```sh
+python tools/quaternion_cards.py ../kernels "$(git -C ../kernels rev-parse HEAD)" \
+  ../kernels/timings.json ../kernels/accuracy.json
+python -m unittest discover -s tests
+```
+
+Release builds use the full circuit viewer when the circuit-graph checkout is available.
+Otherwise each measured circuit links to its program from the database.

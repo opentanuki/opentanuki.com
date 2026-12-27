@@ -17,7 +17,7 @@ import tempfile
 from layout import page
 
 
-def build(tool, database, out, math):
+def build(tool, database, out, math, keys=None):
     """The circuit pages keyed by their paths in the site, and the manifest of the circuits."""
     script = tool / "circuit_graph.py"
     if not script.is_file():
@@ -25,7 +25,7 @@ def build(tool, database, out, math):
     documents = {}
     with tempfile.TemporaryDirectory() as folder:
         built = Path(folder)
-        run = subprocess.run([sys.executable, str(script), str(database), "--all", "--fragments",
+        run = subprocess.run([sys.executable, str(script), str(database), *(keys or ["--all"]), "--fragments",
                               "--link-root", "../../", "--asset-root", "../../../assets/", "--output", str(built)],
                              capture_output=True, text=True)
         if run.returncode:

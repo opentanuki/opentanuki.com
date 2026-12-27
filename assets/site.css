@@ -457,3 +457,79 @@ a.pt-cell:hover, a.pt-cell:focus-visible { border-color: var(--c); background: c
   .result-search .search { flex-direction: row; }
   .result-search button { padding: 0 12px; }
 }
+
+/* Quaternion multiplication: clickable circuit summaries inside the map article. */
+.qc-card {
+  position: relative; isolation: isolate; container-type: inline-size;
+  margin-top: 13px; padding: 17px 19px 0; border: 1px solid var(--line); border-radius: 13px;
+  background: linear-gradient(108deg, #1d2c41, #192639 68%);
+  transition: transform .18s, box-shadow .18s, border-color .18s;
+}
+.qc-card:has(.qc-foot a:is(:hover, :focus-visible)) {
+  border-color: #758bba; box-shadow: 0 8px 26px #050b1845; transform: translateY(-2px);
+}
+.qc-body, .qc-primary, .qc-secondary, .qc-foot, .qc-python, .qc-tags, .qc-tags span, .qc-foot a, .article .qc-card h3 {
+  display: flex; align-items: center;
+}
+.qc-body, .qc-primary, .qc-secondary, .qc-foot { justify-content: space-between; }
+.qc-body { gap: 14px; padding-bottom: 15px; }
+.article .qc-card h3 {
+  margin: 0 0 10px; gap: 10px; font: 400 22px/1.2 var(--serif); text-transform: none; letter-spacing: normal;
+}
+.qc-glyph { width: 30px; height: 30px; color: var(--teal); }
+.qc-base .qc-glyph { color: var(--heading); }
+.qc-card:nth-of-type(3n) .qc-glyph { color: var(--violet); }
+.qc-card:nth-of-type(4n) .qc-glyph { color: var(--accent); }
+.qc-tags { gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.qc-tags span {
+  gap: 6px; padding: 3px 7px; border: 1px solid var(--line); border-radius: 6px; background: #111d2e99;
+  font: 12px/1.45 var(--sans);
+}
+.qc-card small { display: block; font: 500 10px/1.4 var(--sans); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.qc-stats {
+  width: 49%; border-left: 1px solid var(--line); padding-left: 20px; font-variant-numeric: tabular-nums;
+}
+.qc-primary > span { font-size: 26px; line-height: 1.35; font-weight: 500; white-space: nowrap; }
+.qc-primary > span:first-child { color: var(--heading); }
+.qc-primary > span:nth-child(2) { text-align: center; }
+.qc-primary > span:last-child { text-align: right; }
+.qc-primary small { margin-bottom: 2px; }
+.qc-unit { font-size: 16px; font-weight: 400; }
+.qc-faster .qc-primary > span:last-child { color: var(--teal); }
+.qc-slower .qc-primary > span:last-child { color: #e9b89d; }
+.qc-secondary { gap: 6px; flex-wrap: wrap; margin-top: 10px; color: var(--muted); font-size: 12px; }
+.qc-secondary b { color: var(--ink); font-weight: 500; white-space: nowrap; }
+.qc-secondary sup { line-height: 0; }
+.qc-foot { min-height: 44px; gap: 6px; border-top: 1px solid var(--line); }
+.qc-foot a { gap: 9px; font-size: 13px; white-space: nowrap; }
+.qc-foot a::after { content: ""; position: absolute; inset: 0; border-radius: 13px; }
+.qc-foot a:focus-visible::after { outline: 2px solid var(--heading); }
+.qc-foot a span { font-size: 17px; }
+.qc-python { min-width: 0; gap: 5px; font-size: 12.5px; }
+.qc-python code { position: relative; font-family: var(--mono); overflow-wrap: anywhere; user-select: text; }
+.qc-python code span { color: var(--accent); }
+.qc-python i { color: var(--teal); font-style: normal; }
+.qc-python em { color: var(--heading); font-style: normal; }
+.qc-python button {
+  position: relative; flex: none; z-index: 1; cursor: pointer; border: 0; border-radius: 6px;
+  width: 30px; height: 30px; padding: 7px; background: none; color: var(--muted);
+}
+.qc-python button:hover { color: var(--ink); background: var(--line); }
+.qc-python .copied svg { display: none; }
+.qc-python .copied::before { content: "✓"; color: var(--teal); }
+@container (max-width: 640px) {
+  .qc-body, .qc-foot { flex-direction: column; align-items: stretch; }
+  .qc-stats { border: 0; padding: 0; width: 100%; }
+  .qc-secondary { margin-top: 6px; }
+  .qc-foot { gap: 3px; padding: 8px 0; }
+  .qc-python { justify-content: space-between; font-size: 11.5px; }
+}
+@container (max-width: 325px) {
+  .qc-tags span { padding: 3px 5px; font-size: 11px; gap: 4px; }
+  .qc-card small { font-size: 9px; }
+  .qc-primary > span { font-size: 21px; }
+  .qc-secondary { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qc-card { transition: none; transform: none !important; }
+}
