@@ -468,12 +468,12 @@ a.pt-cell:hover, a.pt-cell:focus-visible { border-color: var(--c); background: c
 .qc-card:has(.qc-foot a:is(:hover, :focus-visible)) {
   border-color: #758bba; box-shadow: 0 8px 26px #050b1845; transform: translateY(-2px);
 }
-.qc-body, .qc-primary, .qc-secondary, .qc-foot, .qc-python, .qc-tags, .qc-tags span, .qc-foot a, .article .qc-card h3 {
+.qc-body, .qc-primary, .qc-secondary, .qc-foot, .qc-python, .qc-tags, .qc-tags span, .qc-foot a, :is(.article, #result-list) .qc-card h3 {
   display: flex; align-items: center;
 }
 .qc-body, .qc-primary, .qc-secondary, .qc-foot { justify-content: space-between; }
 .qc-body { gap: 14px; padding-bottom: 15px; }
-.article .qc-card h3 {
+:is(.article, #result-list) .qc-card h3 {
   margin: 0 0 10px; gap: 10px; font: 400 22px/1.2 var(--serif); text-transform: none; letter-spacing: normal;
 }
 .qc-glyph { width: 30px; height: 30px; color: var(--teal); }
@@ -502,8 +502,8 @@ a.pt-cell:hover, a.pt-cell:focus-visible { border-color: var(--c); background: c
 .qc-secondary sup { line-height: 0; }
 .qc-foot { min-height: 44px; gap: 6px; border-top: 1px solid var(--line); }
 .qc-foot a { gap: 9px; font-size: 13px; white-space: nowrap; }
-.qc-foot a::after { content: ""; position: absolute; inset: 0; border-radius: 13px; }
-.qc-foot a:focus-visible::after { outline: 2px solid var(--heading); }
+.qc-foot a:first-child::after { content: ""; position: absolute; inset: 0; border-radius: 13px; }
+.qc-foot a:first-child:focus-visible::after { outline: 2px solid var(--heading); }
 .qc-foot a span { font-size: 17px; }
 .qc-python { min-width: 0; gap: 5px; font-size: 12.5px; }
 .qc-python code { position: relative; font-family: var(--mono); overflow-wrap: anywhere; user-select: text; }
@@ -532,4 +532,28 @@ a.pt-cell:hover, a.pt-cell:focus-visible { border-color: var(--c); background: c
 }
 @media (prefers-reduced-motion: reduce) {
   .qc-card { transition: none; transform: none !important; }
+}
+
+/* Algorithms and circuits share the Results controls and the map article's cards. */
+.algorithm-controls { flex-wrap: wrap; }
+.algorithm-controls #found { flex: 1 1 260px; }
+.bench { margin: 0 0 18px; font-size: 14px; color: var(--muted); }
+.bench summary { cursor: pointer; color: var(--accent); width: fit-content; }
+.bench p { max-width: 85ch; margin: 10px 0; }
+.bench select { margin: 0 14px 0 4px; background: var(--panel); color: var(--ink); font: inherit; border-radius: 5px; padding: 4px; }
+#result-list .qc-body > div:first-child { min-width: 0; overflow-wrap: anywhere; }
+#result-list .qc-glyph, #result-list .qc-stats { flex-shrink: 0; }
+#result-list .qc-tags span { max-width: 100%; }
+#result-list .qc-foot .algorithm-map { position: relative; white-space: normal; text-align: right; overflow-wrap: anywhere; }
+#result-list li:nth-child(3n) .qc-glyph { color: var(--violet); }
+#result-list li:nth-child(4n) .qc-glyph { color: var(--accent); }
+.algorithm-method { font: 22px var(--serif); color: var(--heading); }
+@container (max-width: 640px) {
+  #result-list .qc-foot .algorithm-map { text-align: left; }
+}
+@media (max-width: 520px) {
+  .algorithm-controls { gap: 8px; font-size: 13px; justify-content: space-between; }
+  .algorithm-controls #found { flex-basis: 100%; }
+  .algorithm-controls select { margin-left: 1px; padding: 4px 1px; }
+  .algorithm-controls ~ #result-pages { gap: 12px; }
 }

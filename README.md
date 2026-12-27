@@ -60,3 +60,20 @@ python -m unittest discover -s tests
 
 Release builds use the full circuit viewer when the circuit-graph checkout is available.
 Otherwise each measured circuit links to its program from the database.
+
+## Algorithms and circuits
+
+The build writes the directory to `public/algorithms/` and the local search index to
+`public/assets/algorithms-index.js`. Each circuit appears once, with its algorithm ID
+included in the search. Algorithms without a circuit have a separate entry. The directory
+reuses the circuit viewer when available and otherwise generates a program page.
+
+Search by name, alias or ID, or combine a map with a count such as
+`quaternion multiplication 28 ops` or `quaternion multiplication 8 products`.
+An exact map name restricts the results to that map. The default order puts maps with
+measurements first, then sorts by map, direct method first, measured time and operation count.
+The page preserves query, page size, sorting and benchmark batch in its URL.
+
+Operation totals count products, additions, subtractions, fixed scalings, quotients and
+reciprocals. Sign changes are free and a fused multiply-add counts as two operations.
+The timing selector includes only batches with a measurement for every compared circuit.

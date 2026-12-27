@@ -54,11 +54,22 @@ def measurements(kernels, revision, timing, stability):
     expected = {p.parent.name for p in (kernels / "kernels" / MAP).glob("*/implementation.yml")}
     if {r["slug"] for r in rows.values()} != expected or "direct" not in expected:
         raise ValueError("Incomplete quaternion timing profile")
+    # The directory offers other batch sizes only when the entire comparison is available.
+    batches = {}
+    for r in timing["results"]:
+        if r["batch"] != PROFILE["batch"] and all(r[k] == v for k, v in PROFILE.items() if k != "batch"):
+            values = batches.setdefault(str(r["batch"]), {})
+            if r["kernel"] in values or not 0 < r["median_ns"] < math.inf:
+                raise ValueError("Duplicate or invalid batch timing")
+            values[r["kernel"]] = r["median_ns"]
+    alternatives = {batch: {key: times[row["kernel"]] for key, row in sorted(rows.items())}
+                    for batch, times in sorted(batches.items())
+                    if all(row["kernel"] in times for row in rows.values())}
     return dict(kernels_revision=revision, profile=PROFILE, processor=timing["processor"],
                 platform=timing["platform"], blocks=timing["blocks"], min_ms=timing["min_ms"],
                 timing_digest=timing["output_sha256"], stability_digest=stability["digest"],
                 seed=stability["seed"], samples=stability["samples"], cases=sum(g["cases"] for g in groups),
-                circuits=dict(sorted(rows.items())))
+                circuits=dict(sorted(rows.items())), other_batches_ns=alternatives)
 
 
 def ordered(snapshot):
