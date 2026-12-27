@@ -42,6 +42,8 @@ class Directory(unittest.TestCase):
         self.assertIn("(…, 2) × (…, 3)", card)
         self.assertIn("(…, 5)", card)
         self.assertIn("Algorithm A1", card)
+        self.assertIn('href="../catalogue/maps/product/"', card)
+        self.assertEqual(card.count('href="../catalogue/maps/product/#definitions"'), 2)
         self.assertIn(card.replace("../catalogue/", "../../../catalogue/"), algorithms.sections(json.dumps(data))["M1"])
 
     def test_no_empty_sections(self):
@@ -64,6 +66,9 @@ class Directory(unittest.TestCase):
         by_id = {re.search('data-record="([^"]+)"', card)[1]: card for card in rendered}
         for row in data["rows"]:
             self.assertIn(row["path"] + "index.html", docs)
+            mapping = data["maps"][row["mapId"]]
+            if mapping["objectSlug"]:
+                self.assertIn(f'href="../catalogue/objects/{mapping["objectSlug"]}/"', by_id[row["id"]])
             html = articles[row["mapId"]]
             self.assertNotIn("<select", html)
             self.assertIn(by_id[row["id"]].replace("../catalogue/", "../../../catalogue/"), html)

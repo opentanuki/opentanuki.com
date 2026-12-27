@@ -4,6 +4,7 @@
 import argparse
 from collections import Counter, defaultdict
 import csv
+from datetime import datetime, timezone
 import gzip
 from html import escape
 import json
@@ -11,10 +12,11 @@ import os
 from pathlib import Path
 import re
 import shutil
+import subprocess
 
 import yaml
 
-from layout import STATUSES, dot, page, preview_mark, status_bar
+from layout import SLOGAN, STATUSES, dot, page, preview_mark, status_bar
 import algorithms
 import circuit_pages
 import measurements
@@ -154,9 +156,9 @@ def load_database(database, objects, maps, result_records, verifications):
     for result in results:
         if result.get("status") == "established" and result.get("review") == "accepted":
             accepted[result["map"]].append(result)
+    assessed = {key for m in maps if m["id"] in accepted for key in uses(m)}
     for o in objects:
-        own = [m["id"] for m in maps if o["id"] in uses(m)]
-        derived = "unassessed" if any(accepted[m] for m in own) else "nothing-known"
+        derived = "unassessed" if o["id"] in assessed else "nothing-known"
         model["objects"].append({
             "id": o["id"], "slug": o["slug"], "name": o["name"], "symbol": o.get("symbol", ""), "summary": o.get("summary", ""),
             "dimension": pages.dimension_text(o.get("dimension")), "aliases": o.get("aliases", []), "tags": o.get("tags", []),
@@ -166,9 +168,10 @@ def load_database(database, objects, maps, result_records, verifications):
         objects_used = uses(m)
         derived = "unassessed" if accepted[m["id"]] else "nothing-known"
         model["maps"].append({
-            "id": m["id"], "slug": m["slug"], "name": m["name"], "object": objects_used[0] if objects_used else None,
+            "id": m["id"], "slug": m["slug"], "name": m["name"], "object": pages.algebra_of(m),
+            "related": objects_used,
             "type": m.get("operation") or m["definition"].get("operation", "other"),
-            "format": tensor_format(m, dimensions), "aliases": m.get("aliases", []), "tags": m.get("tags", []),
+            "format": tensor_format(m, dimensions), "summary": m.get("summary", ""), "aliases": m.get("aliases", []), "tags": m.get("tags", []),
             "status": m.get("complexity_assessment", {}).get("status", derived), "preview": False})
     for r in results:
         checked = [verifications.get(e["verification"], {}).get("method") for e in r.get("evidence", []) if "verification" in e]
@@ -373,41 +376,90 @@ def family_meta(family):
     return f'{family["classes"]:,} classes' if family["classes"] else "family"
 
 
+def page_additions(database, paths):
+    """Walk history once for both record types. Follow renamed files back to their creation."""
+    if not (database / ".git").exists():
+        return {}
+    try:
+        if subprocess.check_output(["git", "rev-parse", "--is-shallow-repository"], cwd=database,
+                                   text=True, stderr=subprocess.DEVNULL).strip() != "false":
+            return {}
+        log = subprocess.check_output(
+            ["git", "log", "--format=@%ct", "--name-status", "--find-renames", "--diff-filter=AR",
+             "--", "objects", "maps"], cwd=database, text=True, stderr=subprocess.DEVNULL)
+    except (OSError, subprocess.CalledProcessError):
+        return {}
+    pending = {path.relative_to(database).as_posix(): r["id"] for r, path in paths}
+    added = {}
+    for line in log.splitlines():
+        if line.startswith("@"):
+            instant = int(line[1:])
+        elif line.startswith(("A\t", "R")):
+            fields = line.split("\t")
+            key = pending.pop(fields[-1], None)
+            if key and fields[0] == "A":
+                added[key] = instant
+            elif key:
+                pending[fields[1]] = key
+    return added
+
+
+def page_order(model):
+    """Newest first, with stable ID ordering inside a commit or an archive without history."""
+    dates = model.get("added", {})
+    def order(record):
+        key = record["id"]
+        return (not record["preview"], dates.get(key, 0), int(key[1:]) if key[1:].isdigit() else 0, key)
+    return sorted([*model["objects"], *model["maps"]], key=order, reverse=True)
+
+
+def added_date(model, key):
+    instant = model.get("added", {}).get(key)
+    return datetime.fromtimestamp(instant, timezone.utc).date().isoformat() if instant is not None else ""
+
+
+def family_groups(model, settings):
+    """Use identical category membership for the cards and their Show all links."""
+    groups = [(c, []) for c in settings["categories"]]
+    for o in [*model["families"], *model["objects"]]:
+        tags = set(o["tags"])
+        eligible = [(c, rows) for c, rows in groups if o.get("structure", "algebra") in c.get("kinds", ["algebra"])]
+        matched = [(c, rows) for c, rows in eligible if tags.intersection(c["tags"])]
+        if not matched and "classes" not in o:
+            matched = [(c, rows) for c, rows in eligible if "other" in c["tags"]]
+        for _, rows in matched:
+            rows.append(o)
+    return sorted(((c, rows) for c, rows in groups if rows),
+                  key=lambda item: (-len(item[1]), item[0]["title"].casefold()))
+
+
+def map_counts(model):
+    counts = Counter()
+    owners = model.get("algebra_owner", {})
+    for m in model["maps"]:
+        # Match the object page, counting a map once even when it uses several related objects.
+        keys = {m["object"], *m.get("related", [])} - {None}
+        counts.update(keys | {owners[key] for key in keys if key in owners})
+    return counts
+
+
 def catalogue_page(model, settings, preview):
     objects, maps, results = model["objects"], model["maps"], model["results"]
-    maps_by_object = defaultdict(list)
-    for m in maps:
-        maps_by_object[m["object"]].append(m)
-        # a structure lists the maps of its algebra R[S] as its own
-        if m["object"] in model.get("algebra_owner", {}):
-            maps_by_object[model["algebra_owner"][m["object"]]].append(m)
+    counts = map_counts(model)
     censuses = [f for f in model["families"] if f["classes"]]
     stats = (f'{len(objects):,} distinct objects · {sum(f["classes"] for f in censuses):,} classified members of families · '
              f'{len(maps):,} maps · {sum(r["exact"] for r in results):,} exact results · '
              f'{sum(r["verification"] == "lean" for r in results):,} Lean proofs')
 
     families = []
-    # a category with kinds collects structures of those kinds, and one without collects algebras and families of
-    # algebras, so that a loop and its loop algebra fall in different categories
-    def fits(o, category):
-        return o.get("structure", "algebra") in category.get("kinds", ["algebra"])
-
-    # an algebra whose tags match no category is listed under the category tagged other
-    listed = {o["id"] for o in [*model["families"], *objects]
-              if any(set(o["tags"]) & set(c["tags"]) and fits(o, c) for c in settings["categories"] if "other" not in c["tags"])}
-    for category in settings["categories"]:
-        members = sorted((o for o in [*model["families"], *objects] if fits(o, category)
-                          and (set(o["tags"]) & set(category["tags"])
-                               or ("other" in category["tags"] and o["id"] not in listed and "classes" not in o))),
-                         key=lambda o: (not o.get("classes"), o["name"]))
-        if not members:
-            continue
+    for category, members in family_groups(model, settings):
+        members.sort(key=lambda o: (-o.get("classes", counts[o["id"]]), o["name"].casefold()))
         rows = "".join(
             (f'<li>{dot(o["status"])}<a href="families/{o["slug"]}/">{escape(o["name"])}</a>'
              f'<span class="entry-meta">{family_meta(o)}</span></li>' if "classes" in o else
              f'<li>{dot(o["status"])}<a href="{href("algebra", o)}">{escape(o["name"])}</a>{preview_mark(o)}'
              f'<span class="entry-symbol">{escape(o["symbol"])}</span>'
-             f'<span class="entry-meta">{len(maps_by_object[o["id"]])} map{"" if len(maps_by_object[o["id"]]) == 1 else "s"}</span></li>')
+             f'<span class="entry-meta">{counts[o["id"]]} map{"" if counts[o["id"]] == 1 else "s"}</span></li>')
             for o in members[:CARD_ENTRIES]) + show_all(len(members), f"family={slug(category['title'])}")
         # the simple groups lead with their periodic table
         if "simple-group" in category["tags"] and (ROOT / "content" / "periodic-table.yml").is_file():
@@ -427,20 +479,31 @@ def catalogue_page(model, settings, preview):
         f'{status_bar([m["status"] for m in group])}</summary><ul class="entry-list">'
         + "".join(f'<li>{dot(m["status"])}<a href="{href("map", m)}">{escape(m["name"])}</a>{preview_mark(m)}'
                   f'<span class="entry-meta">{escape(m["format"])}</span></li>' for m in sorted(group, key=pages.map_order)[:CARD_ENTRIES])
-        + show_all(len(group), f"type={slug(label)}") + "</ul></details>" for label, group in sorted(types.items()))
+        + show_all(len(group), f"type={slug(label)}") + "</ul></details>" for label, group in sorted(types.items(), key=lambda item: (-len(item[1]), item[0].casefold())))
 
-    recent = sorted((r for r in results if r.get("date")), key=lambda r: (r["date"], r["title"]), reverse=True)[:8]
-    recent_rows = "".join(
-        f'<li><time datetime="{r["date"]}">{r["date"]}</time><a href="all/#{anchor("result", r["id"])}">{escape(r["title"])}</a>{preview_mark(r)}'
-        f'<span class="badges">{verification_badge(r, "../")}</span></li>' for r in recent)
+    object_ids = {o["id"] for o in objects}
+    recent_rows = []
+    for record in page_order(model):
+        kind = "algebra" if record["id"] in object_ids else "map"
+        path = href(kind, record)
+        if path.startswith("all/"):
+            continue
+        date = added_date(model, record["id"])
+        stamp = f'<time datetime="{date}">{date}</time>' if date else ""
+        label = "Object" if kind == "algebra" else "Map"
+        recent_rows.append(f'<li><a href="{path}">{dot(record["status"])}<span class="kind">{label}</span>'
+                           f'<span>{escape(record["name"])}</span>{preview_mark(record)}'
+                           f'<span class="entry-meta">{record["id"]}</span>{stamp}</a></li>')
+        if len(recent_rows) == 5:
+            break
 
     legend = "".join(f'<li>{dot(s)}{label}</li>' for s, (label, _) in STATUSES.items())
     body = f"""<section class="hero">
 <h1>Catalogue</h1>
-<p class="lede">What is known about computing multilinear and polynomial maps: algebras, the maps they define, and the bounds on their complexity.</p>
+<p class="lede">{SLOGAN}</p>
 <form class="search" action="search/" method="get" role="search">
 <label class="sr-only" for="q">Search the catalogue</label>
-<input id="q" name="q" type="search" placeholder="Search algebras, maps, IDs such as P000002, or formats such as 4×4×4" autocomplete="off">
+<input id="q" name="q" type="search" placeholder="Search objects, maps, IDs or formats such as 4×4×4" autocomplete="off">
 <button type="submit">Search</button>
 </form>
 <div id="search-results" class="search-results" hidden></div>
@@ -456,9 +519,9 @@ def catalogue_page(model, settings, preview):
 <div class="family-grid">{type_boxes}</div>
 </section>
 <section class="block" id="recent" aria-labelledby="recent-title">
-<h2 id="recent-title">Recent results</h2>
-<p><a href="../results/">Browse all results →</a></p>
-<ul class="recent-list">{recent_rows}</ul>
+<h2 id="recent-title">Recent additions</h2>
+<ul class="recent-list">{"".join(recent_rows)}</ul>
+<a class="see-more" href="search/">See more <span aria-hidden="true">→</span></a>
 </section>
 <script src="../assets/search-index.js"></script>
 <script src="../assets/search.js"></script>"""
@@ -563,55 +626,78 @@ def graphs_page(graphs, preview):
 
 
 def search_index(model, settings):
-    """Entries for the client-side search, each with the text that a query can match and its address relative to the
-    site root."""
-    def normalize(text):
-        text = str(text).lower()
-        return re.sub(r"\s*[×x*]\s*", "×", text)
-
+    """Store pages in the order of Recent additions, then searchable secondary records."""
     entries = []
-    for o in model["objects"]:
-        entries.append({"kind": "Algebra", "id": o["id"], "name": o["name"], "detail": o["symbol"], "status": STATUSES[o["status"]][1],
-                        "href": "catalogue/" + href("algebra", o), "tags": o["tags"],
-                        "text": normalize(" ".join([o["name"], o["id"], o["symbol"], *o["aliases"], *o["tags"], o["summary"]]))})
-    for m in model["maps"]:
-        entries.append({"kind": "Map", "id": m["id"], "name": m["name"], "detail": m["format"], "status": STATUSES[m["status"]][1],
-                        "href": "catalogue/" + href("map", m), "type": slug(map_type_label(settings, m["type"])),
-                        "text": normalize(" ".join([m["name"], m["id"], m["type"], m["format"], *m["aliases"], *m["tags"]]))})
-    for r in model["results"]:
-        entries.append({"kind": "Result", "id": r["id"], "name": r["title"], "detail": r.get("format") or "", "status": "",
-                        "href": "catalogue/all/#" + anchor("result", r["id"]),
-                        "text": normalize(" ".join([r["title"], r["id"], r.get("format") or "", r["map"], r["verification"]]))})
+    counts = map_counts(model)
+    objects = {o["id"]: o for o in model["objects"]}
+    categories = defaultdict(list)
+    groups = {"family": {}, "type": {}}
+    for category, members in family_groups(model, settings):
+        key = slug(category["title"])
+        groups["family"][key] = category["title"]
+        for o in members:
+            categories[o["id"]].append(key)
+
+    def entry(r, kind, name, path, detail, terms, **extra):
+        summary = r.get("summary", "")
+        text = " ".join([*terms, *r.get("aliases", []), *r.get("tags", [])])
+        entries.append(dict(kind=kind, id=r["id"], name=name, href="catalogue/" + path, detail=detail,
+                            status=r.get("status"), summary=summary, text=text,
+                            date=added_date(model, r["id"]), preview=r["preview"], **extra))
+
+    for r in page_order(model):
+        key = r["id"]
+        if key in objects:
+            n = counts[key]
+            dim = r.get("dimension")
+            detail = (f"Dimension {dim} · " if dim else "") + f'{n:,} map{"" if n == 1 else "s"}'
+            entry(r, "Object", r["name"], href("algebra", r), detail, [r.get("symbol", "")],
+                  families=categories[key], label=r.get("structure", "algebra").replace("-", " ").capitalize())
+        else:
+            label = map_type_label(settings, r["type"])
+            groups["type"][slug(label)] = label
+            owner = objects.get(r["object"], {}).get("name", "")
+            entry(r, "Map", r["name"], href("map", r), r.get("format", ""), [r["type"], label, owner],
+                  type=slug(label), label=owner or label)
     for f in model["families"]:
-        entries.append({"kind": "Family", "id": f["id"], "name": f["name"],
-                        "detail": f'{f["classes"]:,} classes' if f["classes"] else "", "status": STATUSES[f["status"]][1],
-                        "href": f"catalogue/families/{f['slug']}/", "tags": f["tags"],
-                        "text": normalize(" ".join([f["name"], f["id"], *f["tags"], f["summary"]]))})
+        entry(f, "Family", f["name"], f'families/{f["slug"]}/', family_meta(f), [], families=categories[f["id"]])
+    for r in model["results"]:
+        entry(r, "Result", r["title"], "all/#" + anchor("result", r["id"]), r.get("format") or "",
+              [r["map"], r["verification"]])
     for p in model["references"]:
-        entries.append({"kind": "Reference", "id": p["id"], "name": p["title"], "detail": p["id"], "status": "",
-                        "href": "catalogue/all/#" + anchor("reference", p["id"]),
-                        "text": normalize(" ".join([p["title"], p["id"], p["authors"], p["year"]]))})
-    groups = {"family": {slug(c["title"]): {"title": c["title"], "tags": c["tags"]} for c in settings["categories"]},
-              "type": {slug(label): {"title": label} for label in sorted({map_type_label(settings, m["type"]) for m in model["maps"]})}}
-    data = json.dumps(entries, ensure_ascii=False).replace("</", "<\\/")
-    return f"window.SEARCH_INDEX = {data};\nwindow.SEARCH_GROUPS = {json.dumps(groups, ensure_ascii=False)};\n"
+        entry(p, "Reference", p["title"], "all/#" + anchor("reference", p["id"]), p["year"], [p["authors"]])
+    data = json.dumps(entries, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return (f"window.SEARCH_INDEX = {data};\nwindow.SEARCH_GROUPS = {json.dumps(groups, ensure_ascii=False)};\n"
+            f"window.SEARCH_STATUSES = {json.dumps(STATUSES)};\n")
 
 
 def search_page(preview):
-    """Full search results, and every member of a family, for the links on the catalogue page."""
-    body = """<section class="hero">
-<h1>Search</h1>
+    body = """<section class="hero results-head">
+<h1>Catalogue search</h1>
+<div class="result-search">
 <form class="search" action="./" method="get" role="search">
 <label class="sr-only" for="q">Search the catalogue</label>
-<input id="q" name="q" type="search" placeholder="Search algebras, maps, IDs such as P000002, or formats such as 4×4×4" autocomplete="off">
+<input id="q" name="q" type="search" placeholder="Search objects, maps, IDs or formats such as 4×4×4" autocomplete="off" aria-controls="search-results">
 <button type="submit">Search</button>
 </form>
-<noscript><p class="lede">Search needs JavaScript. Every entry is listed on <a href="../all/">All entries</a>.</p></noscript>
-<div id="search-results" class="search-results full" hidden></div>
-</section>
+<div id="search-results" class="search-results" hidden></div>
+</div></section>
+<noscript>Search requires JavaScript. <a href="../all/">Browse all entries</a></noscript>
+<section id="feed" aria-label="Catalogue entries">
+<div class="result-controls algorithm-controls catalogue-controls">
+<span id="found" role="status"></span>
+<label>Show <select id="kind"><option value="pages">Objects and maps</option><option value="Object">Objects</option>
+<option value="Map">Maps</option><option value="Family">Families</option><option value="Result">Results</option>
+<option value="Reference">References</option><option value="all">All records</option></select></label>
+<label>Sort by <select id="sort"><option value="recent">Most recent</option><option value="name">Name</option>
+<option value="id">ID</option></select></label>
+<label>Per page <select id="size"><option>10</option><option>25</option><option>50</option><option>100</option></select></label>
+</div>
+<ol id="result-list"></ol>
+<nav id="result-pages" aria-label="Catalogue pages"></nav></section>
 <script src="../../assets/search-index.js"></script>
 <script src="../../assets/search.js"></script>"""
-    return page("Search", body, None, preview, root="../../")
+    return page("Catalogue search", body, "catalogue", preview, root="../../")
 
 
 def content_for(kind):
@@ -685,8 +771,7 @@ def home_page():
                 ("algorithms/", "Algorithms", "Search algorithms and circuits by map, object, or operation count."),
                 ("resources/", "Resources", ""), ("about/", "About", "")]
     items = "".join(f'<li><a href="{href}">{label}</a>{f"<p>{text}</p>" if text else ""}</li>' for href, label, text in sections)
-    body = (f'<section class="hero"><h1>Open TANUKI</h1><p class="lede">The complexity of multilinear and polynomial '
-            f'maps.</p></section><ul class="all-list">{items}</ul>')
+    body = (f'<section class="hero"><h1>Open TANUKI</h1><p class="lede">{SLOGAN}</p></section><ul class="all-list">{items}</ul>')
     return page("Home", body, None, False)
 
 
@@ -725,7 +810,8 @@ def main():
     database = args.database.resolve()
     preview = args.preview
     release = not preview
-    objects, maps = records(database, "object"), records(database, "map")
+    object_files, map_files = (records(database, k, with_paths=True) for k in ("object", "map"))
+    objects, maps = [r for r, _ in object_files], [r for r, _ in map_files]
     result_records = records(database, "result")
     verifications = {v["id"]: v for v in records(database, "verification")}
     verified_theorems = set()
@@ -753,6 +839,7 @@ def main():
             if any(key not in selected for key in record.get("complexity_assessment", {}).get("based_on", [])):
                 del record["complexity_assessment"]
     model = load_database(database, objects, maps, result_records, verifications)
+    model["added"] = page_additions(database, object_files + map_files)
     extra = {}
     if preview:
         add_preview(model, read_yaml(ROOT / "preview/sample.yml"))

@@ -13,6 +13,14 @@ In files that combine both, the prose, artwork, and mathematical content remain 
 
 When reusing CC BY 4.0 material, credit Open TANUKI and the identified creators, retain supplied notices, link to the [source](https://opentanuki.com/) and [license](https://creativecommons.org/licenses/by/4.0/), and indicate any changes. Third-party materials retain their own licenses and attribution requirements.
 
+## Catalogue
+
+Family and map type groups are ordered by entry count, with alphabetical ties.
+Recent additions shows the first five object and map pages in catalogue search order.
+The build reads the database Git history once for both types of page. Dates use the
+original addition time in UTC, following detected renames. Pages added together use
+descending numeric ID. Archives and shallow clones use that ID order without dates.
+
 ## Results
 
 Run `python tools/build.py --database ../database` to refresh the preview from a local database checkout.

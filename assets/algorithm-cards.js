@@ -63,16 +63,22 @@ const AlgorithmCards = (() => {
         a.mapId.localeCompare(b.mapId) || Number(b.direct) - Number(a.direct) ||
         compare(time(a), time(b)) || compare(a.ops, b.ops) || a.id.localeCompare(b.id);
     }
-    function badges(r) {
+    function badges(r, root) {
       const report = maps[r.mapId].benchmark;
       if (!report?.leaders) return "";
       const {fastest, most_accurate} = report.leaders;
       const profile = report.profile;
       const context = esc(profile.dtype + " · " + profile.backend.toUpperCase() + " · " + profile.layout);
+      const target = root ? esc(root + (r.ops === undefined ? "catalogue/maps/" + maps[r.mapId].slug + "/#circuits" : r.path + "#performance")) : "";
+      const pill = (style, title, name) => {
+        const tag = target ? "a" : "span";
+        return "<" + tag + (target ? ' href="' + target + '"' : "") + ' class="ac-pill ' + style +
+          '" title="' + title + ' · ' + context + '">' + name + "</" + tag + ">";
+      };
       const speed = fastest === r.id ?
-        '<span class="ac-pill ac-speed" title="Lowest median time · batch ' + esc(profile.batch) + ' · ' + context + '">Fastest</span>' : "";
+        pill("ac-speed", "Lowest median time · batch " + esc(profile.batch), "Fastest") : "";
       const accuracy = most_accurate === r.id ?
-        '<span class="ac-pill ac-accuracy" title="Lowest maximum relative error · ' + context + '">Most accurate</span>' : "";
+        pill("ac-accuracy", "Lowest maximum relative error", "Most accurate") : "";
       return speed + accuracy;
     }
 
@@ -113,7 +119,7 @@ const AlgorithmCards = (() => {
       if (ns !== undefined) details.push("depth " + r.depth);
       const counts = ns === undefined ? stats(r, ns, ratio) :
         stats(r, ns, ratio) + '<div class="ac-breakdown">' + details.join(" · ") + '</div>';
-      return '<section class="ac-panel" aria-label="Circuit details"><div class="ac-panel-title">' +
+      return '<section class="ac-panel" id="performance" aria-label="Circuit details"><div class="ac-panel-title">' +
         '<a href="../../../algorithms/?q=' + encodeURIComponent(r.algorithm) + '" title="Algorithm ' + esc(r.algorithm) +
         '">' + esc(r.algorithmName || r.name) + '</a>' + badges(r) + '</div><dl>' + (object ? field("Object", object) : '') + field("Map", link) +
         field("In", forms[m.inputForm] + shape(r.inputs)) + field("Out", forms[m.outputForm] + shape([r.output])) +
@@ -127,13 +133,15 @@ const AlgorithmCards = (() => {
       const inputs = r.inputs || m.dimensions.slice(0, -1);
       const output = r.output ?? m.dimensions[m.dimensions.length - 1];
       const kind = r.ops === undefined ? "Algorithm" : "Circuit";
+      const map = root + "catalogue/maps/" + m.slug + "/";
+      const tag = (path, label, content) => '<a href="' + esc(path) + '"><small>' + label + '</small> ' + content + '</a>';
       // The only markup from the index is build-time KaTeX output for the two spaces.
       return '<article class="ac-card ac-' + tone + '" data-record="' + esc(r.id) + '">' +
-        '<div class="ac-body"><div><h3>' + glyph + '<span>' + esc(r.name) + badges(r) + '</span></h3><div class="ac-tags">' +
-        (m.object ? '<span><small>Object</small> ' + esc(m.object) + '</span>' : '') +
-        '<span><small>Map</small> ' + esc(m.label) + '</span></div><div class="ac-tags">' +
-        '<span><small>In</small> ' + forms[m.inputForm] + shape(inputs) + '</span>' +
-        '<span><small>Out</small> ' + forms[m.outputForm] + shape([output]) + '</span></div></div>' +
+        '<div class="ac-body"><div><h3>' + glyph + '<span>' + esc(r.name) + badges(r, root) + '</span></h3><div class="ac-tags">' +
+        (m.object && m.objectSlug ? tag(root + "catalogue/objects/" + m.objectSlug + "/", "Object", esc(m.object)) : '') +
+        tag(map, "Map", esc(m.label)) + '</div><div class="ac-tags">' +
+        tag(map + "#definitions", "In", forms[m.inputForm] + shape(inputs)) +
+        tag(map + "#definitions", "Out", forms[m.outputForm] + shape([output])) + '</div></div>' +
         '<div class="ac-stats">' + stats(r, ns, ratio) + '</div></div><div class="ac-foot">' +
         '<a href="' + esc(root + r.path) + '" aria-label="View ' + esc(r.name + ", " + kind + " " + r.id) + '">' +
         kind + ' ' + esc(r.id) + ' <span aria-hidden="true">→</span></a>' +

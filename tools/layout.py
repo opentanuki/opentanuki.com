@@ -5,6 +5,8 @@ from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+SLOGAN = "Open database for algebraic complexity theory and arithmetic algorithms"
+
 # label and dot color of each overview status, from best to least understood
 STATUSES = {
     "well-understood": ("Well understood", "green"),
@@ -60,7 +62,9 @@ def page(title, body, current, preview, root="", head=""):
 <main id="main">
 {body}
 </main>
-<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+<footer class="site-footer">
+<nav aria-label="Footer"><a href="{root}about/">About</a><a href="{root}resources/">Resources</a><a href="https://github.com/orgs/opentanuki/repositories">GitHub</a></nav>
+<span>Open TANUKI - open database for algebraic complexity theory and algorithms</span><span>Content CC BY 4.0 · code MIT</span></footer>
 </body>
 </html>
 """
