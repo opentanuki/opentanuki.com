@@ -9,6 +9,7 @@ import re
 
 import yaml
 
+import leaders
 from layout import ROOT
 
 DIRECTORY = ROOT / "content" / "measurements"
@@ -19,7 +20,7 @@ def valid(value, *, positive=False):
 
 
 def collect(kernels, revision, timing, stability, *, dtype="float64", backend="avx2",
-            layout="rows", batch=None, direct=None):
+            layout="rows", batch=None, direct=None, candidate=None):
     """Read one map and one comparable profile. Never use the report's scalar or NumPy baseline."""
     slug = timing["map"]
     if not re.fullmatch("[a-z0-9-]+", slug) or stability["map"] != slug or not re.fullmatch("[a-f0-9]{40}", revision):
@@ -29,8 +30,11 @@ def collect(kernels, revision, timing, stability, *, dtype="float64", backend="a
             raise ValueError("Unexpected revision or failed scalar agreement")
     profile = dict(dtype=dtype, backend=backend, layout=layout)
     groups = [g for g in stability["groups"] if g["dtype"] == dtype]
-    manifests = {p.parent.name: yaml.safe_load(p.read_text(encoding="utf-8"))
-                 for p in (kernels / "kernels" / slug).glob("*/implementation.yml")}
+    base = kernels / "kernels" / slug
+    if candidate is not None and not re.fullmatch("[a-z0-9-]+", candidate):
+        raise ValueError("Expected the implementation directory name")
+    paths = [base / candidate / "implementation.yml"] if candidate else base.glob("*/implementation.yml")
+    manifests = {p.parent.name: yaml.safe_load(p.read_text(encoding="utf-8")) for p in paths}
     map_ids = {m["map"] for m in manifests.values()}
     if len(map_ids) != 1 or not groups:
         raise ValueError(f"Missing or inconsistent manifests or stability groups for {slug}")
@@ -38,12 +42,14 @@ def collect(kernels, revision, timing, stability, *, dtype="float64", backend="a
                 and (layout != "planar" or m.get("planar"))}
     rows, batches = {}, defaultdict(dict)
     for result in timing["results"]:
+        if candidate and result["implementation"] != candidate:
+            continue
         if any(result[k] != v for k, v in profile.items()):
             continue
         name = result["implementation"]
         manifest = manifests[name]
         method = stability["implementations"][name]
-        key = manifest["circuit"]
+        key = manifest.get("circuit") or manifest["algorithm"]
         kernel = manifest["variants"][backend]["kernel"]
         size, ns = result["batch"], result["median_ns"]
         if (manifest.get("placeholder_references") or backend not in method["backends"]
@@ -76,7 +82,16 @@ def collect(kernels, revision, timing, stability, *, dtype="float64", backend="a
     baseline = next((k for k, r in rows.items() if r["slug"] == (direct or "direct")), None)
     if direct and baseline is None:
         raise ValueError(f"No timing for direct implementation {direct}")
-    return dict(map=map_ids.pop(), slug=slug, direct=baseline, kernels_revision=revision,
+    shapes = {(tuple(m.get("input_dimensions", ())), m.get("output_dimension"))
+              for name, m in manifests.items() if name in expected}
+    if len(shapes) != 1:
+        raise ValueError("Cannot award one map badge across different input and output dimensions")
+    inputs, output = shapes.pop()
+    protocol = dict(inputs=list(inputs), output=output,
+                    timing={k: timing.get(k) for k in ("schema", "compiler", "build_type", "machine", "warmup", "seed")},
+                    stability=stability.get("schema"),
+                    groups=[[g.get("family"), g["cases"], g.get("zero_products")] for g in groups])
+    return dict(protocol=protocol, leaders=leaders.seed(rows), map=map_ids.pop(), slug=slug, direct=baseline, kernels_revision=revision,
                 profile=dict(profile, batch=batch), processor=timing["processor"], platform=timing["platform"],
                 blocks=timing["blocks"], min_ms=timing["min_ms"], timing_digest=timing["output_sha256"],
                 stability_digest=stability["digest"], seed=stability["seed"], samples=stability["samples"],
@@ -88,14 +103,13 @@ def load(maps, directory=DIRECTORY):
     """Discover snapshots by map ID. Data for maps outside a partial build is ignored."""
     slugs = {m["id"]: m["slug"] for m in maps}
     snapshots = {}
-    for path in sorted(directory.glob("*.json")):
-        data = json.loads(path.read_text(encoding="utf-8"))
-        key = data["map"]
-        if key not in slugs:
-            continue
-        if key in snapshots or data["slug"] != slugs[key]:
-            raise ValueError(f"Duplicate or mismatched measurements for {key} in {path}")
-        snapshots[key] = data
+    for key in slugs:
+        folder = directory / key
+        if (folder / "profile.json").is_file():
+            data = leaders.load(folder)
+            if data["map"] != key or data["slug"] != slugs[key]:
+                raise ValueError(f"Map ID or slug mismatch in {folder}")
+            snapshots[key] = data
     return snapshots
 
 
@@ -108,24 +122,30 @@ def attach(rows, maps, snapshots):
         default = str(data["profile"]["batch"])
         batches = data.get("other_batches_ns", {})
         if (not records or (baseline is not None and baseline not in records) or default in batches
-                or any(values.keys() != records.keys() for values in batches.values())
+                or any(not values.keys() <= records.keys() for values in batches.values())
                 or not re.fullmatch("[a-f0-9]{40}", data["kernels_revision"])):
             raise ValueError(f"Invalid measurement profile for {map_id}")
         for key, measurement in records.items():
             row = indexed.get(key)
-            times = {default: measurement["median_ns"], **{n: v[key] for n, v in batches.items()}}
+            times = {default: measurement["median_ns"], **{n: v[key] for n, v in batches.items() if key in v}}
             error = measurement["max_relative"]
-            if (not row or "ops" not in row or row["mapId"] != map_id
+            revision = measurement.get("kernels_revision", data["kernels_revision"])
+            if (not row or row["mapId"] != map_id or not re.fullmatch("[a-f0-9]{40}", revision)
                     or row["algorithm"] != measurement["algorithm"]
                     or not all(n.isdecimal() and int(n) > 0 and valid(t, positive=True) for n, t in times.items())
                     or (error is not None and not valid(error))):
                 raise ValueError(f"Invalid measurement or catalogue mismatch for {map_id}/{key}")
-            row.update(times=times, implementation=measurement["implementation"], python=True)
+            if "ops" not in row:
+                protocol = data["protocol"]
+                if not protocol["inputs"] or not protocol["output"]:
+                    raise ValueError(f"Missing benchmark dimensions for {key}")
+                row.update(inputs=protocol["inputs"], output=protocol["output"])
+            row.update(times=times, implementation=measurement["implementation"], python=True, revision=revision)
             if baseline:
                 row["direct"] = key == baseline
             if error is not None:
                 row["error"] = error
-        maps[map_id]["benchmark"] = {k: data[k] for k in ("profile", "processor", "cases", "kernels_revision", "direct")}
+        maps[map_id]["benchmark"] = {k: data[k] for k in ("profile", "processor", "cases", "kernels_revision", "direct", "leaders")}
 
 
 if __name__ == "__main__":
@@ -140,9 +160,18 @@ if __name__ == "__main__":
     parser.add_argument("--batch", type=int, help="Default batch size (largest complete batch if omitted)")
     parser.add_argument("--direct", help="Implementation slug of the direct method if different from direct")
     parser.add_argument("--output-dir", type=Path, default=DIRECTORY)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--candidate", help="Import only this new implementation and compare it with the incumbents")
+    mode.add_argument("--replace-map", action="store_true", help="Explicitly remeasure and replace one complete map")
     args = parser.parse_args()
-    snapshot = collect(args.kernels, args.revision, json.loads(args.timing.read_text(encoding="utf-8")),
+    timing = json.loads(args.timing.read_text(encoding="utf-8"))
+    if not args.replace_map and not args.candidate:
+        names = {r["implementation"] for r in timing["results"]}
+        if len(names) != 1:
+            parser.error("Select one --candidate SLUG, or use --replace-map to initialize or refresh an entire map")
+        args.candidate = names.pop()
+    snapshot = collect(args.kernels, args.revision, timing,
                        json.loads(args.stability.read_text(encoding="utf-8")), backend=args.backend,
-                       dtype=args.dtype, layout=args.layout, batch=args.batch, direct=args.direct)
-    args.output_dir.mkdir(parents=True, exist_ok=True)
-    (args.output_dir / (snapshot["slug"] + ".json")).write_text(json.dumps(snapshot, indent=2) + "\n", encoding="utf-8")
+                       dtype=args.dtype, layout=args.layout, batch=args.batch, direct=args.direct,
+                       candidate=args.candidate)
+    print(leaders.save(args.output_dir, snapshot, replace=args.replace_map))

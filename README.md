@@ -52,11 +52,50 @@ by measured time and then operation count. Operation totals count products, addi
 subtractions, fixed scalings, quotients and reciprocals. Sign changes are free and a fused
 multiply-add counts as two operations. Python examples use the proposed package interface.
 
-### Import measurements
+Circuit pages use the same metrics and badges above Program. For registered native Python
+implementations the panel includes an install command and an `opentanuki_kernels.apply`
+example. Measured examples pin the source revision of that individual record.
 
-Build the native benchmark executable and install the extension from the same clean
-[kernels](https://github.com/opentanuki/kernels) checkout. Set `MAP` to the kernel directory
-name and run the following from that checkout.
+### Submit a measurement
+
+Use a timing report and a stability report from the same clean
+[kernels](https://github.com/opentanuki/kernels) checkout. For each new implementation
+in a completed benchmark job, run this command from the website checkout. Set `SLUG` to
+the implementation directory name, `REV` to the full kernels commit and `TIMING` and
+`STABILITY` to the two JSON report paths for the map.
+
+```sh
+python tools/measurements.py ../kernels "$REV" "$TIMING" "$STABILITY" --candidate "$SLUG"
+```
+
+The importer infers the slug for a single-implementation timing report. For a selected
+candidate it opens exactly one implementation manifest. Use single-implementation reports
+to bound report parsing as well. The kernels workflow uploads reports as artifacts.
+The publishing job must supply those files to this command. A source commit alone carries
+no measurements.
+
+Commit the changes under `content/measurements/M…/` together. Each circuit or standalone
+algorithm has one file named by its catalogue ID. The map's `profile.json` contains the
+benchmark conditions, direct baseline and two winner IDs in `leaders`.
+
+- `fastest` minimizes the unrounded median nanoseconds per evaluation at the reference batch.
+- `most_accurate` minimizes the maximum observed relative Euclidean error across test
+  groups for the selected precision and backend. Zero reference outputs are excluded.
+  Missing error data cannot win this badge.
+
+Each submission reads the profile and at most two incumbent records, sharing a read if
+both IDs match. A strict improvement changes only the corresponding ID. Ties keep the
+incumbent. Local writers take a per-map lock. For concurrent publishing jobs, submit
+against the latest branch head and rerun the command after a conflicting push.
+Static builds read the saved winners and render the cards without recomputing either
+minimum. Changing a display batch, sorting or filtering leaves the badges unchanged.
+
+### Initialize or refresh a whole map
+
+Use a complete run for the first bulk import, a changed benchmark protocol, removal
+of an incumbent or a correction to existing measurements. Set `MAP` to the map directory
+name. With the native benchmark executable built and the extension installed, run
+the following from the kernels checkout.
 
 ```sh
 python benchmarks/run.py --exe build/ot_bench --map "$MAP" \
@@ -64,20 +103,16 @@ python benchmarks/run.py --exe build/ot_bench --map "$MAP" \
 python -m stability --map "$MAP" --output accuracy.json --samples 512
 ```
 
-From the website checkout, import the reports and rebuild.
+From the website checkout, replace only this map's measurements and rebuild.
 
 ```sh
 python tools/measurements.py ../kernels "$(git -C ../kernels rev-parse HEAD)" \
-  ../kernels/timings.json ../kernels/accuracy.json
+  ../kernels/timings.json ../kernels/accuracy.json --replace-map
 python tools/build.py --database ../database
 ```
 
-The importer writes one JSON file per map under `content/measurements/`. Commit the snapshot
-alongside the site. Builds discover these files automatically and need no native benchmark
-runner. Use `--backend`, `--dtype`, `--layout` and `--batch` to override the default AVX2,
-float64, rows and largest complete batch. The importer retains other complete batches too.
-Use `--direct SLUG` if the direct implementation has a different name. Without a direct
-baseline the cards omit speedup. Each ratio uses the same map, dimensions, batch and profile.
-The error is the largest relative Euclidean error over all test groups for that precision
-with zero reference outputs excluded. Cards without a timing show arithmetic counts or
-the algorithm's method.
+Use `--backend`, `--dtype`, `--layout` and `--batch` to override the default AVX2,
+float64, rows and largest complete batch. Use `--direct SLUG` for a differently named
+baseline when importing it. A bulk import breaks exact ties by catalogue ID.
+The importer rejects incompatible profiles. Speedup requires a direct baseline at
+the same dimensions and batch. Unmeasured cards show arithmetic counts or the method.

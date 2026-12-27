@@ -75,17 +75,25 @@
   const visible = filtered.slice(start, end);
   if (batch) {
     const profiles = byId("profiles");
-    for (const id of new Set(visible.map(r => r.mapId))) {
+    const sources = new Map();
+    for (const r of visible) {
+      if (!sources.has(r.mapId)) sources.set(r.mapId, new Set());
+      if (r.revision) sources.get(r.mapId).add(r.revision);
+    }
+    for (const [id, revisions] of sources) {
       const m = maps[id], report = m.benchmark;
       if (!report) continue;
       const p = report.profile;
       const line = document.createElement("p");
       line.textContent = [m.name, report.processor, p.backend.toUpperCase(), p.dtype, p.layout,
         "batch " + (batch.value || p.batch), report.cases.toLocaleString("en") + " stability cases"].join(" · ");
-      const link = document.createElement("a");
-      link.href = "https://github.com/opentanuki/kernels/tree/" + report.kernels_revision;
-      link.textContent = "Kernels source ↗";
-      line.append(" · ", link);
+      if (batch.value && Number(batch.value) !== p.batch) line.append(" · Fastest at batch " + p.batch);
+      for (const revision of revisions) {
+        const link = document.createElement("a");
+        link.href = "https://github.com/opentanuki/kernels/tree/" + revision;
+        link.textContent = "Kernels " + revision.slice(0, 7) + " ↗";
+        line.append(" · ", link);
+      }
       profiles.append(line);
     }
   }

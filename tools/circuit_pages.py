@@ -12,6 +12,17 @@ import tempfile
 from layout import page
 
 
+# The graph tool owns the drawing and the linked program. The website adds catalogue metadata.
+PANEL = "<!-- circuit-information -->"
+
+
+def reserve_panel(body):
+    aside = re.search(r'<aside\b[^>]*\bid="program"[^>]*>', body)
+    if not aside:
+        raise ValueError("Circuit viewer fragment has no program panel")
+    return body[:aside.end()] + PANEL + body[aside.end():]
+
+
 def build(tool, database, out, math, keys=None):
     """The circuit pages keyed by their paths in the site."""
     script = tool / "circuit_graph.py"
@@ -30,7 +41,7 @@ def build(tool, database, out, math, keys=None):
             body = re.sub(r'<span class="cg-tex">(.*?)</span>', lambda m: math(unescape(m[1])),
                           (built / item["fragment"]).read_text(encoding="utf-8"))
             head = '<link rel="stylesheet" href="../../../assets/circuit.css">\n' + (built / item["head"]).read_text(encoding="utf-8")
-            documents[f"catalogue/circuits/{item['slug']}/index.html"] = page(item["name"], body, None, False, root="../../../", head=head)
+            documents[f"catalogue/circuits/{item['slug']}/index.html"] = page(item["name"], reserve_panel(body), "algorithms", False, root="../../../", head=head)
             folder_out = out / "catalogue" / "circuits" / item["slug"]
             folder_out.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(built / item["slug"] / item["file"], folder_out / item["file"])

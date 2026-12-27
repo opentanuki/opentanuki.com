@@ -14,8 +14,12 @@ const AlgorithmCards = (() => {
       sizes[0] + " × " + sizes.length : sizes.join(" × ")) + "</code>";
   }
 
+  function argumentsFor(arity) {
+    return arity <= 2 ? ["x", "y"].slice(0, arity) : Array.from({length: arity}, (_, i) => "x" + (i + 1));
+  }
+
   function python(row, arity) {
-    const args = arity <= 2 ? ["x", "y"].slice(0, arity) : Array.from({length: arity}, (_, i) => "x" + (i + 1));
+    const args = argumentsFor(arity);
     const selector = row.ops === undefined ? "algorithm" : "circuit";
     return '<div class="ac-python" title="Proposed Python call with import opentanuki as ot">' +
       '<code>z = <span>ot.algorithm.get</span>(<wbr><i>' + selector + '</i>=<em>"' + esc(row.id) +
@@ -26,10 +30,10 @@ const AlgorithmCards = (() => {
   }
 
   function stats(row, ns, ratio) {
-    if (row.ops === undefined) return '<div class="algorithm-method"><small>Method</small>' + esc(row.method) + '</div>';
+    if (row.ops === undefined && ns === undefined) return '<div class="algorithm-method"><small>Method</small>' + esc(row.method) + '</div>';
     const metric = (name, value) => '<span><small>' + name + '</small>' + value + '</span>';
     const minor = (name, value) => '<span><b>' + value + '</b> ' + name + '</span>';
-    const primary = metric("Operations", row.ops);
+    const primary = row.ops === undefined ? metric("Method", esc(row.method)) : metric("Operations", row.ops);
     if (ns === undefined) {
       return '<div class="ac-primary">' + primary + metric("Products", row.products) + metric("Depth", row.depth) +
         '</div><div class="ac-secondary">' + minor("adds / subs", row.additions) + minor("scalings", row.scalings) +
@@ -41,10 +45,12 @@ const AlgorithmCards = (() => {
       const value = row.error === 0 ? "0" : base + " × 10<sup>" + String(Number(exponent)).replace("-", "−") + "</sup>";
       error = '<span title="Maximum observed relative Euclidean error">Max error&nbsp; <b>' + value + '</b></span>';
     }
+    const third = ratio !== undefined ? metric("vs. direct", ratio.toFixed(2) + "×") :
+      row.depth !== undefined ? metric("Depth", row.depth) : "";
+    const products = row.products === undefined ? "" : minor(row.bilinear ? "bilinear products" : "products", row.products);
     return '<div class="ac-primary">' + primary +
       metric(row.inputs.length === 2 ? "Time / pair" : "Time / eval", ns.toFixed(2) + ' <span class="ac-unit">ns</span>') +
-      (ratio === undefined ? metric("Depth", row.depth) : metric("vs. direct", ratio.toFixed(2) + "×")) +
-      '</div><div class="ac-secondary">' + minor(row.bilinear ? "bilinear products" : "products", row.products) + error + '</div>';
+      third + '</div><div class="ac-secondary">' + products + error + '</div>';
   }
 
   function create({rows, maps, forms}, batch) {
@@ -57,21 +63,73 @@ const AlgorithmCards = (() => {
         a.mapId.localeCompare(b.mapId) || Number(b.direct) - Number(a.direct) ||
         compare(time(a), time(b)) || compare(a.ops, b.ops) || a.id.localeCompare(b.id);
     }
-    function card(r, root) {
-      const m = maps[r.mapId], ns = time(r);
-      const base = byId.get(m.benchmark?.direct);
+    function badges(r) {
+      const report = maps[r.mapId].benchmark;
+      if (!report?.leaders) return "";
+      const {fastest, most_accurate} = report.leaders;
+      const profile = report.profile;
+      const context = esc(profile.dtype + " · " + profile.backend.toUpperCase() + " · " + profile.layout);
+      const speed = fastest === r.id ?
+        '<span class="ac-pill ac-speed" title="Lowest median time · batch ' + esc(profile.batch) + ' · ' + context + '">Fastest</span>' : "";
+      const accuracy = most_accurate === r.id ?
+        '<span class="ac-pill ac-accuracy" title="Lowest maximum relative error · ' + context + '">Most accurate</span>' : "";
+      return speed + accuracy;
+    }
+
+    function command(label, text) {
+      return '<div class="ac-command"><code>' + esc(text) + '</code><button type="button" hidden aria-label="Copy ' +
+        esc(label) + '" title="Copy ' + esc(label) + '"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button></div>';
+    }
+
+    function usage(r, m) {
+      if (!r.python) return "";
+      const native = r.implementation || r.native;
+      const args = argumentsFor(r.inputs.length).join(", ");
+      const rev = r.revision ? "@" + r.revision : "";
+      const install = 'python -m pip install "git+https://github.com/opentanuki/kernels.git' + rev + '"';
+      const call = 'import opentanuki_kernels as otk\nz = otk.apply(' + JSON.stringify(m.slug) + ', ' +
+        args + ', implementation=' + JSON.stringify(native) + ')';
+      return '<div class="ac-use"><div class="ac-use-title">opentanuki <small>Proposed API</small></div>' +
+        python(r, r.inputs.length) + (native ? '<details><summary>Install and run with opentanuki-kernels</summary>' +
+        '<p>Requires Git, Python 3.10+, CMake and a C compiler.</p>' + command("install command", install) +
+        command("kernel call", call) + '</details>' : '') + '</div>';
+    }
+
+    function performance(r) {
+      const ns = time(r), base = byId.get(maps[r.mapId].benchmark?.direct);
       let ratio;
       if (ns !== undefined && base && base.mapId === r.mapId && base.output === r.output &&
-          base.inputs.length === r.inputs.length && base.inputs.every((n, i) => n === r.inputs[i])) {
-        ratio = time(base) / ns;
-      }
+          base.inputs.length === r.inputs.length && base.inputs.every((n, i) => n === r.inputs[i]) &&
+          time(base) !== undefined) ratio = time(base) / ns;
+      return {ns, ratio};
+    }
+
+    function panel(r) {
+      const m = maps[r.mapId], {ns, ratio} = performance(r);
+      const object = m.objectSlug ? '<a href="../../objects/' + esc(m.objectSlug) + '/">' + esc(m.object) + '</a>' : esc(m.object || "");
+      const field = (label, value) => '<div><dt>' + label + '</dt><dd>' + value + '</dd></div>';
+      const link = '<a href="../../maps/' + esc(m.slug) + '/#circuits">' + esc(m.name) + '</a>';
+      const details = [r.additions + " adds / subs", r.scalings + " scalings", r.divisions + " divisions"];
+      if (ns !== undefined) details.push("depth " + r.depth);
+      const counts = ns === undefined ? stats(r, ns, ratio) :
+        stats(r, ns, ratio) + '<div class="ac-breakdown">' + details.join(" · ") + '</div>';
+      return '<section class="ac-panel" aria-label="Circuit details"><div class="ac-panel-title">' +
+        '<a href="../../../algorithms/?q=' + encodeURIComponent(r.algorithm) + '" title="Algorithm ' + esc(r.algorithm) +
+        '">' + esc(r.algorithmName || r.name) + '</a>' + badges(r) + '</div><dl>' + (object ? field("Object", object) : '') + field("Map", link) +
+        field("In", forms[m.inputForm] + shape(r.inputs)) + field("Out", forms[m.outputForm] + shape([r.output])) +
+        '</dl>' + counts + usage(r, m) + '<span class="sr-only" role="status"></span></section>' +
+        (r.python ? '<script defer src="../../../assets/copy-call.js"></script>' : '');
+    }
+
+    function card(r, root) {
+      const m = maps[r.mapId], {ns, ratio} = performance(r);
       const tone = r.direct ? "base" : ratio > 1 ? "faster" : ratio < 1 ? "slower" : "neutral";
       const inputs = r.inputs || m.dimensions.slice(0, -1);
       const output = r.output ?? m.dimensions[m.dimensions.length - 1];
       const kind = r.ops === undefined ? "Algorithm" : "Circuit";
       // The only markup from the index is build-time KaTeX output for the two spaces.
       return '<article class="ac-card ac-' + tone + '" data-record="' + esc(r.id) + '">' +
-        '<div class="ac-body"><div><h3>' + glyph + esc(r.name) + '</h3><div class="ac-tags">' +
+        '<div class="ac-body"><div><h3>' + glyph + '<span>' + esc(r.name) + badges(r) + '</span></h3><div class="ac-tags">' +
         (m.object ? '<span><small>Object</small> ' + esc(m.object) + '</span>' : '') +
         '<span><small>Map</small> ' + esc(m.label) + '</span></div><div class="ac-tags">' +
         '<span><small>In</small> ' + forms[m.inputForm] + shape(inputs) + '</span>' +
@@ -82,7 +140,7 @@ const AlgorithmCards = (() => {
         (r.python ? python(r, inputs.length) : '<a class="algorithm-map" href="' +
           esc(root + "catalogue/maps/" + m.slug + "/") + '">' + esc(m.name) + '</a>') + '</div></article>';
     }
-    return {card, byMap, time, compare};
+    return {card, panel, byMap, time, compare};
   }
   return {create, esc};
 })();

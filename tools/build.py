@@ -652,7 +652,7 @@ def write_record_pages(database, settings, out, extra, graphs, objects, maps, re
     snapshots = measurements.load(maps)
     # In release, draw measured circuits when the optional viewer is available.
     # Every remaining circuit gets a program page from the same records as the cards.
-    keys = [key for snapshot in snapshots.values() for key in snapshot["circuits"]]
+    keys = [key for snapshot in snapshots.values() for key in snapshot["circuits"] if key.startswith("C")]
     if (keys or not release) and circuit_tool and (circuit_tool / "circuit_graph.py").is_file():
         documents.update(circuit_pages.build(circuit_tool, database, out, math, keys if release else None))
     data["circuit_sections"] = algorithms.publish(

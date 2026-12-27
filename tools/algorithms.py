@@ -6,6 +6,7 @@ import json
 import re
 import subprocess
 
+import circuit_pages
 import frontier
 from layout import ROOT, page
 import measurements
@@ -30,7 +31,7 @@ def detail(record, mapping, algorithm, program, math):
     body += "</section>"
     if program is not None:
         condition = record.get("nonvanishing", {}).get("description", "")
-        body += '<section><h2>Circuit program</h2>'
+        body += circuit_pages.PANEL + '<section><h2>Circuit program</h2>'
         if condition:
             body += f'<p>{pages.title_html(condition, math)}</p>'
         body += f'<pre class="table-scroll"><code>{escape(program)}</code></pre></section>'
@@ -48,7 +49,7 @@ def map_info(mapping, objects, formula):
     dimensions = [pages.dimension_text(s.get("dimension", objects.get(s.get("object"), {}).get("dimension")))
                   for s in spaces]
     operation = mapping["definition"].get("operation") or mapping.get("operation")
-    return dict(name=mapping["name"], object=obj.get("name", ""), slug=mapping["slug"],
+    return dict(name=mapping["name"], object=obj.get("name", ""), objectSlug=obj.get("slug"), slug=mapping["slug"],
                 label=operation.replace("-", " ").capitalize() if operation else mapping["name"],
                 inputForm=formula(r" \times ".join(symbols[:-1])), outputForm=formula(symbols[-1]),
                 dimensions=dimensions, terms=" ".join([obj.get("id", ""), *mapping.get("aliases", []),
@@ -83,6 +84,8 @@ def index(database, documents, maps, objects, algorithms, circuits, implementati
         path = f'catalogue/{kind}/{record["slug"]}/'
         if path + "index.html" not in documents:
             details[path + "index.html"] = detail(record, mapping, algorithm, program, math)
+        if program is not None:
+            fields["algorithmName"] = algorithm["name"]
         impls = bindings[record["id"]]
         row = dict(id=record["id"], name=record["name"], algorithm=algorithm["id"], mapId=map_id, path=path,
                    direct=bool(re.search(r"\bdirect\b", record["slug"])),
@@ -91,6 +94,11 @@ def index(database, documents, maps, objects, algorithms, circuits, implementati
         if any("Python" in i.get("bindings", []) or i["language"] == "Python" or
                any(e.get("language") == "Python" for e in i.get("entry_points", [])) for i in impls):
             row["python"] = True
+        native = sorted(i["id"] for i in impls if any(
+            e.get("module") == "opentanuki_kernels" and e.get("function") == "apply"
+            for e in i.get("entry_points", [])))
+        if native:
+            row["native"] = native[0]
         rows.append(row)
 
     for record, path in circuits:
@@ -122,6 +130,7 @@ def feed(data):
 <p>Times are medians per evaluation. Speedup compares each method with its map’s direct circuit
 at the same input and output sizes and batch size. Maximum relative error excludes zero reference outputs.
 For maps without data at the selected batch size, cards show operation counts.
+Badges use each map’s reference batch, even when viewing another batch.
 Python calls use the proposed <code>import opentanuki as ot</code> interface.</p>
 <label>Batch size <select id="batch"></select></label>
 <div id="profiles"></div></details>"""
@@ -147,13 +156,19 @@ Python calls use the proposed <code>import opentanuki as ot</code> interface.</p
 <script src="../assets/copy-call.js"></script>"""
 
 
-def sections(payload):
+def sections(payload, documents=None):
     """Render static articles with the same module used by the interactive directory."""
     run = subprocess.run(["node", str(ROOT / "tools/render_cards.cjs")], input=payload, capture_output=True,
                          encoding="utf-8")
     if run.returncode:
         raise SystemExit(run.stderr)
-    return json.loads(run.stdout)
+    rendered = json.loads(run.stdout)
+    if documents is not None:
+        for path, panel in rendered["panels"].items():
+            if documents[path].count(circuit_pages.PANEL) != 1:
+                raise ValueError(f"Missing or duplicate program sidebar in {path}")
+            documents[path] = documents[path].replace(circuit_pages.PANEL, panel)
+    return rendered["sections"]
 
 
 def publish(out, database, documents, maps, objects, algorithms, circuits, implementations, snapshots):
@@ -161,4 +176,4 @@ def publish(out, database, documents, maps, objects, algorithms, circuits, imple
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     (out / "assets/algorithms-index.js").write_text("window.ALGORITHMS_INDEX=" + payload + ";\n", encoding="utf-8")
     documents["algorithms/index.html"] = page("Algorithms and circuits", feed(data), "algorithms", False, root="../")
-    return sections(payload)
+    return sections(payload, documents)

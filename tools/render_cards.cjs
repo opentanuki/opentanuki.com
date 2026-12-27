@@ -2,11 +2,12 @@
 "use strict";
 const {create} = require("../assets/algorithm-cards.js");
 const data = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
-const {card, byMap} = create(data);
-const groups = new Map();
+const {card, byMap, panel} = create(data);
+const groups = new Map(), panels = {};
 for (const row of data.rows) {
   if (!groups.has(row.mapId)) groups.set(row.mapId, []);
   groups.get(row.mapId).push(row);
+  if (row.ops !== undefined) panels[row.path + "index.html"] = panel(row);
 }
 const sections = {};
 for (const [id, rows] of groups) {
@@ -15,4 +16,4 @@ for (const [id, rows] of groups) {
     '<span class="sr-only" role="status"></span></section>' +
     (rows.some(r => r.python) ? '<script defer src="../../../assets/copy-call.js"></script>' : "");
 }
-process.stdout.write(JSON.stringify(sections));
+process.stdout.write(JSON.stringify({sections, panels}));

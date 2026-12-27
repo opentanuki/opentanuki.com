@@ -1,15 +1,16 @@
 // The link covers the card. A separate button copies the Python call without navigating.
 (() => {
-  const section = document.getElementById("circuits");
+  const section = document.querySelector("#circuits, .ac-panel");
+  if (!section) return;
   const status = section.querySelector('[role="status"]');
-  for (const button of section.querySelectorAll(".ac-python button")) {
+  for (const button of section.querySelectorAll(".ac-python button, .ac-command button")) {
     const code = button.previousElementSibling;
     button.hidden = false;
     let timer;
     button.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(code.textContent);
-        status.textContent = "Python copied";
+        status.textContent = "Copied";
         button.classList.add("copied");
         clearTimeout(timer);
         timer = setTimeout(() => {
@@ -22,7 +23,7 @@
         const selection = window.getSelection();
         selection.removeAllRanges();
         selection.addRange(range);
-        status.textContent = "Python selected. Use your device’s copy command.";
+        status.textContent = "Text selected. Use your device’s copy command.";
       }
     });
   }

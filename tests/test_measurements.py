@@ -5,9 +5,13 @@ from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+import algorithms
+import circuit_pages
+import leaders
 import measurements
 from test_algorithms import directory_cards
 
@@ -37,16 +41,16 @@ class Measurements(unittest.TestCase):
                                                    dtype="float32", backend="scalar", layout="rows",
                                                    batch=batch, median_ns=time))
             rows.append(dict(id=key, name=name, mapId="M1", algorithm="A1", path=f"catalogue/circuits/{name}/",
-                             inputs=[3], output=2, ops=9, products=4, depth=5))
+                             inputs=[3], output=2, ops=9, products=4, depth=5, additions=5, scalings=0, divisions=0))
         self.data = dict(rows=rows, forms={"V": "V"}, maps={"M1": dict(name="Transform", inputForm="V",
                          outputForm="V", label="Transform", slug="transform")})
 
-    def collect(self):
-        return measurements.collect(self.root, "a" * 40, self.timing, self.stability, dtype="float32", backend="scalar")
+    def collect(self, **options):
+        return measurements.collect(self.root, "a" * 40, self.timing, self.stability, dtype="float32", backend="scalar", **options)
 
     def test_import_and_order(self):
         report = self.collect()
-        (self.root / "snapshot.json").write_text(json.dumps(report))
+        leaders.save(self.root, report)
         found = measurements.load([dict(id="M1", slug="transform")], self.root)
         measurements.attach(self.data["rows"], self.data["maps"], found)
         cards = directory_cards(self.data)
@@ -83,3 +87,75 @@ class Measurements(unittest.TestCase):
         self.stability["map"] = "unrelated"
         with self.assertRaises(ValueError):
             self.collect()
+
+    def test_submission_reads_only_incumbents(self):
+        def submit(name, expected):
+            with patch.object(Path, "glob", side_effect=AssertionError("unexpected scan")), \
+                    patch.object(leaders, "read_json", wraps=leaders.read_json) as read:
+                winners = leaders.save(self.root, self.collect(candidate=name))
+                self.assertEqual([c.args[0].name for c in read.call_args_list], expected)
+                return winners
+
+        self.assertEqual(submit("direct", []), dict(fastest="C2", most_accurate="C2"))
+        # Equal errors leave the original winner in place. Both metrics share one read.
+        self.assertEqual(submit("first", ["profile.json", "C2.json"]), dict(fastest="C0", most_accurate="C2"))
+        # The two times round to the same display value. Only the reference batch is required.
+        self.timing["results"] = [r for r in self.timing["results"] if r["batch"] == 64]
+        self.assertEqual(submit("second", ["profile.json", "C0.json", "C2.json"]),
+                         dict(fastest="C1", most_accurate="C2"))
+        data = leaders.load(self.root / "M1")
+        measurements.attach(self.data["rows"], self.data["maps"], {"M1": data})
+        self.assertEqual(self.data["rows"][1]["times"], {"64": 2.751})
+
+    def test_both_badges_and_panel(self):
+        report = self.collect(candidate="first")
+        measurements.attach(self.data["rows"], self.data["maps"], {"M1": report})
+        cards = directory_cards(self.data)
+        markup = circuit_pages.reserve_panel('<aside id="program"><h2>Program</h2></aside>')
+        docs = {row["path"] + "index.html": markup for row in self.data["rows"]}
+        section = algorithms.sections(json.dumps(self.data), docs)["M1"]
+        panel = docs["catalogue/circuits/first/index.html"]
+        for html in ("".join(cards), section, panel):
+            self.assertEqual(html.count(">Fastest<"), 1)
+            self.assertEqual(html.count(">Most accurate<"), 1)
+        self.assertLess(panel.index("Fastest"), panel.index("<h2>Program"))
+        self.assertIn("otk.apply", panel)
+        self.assertIn("kernels.git@" + "a" * 40, panel)
+        self.assertNotIn("undefined", panel)
+        self.assertNotIn("Fastest", docs["catalogue/circuits/direct/index.html"])
+
+    def test_accuracy_only_and_unknown_error(self):
+        methods = self.stability["groups"][0]["methods"]
+        methods["first"]["relative"]["count"] = 0
+        self.assertEqual(leaders.save(self.root, self.collect(candidate="first")), dict(fastest="C0"))
+        methods["second"]["relative"]["max"] = 0.01
+        leaders.save(self.root, self.collect(candidate="second"))
+        self.assertEqual(leaders.save(self.root, self.collect(candidate="direct")),
+                         dict(fastest="C1", most_accurate="C2"))
+
+    def test_incompatible_submission(self):
+        leaders.save(self.root, self.collect(candidate="first"))
+        folder = self.root / "M1"
+        original = (folder / "profile.json").read_bytes()
+        self.stability["seed"] += 1
+        with self.assertRaisesRegex(ValueError, "Incompatible"):
+            leaders.save(self.root, self.collect(candidate="second"))
+        self.assertFalse((folder / "C1.json").exists())
+        self.assertEqual(original, (folder / "profile.json").read_bytes())
+
+    def test_measured_standalone_algorithm(self):
+        path = self.root / "kernels/transform/first/implementation.yml"
+        manifest = json.loads(path.read_text())
+        del manifest["circuit"]
+        path.write_text(json.dumps(dict(manifest, input_dimensions=[3], output_dimension=2)))
+        row = self.data["rows"][0]
+        row.pop("ops")
+        row.pop("products")
+        row.update(id="A1", method="formula")
+        report = self.collect(candidate="first")
+        measurements.attach([row], self.data["maps"], {"M1": report})
+        card = next(c for c in directory_cards(self.data) if 'data-record="A1"' in c)
+        self.assertIn("Fastest", card)
+        self.assertIn("Most accurate", card)
+        self.assertIn("2.75", card)
+        self.assertNotIn("undefined", card)
