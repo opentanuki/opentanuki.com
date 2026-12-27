@@ -76,7 +76,7 @@ def page_body(database, data, references, release):
     question = next(q for q in frontier.load(database, "question") if q["id"] == QUESTION)
     theorems = [t for t in frontier.load(database, "theorem") if t["question"] == QUESTION]
     if release:
-        theorems = [t for t in theorems if frontier.proved(t)]
+        theorems = [t for t in theorems if t["id"] in data["verified_theorems"]]
     refs = {p["id"]: p for p in references}
     domains, scalars = data["domains"], question["scalars"]
     symbol = question["constant"]["symbol"]

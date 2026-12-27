@@ -18,6 +18,7 @@ from layout import STATUSES, dot, page, preview_mark, status_bar
 import circuit_pages
 import results
 import figures
+import frontier
 import pages
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -139,20 +140,18 @@ def uses(map_record):
     return list(dict.fromkeys(spaces + map_record.get("objects", [])))
 
 
-def load_database(database):
+def load_database(database, objects, maps, result_records, verifications):
     """Objects, maps, results, and references from the catalogue, in the page's own terms."""
     model = {"objects": [], "maps": [], "results": [], "references": [], "families": []}
-    objects = records(database, "object")
     # the structure whose algebra R[S] each algebra is, so that a structure counts the maps of its algebra
     model["algebra_owner"] = {o["id"]: r["object"] for o in objects for r in o.get("relationships", [])
                               if r["type"] == "algebra-of"}
     dimensions = {o["id"]: o.get("dimension") for o in objects}
-    results = records(database, "result")
+    results = result_records
     accepted = defaultdict(list)
     for result in results:
         if result.get("status") == "established" and result.get("review") == "accepted":
             accepted[result["map"]].append(result)
-    maps = records(database, "map")
     for o in objects:
         own = [m["id"] for m in maps if o["id"] in uses(m)]
         derived = "unassessed" if any(accepted[m] for m in own) else "nothing-known"
@@ -169,9 +168,8 @@ def load_database(database):
             "type": m.get("operation") or m["definition"].get("operation", "other"),
             "format": tensor_format(m, dimensions), "aliases": m.get("aliases", []), "tags": m.get("tags", []),
             "status": m.get("complexity_assessment", {}).get("status", derived), "preview": False})
-    verifications = {v["id"]: v for v in records(database, "verification")}
     for r in results:
-        checked = [verifications.get(e["verification"], {}).get("method") for e in r["evidence"] if "verification" in e]
+        checked = [verifications.get(e["verification"], {}).get("method") for e in r.get("evidence", []) if "verification" in e]
         model["results"].append({
             "id": r["id"], "title": r.get("statement", r["id"]).split("\n")[0], "map": r["map"], "format": "",
             "date": None, "exact": r["relation"] == "exact", "preview": False,
@@ -620,12 +618,8 @@ def content_for(kind):
     return {data["record"]: data for data in map(read_yaml, files)}
 
 
-def lean_backed(result):
-    """Whether a result has a Lean proof, through a formalization it cites or a verification record."""
-    return any(e.get("role") in ("formalization", "verification") for e in result.get("evidence", []))
-
-
-def write_record_pages(database, settings, out, extra, graphs, release=False, circuit_tool=None):
+def write_record_pages(database, settings, out, extra, graphs, objects, maps, result_records,
+                       verifications, verified_theorems, release=False, circuit_tool=None):
     """An article for every object and map in the catalogue, with formulas typeset by KaTeX.
 
     extra holds previewed maps, complexity entries, notes, and references, which are empty without the preview. The
@@ -633,13 +627,13 @@ def write_record_pages(database, settings, out, extra, graphs, release=False, ci
     folder."""
     catalogue = out / "catalogue"
     references = records(database, "reference")
-    data = {"objects": records(database, "object"), "families": records(database, "family"),
-            "maps": records(database, "map") + [{**m, "preview": True} for m in extra.get("maps", [])],
-            "results": [r for r in records(database, "result") if lean_backed(r) or not release], "domains": {d["id"]: d for d in records(database, "domain")},
+    data = {"objects": objects, "families": records(database, "family"),
+            "maps": maps + [{**m, "preview": True} for m in extra.get("maps", [])],
+            "results": result_records, "domains": {d["id"]: d for d in records(database, "domain")},
             "complexity": extra.get("complexity", {}), "models": extra.get("models", {}), "notes": extra.get("notes", {}),
             "references": extra.get("references", {}), "measures": versioned(database, "measure"),
             "model_records": versioned(database, "model"),
-            "verifications": {v["id"]: v for v in records(database, "verification")}, "graphs": graph_links(graphs), "property_graphs": property_graph_links(graphs),
+            "verifications": verifications, "verified_theorems": verified_theorems, "graphs": graph_links(graphs), "property_graphs": property_graph_links(graphs),
             "catalogue_references": {p["id"]: pages.reference_entry(p) for p in references},
             # the questions that name a map or an object link its page to their research page under results/
             "questions": records(database, "question"), "question_pages": results.PROJECTS}
@@ -714,17 +708,44 @@ def main():
     parser.add_argument("--graphs", type=Path, default=ROOT.parent / "proof-graphs", help="checkout of the proof-graphs repository")
     parser.add_argument("--circuit-graph", type=Path, default=ROOT.parent / "circuit-graph",
                         help="checkout of the circuit-graph tool, which draws the circuit pages of the preview")
-    parser.add_argument("--no-preview", action="store_true", help="leave out the preview data")
-    parser.add_argument("--release", action="store_true",
-                        help="build the public site: no preview data, and only the results that have a Lean proof")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--preview", action="store_true", help="include the preview catalogue")
+    mode.add_argument("--no-preview", action="store_true", help="build the public catalogue")
+    mode.add_argument("--release", action="store_true", help="build the public catalogue (the default)")
+    parser.add_argument("--attestations", type=Path, help="JSON verification receipts for research theorems")
     args = parser.parse_args()
     settings = read_yaml(ROOT / "site.yml")
-    model = load_database(args.database.resolve())
-    if args.release:
-        # the catalogue index holds results in its own terms, so they are matched to the records by ID
-        proved = {r["id"] for r in records(args.database.resolve(), "result") if lean_backed(r)}
-        model["results"] = [r for r in model["results"] if r["id"] in proved]
-    preview = not (args.no_preview or args.release)
+    database = args.database.resolve()
+    preview = args.preview
+    release = not preview
+    objects, maps = records(database, "object"), records(database, "map")
+    result_records = records(database, "result")
+    verifications = {v["id"]: v for v in records(database, "verification")}
+    verified_theorems = set()
+    if release:
+        publication = frontier.database_module(database, "publication")
+        selected = publication.release_results(result_records, verifications.values())
+        result_records = list(selected.values())
+        receipts = json.loads(args.attestations.read_text()) if args.attestations else []
+        attestations = publication.checked_attestations(receipts)
+        verified_theorems = {t["id"] for t in records(database, "theorem")
+                             if publication.theorem_verified(t, attestations)}
+        graph_nodes = publication.proof_graph_nodes(args.graphs.resolve(), require_built=True)
+        references = {r["id"]: r for r in records(database, "reference")}
+        for obj in objects:
+            key = obj["id"]
+            obj["properties"] = [prop for prop in obj.get("properties", [])
+                                 if publication.property_verified(prop.get("proof", {}), key, references,
+                                                                  graph_nodes, attestations)]
+            if "relationships" in obj:
+                obj["relationships"] = [
+                    edge for edge in obj["relationships"] if "proof" not in edge
+                    or publication.property_verified(edge["proof"], key, references, graph_nodes, attestations)
+                ]
+        for record in objects + maps:
+            if any(key not in selected for key in record.get("complexity_assessment", {}).get("based_on", [])):
+                del record["complexity_assessment"]
+    model = load_database(database, objects, maps, result_records, verifications)
     extra = {}
     if preview:
         add_preview(model, read_yaml(ROOT / "preview/sample.yml"))
@@ -738,8 +759,8 @@ def main():
     write_page(out, "catalogue/all", all_page(model, preview))
     write_page(out, "graphs", graphs_page(args.graphs.resolve(), preview))
     link_graphs(args.graphs.resolve(), out / "graphs")
-    write_record_pages(args.database.resolve(), settings, out, extra, args.graphs.resolve(), args.release,
-                       args.circuit_graph.resolve())
+    write_record_pages(database, settings, out, extra, args.graphs.resolve(), objects, maps, result_records,
+                       verifications, verified_theorems, release, args.circuit_graph.resolve())
     (out / "assets/search-index.js").write_text(search_index(model, settings), encoding="utf-8")
     write_page(out, "catalogue/search", search_page(preview))
     for title in ("Algorithms", "Resources", "About"):

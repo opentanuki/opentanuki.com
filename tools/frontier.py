@@ -201,7 +201,7 @@ def page_body(database, data, references, release):
     question = next(q for q in load(database, "question") if q["id"] == QUESTION)
     theorems = [t for t in load(database, "theorem") if t["question"] == QUESTION]
     if release:
-        theorems = [t for t in theorems if proved(t)]
+        theorems = [t for t in theorems if t["id"] in data["verified_theorems"]]
     refs = {p["id"]: p for p in references}
     domains, scalars = data["domains"], question["scalars"]
     symbols = {name: v["symbol"] for name, v in question["variables"].items()}
