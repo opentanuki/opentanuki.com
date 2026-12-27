@@ -56,7 +56,35 @@ Circuit pages use the same metrics and badges above Program. For registered nati
 implementations the panel includes an install command and an `opentanuki_kernels.apply`
 example. Measured examples pin the source revision of that individual record.
 
-### Submit a measurement
+### Automatic measurement imports
+
+The [measurement workflow](.github/workflows/measurements.yml) checks the private
+kernels repository hourly and on manual dispatch. Set the Actions secret
+`KERNELS_ACTIONS_READ` to a fine-grained token restricted to `opentanuki/kernels`
+with Actions read permission. The website's own workflow token commits the changes.
+The kernels repository needs no write access here. To run the same consumer locally,
+authenticate GitHub CLI with access to the kernel artifacts and run
+`python tools/sync_benchmarks.py` with PyYAML installed.
+
+Only the Linux x86-64 result shards from completed main-branch benchmark runs are
+eligible. Each carries compact timing and stability data for the same implementations
+and revision. Successful pairs survive unrelated platform failures. Reference results
+use AVX2, float64, row layout, batch 4096 and the CI stability corpus. Hosted timing
+can be noisy for close results.
+
+The importer processes up to 12 runs in order and tracks retries over the most
+recent 32 run numbers. It commits the cursor and all measured records together.
+An interrupted job or rejected push leaves the previous commit intact for retry.
+No database checkout, unrelated platform, raw sample archive or full site generation
+is needed. The next static site build reads the new records for the directory,
+map cards and circuit panels. Deployment is separate from importing measurements.
+
+New records challenge the two incumbents. A changed score that displaces its own
+incumbent triggers one repair limited to that map. Incompatible results are staged
+separately until a whole comparable cohort can replace the live measurements.
+Reimport a complete map explicitly after a withdrawal or expired artifact.
+
+### Submit a measurement manually
 
 Use a timing report and a stability report from the same clean
 [kernels](https://github.com/opentanuki/kernels) checkout. For each new implementation
@@ -70,9 +98,7 @@ python tools/measurements.py ../kernels "$REV" "$TIMING" "$STABILITY" --candidat
 
 The importer infers the slug for a single-implementation timing report. For a selected
 candidate it opens exactly one implementation manifest. Use single-implementation reports
-to bound report parsing as well. The kernels workflow uploads reports as artifacts.
-The publishing job must supply those files to this command. A source commit alone carries
-no measurements.
+to bound report parsing as well. The automated job reads the compact report directly. This command also accepts full local reports.
 
 Commit the changes under `content/measurements/M…/` together. Each circuit or standalone
 algorithm has one file named by its catalogue ID. The map's `profile.json` contains the
@@ -83,7 +109,7 @@ benchmark conditions, direct baseline and two winner IDs in `leaders`.
   groups for the selected precision and backend. Zero reference outputs are excluded.
   Missing error data cannot win this badge.
 
-Each submission reads the profile and at most two incumbent records, sharing a read if
+Each new submission reads the profile and at most two incumbent records, sharing a read if
 both IDs match. A strict improvement changes only the corresponding ID. Ties keep the
 incumbent. Local writers take a per-map lock. For concurrent publishing jobs, submit
 against the latest branch head and rerun the command after a conflicting push.

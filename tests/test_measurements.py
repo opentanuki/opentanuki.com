@@ -159,3 +159,28 @@ class Measurements(unittest.TestCase):
         self.assertIn("Most accurate", card)
         self.assertIn("2.75", card)
         self.assertNotIn("undefined", card)
+
+    def test_regressing_winner_only_repairs_its_map(self):
+        self.stability["groups"][0]["methods"]["second"]["relative"]["max"] = 0.04
+        leaders.save(self.root, self.collect())
+        self.timing["results"][2]["median_ns"] = 4.33
+        with patch.object(Path, "glob", autospec=True, side_effect=Path.glob) as scan:
+            winners = leaders.save(self.root, self.collect(candidate="second"))
+            scan.assert_called_once_with(self.root / "M1", "[CA]*.json")
+        self.assertEqual(winners, dict(fastest="C0", most_accurate="C0"))
+        self.stability["groups"][0]["methods"]["first"]["relative"]["count"] = 0
+        self.timing["results"][0]["median_ns"] = 6.0
+        self.assertEqual(leaders.save(self.root, self.collect(candidate="first")),
+                         dict(fastest="C2", most_accurate="C2"))
+
+    def test_incompatible_shards_switch_together(self):
+        import sync_benchmarks as sync
+        leaders.save(self.root, self.collect())
+        self.timing["processor"] = "another machine"
+        for k, name in enumerate(("direct", "first", "second")):
+            changed = sync.apply(self.root, self.collect(candidate=name), 3, [21, 1, k])
+            self.assertEqual(changed, k == 2)
+            state = leaders.load(self.root / "M1")
+            self.assertEqual(state["processor"], "test" if k < 2 else "another machine")
+            self.assertEqual(len(state["circuits"]), 3)
+        self.assertFalse(sync.apply(self.root, self.collect(candidate="first"), 3, [19, 2, 0]))

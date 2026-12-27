@@ -63,7 +63,7 @@ def entry(data, key):
 
 
 def profile(data):
-    return {k: v for k, v in data.items() if k not in ("circuits", "other_batches_ns", "leaders", "direct", *PROVENANCE)}
+    return {k: v for k, v in data.items() if k not in ("circuits", "other_batches_ns", "leaders", "direct", "source", *PROVENANCE)}
 
 
 @contextmanager
@@ -80,34 +80,6 @@ def locked(folder):
         lock.rmdir()
 
 
-def submit(folder, data):
-    """Append a measured candidate. No directory listing, catalogue access, or sort of existing records."""
-    key, = data["circuits"]
-    candidate = entry(data, key)
-    validate(key, candidate)
-    state = read_json(folder / "profile.json")
-    if profile(state) != profile(data):
-        raise ValueError("Incompatible workload or benchmark profile. Use a comparable run or refresh the map.")
-    target = folder / (key + ".json")
-    if target.exists() and read_json(target) != candidate:
-        raise ValueError("An existing measurement changed. Refresh this map to handle possible leader regression.")
-
-    def read(old):
-        if not re.fullmatch(r"[CA]\d+", old):
-            raise ValueError("Invalid incumbent ID")
-        return read_json(folder / (old + ".json"))
-
-    winners = challenge(state["leaders"], key, candidate, read)
-    if data["direct"] and state["direct"] not in (None, key):
-        raise ValueError("The map already has a direct baseline")
-    updated = dict(state, leaders=winners, direct=state["direct"] or data["direct"])
-    if not target.exists():
-        write_json(target, candidate)
-    if updated != state:
-        write_json(folder / "profile.json", updated)
-    return winners
-
-
 def save(directory, data, *, replace=False):
     """Initialize a map or append one result. Replacing existing measurements must be explicit."""
     if not re.fullmatch(r"M\d+", data["map"]):
@@ -117,7 +89,7 @@ def save(directory, data, *, replace=False):
         if folder.exists() and not replace:
             if len(data["circuits"]) != 1:
                 raise ValueError("Use --candidate for a submission or --replace-map for a full remeasurement")
-            return submit(folder, data)
+            return _update(folder, data)[0]
         winners = data["leaders"]
         with TemporaryDirectory(dir=directory) as tmp:
             staged, backup = Path(tmp) / "new", Path(tmp) / "old"
@@ -153,3 +125,69 @@ def load(folder):
         raise ValueError(f"Missing fastest record for {folder.name}")
     primary = rows[data["leaders"]["fastest"]]
     return dict(data, circuits=rows, other_batches_ns=batches, **{k: primary[k] for k in PROVENANCE})
+
+
+def update(directory, data, *, source=None):
+    """Apply a measured batch to one map. Repair at most once when a winning score regresses."""
+    if not re.fullmatch(r"M\d+", data["map"]) or not data["circuits"]:
+        raise ValueError("Invalid map or empty update")
+    folder = directory / data["map"]
+    with locked(folder):
+        return _update(folder, data, source)[1]
+
+
+def _update(folder, data, source=None):
+    path = folder / "profile.json"
+    state = read_json(path) if path.exists() else dict(profile(data), direct=None, leaders={})
+    if profile(state) != profile(data):
+        raise ValueError("Incompatible benchmark profile")
+    if source and source <= state.get("source", []):
+        return state["leaders"], False
+    winners = state["leaders"]
+    cache, changed = {}, {}
+
+    def read(key):
+        if not re.fullmatch(r"[CA]\d+", key):
+            raise ValueError("Invalid incumbent")
+        if key not in cache:
+            cache[key] = read_json(folder / (key + ".json"))
+        return cache[key]
+
+    repair = set()
+    for key in data["circuits"]:
+        candidate = entry(data, key)
+        validate(key, candidate)
+        if (folder / (key + ".json")).exists():
+            previous = read(key)
+            if previous["implementation"] != candidate["implementation"]:
+                raise ValueError(f"Conflicting implementation for {key}")
+            if previous == candidate:
+                continue
+            for badge, field in METRICS.items():
+                if winners.get(badge) == key and (
+                        candidate[field] is None or candidate[field] > previous[field]):
+                    repair.add(badge)
+        cache[key] = changed[key] = candidate
+        winners = challenge({k: v for k, v in winners.items() if k not in repair}, key, candidate, read)
+    if repair:
+        # Only a displaced incumbent requires examining other candidates for this map.
+        keys = {p.stem for p in folder.glob("[CA]*.json")} | changed.keys()
+        for badge in repair:
+            field = METRICS[badge]
+            old = state["leaders"][badge]
+            winners.pop(badge, None)
+            best = min(((read(k)[field], k != old, k) for k in keys if read(k)[field] is not None),
+                       default=None)
+            if best:
+                winners[badge] = best[2]
+    if data["direct"] and state["direct"] not in (None, data["direct"]):
+        raise ValueError("Conflicting direct implementations")
+    updated = dict(state, leaders=winners, direct=state["direct"] or data["direct"])
+    if source:
+        updated["source"] = source
+    folder.mkdir(exist_ok=True)
+    for key, row in changed.items():
+        write_json(folder / (key + ".json"), row)
+    if updated != state or not path.exists():
+        write_json(path, updated)
+    return winners, bool(changed) or updated != state

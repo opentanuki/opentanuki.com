@@ -20,7 +20,7 @@ def valid(value, *, positive=False):
 
 
 def collect(kernels, revision, timing, stability, *, dtype="float64", backend="avx2",
-            layout="rows", batch=None, direct=None, candidate=None):
+            layout="rows", batch=None, direct=None, candidate=None, manifests=None):
     """Read one map and one comparable profile. Never use the report's scalar or NumPy baseline."""
     slug = timing["map"]
     if not re.fullmatch("[a-z0-9-]+", slug) or stability["map"] != slug or not re.fullmatch("[a-f0-9]{40}", revision):
@@ -30,11 +30,12 @@ def collect(kernels, revision, timing, stability, *, dtype="float64", backend="a
             raise ValueError("Unexpected revision or failed scalar agreement")
     profile = dict(dtype=dtype, backend=backend, layout=layout)
     groups = [g for g in stability["groups"] if g["dtype"] == dtype]
-    base = kernels / "kernels" / slug
-    if candidate is not None and not re.fullmatch("[a-z0-9-]+", candidate):
-        raise ValueError("Expected the implementation directory name")
-    paths = [base / candidate / "implementation.yml"] if candidate else base.glob("*/implementation.yml")
-    manifests = {p.parent.name: yaml.safe_load(p.read_text(encoding="utf-8")) for p in paths}
+    if manifests is None:
+        base = kernels / "kernels" / slug
+        if candidate is not None and not re.fullmatch("[a-z0-9-]+", candidate):
+            raise ValueError("Expected the implementation directory name")
+        paths = [base / candidate / "implementation.yml"] if candidate else base.glob("*/implementation.yml")
+        manifests = {p.parent.name: yaml.safe_load(p.read_text(encoding="utf-8")) for p in paths}
     map_ids = {m["map"] for m in manifests.values()}
     if len(map_ids) != 1 or not groups:
         raise ValueError(f"Missing or inconsistent manifests or stability groups for {slug}")
