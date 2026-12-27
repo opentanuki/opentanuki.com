@@ -24,6 +24,7 @@ import results
 import figures
 import frontier
 import pages
+import resources
 
 ROOT = Path(__file__).resolve().parents[1]
 VERIFICATION = {"lean": "Lean-verified", "sat": "SAT-certified", "literature": "Published", "written": "Written proof"}
@@ -899,8 +900,8 @@ def main():
                        verifications, verified_theorems, release, args.circuit_graph.resolve())
     (out / "assets/search-index.js").write_text(search_index(model, settings), encoding="utf-8")
     write_page(out, "catalogue/search", search_page(preview, settings))
-    for title in ("Resources", "About"):
-        write_page(out, title.lower(), page(title, f'<section class="hero"><h1>{title}</h1></section>', title.lower(), False, root="../"))
+    write_page(out, "resources", resources.resources_page())
+    write_page(out, "about", page("About", '<section class="hero"><h1>About</h1></section>', "about", False, root="../"))
     for name in ("results.js", "algorithms.js", "algorithm-cards.js", "copy-call.js", "site.css", "search.js", "census.js", "opentanuki.png", "open-tanuki-celestial-atlas.svg"):
         shutil.copyfile(ROOT / "assets" / name, out / "assets" / name)
     shutil.copytree(ROOT / "assets/fonts", out / "assets/fonts", dirs_exist_ok=True)

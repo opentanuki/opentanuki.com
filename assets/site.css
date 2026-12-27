@@ -643,3 +643,17 @@ a.pt-cell:hover, a.pt-cell:focus-visible { border-color: var(--c); background: c
   .catalogue-controls #found { flex-basis: 100%; }
   .catalogue-controls { justify-content: flex-start; }
 }
+
+/* Resource cards link directly to GitHub. */
+.resource-list { list-style: none; padding: 0; margin: 14px 0 0; }
+.resource-card { grid-template-columns: auto minmax(0, 1fr) auto; }
+.resource-card h2 { margin: 0; }
+.resource-card svg { width: 56px; height: 56px; color: var(--accent); }
+.resource-card > span { color: var(--accent); font: 22px/1 var(--sans); }
+.resource-card:is(:hover, :focus-visible) > span,
+.resource-card:focus-visible h2 { color: var(--heading); }
+@media (max-width: 690px) {
+  .resource-card svg { width: 38px; height: 38px; }
+  .resource-card h2 { font-size: 21px; }
+  .resource-card > span { font-size: 18px; }
+}
