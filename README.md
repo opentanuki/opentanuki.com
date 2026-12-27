@@ -31,49 +31,53 @@ Under `result_origins` in `site.yml`, set a result ID to `original` to highlight
 on Open TANUKI, or `literature` for a previously published result. Otherwise a scholarly source
 cited as proof or source earns the literature label. Unclassified records stay neutral.
 
-## Quaternion multiplication cards
-
-The map page uses a checked-in snapshot from [kernels](https://github.com/opentanuki/kernels).
-The website build needs no native benchmark runner. The direct circuit comes first, followed by
-the other circuits in ascending order of unrounded median time. Speedup divides the compiled
-direct time by the circuit time for the same 4,096 pairs of double-precision inputs in row
-layout on AVX2. Error is the largest observed relative Euclidean error across the double-precision
-test groups with nonzero reference output. Operation counts use the database's exact
-straight-line cost (MOD000009), including multiplications by constants.
-
-To refresh the snapshot, build the benchmark executable and install the Python extension
-from the same clean kernels checkout. Run these commands from that checkout.
-
-```sh
-python benchmarks/run.py --exe build/ot_bench --map quaternion-multiplication \
-  --batch 1 17 4096 --blocks 12 --ms 10 --json timings.json --markdown timings.md
-python -m stability --map quaternion-multiplication --output accuracy.json --samples 512
-```
-
-Then run the importer and tests from the website checkout.
-
-```sh
-python tools/quaternion_cards.py ../kernels "$(git -C ../kernels rev-parse HEAD)" \
-  ../kernels/timings.json ../kernels/accuracy.json
-python -m unittest discover -s tests
-```
-
-Release builds use the full circuit viewer when the circuit-graph checkout is available.
-Otherwise each measured circuit links to its program from the database.
-
 ## Algorithms and circuits
 
-The build writes the directory to `public/algorithms/` and the local search index to
-`public/assets/algorithms-index.js`. Each circuit appears once, with its algorithm ID
-included in the search. Algorithms without a circuit have a separate entry. The directory
-reuses the circuit viewer when available and otherwise generates a program page.
+Run `python tools/build.py --database ../database` to generate the map articles, the
+directory at `public/algorithms/` and the detail pages. New maps require only database
+records. The build uses the database's circuit parser, Node and the same KaTeX installation
+as the articles. Run `python -m unittest discover -s tests` to check the directory and cards.
 
-Search by name, alias or ID, or combine a map with a count such as
-`quaternion multiplication 28 ops` or `quaternion multiplication 8 products`.
-An exact map name restricts the results to that map. The default order puts maps with
-measurements first, then sorts by map, direct method first, measured time and operation count.
-The page preserves query, page size, sorting and benchmark batch in its URL.
+`tools/algorithms.py` joins maps, objects, algorithms, circuits, implementations and optional
+measurements by ID. Each circuit gets one entry. Algorithms without a circuit get their own
+entry. Maps with no entries omit the section. The directory and encyclopedia use the same
+renderer and default order in `assets/algorithm-cards.js`. Node renders the cards into each
+static article at build time. The directory loads a data index and renders only the visible
+page. The optional circuit-graph checkout supplies viewers for every circuit in preview and
+measured circuits in release. Other circuits get a page showing the algorithm and program.
 
-Operation totals count products, additions, subtractions, fixed scalings, quotients and
-reciprocals. Sign changes are free and a fused multiply-add counts as two operations.
-The timing selector includes only batches with a measurement for every compared circuit.
+Search by name, alias or ID, or combine a map with counts such as `28 ops` or `8 products`.
+An exact map name restricts results to that map. Within a map, direct comes first, followed
+by measured time and then operation count. Operation totals count products, additions,
+subtractions, fixed scalings, quotients and reciprocals. Sign changes are free and a fused
+multiply-add counts as two operations. Python examples use the proposed package interface.
+
+### Import measurements
+
+Build the native benchmark executable and install the extension from the same clean
+[kernels](https://github.com/opentanuki/kernels) checkout. Set `MAP` to the kernel directory
+name and run the following from that checkout.
+
+```sh
+python benchmarks/run.py --exe build/ot_bench --map "$MAP" \
+  --batch 1 17 4096 --blocks 12 --ms 10 --json timings.json --markdown timings.md
+python -m stability --map "$MAP" --output accuracy.json --samples 512
+```
+
+From the website checkout, import the reports and rebuild.
+
+```sh
+python tools/measurements.py ../kernels "$(git -C ../kernels rev-parse HEAD)" \
+  ../kernels/timings.json ../kernels/accuracy.json
+python tools/build.py --database ../database
+```
+
+The importer writes one JSON file per map under `content/measurements/`. Commit the snapshot
+alongside the site. Builds discover these files automatically and need no native benchmark
+runner. Use `--backend`, `--dtype`, `--layout` and `--batch` to override the default AVX2,
+float64, rows and largest complete batch. The importer retains other complete batches too.
+Use `--direct SLUG` if the direct implementation has a different name. Without a direct
+baseline the cards omit speedup. Each ratio uses the same map, dimensions, batch and profile.
+The error is the largest relative Euclidean error over all test groups for that precision
+with zero reference outputs excluded. Cards without a timing show arithmetic counts or
+the algorithm's method.

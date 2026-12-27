@@ -1,11 +1,6 @@
-"""The catalogue's circuit pages, built by the circuit-graph tool, and the Circuits sections of map pages.
+"""Typeset and wrap the optional circuit-graph viewer pages in the catalogue layout."""
 
-The tool draws each circuit from the database checkout and writes the body and head of its page with a manifest of
-the circuits. This module runs it, typesets the formulas that the tool leaves as TeX, wraps each page in the site's
-frame, and lists each map's circuits from the manifest.
-"""
-
-from html import escape, unescape
+from html import unescape
 import json
 from pathlib import Path
 import re
@@ -18,7 +13,7 @@ from layout import page
 
 
 def build(tool, database, out, math, keys=None):
-    """The circuit pages keyed by their paths in the site, and the manifest of the circuits."""
+    """The circuit pages keyed by their paths in the site."""
     script = tool / "circuit_graph.py"
     if not script.is_file():
         raise SystemExit(f"No circuit-graph tool at {tool}; give its checkout with --circuit-graph")
@@ -41,23 +36,4 @@ def build(tool, database, out, math, keys=None):
             shutil.copyfile(built / item["slug"] / item["file"], folder_out / item["file"])
         for name in ("circuit.css", "circuit.js"):
             shutil.copyfile(built / "assets" / name, out / "assets" / name)
-    return documents, manifest
-
-
-def map_sections(manifest, root="../../"):
-    """The Circuits section of each map page, listing every circuit for the map with the counts read from it."""
-    by_map = {}
-    for item in sorted(manifest, key=lambda i: i["id"]):
-        by_map.setdefault(item["map"], []).append(item)
-    head = ("<thead><tr><th>Circuit</th><th>Products</th><th>Additions and subtractions</th>"
-            "<th>Multiplications by a constant</th><th>Depth</th></tr></thead>")
-    sections = {}
-    for key, items in by_map.items():
-        rows = "".join(f'<tr><td><a href="{root}circuits/{i["slug"]}/">{escape(i["name"])}</a></td>'
-                       + "".join(f"<td>{i['counts'][k]}</td>" for k in ("products", "additions", "scalings", "depth"))
-                       + "</tr>" for i in items)
-        sections[key] = ('<section id="circuits"><h2>Circuits</h2><p>A circuit fixes every arithmetic operation of one '
-                         'way to compute the map, and the counts below are read from its program.</p>'
-                         f'<div class="table-scroll"><table class="data-table cg-compare">{head}<tbody>{rows}</tbody>'
-                         '</table></div></section>')
-    return sections
+    return documents

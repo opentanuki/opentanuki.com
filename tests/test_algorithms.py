@@ -1,8 +1,9 @@
-"""Directory coverage, card data and links to the article and circuit pages."""
+"""Check both consumers of the same index, including a catalogue without measurements."""
 
 import json
 from pathlib import Path
 import re
+import subprocess
 import sys
 import unittest
 
@@ -10,53 +11,62 @@ ROOT = Path(__file__).resolve().parents[1]
 DATABASE = ROOT.parent / "database"
 sys.path.insert(0, str(ROOT / "tools"))
 import algorithms
-import quaternion_cards
-import yaml
+import build
+import measurements
+
+
+def directory_cards(data, batch=None):
+    script = """
+        const {data, batch} = JSON.parse(require('node:fs').readFileSync(0, 'utf8'));
+        const {card, byMap} = require('./assets/algorithm-cards.js').create(data, batch);
+        process.stdout.write(JSON.stringify(data.rows.sort(byMap).map(row => card(row, '../'))));
+    """
+    return json.loads(subprocess.check_output(["node", "-e", script], cwd=ROOT, text=True,
+                                              input=json.dumps(dict(data=data, batch=batch))))
 
 
 class Directory(unittest.TestCase):
     def test_standalone(self):
         mapping = dict(id="M1", name="Product", slug="product", definition={},
-                       inputs=[dict(dimension=2), dict(dimension=2)], output=dict(dimension=2))
-        algorithm = dict(id="A1", name="Formula", slug="formula", map="M1",
+                       inputs=[dict(dimension=2), dict(dimension=3)], output=dict(dimension=5))
+        algorithm = dict(id="A1", name="Formula <example>", slug="formula", map="M1",
                          definition=dict(type="formula", description="Multiply the inputs."))
         documents = {}
-        row, = algorithms.index(DATABASE, documents, [mapping], [], [algorithm], [], None)
+        data = algorithms.index(DATABASE, documents, [mapping], [], [algorithm], [], [], {})
+        row, = data["rows"]
         self.assertNotIn("ops", row)
         self.assertNotIn("times", row)
-        self.assertEqual(row["inputs"], ["2", "2"])
         self.assertIn("Multiply the inputs.", documents[row["path"] + "index.html"])
+        card, = directory_cards(data)
+        self.assertIn("Formula &lt;example&gt;", card)
+        self.assertIn("(…, 2) × (…, 3)", card)
+        self.assertIn("(…, 5)", card)
+        self.assertIn("Algorithm A1", card)
+        self.assertIn(card.replace("../catalogue/", "../../../catalogue/"), algorithms.sections(json.dumps(data))["M1"])
+
+    def test_no_empty_sections(self):
+        self.assertEqual(algorithms.sections(json.dumps(dict(maps={}, rows=[], forms={}))), {})
 
     @unittest.skipUnless((DATABASE / "tools/circuits.py").exists(), "requires sibling database checkout")
-    def test_quaternion_directory(self):
-        def load(path):
-            return yaml.safe_load(path.read_text(encoding="utf-8"))
-        snapshot = json.loads(quaternion_cards.SNAPSHOT.read_text())
-        paths = [DATABASE / "circuits" / ("quaternion-multiplication-" + r["slug"]) / "circuit.yml"
-                 for r in snapshot["circuits"].values()]
-        mapping = load(DATABASE / "maps/quaternion-multiplication/map.yml")
-        obj = load(DATABASE / "objects/quaternions/object.yml")
-        needed = {row["algorithm"] for row in snapshot["circuits"].values()}
-        methods = []
-        for path in (DATABASE / "algorithms").rglob("algorithm.yml"):
-            match = re.search(r"^id: (A\d+)$", path.read_text(encoding="utf-8"), re.MULTILINE)
-            if match and match[1] in needed:
-                methods.append(load(path))
-                needed.remove(methods[-1]["id"])
-                if not needed:
-                    break
-        target = "catalogue/circuits/quaternion-multiplication-direct/index.html"
-        docs = {target: "existing viewer"}
-        rows = algorithms.index(DATABASE, docs, [mapping], [obj], methods,
-                                [(load(p), p) for p in paths], snapshot)
-        self.assertEqual(len(rows), len(paths))
-        self.assertEqual(docs[target], "existing viewer")
-        self.assertEqual({r["id"] for r in rows if r["ops"] == 28}, {"C000010", "C000008"})
-        direct, = [r for r in rows if r["direct"]]
-        for row in rows:
+    def test_database_cards(self):
+        def records(kind):
+            return build.records(DATABASE, kind, with_paths=kind == "circuit")
+
+        maps, circuits, methods = records("map"), records("circuit"), records("algorithm")
+        snapshots = measurements.load(maps)
+        docs = {}
+        data = algorithms.index(DATABASE, docs, maps, records("object"), methods, circuits,
+                                records("implementation"), snapshots)
+        expected = {c["id"] for c, _ in circuits} | ({a["id"] for a in methods} - {c["algorithm"] for c, _ in circuits})
+        self.assertCountEqual([r["id"] for r in data["rows"]], expected)
+        articles = algorithms.sections(json.dumps(data))
+        rendered = directory_cards(data)
+        by_id = {re.search('data-record="([^"]+)"', card)[1]: card for card in rendered}
+        for row in data["rows"]:
             self.assertIn(row["path"] + "index.html", docs)
-            self.assertEqual(row["inputs"], [4, 4])
-            self.assertIn("Hamilton product", row["terms"])
-            for batch, ns in row["times"].items():
-                self.assertIn(f'{direct["times"][batch] / ns:.2f}×', row["cards"][batch])
-                self.assertIn(f'href="../{row["path"]}"', row["cards"][batch])
+            html = articles[row["mapId"]]
+            self.assertNotIn("<select", html)
+            self.assertIn(by_id[row["id"]].replace("../catalogue/", "../../../catalogue/"), html)
+        for key, report in snapshots.items():
+            if report["direct"]:
+                self.assertIn('data-record="' + report["direct"] + '"', articles[key].split("</article>")[0])

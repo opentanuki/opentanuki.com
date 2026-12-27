@@ -2,7 +2,7 @@
 (() => {
   const section = document.getElementById("circuits");
   const status = section.querySelector('[role="status"]');
-  for (const button of section.querySelectorAll(".qc-python button")) {
+  for (const button of section.querySelectorAll(".ac-python button")) {
     const code = button.previousElementSibling;
     button.hidden = false;
     let timer;

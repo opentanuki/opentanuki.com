@@ -17,7 +17,7 @@ import yaml
 from layout import STATUSES, dot, page, preview_mark, status_bar
 import algorithms
 import circuit_pages
-import quaternion_cards
+import measurements
 import results
 import figures
 import frontier
@@ -649,21 +649,15 @@ def write_record_pages(database, settings, out, extra, graphs, objects, maps, re
     # commutator and associator
     data["maps"].sort(key=pages.map_order_among(data["maps"]))
     documents = {}
-    # Keep the full viewer in preview and use lightweight program pages for other release circuits.
-    quaternion = any(m["id"] == "M000001" for m in maps)
-    manifest = []
-    snapshot = None
-    if quaternion:
-        snapshot = json.loads(quaternion_cards.SNAPSHOT.read_text(encoding="utf-8"))
-    if not release or (quaternion and circuit_tool and (circuit_tool / "circuit_graph.py").is_file()):
-        keys = list(snapshot["circuits"]) if release else None
-        circuit_documents, manifest = circuit_pages.build(circuit_tool, database, out, math, keys)
-        documents.update(circuit_documents)
-    data["circuit_sections"] = circuit_pages.map_sections([item for item in manifest if item["map"] != "M000001"])
-    if quaternion:
-        data["circuit_sections"]["M000001"] = quaternion_cards.section(database, documents, manifest, snapshot)
-    algorithms.publish(out, database, documents, maps, objects, records(database, "algorithm"),
-                       records(database, "circuit", with_paths=True), snapshot)
+    snapshots = measurements.load(maps)
+    # In release, draw measured circuits when the optional viewer is available.
+    # Every remaining circuit gets a program page from the same records as the cards.
+    keys = [key for snapshot in snapshots.values() for key in snapshot["circuits"]]
+    if (keys or not release) and circuit_tool and (circuit_tool / "circuit_graph.py").is_file():
+        documents.update(circuit_pages.build(circuit_tool, database, out, math, keys if release else None))
+    data["circuit_sections"] = algorithms.publish(
+        out, database, documents, maps, objects, records(database, "algorithm"),
+        records(database, "circuit", with_paths=True), records(database, "implementation"), snapshots)
     for o in data["objects"]:
         documents[f"catalogue/objects/{o['slug']}/index.html"] = pages.object_page(o, object_content.get(o["id"], {}), data, settings, math)
     for m in data["maps"]:
@@ -778,7 +772,7 @@ def main():
     write_page(out, "catalogue/search", search_page(preview))
     for title in ("Resources", "About"):
         write_page(out, title.lower(), page(title, f'<section class="hero"><h1>{title}</h1></section>', title.lower(), False, root="../"))
-    for name in ("results.js", "algorithms.js", "quaternion-cards.js", "site.css", "search.js", "census.js", "opentanuki.png", "open-tanuki-celestial-atlas.svg"):
+    for name in ("results.js", "algorithms.js", "algorithm-cards.js", "copy-call.js", "site.css", "search.js", "census.js", "opentanuki.png", "open-tanuki-celestial-atlas.svg"):
         shutil.copyfile(ROOT / "assets" / name, out / "assets" / name)
     shutil.copytree(ROOT / "assets/fonts", out / "assets/fonts", dirs_exist_ok=True)
     print(f"Built {out} with {len(model['objects'])} objects, {len(model['maps'])} maps, and {len(model['results'])} results")

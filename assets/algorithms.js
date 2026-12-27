@@ -1,13 +1,24 @@
 /* Local directory. Search and pagination use the same query parameters as Results. */
 "use strict";
 (() => {
-  const {rows, glyph} = window.ALGORITHMS_INDEX;
+  const {rows, maps} = window.ALGORITHMS_INDEX;
   const byId = id => document.getElementById(id);
   const input = byId("q"), size = byId("size"), order = byId("sort"), batch = byId("batch");
   const popup = byId("search-results"), nav = byId("result-pages"), found = byId("found");
   const params = new URLSearchParams(location.search);
   const query = (params.get("q") || "").trim();
   input.value = query;
+  if (batch) {
+    const sizes = new Set(), presets = new Set();
+    for (const r of rows) if (r.times) {
+      for (const n of Object.keys(r.times)) sizes.add(Number(n));
+      presets.add(maps[r.mapId].benchmark.profile.batch);
+    }
+    if (presets.size > 1) batch.add(new Option("Map default", ""));
+    for (const n of [...sizes].sort((a, b) => a - b)) {
+      batch.add(new Option(n.toLocaleString("en"), String(n), false, presets.size === 1 && presets.has(n)));
+    }
+  }
   const controls = [size, order, batch].filter(Boolean);
   const defaults = new Map(controls.map(el => [el, el.value]));
   for (const el of controls) {
@@ -23,22 +34,15 @@
     if (page > 1) p.set("page", page);
     return (location.pathname.split("/").pop() || "./") + (p.size ? "?" + p : "");
   }
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"}[c]));
+  const {esc, create} = AlgorithmCards;
+  const {card, byMap, time, compare} = create(window.ALGORITHMS_INDEX, batch?.value);
   const normalize = s => s.normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "")
     .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
-  const times = r => r.times?.[batch?.value];
-  const metric = r => order.value === "time" ? times(r) : r[order.value];
-  const measured = new Set(rows.filter(r => r.times).map(r => r.mapId));
-  const compare = (a, b) => (a ?? Infinity) - (b ?? Infinity);
-  function byMap(a, b) {
-    return measured.has(b.mapId) - measured.has(a.mapId) || a.map.localeCompare(b.map, "en") ||
-      a.mapId.localeCompare(b.mapId) || Number(!!b.direct) - Number(!!a.direct) ||
-      compare(times(a), times(b)) || compare(a.ops, b.ops) || a.id.localeCompare(b.id);
-  }
+  const metric = r => order.value === "time" ? time(r) : r[order.value];
   rows.sort((a, b) => (order.value !== "map" && compare(metric(a), metric(b))) || byMap(a, b));
-  const mapNames = rows.map(r => normalize(r.map));
+  const mapNames = rows.map(r => normalize(maps[r.mapId].name));
   const knownMaps = new Set(mapNames);
-  const searchText = rows.map(r => " " + normalize([r.map, r.object, r.name, r.id, r.algorithm,
+  const searchText = rows.map(r => " " + normalize([maps[r.mapId].name, maps[r.mapId].object, maps[r.mapId].terms, r.name, r.id, r.algorithm,
     r.mapId, r.implementation, r.terms, r.method, "algorithms", r.ops === undefined ? "" : "circuits"].join(" ")));
   function matches(q) {
     let ops, products;
@@ -48,36 +52,11 @@
       return " ";
     }).replace(/\s+/g, " ").trim();
     const terms = text.split(/\s+/);
-    // An exact map query should exclude related maps such as quaternion matrix multiplication.
+    // An exact map query excludes related maps with additional words in their names.
     const exact = text && knownMaps.has(text);
     return rows.filter((r, i) => (ops === undefined || ops === r.ops) &&
       (products === undefined || products === r.products) &&
       (exact ? mapNames[i] === text : terms.every(term => searchText[i].includes(" " + term))));
-  }
-  function shape(dims) {
-    const values = dims.map(n => "(…, " + esc(n) + ")");
-    return values.length > 1 && values.every(v => v === values[0]) ?
-      values[0] + " × " + values.length : values.join(" × ");
-  }
-  function card(r) {
-    if (r.cards) return r.cards[batch.value];
-    const circuit = r.ops !== undefined;
-    const kind = circuit ? "Circuit" : "Algorithm";
-    const counts = circuit ?
-      '<div class="qc-primary"><span><small>Operations</small>' + r.ops + '</span>' +
-      '<span><small>Products</small>' + r.products + '</span><span><small>Depth</small>' + r.depth + '</span></div>' +
-      '<div class="qc-secondary"><span><b>' + r.additions + '</b> adds / subs</span>' +
-      '<span><b>' + r.scalings + '</b> scalings</span><span><b>' + r.divisions + '</b> divisions</span></div>' :
-      '<div class="algorithm-method"><small>Method</small>' + esc(r.method) + '</div>';
-    return '<article class="qc-card"><div class="qc-body"><div><h3>' + glyph + esc(r.name) + '</h3>' +
-      '<div class="qc-tags">' + (r.object ? '<span><small>Object</small> ' + esc(r.object) + '</span>' : '') +
-      '<span><small>Map</small> ' + esc(r.map) + '</span></div>' +
-      '<div class="qc-tags"><span><small>In</small><code>' + shape(r.inputs) + '</code></span>' +
-      '<span><small>Out</small><code>' + shape([r.output]) + '</code></span></div></div>' +
-      '<div class="qc-stats">' + counts + '</div></div><div class="qc-foot">' +
-      '<a href="../' + esc(r.path) + '" aria-label="View ' + esc(r.name + ", " + kind + " " + r.id) + '">' +
-      kind + ' ' + esc(r.id) + ' <span aria-hidden="true">→</span></a>' +
-      '<a class="algorithm-map" href="../' + esc(r.mapPath) + '">' + esc(r.map) + '</a></div></article>';
   }
   const filtered = matches(query), limit = Number(size.value);
   const pages = Math.max(1, Math.ceil(filtered.length / limit));
@@ -93,7 +72,24 @@
     clear.textContent = "All entries";
     found.append(" · ", clear);
   }
-  byId("result-list").innerHTML = filtered.slice(start, end).map(r => "<li>" + card(r) + "</li>").join("") ||
+  const visible = filtered.slice(start, end);
+  if (batch) {
+    const profiles = byId("profiles");
+    for (const id of new Set(visible.map(r => r.mapId))) {
+      const m = maps[id], report = m.benchmark;
+      if (!report) continue;
+      const p = report.profile;
+      const line = document.createElement("p");
+      line.textContent = [m.name, report.processor, p.backend.toUpperCase(), p.dtype, p.layout,
+        "batch " + (batch.value || p.batch), report.cases.toLocaleString("en") + " stability cases"].join(" · ");
+      const link = document.createElement("a");
+      link.href = "https://github.com/opentanuki/kernels/tree/" + report.kernels_revision;
+      link.textContent = "Kernels source ↗";
+      line.append(" · ", link);
+      profiles.append(line);
+    }
+  }
+  byId("result-list").innerHTML = visible.map(r => "<li>" + card(r, "../") + "</li>").join("") ||
     "<li>No matching algorithms or circuits. Try fewer words or a circuit ID.</li>";
   if (pages > 1) {
     if (current > 1) nav.innerHTML = '<a rel="prev" href="' + esc(url(query, current - 1)) + '">← Previous</a>';

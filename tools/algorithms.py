@@ -1,13 +1,15 @@
 """Build a searchable directory from the catalogue, with one entry per circuit or standalone algorithm."""
 
+from collections import defaultdict
 from html import escape
 import json
 import re
+import subprocess
 
 import frontier
-from layout import page
+from layout import ROOT, page
+import measurements
 import pages
-import quaternion_cards as quaternion
 
 
 def detail(record, mapping, algorithm, program, math):
@@ -35,99 +37,94 @@ def detail(record, mapping, algorithm, program, math):
     return page(record["name"], body + "</article>", "algorithms", False, root="../../../")
 
 
-def entry(record, algorithm, mapping, objects):
+def map_info(mapping, objects, formula):
+    """Shared metadata for all circuits and algorithms of one map."""
     owner = mapping["definition"].get("object") or next(
         (s["object"] for s in mapping["inputs"] if s.get("object")), pages.algebra_of(mapping))
     obj = objects.get(owner, {})
-    kind = "algorithms" if record["id"] == algorithm["id"] else "circuits"
-    return dict(id=record["id"], name=record["name"], algorithm=algorithm["id"],
-                map=mapping["name"], object=obj.get("name", ""), mapId=mapping["id"],
-                path=f'catalogue/{kind}/{record["slug"]}/', mapPath=f'catalogue/maps/{mapping["slug"]}/',
-                terms=" ".join([algorithm["name"], mapping["slug"], record["slug"], obj.get("id", ""),
-                                *mapping.get("aliases", []), *obj.get("aliases", []),
-                                *algorithm.get("aliases", []), *algorithm.get("tags", [])]))
+    spaces = [*mapping["inputs"], mapping["output"]]
+    ring = mapping.get("base_ring", "R")
+    symbols = [pages.space_symbol(s, objects, ring) for s in spaces]
+    dimensions = [pages.dimension_text(s.get("dimension", objects.get(s.get("object"), {}).get("dimension")))
+                  for s in spaces]
+    operation = mapping["definition"].get("operation") or mapping.get("operation")
+    return dict(name=mapping["name"], object=obj.get("name", ""), slug=mapping["slug"],
+                label=operation.replace("-", " ").capitalize() if operation else mapping["name"],
+                inputForm=formula(r" \times ".join(symbols[:-1])), outputForm=formula(symbols[-1]),
+                dimensions=dimensions, terms=" ".join([obj.get("id", ""), *mapping.get("aliases", []),
+                                                       *obj.get("aliases", []), *mapping.get("tags", [])]))
 
 
-def measured_cards(snapshot, record, counts):
-    """Render the same card as the map article, once per available batch size."""
-    key = record["id"]
-    direct = quaternion.ordered(snapshot)[0]
-    row = snapshot["circuits"][key]
-    default = str(snapshot["profile"]["batch"])
-    batches = {default: {k: v["median_ns"] for k, v in snapshot["circuits"].items()},
-               **snapshot.get("other_batches_ns", {})}
-    return dict(direct=key == direct, error=row["max_relative"], implementation=row["implementation"],
-                times={batch: times[key] for batch, times in batches.items()},
-                cards={batch: quaternion.card(record, counts, dict(row, median_ns=times[key]),
-                                              times[direct], "../catalogue/") for batch, times in batches.items()})
-
-
-def index(database, documents, maps, objects, algorithms, circuits, snapshot):
+def index(database, documents, maps, objects, algorithms, circuits, implementations, snapshots):
+    """Join by permanent IDs once, retaining every realization of an algorithm with multiple circuits."""
     checker = frontier.database_module(database, "circuits") if circuits else None
     maps = {r["id"]: r for r in maps}
     objects = {r["id"]: r for r in objects}
     algorithms = {r["id"]: r for r in algorithms}
-    rows, covered = [], set()
-    math = pages.MathML()
-    details = {}
+    bindings = defaultdict(list)
+    for impl in implementations:
+        if impl.get("lifecycle", {}).get("status", "active") == "active":
+            bindings[impl.get("circuit") or impl["algorithm"]].append(impl)
+    rows, info, covered = [], {}, set()
+    math, details = pages.MathML(), {}
+    symbols, forms = pages.MathML(), {}
 
-    def dimension(space):
-        obj = objects.get(space.get("object"), {})
-        return pages.dimension_text(space.get("dimension", obj.get("dimension"))) or "?"
+    def formula(tex):
+        if tex not in forms:
+            forms[tex] = symbols(tex)
+        return tex
 
-    def add(row, record, algorithm, mapping, program=None):
-        target = row["path"] + "index.html"
-        if target not in documents:
-            details[target] = detail(record, mapping, algorithm, program, math)
+    def add(record, algorithm, program=None, **fields):
+        mapping = maps[algorithm["map"]]
+        map_id = mapping["id"]
+        if map_id not in info:
+            info[map_id] = map_info(mapping, objects, formula)
+        kind = "circuits" if program is not None else "algorithms"
+        path = f'catalogue/{kind}/{record["slug"]}/'
+        if path + "index.html" not in documents:
+            details[path + "index.html"] = detail(record, mapping, algorithm, program, math)
+        impls = bindings[record["id"]]
+        row = dict(id=record["id"], name=record["name"], algorithm=algorithm["id"], mapId=map_id, path=path,
+                   direct=bool(re.search(r"\bdirect\b", record["slug"])),
+                   terms=" ".join([algorithm["name"], record["slug"], *algorithm.get("aliases", []),
+                                   *algorithm.get("tags", []), *(i["id"] for i in impls)]), **fields)
+        if any("Python" in i.get("bindings", []) or i["language"] == "Python" or
+               any(e.get("language") == "Python" for e in i.get("entry_points", [])) for i in impls):
+            row["python"] = True
         rows.append(row)
 
     for record, path in circuits:
         algorithm = algorithms[record["algorithm"]]
-        mapping = maps[algorithm["map"]]
         covered.add(algorithm["id"])
-        row = entry(record, algorithm, mapping, objects)
         text = (path.parent / record["file"]).read_text(encoding="utf-8")
         program = checker.parse(text)
         a = checker.analyze(program)
-        # Use the quaternion article's convention and count quotients and reciprocals once each.
-        row.update(inputs=[len(group) for group in program.inputs], output=len(program.outputs),
-                   ops=a.products + a.additions_and_subtractions + a.scalar_multiplications + a.divisions,
-                   products=a.products, additions=a.additions_and_subtractions, scalings=a.scalar_multiplications,
-                   divisions=a.divisions, depth=a.depth,
-                   direct=bool(re.search(r"\bdirect\b", record["slug"])))
-        if snapshot and record["id"] in snapshot["circuits"]:
-            row.update(measured_cards(snapshot, record, row))
-        add(row, record, algorithm, mapping, text)
+        total = a.products + a.additions_and_subtractions + a.scalar_multiplications + a.divisions
+        add(record, algorithm, text, inputs=[len(group) for group in program.inputs], output=len(program.outputs),
+            ops=total, products=a.products, additions=a.additions_and_subtractions, scalings=a.scalar_multiplications,
+            divisions=a.divisions, depth=a.depth, bilinear=a.bilinear)
 
     for key, algorithm in algorithms.items():
-        if key in covered:
-            continue
-        mapping = maps[algorithm["map"]]
-        row = entry(algorithm, algorithm, mapping, objects)
-        row.update(inputs=[dimension(s) for s in mapping["inputs"]], output=dimension(mapping["output"]),
-                   method=algorithm["definition"]["type"].replace("-", " "))
-        add(row, algorithm, algorithm, mapping)
+        if key not in covered:
+            add(algorithm, algorithm, method=algorithm["definition"]["type"].replace("-", " "))
 
-    for formula in math.formulas:
-        formula["fallback"] = True
+    measurements.attach(rows, info, snapshots)
+    for formula_item in math.formulas + symbols.formulas:
+        formula_item["fallback"] = True
     documents.update(math.finish(details))
-    return rows
+    return dict(rows=rows, maps=info, forms=symbols.finish(forms))
 
 
-def feed(snapshot):
+def feed(data):
     notes = ""
-    if snapshot:
-        p = snapshot["profile"]
-        sizes = sorted([p["batch"], *map(int, snapshot.get("other_batches_ns", {}))])
-        options = "".join(f'<option value="{n}"{" selected" if n == p["batch"] else ""}>{n:,}</option>' for n in sizes)
-        notes = f"""<details class="bench"><summary>Benchmark details</summary>
-<p>Quaternion timings are medians per pair on {escape(snapshot['processor'])} · {p['backend'].upper()} ·
-{p['dtype']} · row layout. Speedup compares each circuit with direct multiplication at the same batch size.
-Max error is the largest relative Euclidean error observed across {snapshot['cases']:,} test cases with
-zero reference outputs excluded from the relative error. Python calls use the proposed
-<code>import opentanuki as ot</code> interface.</p>
-<label>Batch size <select id="batch">{options}</select></label>
-<a href="https://github.com/opentanuki/kernels/tree/{snapshot['kernels_revision']}">Kernels source ↗</a></details>"""
+    if any(m.get("benchmark") for m in data["maps"].values()):
+        notes = """<details class="bench"><summary>Benchmark details</summary>
+<p>Times are medians per evaluation. Speedup compares each method with its map’s direct circuit
+at the same input and output sizes and batch size. Maximum relative error excludes zero reference outputs.
+For maps without data at the selected batch size, cards show operation counts.
+Python calls use the proposed <code>import opentanuki as ot</code> interface.</p>
+<label>Batch size <select id="batch"></select></label>
+<div id="profiles"></div></details>"""
     return f"""<section class="hero results-head">
 <h1>Algorithms and circuits</h1>
 <div class="result-search">
@@ -146,15 +143,22 @@ zero reference outputs excluded from the relative error. Python calls use the pr
 <div id="circuits"><ol id="result-list"></ol><span class="sr-only" role="status"></span></div>
 <nav id="result-pages" aria-label="Algorithms and circuits pages"></nav>
 </section>
-<script src="../assets/algorithms-index.js"></script><script src="../assets/algorithms.js"></script>
-<script src="../assets/quaternion-cards.js"></script>"""
+<script src="../assets/algorithm-cards.js"></script><script src="../assets/algorithms-index.js"></script><script src="../assets/algorithms.js"></script>
+<script src="../assets/copy-call.js"></script>"""
 
 
-def publish(out, database, documents, maps, objects, algorithms, circuits, snapshot):
-    rows = index(database, documents, maps, objects, algorithms, circuits, snapshot)
-    # Reuse the small decorative network symbol instead of copying the SVG for every row.
-    data = dict(rows=rows, glyph=quaternion.glyph(9))
-    (out / "assets/algorithms-index.js").write_text(
-        "window.ALGORITHMS_INDEX=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n",
-        encoding="utf-8")
-    documents["algorithms/index.html"] = page("Algorithms and circuits", feed(snapshot), "algorithms", False, root="../")
+def sections(payload):
+    """Render static articles with the same module used by the interactive directory."""
+    run = subprocess.run(["node", str(ROOT / "tools/render_cards.cjs")], input=payload, capture_output=True,
+                         encoding="utf-8")
+    if run.returncode:
+        raise SystemExit(run.stderr)
+    return json.loads(run.stdout)
+
+
+def publish(out, database, documents, maps, objects, algorithms, circuits, implementations, snapshots):
+    data = index(database, documents, maps, objects, algorithms, circuits, implementations, snapshots)
+    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+    (out / "assets/algorithms-index.js").write_text("window.ALGORITHMS_INDEX=" + payload + ";\n", encoding="utf-8")
+    documents["algorithms/index.html"] = page("Algorithms and circuits", feed(data), "algorithms", False, root="../")
+    return sections(payload)
