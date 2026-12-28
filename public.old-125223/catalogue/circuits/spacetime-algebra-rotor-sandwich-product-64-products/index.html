@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Spacetime algebra rotor sandwich product with 64 products | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/spacetime-algebra-rotor-sandwich-product/">Spacetime algebra rotor sandwich product</a> › C001199</nav>
+<h1>Spacetime algebra rotor sandwich product with 64 products</h1><p class="record-id">Circuit C001199</p><p>In all 64 products and 52 gates.</p>
+<section><h2>Algorithm A001027</h2><p>The algorithm expands every output coordinate of the map in the basis of its objects and evaluates each term of the expansion as written.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input a0 a1 a2 a3 a4 a5 a6 a7
+input b0 b1 b2 b3
+output z0 z1 z2 z3
+p0_1 = a0 * b0
+p0_2 = a0 * b1
+p0_4 = a0 * b2
+p0_8 = a0 * b3
+p3_1 = a1 * b0
+p3_2 = a1 * b1
+p3_4 = a1 * b2
+p3_8 = a1 * b3
+p5_1 = a2 * b0
+p5_2 = a2 * b1
+p5_4 = a2 * b2
+p5_8 = a2 * b3
+p6_1 = a3 * b0
+p6_2 = a3 * b1
+p6_4 = a3 * b2
+p6_8 = a3 * b3
+p9_1 = a4 * b0
+p9_2 = a4 * b1
+p9_4 = a4 * b2
+p9_8 = a4 * b3
+p10_1 = a5 * b0
+p10_2 = a5 * b1
+p10_4 = a5 * b2
+p10_8 = a5 * b3
+p12_1 = a6 * b0
+p12_2 = a6 * b1
+p12_4 = a6 * b2
+p12_8 = a6 * b3
+p15_1 = a7 * b0
+p15_2 = a7 * b1
+p15_4 = a7 * b2
+p15_8 = a7 * b3
+t1 = p0_1 - p3_2 - p5_4 - p9_8
+t2 = p0_2 - p3_1 - p6_4 - p10_8
+t4 = p0_4 - p5_1 + p6_2 - p12_8
+t8 = p0_8 - p9_1 + p10_2 + p12_4
+t7 = p3_4 - p5_2 + p6_1 - p15_8
+t11 = p3_8 - p9_2 + p10_1 + p15_4
+t13 = p5_8 - p9_4 + p12_1 - p15_2
+t14 = p6_8 - p10_4 + p12_2 - p15_1
+r0_1 = t1 * a0
+r3_2 = t2 * a1
+r5_4 = t4 * a2
+r6_7 = t7 * a3
+r9_8 = t8 * a4
+r10_11 = t11 * a5
+r12_13 = t13 * a6
+r15_14 = t14 * a7
+z0 = r0_1 - r3_2 - r5_4 + r6_7 - r9_8 + r10_11 + r12_13 - r15_14
+r0_2 = t2 * a0
+r3_1 = t1 * a1
+r5_7 = t7 * a2
+r6_4 = t4 * a3
+r9_11 = t11 * a4
+r10_8 = t8 * a5
+r12_14 = t14 * a6
+r15_13 = t13 * a7
+z1 = r0_2 - r3_1 + r5_7 - r6_4 + r9_11 - r10_8 + r12_14 - r15_13
+r0_4 = t4 * a0
+r3_7 = t7 * a1
+r5_1 = t1 * a2
+r6_2 = t2 * a3
+r9_13 = t13 * a4
+r10_14 = t14 * a5
+r12_8 = t8 * a6
+r15_11 = t11 * a7
+z2 = r0_4 - r3_7 - r5_1 + r6_2 + r9_13 - r10_14 - r12_8 + r15_11
+r0_8 = t8 * a0
+r3_11 = t11 * a1
+r5_13 = t13 * a2
+r6_14 = t14 * a3
+r9_1 = t1 * a4
+r10_2 = t2 * a5
+r12_4 = t4 * a6
+r15_7 = t7 * a7
+z3 = r0_8 - r3_11 - r5_13 + r6_14 - r9_1 + r10_2 + r12_4 - r15_7
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

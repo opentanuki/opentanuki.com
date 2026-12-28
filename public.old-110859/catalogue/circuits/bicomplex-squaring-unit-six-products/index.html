@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Bicomplex squaring on the unit sphere with six products | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/bicomplex-squaring/">Bicomplex squaring</a> › C000298</nav>
+<h1>Bicomplex squaring on the unit sphere with six products</h1><p class="record-id">Circuit C000298</p><p>Six products and seven gates.</p>
+<section><h2>Algorithm A000261</h2><p>Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>0</mn></msub><mo separator="true">,</mo><msub><mi>a</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>a</mi><mn>2</mn></msub><mo separator="true">,</mo><msub><mi>a</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">a_0,a_1,a_2,a_3</annotation></semantics></math></span> be the input coordinates, and write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>0</mn></msub><mo separator="true">,</mo><msub><mi>c</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>c</mi><mn>2</mn></msub><mo separator="true">,</mo><msub><mi>c</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">c_0,c_1,c_2,c_3</annotation></semantics></math></span> for their bicomplex square. Put <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>a</mi><mn>0</mn></msub><mo>−</mo><msub><mi>a</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">q \coloneqq a_0-a_3</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>a</mi><mn>1</mn></msub><mo>+</mo><msub><mi>a</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">s \coloneqq a_1+a_2</annotation></semantics></math></span>. The program computes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">c_2</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">c_3</annotation></semantics></math></span> directly and uses <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>1</mn></msub><mo>=</mo><mn>2</mn><mi>q</mi><mi>s</mi><mo>−</mo><msub><mi>c</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">c_1=2qs-c_2</annotation></semantics></math></span>. On the unit sphere the scalar coordinate is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>0</mn></msub><mo>=</mo><mn>2</mn><mo stretchy="false">(</mo><msup><mi>q</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><msub><mi>a</mi><mn>0</mn></msub><msub><mi>a</mi><mn>3</mn></msub><mo stretchy="false">)</mo><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c_0=2(q^2+2a_0a_3)-1</annotation></semantics></math></span>, so the product <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>0</mn></msub><msub><mi>a</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">a_0a_3</annotation></semantics></math></span> contributes to both <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">c_0</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">c_3</annotation></semantics></math></span>.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input a0 a1 a2 a3
+constant one = 1
+output c0 c1 c2 c3
+q = a0 - a3
+s = a1 + a2
+qs = q * s
+ac = a0 * a2
+bd = a1 * a3
+c2 = 2*ac - 2*bd
+c1 = 2*qs - c2
+ad = a0 * a3
+bc = a1 * a2
+c3 = 2*ad + 2*bc
+qq = q * q
+t = qq + 2*ad
+c0 = 2*t - one
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

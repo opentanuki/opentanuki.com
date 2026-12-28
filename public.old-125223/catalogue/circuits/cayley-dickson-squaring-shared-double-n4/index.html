@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Cayley-Dickson squaring after four doublings with a shared scalar factor | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/cayley-dickson-squaring/">Cayley-Dickson squaring</a> › C001982</nav>
+<h1>Cayley-Dickson squaring after four doublings with a shared scalar factor</h1><p class="record-id">Circuit C001982</p><p>In all 31 products and sixteen gates.</p>
+<section><h2>Algorithm A001740</h2><p>For input coordinates <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>0</mn></msub><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><msub><mi>a</mi><mn>15</mn></msub></mrow><annotation encoding="application/x-tex">a_0,\ldots,a_{15}</annotation></semantics></math></span>, the scalar part of the square is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>a</mi><mn>0</mn><mn>2</mn></msubsup><mo>−</mo><msubsup><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mn>15</mn></msubsup><msubsup><mi>a</mi><mi>j</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">a_0^2-\sum_{j=1}^{15}a_j^2</annotation></semantics></math></span>. Compute <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>a</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">2a_0</annotation></semantics></math></span> once and multiply it by each imaginary coordinate to obtain the rest of the square.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15
+output y0 y1 y2 y3 y4 y5 y6 y7 y8 y9 y10 y11 y12 y13 y14 y15
+d = 2*a0
+p0 = a0 * a0
+p1 = a1 * a1
+p2 = a2 * a2
+p3 = a3 * a3
+p4 = a4 * a4
+p5 = a5 * a5
+p6 = a6 * a6
+p7 = a7 * a7
+p8 = a8 * a8
+p9 = a9 * a9
+p10 = a10 * a10
+p11 = a11 * a11
+p12 = a12 * a12
+p13 = a13 * a13
+p14 = a14 * a14
+p15 = a15 * a15
+y0 = p0 - p1 - p2 - p3 - p4 - p5 - p6 - p7 - p8 - p9 - p10 - p11 - p12 - p13 - p14 - p15
+y1 = d * a1
+y2 = d * a2
+y3 = d * a3
+y4 = d * a4
+y5 = d * a5
+y6 = d * a6
+y7 = d * a7
+y8 = d * a8
+y9 = d * a9
+y10 = d * a10
+y11 = d * a11
+y12 = d * a12
+y13 = d * a13
+y14 = d * a14
+y15 = d * a15
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

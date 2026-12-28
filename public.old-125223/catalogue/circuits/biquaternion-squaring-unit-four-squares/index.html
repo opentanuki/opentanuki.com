@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Biquaternion squaring on the unit sphere with four coordinate squares | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/biquaternion-squaring/">Biquaternion squaring</a> › C000306</nav>
+<h1>Biquaternion squaring on the unit sphere with four coordinate squares</h1><p class="record-id">Circuit C000306</p><p>The sphere equation reduces the real scalar coordinate to four squares, and the other coordinates use sixteen mixed products.</p>
+<section><h2>Algorithm A000269</h2><p>Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>0</mn></msub><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><msub><mi>a</mi><mn>7</mn></msub></mrow><annotation encoding="application/x-tex">a_0,\ldots,a_7</annotation></semantics></math></span> for the input coordinates, and put <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo><mi mathvariant="normal">≔</mi></mo><msubsup><mi>a</mi><mn>0</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>a</mi><mn>5</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>a</mi><mn>6</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>a</mi><mn>7</mn><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">s \coloneqq a_0^2+a_5^2+a_6^2+a_7^2</annotation></semantics></math></span>. Since the squared sum of the eight coordinates is one, the real scalar coordinate is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>s</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2s-1</annotation></semantics></math></span>. The imaginary scalar coordinate uses four pairwise products, and each of the other six coordinates uses two.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input a0 a1 a2 a3 a4 a5 a6 a7
+constant one = 1
+output c0 c1 c2 c3 c4 c5 c6 c7
+q0 = a0 * a0
+q5 = a5 * a5
+q6 = a6 * a6
+q7 = a7 * a7
+c0 = 2*q0 + 2*q5 + 2*q6 + 2*q7 - one
+r0 = a0 * a4
+r1 = a1 * a5
+r2 = a2 * a6
+r3 = a3 * a7
+c4 = 2*r0 - 2*r1 - 2*r2 - 2*r3
+x1 = a0 * a1
+y1 = a4 * a5
+z1 = a4 * a1
+w1 = a0 * a5
+c1 = 2*x1 - 2*y1
+c5 = 2*z1 + 2*w1
+x2 = a0 * a2
+y2 = a4 * a6
+z2 = a4 * a2
+w2 = a0 * a6
+c2 = 2*x2 - 2*y2
+c6 = 2*z2 + 2*w2
+x3 = a0 * a3
+y3 = a4 * a7
+z3 = a4 * a3
+w3 = a0 * a7
+c3 = 2*x3 - 2*y3
+c7 = 2*z3 + 2*w3
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Biquaternion squaring with a bicomplex block and 15 products | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/biquaternion-squaring/">Biquaternion squaring</a> › C000546</nav>
+<h1>Biquaternion squaring with a bicomplex block and 15 products</h1><p class="record-id">Circuit C000546</p><p>A bicomplex square supplies two vector coordinates and the initial scalar terms, so the full square uses 15 products.</p>
+<section><h2>Algorithm A000479</h2><p>Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span> for the central imaginary unit and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>j</mi></msub><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>a</mi><mi>j</mi></msub><mo>+</mo><mi>h</mi><msub><mi>a</mi><mrow><mi>j</mi><mo>+</mo><mn>4</mn></mrow></msub></mrow><annotation encoding="application/x-tex">z_j \coloneqq a_j+h a_{j+4}</annotation></semantics></math></span> for the four complex coordinates. First square the bicomplex number <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mn>0</mn></msub><mo>+</mo><mi>i</mi><msub><mi>z</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">z_0+i z_1</annotation></semantics></math></span>, where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> is the first quaternion unit. Its scalar term is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>z</mi><mn>0</mn><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>z</mi><mn>1</mn><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">z_0^2-z_1^2</annotation></semantics></math></span>, and its other term is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>z</mi><mn>0</mn></msub><msub><mi>z</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">2z_0 z_1</annotation></semantics></math></span>. Subtract <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>z</mi><mn>2</mn><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">z_2^2</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>z</mi><mn>3</mn><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">z_3^2</annotation></semantics></math></span> from the scalar term and compute the remaining vector coordinates as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>z</mi><mn>0</mn></msub><msub><mi>z</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">2z_0 z_j</annotation></semantics></math></span> for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mn>2</mn><mo separator="true">,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">j=2,3</annotation></semantics></math></span>. Two complementary products supply the imaginary scalar term and the first vector component. The difference of two squares uses its factorization into linear forms. The last two complex products share the sum of the real and imaginary parts of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">z_0</annotation></semantics></math></span> in the three-product identity.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input a0 a1 a2 a3 a4 a5 a6 a7
+output c0 c1 c2 c3 c4 c5 c6 c7
+t1 = a0 - a5
+s1 = a4 + a1
+w1 = t1 * s1
+T1 = a0 + a5
+S1 = a4 - a1
+W1 = T1 * S1
+c1 = w1 - W1
+k1 = t1 - s1
+l1 = t1 + s1
+m1 = k1 * l1
+X1 = a0 * a5
+Y1 = a4 * a1
+c5 = 2*X1 + 2*Y1
+s0 = a0 + a4
+s2 = a2 + a6
+d2 = a2 - a6
+p2 = s2 * d2
+r2 = a2 * a6
+A2 = a0 * a2
+B2 = a4 * a6
+c2 = 2*A2 - 2*B2
+C2 = s0 * s2
+c6 = 2*C2 - 2*A2 - 2*B2
+s3 = a3 + a7
+d3 = a3 - a7
+p3 = s3 * d3
+r3 = a3 * a7
+A3 = a0 * a3
+B3 = a4 * a7
+c3 = 2*A3 - 2*B3
+C3 = s0 * s3
+c7 = 2*C3 - 2*A3 - 2*B3
+c0 = m1 + c5 - p2 - p3
+c4 = w1 + W1 - 2*r2 - 2*r3
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

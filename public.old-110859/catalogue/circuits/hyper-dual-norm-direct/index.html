@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Direct hyper-dual norm | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/hyper-dual-norm/">Hyper-dual norm</a> › C000189</nav>
+<h1>Direct hyper-dual norm</h1><p class="record-id">Circuit C000189</p><p>Three products and three gates.</p>
+<section><h2>Algorithm A000152</h2><p>The algorithm expands every output coordinate of the map in the basis of its objects and evaluates each term of the expansion as written.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code># Direct circuit of Hyper-dual norm
+input a0 a1 a2 a3
+output m_a0_a0 zero zero o3
+m_a0_a0 = a0 * a0
+zn = -a0
+zero = a0 + zn
+m_a0_a3 = a0 * a3
+m_a1_a2 = a1 * a2
+o3 = 2*m_a0_a3 - 2*m_a1_a2
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

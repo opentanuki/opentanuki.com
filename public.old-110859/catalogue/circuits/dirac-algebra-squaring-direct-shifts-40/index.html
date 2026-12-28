@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Dirac algebra squaring with 40 products and 126 additions | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/dirac-algebra-squaring/">Dirac algebra squaring</a> › C003354</nav>
+<h1>Dirac algebra squaring with 40 products and 126 additions</h1><p class="record-id">Circuit C003354</p><p>In all 40 products and 126 gates.</p>
+<section><h2>Algorithm A002990</h2><p>Assume that two is invertible, and let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">a_j</annotation></semantics></math></span> be the input coordinate at blade mask <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span>. Set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>a</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">t\coloneqq a_0</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>a</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">z\coloneqq a_1</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><msub><mi>a</mi><mn>3</mn></msub><mo separator="true">,</mo><msub><mi>a</mi><mn>5</mn></msub><mo separator="true">,</mo><msub><mi>a</mi><mn>9</mn></msub><mo separator="true">,</mo><msub><mi>a</mi><mn>14</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">p\coloneqq(a_3,a_5,a_9,a_{14})</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><msub><mi>a</mi><mn>2</mn></msub><mo separator="true">,</mo><msub><mi>a</mi><mn>4</mn></msub><mo separator="true">,</mo><msub><mi>a</mi><mn>8</mn></msub><mo separator="true">,</mo><msub><mi>a</mi><mn>15</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">q\coloneqq(a_2,a_4,a_8,a_{15})</annotation></semantics></math></span>. For the six pairs <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>i</mi><mo>&lt;</mo><mi>j</mi><mo>≤</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">1\le i&lt;j\le4</annotation></semantics></math></span> in lexicographic order use masks <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span> from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>7</mn><mo separator="true">,</mo><mn>11</mn><mo separator="true">,</mo><mn>12</mn><mo separator="true">,</mo><mn>13</mn><mo separator="true">,</mo><mn>10</mn><mo separator="true">,</mo><mn>6</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(7,11,12,13,10,6)</annotation></semantics></math></span> and signs <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span> from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mo form="prefix">−</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1,1,1,1,-1,1)</annotation></semantics></math></span>.
+
+Initialize four diagonal weights <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">h_i</annotation></semantics></math></span> to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span>. For each pair add <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><msub><mi>a</mi><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">s a_r</annotation></semantics></math></span> to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">h_i</annotation></semantics></math></span> and subtract it from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">h_j</annotation></semantics></math></span>. Start the outputs at the masks of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>q</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">p_i,q_i</annotation></semantics></math></span> with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>h</mi><mi>i</mi></msub><msub><mi>p</mi><mi>i</mi></msub><mo separator="true">,</mo><mn>2</mn><msub><mi>h</mi><mi>i</mi></msub><msub><mi>q</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">2h_i p_i,2h_i q_i</annotation></semantics></math></span>. For a pair put <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>p</mi><mi>i</mi></msub><mo>+</mo><msub><mi>q</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">R\coloneqq p_i+q_j</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>q</mi><mi>i</mi></msub><mo>+</mo><msub><mi>p</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">S\coloneqq q_i+p_j</annotation></semantics></math></span>. Add <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix">−</mo><mn>2</mn><mi>s</mi><msub><mi>a</mi><mi>r</mi></msub><mi>R</mi></mrow><annotation encoding="application/x-tex">-2s a_r R</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>s</mi><msub><mi>a</mi><mi>r</mi></msub><mi>R</mi></mrow><annotation encoding="application/x-tex">2s a_r R</annotation></semantics></math></span> to the outputs for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">p_i</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">q_j</annotation></semantics></math></span>, respectively. Add <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix">−</mo><mn>2</mn><mi>s</mi><msub><mi>a</mi><mi>r</mi></msub><mi>S</mi></mrow><annotation encoding="application/x-tex">-2s a_r S</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>s</mi><msub><mi>a</mi><mi>r</mi></msub><mi>S</mi></mrow><annotation encoding="application/x-tex">2s a_r S</annotation></semantics></math></span> to the outputs for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">q_i</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">p_j</annotation></semantics></math></span>, respectively.
+
+Compute <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>i</mi></msub><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><msub><mi>p</mi><mi>i</mi></msub><mo>+</mo><msub><mi>q</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msub><mi>p</mi><mi>i</mi></msub><mo>−</mo><msub><mi>q</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">D_i\coloneqq(p_i+q_i)(p_i-q_i)</annotation></semantics></math></span> for the scalar contribution <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>D</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\sum_i D_i</annotation></semantics></math></span>. At mask <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span> the contribution is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo stretchy="false">(</mo><msup><mi>R</mi><mn>2</mn></msup><mo>−</mo><msup><mi>S</mi><mn>2</mn></msup><mo>−</mo><msub><mi>D</mi><mi>i</mi></msub><mo>+</mo><msub><mi>D</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">s(R^2-S^2-D_i+D_j)</annotation></semantics></math></span>. For selected masks use <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>R</mi><mo>+</mo><mn>2</mn><msub><mi>a</mi><mi>r</mi></msub><mo>+</mo><mi>S</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>R</mi><mo>+</mo><mn>2</mn><msub><mi>a</mi><mi>r</mi></msub><mo>−</mo><mi>S</mi><mo stretchy="false">)</mo><mo>−</mo><mn>4</mn><msub><mi>a</mi><mi>r</mi></msub><mi>R</mi></mrow><annotation encoding="application/x-tex">(R+2a_r+S)(R+2a_r-S)-4a_rR</annotation></semantics></math></span> for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>−</mo><msup><mi>S</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">R^2-S^2</annotation></semantics></math></span>, forming <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>R</mi></mrow><annotation encoding="application/x-tex">2R</annotation></semantics></math></span> first to share the product <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>a</mi><mi>r</mi></msub><mi>R</mi></mrow><annotation encoding="application/x-tex">2a_rR</annotation></semantics></math></span>. This adds <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>s</mi><msubsup><mi>a</mi><mi>r</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">4s a_r^2</annotation></semantics></math></span> at mask <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span> without using another product. The other contributions compensate for this shift. Put <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>t</mi><mo>+</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">U\coloneqq t+z</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>t</mi><mo>−</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">V\coloneqq t-z</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>j</mi></msub><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>a</mi><mi>j</mi></msub><mo>+</mo><msub><mi>a</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">X_j\coloneqq a_j+a_{j+1}</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>j</mi></msub><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>a</mi><mi>j</mi></msub><mo>−</mo><msub><mi>a</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">Y_j\coloneqq a_j-a_{j+1}</annotation></semantics></math></span> for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span> in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>6</mn><mo separator="true">,</mo><mn>10</mn><mo separator="true">,</mo><mn>12</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(6,10,12)</annotation></semantics></math></span>. Define <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo><mi mathvariant="normal">≔</mi></mo><msup><mi>U</mi><mn>2</mn></msup><mo>−</mo><msub><mo>∑</mo><mi>j</mi></msub><msubsup><mi>X</mi><mi>j</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">F\coloneqq U^2-\sum_j X_j^2</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo><mi mathvariant="normal">≔</mi></mo><msup><mi>V</mi><mn>2</mn></msup><mo>−</mo><msub><mo>∑</mo><mi>j</mi></msub><msubsup><mi>Y</mi><mi>j</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">G\coloneqq V^2-\sum_j Y_j^2</annotation></semantics></math></span>. Their half-sum contributes to the scalar, and their half-difference gives the time coordinate. At masks <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo separator="true">,</mo><mi>j</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">j,j+1</annotation></semantics></math></span> add the sum and difference of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>j</mi></msub><mo separator="true">,</mo><msub><mi>Q</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">P_j,Q_j</annotation></semantics></math></span>. Normally these are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>j</mi></msub><mo><mi mathvariant="normal">≔</mi></mo><mi>U</mi><msub><mi>X</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">P_j\coloneqq UX_j</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>j</mi></msub><mo><mi mathvariant="normal">≔</mi></mo><mi>V</mi><msub><mi>Y</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">Q_j\coloneqq VY_j</annotation></semantics></math></span>.
+
+Select masks <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mo separator="true">,</mo><mn>13</mn></mrow><annotation encoding="application/x-tex">12,13</annotation></semantics></math></span> and set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>U</mi><mo>−</mo><msub><mi>X</mi><mn>12</mn></msub></mrow><annotation encoding="application/x-tex">u\coloneqq U-X_{12}</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>u</mi><msub><mi>X</mi><mn>12</mn></msub></mrow><annotation encoding="application/x-tex">J\coloneqq uX_{12}</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo><mi mathvariant="normal">≔</mi></mo><msubsup><mi>Y</mi><mn>12</mn><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">H\coloneqq Y_{12}^2</annotation></semantics></math></span>. Use <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>12</mn></msub><mo><mi mathvariant="normal">≔</mi></mo><mi>J</mi><mo>−</mo><mi>H</mi></mrow><annotation encoding="application/x-tex">P_{12}\coloneqq J-H</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>12</mn></msub><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><mi>V</mi><mo>−</mo><mn>2</mn><msub><mi>X</mi><mn>12</mn></msub><mo stretchy="false">)</mo><msub><mi>Y</mi><mn>12</mn></msub></mrow><annotation encoding="application/x-tex">Q_{12}\coloneqq (V-2X_{12})Y_{12}</annotation></semantics></math></span>. Then <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mo stretchy="false">(</mo><mi>u</mi><mo>+</mo><msub><mi>X</mi><mn>6</mn></msub><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>u</mi><mo>−</mo><msub><mi>X</mi><mn>6</mn></msub><mo stretchy="false">)</mo><mo>−</mo><msubsup><mi>X</mi><mn>10</mn><mn>2</mn></msubsup><mo>+</mo><mn>2</mn><mi>J</mi></mrow><annotation encoding="application/x-tex">F=(u+X_6)(u-X_6)-X_{10}^2+2J</annotation></semantics></math></span>.
+
+Also select masks <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mo separator="true">,</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">10,11</annotation></semantics></math></span>. Put <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>V</mi><mo>+</mo><msub><mi>Y</mi><mn>10</mn></msub></mrow><annotation encoding="application/x-tex">v\coloneqq V+Y_{10}</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo><mi mathvariant="normal">≔</mi></mo><mo>−</mo><mi>v</mi><msub><mi>Y</mi><mn>10</mn></msub></mrow><annotation encoding="application/x-tex">L\coloneqq -vY_{10}</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo><mi mathvariant="normal">≔</mi></mo><msubsup><mi>X</mi><mn>10</mn><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">K\coloneqq X_{10}^2</annotation></semantics></math></span>. Use <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>10</mn></msub><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><mi>U</mi><mo>+</mo><mn>2</mn><msub><mi>Y</mi><mn>10</mn></msub><mo stretchy="false">)</mo><msub><mi>X</mi><mn>10</mn></msub></mrow><annotation encoding="application/x-tex">P_{10}\coloneqq (U+2Y_{10})X_{10}</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>10</mn></msub><mo><mi mathvariant="normal">≔</mi></mo><mi>K</mi><mo>−</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">Q_{10}\coloneqq K-L</annotation></semantics></math></span>. Now <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mo stretchy="false">(</mo><mi>v</mi><mo>+</mo><msub><mi>Y</mi><mn>6</mn></msub><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>v</mi><mo>−</mo><msub><mi>Y</mi><mn>6</mn></msub><mo stretchy="false">)</mo><mo>−</mo><mi>H</mi><mo>+</mo><mn>2</mn><mi>L</mi></mrow><annotation encoding="application/x-tex">G=(v+Y_6)(v-Y_6)-H+2L</annotation></semantics></math></span>. Thus ten products suffice for the contributions from the blades that commute with the time generator.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15
+output o0 o1 o2 o3 o4 o5 o6 o7 o8 o9 o10 o11 o12 o13 o14 o15
+w8 = a0 + a1
+w9 = a7 + a6
+w10 = a11 + a10
+w11 = a12 + a13
+w12 = a0 - a1
+w13 = a7 - a6
+w14 = a11 - a10
+w15 = a12 - a13
+u = w8 - w11
+v = w12 - w14
+w16 = u + w9
+w17 = u - w9
+w18 = w16 * w17
+H2 = w10 * w10
+J = u * w11
+w21 = w18 - H2 + 2*J
+w22 = w8 * w9
+UU = w8 - 2*w14
+w23 = UU * w10
+w25 = v + w13
+w26 = v - w13
+w27 = w25 * w26
+G = v * w14
+H = w15 * w15
+w30 = w27 - H + 2*G
+w31 = w12 * w13
+w32 = G - H2
+V = w12 - 2*w11
+w33 = V * w15
+w24 = J - H
+w34 = w21/2 + w30/2
+ag = a7 + a11
+sum = ag + a12
+h0 = a0 + sum
+base = a0 - sum
+h1 = base + w14 + w11
+h2 = base + w9 + w15
+h3 = base + w13 + w10
+B0 = a3 + a2
+C0 = a3 - a2
+D0 = B0 * C0
+T3 = a3 * h0
+T2 = a2 * h0
+B1 = a5 + a4
+C1 = a5 - a4
+D1 = B1 * C1
+T5 = a5 * h1
+T4 = a4 * h1
+B2 = a9 + a8
+C2 = a9 - a8
+D2 = B2 * C2
+T9 = a9 * h2
+T8 = a8 * h2
+B3 = a14 + a15
+C3 = a14 - a15
+D3 = B3 * C3
+T14 = a14 * h3
+T15 = a15 * h3
+r7 = a3 + a4
+q7 = a2 + a5
+u7 = B0 + B1
+v7 = C0 - C1
+m7 = a7 * r7
+t7 = a7 * q7
+e7 = u7 * v7
+r11 = 2*a3 + 2*a8
+q11 = a2 + a9
+f11 = r11/2 + 2*a11
+u11 = f11 + q11
+v11 = f11 - q11
+m11 = a11 * r11
+t11 = a11 * q11
+e11 = u11 * v11
+r12 = 2*a3 + 2*a15
+q12 = a2 + a14
+f12 = r12/2 + 2*a12
+u12 = f12 + q12
+v12 = f12 - q12
+m12 = a12 * r12
+t12 = a12 * q12
+e12 = u12 * v12
+r13 = 2*a5 + 2*a8
+q13 = a4 + a9
+f13 = r13/2 + 2*a13
+u13 = f13 + q13
+v13 = f13 - q13
+m13 = a13 * r13
+t13 = a13 * q13
+e13 = u13 * v13
+r10 = 2*a5 + 2*a15
+q10 = a4 + a14
+f10 = r10/2 + 2*a10
+u10 = f10 + q10
+v10 = f10 - q10
+m10 = a10 * r10
+t10 = a10 * q10
+e10 = u10 * v10
+r6 = a9 + a15
+q6 = a8 + a14
+u6 = B2 + B3
+v6 = C2 - C3
+m6 = a6 * r6
+t6 = a6 * q6
+e6 = u6 * v6
+o0 = w34 + D0 + D1 + D2 + D3
+o1 = w21 - w34
+o2 = 2*T2 - 2*t7 - 2*t11 - 2*t12
+o3 = 2*T3 - m11 - m12 - 2*m7
+o4 = 2*T4 + 2*m7 + 2*t10 - 2*t13
+o5 = 2*T5 + 2*t7 + m10 - m13
+o6 = w22 + e6 + D3 - w31 - D2
+o7 = w22 + w31 + e7 + D1 - D0
+o8 = 2*T8 + m11 + m13 - 2*t6
+o9 = 2*T9 + 2*t11 + 2*t13 - 2*m6
+o10 = 2*m10 + w23 + D1 - w32 - e10 - D3
+o11 = w23 + w32 + e11 + D2 - D0 - 2*m11
+o12 = w24 + w33 + e12 + D3 - D0 - 2*m12
+o13 = w24 + e13 + D2 - w33 - D1 - 2*m13
+o14 = 2*T14 + 2*t12 + 2*t6 - 2*t10
+o15 = 2*T15 + 2*m6 + m12 - m10
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

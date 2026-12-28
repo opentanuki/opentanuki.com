@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Group algebra inverse for the dihedral groups with zero products for N = 2 | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/group-algebra-inverse-for-the-dihedral-groups/">Group algebra inverse for the dihedral groups</a> › C003403</nav>
+<h1>Group algebra inverse for the dihedral groups with zero products for N = 2</h1><p class="record-id">Circuit C003403</p><p>Zero products and nineteen operations in all.</p>
+<section><h2>Algorithm A003035</h2><p>Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span> denote the rotation and reflection. In the basis <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo separator="true">,</mo><mi>r</mi><mo separator="true">,</mo><mi>s</mi><mo separator="true">,</mo><mi>r</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">1,r,s,rs</annotation></semantics></math></span>, the group law is addition of the two exponents modulo two. Number the coordinates from zero to three by the binary digits of the exponents, with the rotation in the low bit. Define the matrix <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span> by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mrow><mi>i</mi><mo>⋅</mo><mi>j</mi></mrow></msup></mrow><annotation encoding="application/x-tex">H_{ij}\coloneqq(-1)^{i\cdot j}</annotation></semantics></math></span>, where the dot product uses these two bits. Then <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span> sends multiplication to coordinatewise multiplication and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>H</mi><mn>2</mn></msup><mo>=</mo><mn>4</mn><mi>I</mi></mrow><annotation encoding="application/x-tex">H^2=4I</annotation></semantics></math></span>. Assume that two is invertible in the field.
+
+Perform two stages of paired sums and differences, doubling both results at each stage. This gives the four coordinates of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>H</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">4Hx</annotation></semantics></math></span>. For each index <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>i</mi></msub><mo><mi mathvariant="normal">≔</mi></mo><mn>1</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>4</mn><mi>H</mi><mi>x</mi><msub><mo stretchy="false">)</mo><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">u_i\coloneqq 1/(4Hx)_i</annotation></semantics></math></span>. Then <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">Hu</annotation></semantics></math></span> gives the inverse because applying <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span> again gives the reciprocals of the four character values. For the final transform set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>u</mi><mn>0</mn></msub><mo>+</mo><msub><mi>u</mi><mn>1</mn></msub><mo>+</mo><msub><mi>u</mi><mn>2</mn></msub><mo>−</mo><msub><mi>u</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">h\coloneqq u_0+u_1+u_2-u_3</annotation></semantics></math></span>. Its four outputs are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>+</mo><mn>2</mn><msub><mi>u</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">h+2u_3</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>−</mo><mn>2</mn><msub><mi>u</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">h-2u_1</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>−</mo><mn>2</mn><msub><mi>u</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">h-2u_2</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>u</mi><mn>0</mn></msub><mo>−</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">2u_0-h</annotation></semantics></math></span>.</p></section><section><h2>Circuit program</h2><p>The four character values are invertible. Their product is the determinant of left multiplication.</p><pre class="table-scroll"><code>input a0 a1 a2 a3
+output o0 o1 o2 o3
+p = 2*a0 + 2*a1
+q = 2*a2 + 2*a3
+r = 2*a0 - 2*a1
+s = 2*a2 - 2*a3
+l0 = 2*p + 2*q
+l1 = 2*r + 2*s
+l2 = 2*p - 2*q
+l3 = 2*r - 2*s
+u0 = 1 / l0
+u1 = 1 / l1
+u2 = 1 / l2
+u3 = 1 / l3
+h = u0 + u1 + u2 - u3
+o0 = h + 2*u3
+o1 = h - 2*u1
+o2 = h - 2*u2
+o3 = 2*u0 - h
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

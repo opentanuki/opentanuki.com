@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Four-by-four matrix commutator with 50 products and shared row differences | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/matrix-commutator/">Matrix commutator</a> › C003565</nav>
+<h1>Four-by-four matrix commutator with 50 products and shared row differences</h1><p class="record-id">Circuit C003565</p><p>In all 50 products and 157 gates.</p>
+<section><h2>Algorithm A003178</h2><p>Use indices from zero to three. Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo separator="true">,</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A,B</annotation></semantics></math></span> be the inputs and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span> a test matrix. Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mi>A</mi><mo separator="true">,</mo><mi>B</mi><mo stretchy="false">]</mo><mo><mi mathvariant="normal">≔</mi></mo><mi>A</mi><mi>B</mi><mo>−</mo><mi>B</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">[A,B]\coloneqq AB-BA</annotation></semantics></math></span>. The coefficient of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>j</mi><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">C_{ji}</annotation></semantics></math></span> in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo><mo stretchy="false">(</mo><mo stretchy="false">[</mo><mi>A</mi><mo separator="true">,</mo><mi>B</mi><mo stretchy="false">]</mo><mi>C</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{tr}([A,B]C)</annotation></semantics></math></span> is the <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>i</mi><mo separator="true">,</mo><mi>j</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(i,j)</annotation></semantics></math></span> entry of the commutator.
+
+Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span> stand for any of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo separator="true">,</mo><mi>B</mi><mo separator="true">,</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">A,B,C</annotation></semantics></math></span>. Denote by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><mi>u</mi><mo separator="true">,</mo><mi>v</mi><mo separator="true">,</mo><mi>w</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">D(u,v,w)</annotation></semantics></math></span> the determinant with rows <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">(</mo><mi>X</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mi>v</mi><mo stretchy="false">(</mo><mi>X</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mi>w</mi><mo stretchy="false">(</mo><mi>X</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(u(X),v(X),w(X))</annotation></semantics></math></span> in that order of matrices. For distinct indices define <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mrow><mi>i</mi><mi>j</mi><mo separator="true">,</mo><mi>k</mi></mrow></msub><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>X</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>−</mo><msub><mi>X</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">Z_{ij,k}\coloneqq X_{ik}-X_{jk}</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo><mi mathvariant="normal">≔</mi></mo><msub><mo>∑</mo><mrow><mi>k</mi><mo mathvariant="normal">∉</mo><mo stretchy="false">{</mo><mi>i</mi><mo separator="true">,</mo><mi>j</mi><mo stretchy="false">}</mo></mrow></msub><msub><mi>Z</mi><mrow><mi>i</mi><mi>j</mi><mo separator="true">,</mo><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">Q_{ij}\coloneqq\sum_{k\notin\{i,j\}}Z_{ij,k}</annotation></semantics></math></span>. For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">i&lt;j</annotation></semantics></math></span> put <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>X</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mo>−</mo><msub><mi>X</mi><mrow><mi>j</mi><mi>j</mi></mrow></msub><mo>+</mo><msub><mi>Q</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">h_{ij}\coloneqq X_{ii}-X_{jj}+Q_{ij}</annotation></semantics></math></span>. Start with the six determinants <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><msub><mi>X</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo separator="true">,</mo><msub><mi>X</mi><mrow><mi>j</mi><mi>i</mi></mrow></msub><mo separator="true">,</mo><msub><mi>h</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">D(X_{ij},X_{ji},h_{ij})</annotation></semantics></math></span>. If <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">R_i</annotation></semantics></math></span> is the sum of row <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span>, one can replace <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">h_{ij}</annotation></semantics></math></span> by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>i</mi></msub><mo>−</mo><msub><mi>R</mi><mi>j</mi></msub><mo>=</mo><msub><mi>h</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>+</mo><msub><mi>X</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>−</mo><msub><mi>X</mi><mrow><mi>j</mi><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">R_i-R_j=h_{ij}+X_{ij}-X_{ji}</annotation></semantics></math></span> without changing this determinant.
+
+The four additional determinants occur in the following order.
+\[
+\begin{aligned}
+&amp;D(Q_{03},Z_{01,3},Z_{23,0})+D(Z_{03,2},Z_{12,3},Q_{23})\\
+&amp;\quad+D(-Z_{01,2},Q_{12},Z_{23,1})+D(-Q_{01},Z_{12,0},-Z_{03,1}).
+\end{aligned}
+\]
+Expanding these terms cancels the contributions of the <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">Q_{ij}</annotation></semantics></math></span> in the first six determinants and supplies both directed cycles on each triple. Each of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>01</mn></msub><mo separator="true">,</mo><msub><mi>Q</mi><mn>03</mn></msub><mo separator="true">,</mo><msub><mi>Q</mi><mn>12</mn></msub><mo separator="true">,</mo><msub><mi>Q</mi><mn>23</mn></msub></mrow><annotation encoding="application/x-tex">Q_{01},Q_{03},Q_{12},Q_{23}</annotation></semantics></math></span> is a sum of two of the eight displayed differences, up to signs. Reuse these sums when forming the row differences, and transpose the calculation on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span> to collect the outputs.
+
+For a five-product determinant, set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>u</mi><mo>−</mo><mi>v</mi><mo>+</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">t\coloneqq u-v+w</annotation></semantics></math></span> and write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo separator="true">,</mo><mi>c</mi><mo stretchy="false">]</mo><mo><mi mathvariant="normal">≔</mi></mo><mi>a</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo><mi>b</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo><mi>c</mi><mo stretchy="false">(</mo><mi>C</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">[a,b,c]\coloneqq a(A)b(B)c(C)</annotation></semantics></math></span>. The identity is
+\[
+D(u,v,w)=[u,w,t]+[w,u,v]-[v,t,w]-[t,v,u]+[u-v,v-w,u+w].
+\]
+Use the five-product formula for all six pair determinants and all four additional determinants.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15
+input b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15
+output z0 z1 z2 z3 z4 z5 z6 z7 z8 z9 z10 z11 z12 z13 z14 z15
+aw0 = a1 - a4
+aw1 = a0 - a5
+aw2 = a2 - a6
+aw3 = a3 - a7
+aw4 = a4 - a8
+aw5 = a2 - a8
+aw6 = a6 - a9
+aw7 = a11 - a7
+aw8 = a12 - a8
+aw9 = a12 - a3
+aw10 = a13 - a9
+aw11 = a13 - a7
+aw12 = a1 - a13
+aw13 = a11 - a14
+aw14 = a14 - a2
+aw15 = a10 - a15
+aw16 = a0 - a15
+aw17 = aw2 + aw3
+aw18 = aw4 - aw7
+aw19 = aw10 + aw8
+aw20 = aw14 - aw7
+aw21 = aw12 - aw14
+aw22 = aw1 + aw17
+aw23 = aw17 + aw4
+aw24 = aw18 + aw2
+aw25 = aw21 - aw3
+aw26 = aw19 + aw20
+aw27 = aw15 - aw19
+aw28 = aw16 + aw21
+aw29 = aw0 + aw22
+aw30 = aw10 + aw24
+aw31 = aw12 + aw23
+aw32 = aw25 - aw8
+aw33 = aw13 + aw27
+aw34 = aw28 - aw9
+aw35 = aw33 - aw34
+aw36 = aw29 - aw34
+aw37 = aw35 + aw5
+aw38 = aw29 + aw35
+aw39 = aw11 - aw36
+aw40 = aw38 + aw6
+bw0 = b0 - b5
+bw1 = b2 - b6
+bw2 = b3 - b7
+bw3 = b4 - b8
+bw4 = b11 - b7
+bw5 = b12 - b8
+bw6 = b13 - b9
+bw7 = b1 - b13
+bw8 = b14 - b2
+bw9 = b10 - b15
+bw10 = b0 - b15
+bw11 = bw1 + bw2
+bw12 = bw3 - bw4
+bw13 = bw2 + bw5
+bw14 = bw3 + bw7
+bw15 = bw5 + bw6
+bw16 = bw7 - bw8
+bw17 = bw0 + bw11
+bw18 = bw12 + bw6
+bw19 = bw11 + bw14
+bw20 = bw15 - bw4
+bw21 = bw13 - bw16
+bw22 = bw15 - bw9
+bw23 = bw10 + bw16
+bw24 = b4 - bw17
+bw25 = bw1 + bw18
+bw26 = bw20 + bw8
+bw27 = b14 + bw22
+bw28 = b12 - bw23
+bw29 = b1 - bw24
+bw30 = b11 - bw27
+bw31 = b3 - bw28
+bw32 = bw30 - bw31
+bw33 = bw29 - bw31
+bw34 = bw29 + bw32
+bw35 = b2 + bw32
+bw36 = b7 + bw33
+bw37 = b8 - bw35
+bw38 = b6 + bw34
+bw39 = b13 - bw36
+bw40 = b9 - bw38
+p0 = a1 * bw17
+p1 = aw22 * b1
+p2 = a4 * bw29
+p3 = aw29 * b4
+p4 = aw0 * bw24
+p5 = a2 * bw37
+p6 = aw37 * b2
+p7 = a8 * bw32
+p8 = aw35 * b8
+p9 = aw5 * bw35
+p10 = a3 * bw23
+p11 = aw28 * b3
+p12 = a12 * bw31
+p13 = aw34 * b12
+p14 = aw9 * bw28
+p15 = a6 * bw40
+p16 = aw40 * b6
+p17 = a9 * bw34
+p18 = aw38 * b9
+p19 = aw6 * bw38
+p20 = a7 * bw39
+p21 = aw39 * b7
+p22 = a13 * bw33
+p23 = aw36 * b13
+p24 = aw11 * bw36
+p25 = a11 * bw22
+p26 = aw27 * b11
+p27 = a14 * bw30
+p28 = aw33 * b14
+p29 = aw13 * bw27
+p30 = aw21 * bw5
+p31 = aw8 * bw16
+p32 = aw3 * bw21
+p33 = aw32 * bw2
+p34 = aw25 * bw13
+p35 = aw14 * bw15
+p36 = aw19 * bw8
+p37 = aw7 * bw26
+p38 = aw26 * bw4
+p39 = aw20 * bw20
+p40 = aw2 * bw6
+p41 = aw10 * bw1
+p42 = aw18 * bw25
+p43 = aw30 * bw12
+p44 = aw24 * bw18
+p45 = aw17 * bw7
+p46 = aw12 * bw11
+p47 = aw4 * bw19
+p48 = aw31 * bw3
+p49 = aw23 * bw14
+v0 = p19 + p17
+v1 = p22 - p24
+v2 = p9 + p7
+v3 = p15 + v0
+v4 = p20 + v1
+l140 = p5 + v2
+v5 = v3 + l140
+l142 = p10 + v4
+v6 = v5 + l142
+v7 = p25 + v5
+l145 = v4 - p0
+v8 = v3 + l145
+v9 = v6 - p14
+v10 = p29 - v7
+v11 = p4 - v8
+v12 = p12 - v9
+v13 = v10 - p27
+v14 = p49 - p45
+v15 = v11 - p2
+v16 = p34 - p30
+v17 = p35 - p39
+v18 = p41 - p40
+l157 = v14 - p48
+v19 = v15 + l157
+l159 = v16 - p33
+v20 = l159 - v12
+v21 = p40 - p44
+l162 = v17 - p37
+v22 = v13 + l162
+l164 = p36 - p35
+v23 = v18 + l164
+l166 = p30 - p31
+v24 = v19 + l166
+l168 = p38 - v17
+v25 = l168 - v20
+l170 = p43 + v21
+v26 = v19 - l170
+l172 = v14 - p47
+v27 = v20 + l172
+l174 = p42 + v21
+v28 = v22 + l174
+l176 = p32 + v16
+v29 = v22 + l176
+l178 = p46 - p45
+v30 = v18 + l178
+z0 = v15 - v12
+l181 = p1 + v30
+z1 = v8 + l181
+l183 = v30 + p6
+l184 = v2 - l183
+z2 = v29 + l184
+l186 = p11 - v6
+z3 = l186 - v29
+l188 = v11 - p3
+z4 = v27 + l188
+z5 = -v15
+l191 = v0 - p16
+z6 = v28 + l191
+l193 = p21 + v1
+l194 = l193 - v27
+z7 = l194 - v28
+l196 = p8 - p7
+l197 = l196 + v26
+z8 = l197 - v25
+l199 = p18 - p17
+z9 = l199 - v26
+z10 = v13
+l202 = p26 + v7
+z11 = v25 + l202
+l204 = v9 - p13
+z12 = v24 + l204
+l206 = v23 + p23
+l207 = l206 - p22
+z13 = l207 - v24
+l209 = p28 + v23
+z14 = v10 - l209
+z15 = v12 - v13
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

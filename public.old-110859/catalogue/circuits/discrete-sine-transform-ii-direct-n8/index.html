@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Direct discrete sine transform of type II for n = 8 | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/discrete-sine-transform-ii/">Discrete sine transform of type II</a> › C000454</nav>
+<h1>Direct discrete sine transform of type II for n = 8</h1><p class="record-id">Circuit C000454</p><p>Zero products and 112 operations in all.</p>
+<section><h2>Algorithm A000389</h2><p>The algorithm expands every output coordinate of the map in the basis of its objects and evaluates each term of the expansion as written.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code># Direct circuit of Discrete sine transform of type II
+input a0 a1 a2 a3 a4 a5 a6 a7
+constant c1 = root(128*c1^8 - 256*c1^6 + 160*c1^4 - 32*c1^2 + 1, 0.98078528040323044913)
+constant c2 = root(c2 - 2*c1^2 + 1, 0.92387953251128675613)
+constant c3 = root(c3 - 4*c1^3 + 3*c1, 0.83146961230254523708)
+constant c4 = root(c4 - 8*c1^4 + 8*c1^2 - 1, 0.70710678118654752440)
+constant c5 = root(c5 - 16*c1^5 + 20*c1^3 - 5*c1, 0.55557023301960222474)
+constant c6 = root(c6 - 32*c1^6 + 48*c1^4 - 18*c1^2 + 1, 0.38268343236508977173)
+constant c7 = root(c7 - 64*c1^7 + 112*c1^5 - 56*c1^3 + 7*c1, 0.19509032201612826785)
+output o0 o1 o2 o3 o4 o5 o6 o7
+m_c7_a0 = c7 * a0
+m_c5_a1 = c5 * a1
+m_c3_a2 = c3 * a2
+m_c1_a3 = c1 * a3
+m_c1_a4 = c1 * a4
+m_c3_a5 = c3 * a5
+m_c5_a6 = c5 * a6
+m_c7_a7 = c7 * a7
+o0 = m_c7_a0 + m_c5_a1 + m_c3_a2 + m_c1_a3 + m_c1_a4 + m_c3_a5 + m_c5_a6 + m_c7_a7
+m_c6_a0 = c6 * a0
+m_c2_a1 = c2 * a1
+m_c2_a2 = c2 * a2
+m_c6_a3 = c6 * a3
+m_c6_a4 = c6 * a4
+m_c2_a5 = c2 * a5
+m_c2_a6 = c2 * a6
+m_c6_a7 = c6 * a7
+o1 = m_c6_a0 + m_c2_a1 + m_c2_a2 + m_c6_a3 - m_c6_a4 - m_c2_a5 - m_c2_a6 - m_c6_a7
+m_c5_a0 = c5 * a0
+m_c1_a1 = c1 * a1
+m_c7_a2 = c7 * a2
+m_c3_a3 = c3 * a3
+m_c3_a4 = c3 * a4
+m_c7_a5 = c7 * a5
+m_c1_a6 = c1 * a6
+m_c5_a7 = c5 * a7
+o2 = m_c5_a0 + m_c1_a1 + m_c7_a2 - m_c3_a3 - m_c3_a4 + m_c7_a5 + m_c1_a6 + m_c5_a7
+m_c4_a0 = c4 * a0
+m_c4_a1 = c4 * a1
+m_c4_a2 = c4 * a2
+m_c4_a3 = c4 * a3
+m_c4_a4 = c4 * a4
+m_c4_a5 = c4 * a5
+m_c4_a6 = c4 * a6
+m_c4_a7 = c4 * a7
+o3 = m_c4_a0 + m_c4_a1 - m_c4_a2 - m_c4_a3 + m_c4_a4 + m_c4_a5 - m_c4_a6 - m_c4_a7
+m_c3_a0 = c3 * a0
+m_c7_a1 = c7 * a1
+m_c1_a2 = c1 * a2
+m_c5_a3 = c5 * a3
+m_c5_a4 = c5 * a4
+m_c1_a5 = c1 * a5
+m_c7_a6 = c7 * a6
+m_c3_a7 = c3 * a7
+o4 = m_c3_a0 + m_c7_a1 - m_c1_a2 + m_c5_a3 + m_c5_a4 - m_c1_a5 + m_c7_a6 + m_c3_a7
+m_c2_a0 = c2 * a0
+m_c6_a1 = c6 * a1
+m_c6_a2 = c6 * a2
+m_c2_a3 = c2 * a3
+m_c2_a4 = c2 * a4
+m_c6_a5 = c6 * a5
+m_c6_a6 = c6 * a6
+m_c2_a7 = c2 * a7
+o5 = m_c2_a0 - m_c6_a1 - m_c6_a2 + m_c2_a3 - m_c2_a4 + m_c6_a5 + m_c6_a6 - m_c2_a7
+m_c1_a0 = c1 * a0
+m_c3_a1 = c3 * a1
+m_c5_a2 = c5 * a2
+m_c7_a3 = c7 * a3
+m_c7_a4 = c7 * a4
+m_c5_a5 = c5 * a5
+m_c3_a6 = c3 * a6
+m_c1_a7 = c1 * a7
+o6 = m_c1_a0 - m_c3_a1 + m_c5_a2 - m_c7_a3 - m_c7_a4 + m_c5_a5 - m_c3_a6 + m_c1_a7
+o7 = a0 - a1 + a2 - a3 + a4 - a5 + a6 - a7
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

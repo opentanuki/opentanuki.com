@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Direct commutator in the Zinbiel algebra $Z^4_3$ | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/zinbiel-z4-3-commutator/">Zinbiel algebra Z^4_3 commutator</a> › C001655</nav>
+<h1>Direct commutator in the Zinbiel algebra <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>Z</mi><mn>3</mn><mn>4</mn></msubsup></mrow><annotation encoding="application/x-tex">Z^4_3</annotation></semantics></math></span></h1><p class="record-id">Circuit C001655</p><p>Subtract the product in reverse order to obtain two alternating minors.</p>
+<section><h2>Algorithm A001433</h2><p>The algorithm expands every output coordinate of the map in the basis of its objects and evaluates each term of the expansion as written.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input x1 x2 x3 x4
+input y1 y2 y3 y4
+output zero zero u v
+p = x1 * y2
+q = x2 * y1
+r = x1 * y3
+s = x3 * y1
+u = 2*p - 2*q
+v = r - s
+copy = p
+zero = p - copy
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

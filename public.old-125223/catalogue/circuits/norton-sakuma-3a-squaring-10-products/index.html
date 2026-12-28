@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Norton-Sakuma algebra 3A squaring with ten products | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/norton-sakuma-3a-squaring/">Norton-Sakuma algebra 3A squaring</a> › C002089</nav>
+<h1>Norton-Sakuma algebra 3A squaring with ten products</h1><p class="record-id">Circuit C002089</p><p>Ten products and 58 operations in all.</p>
+<section><h2>Algorithm A001841</h2><p>The algorithm expands every output coordinate of the map in the basis of its objects and evaluates each term of the expansion as written.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input x0 x1 x2 x3
+output h0 h1 h2 h3
+wh00 = x0 * x0
+wh01 = x0 * x1
+wh02 = x0 * x2
+wh03 = x0 * x3
+wh11 = x1 * x1
+wh12 = x1 * x2
+wh13 = x1 * x3
+wh22 = x2 * x2
+wh23 = x2 * x3
+wh33 = x3 * x3
+h0 = wh00 + 4/9*wh03 + wh01/8 + wh02/8 + wh12/16 - 2/9*wh13 - 2/9*wh23
+h1 = wh11 + 4/9*wh13 + wh01/8 + wh12/8 + wh02/16 - 2/9*wh03 - 2/9*wh23
+h2 = wh22 + 4/9*wh23 + wh02/8 + wh12/8 + wh01/16 - 2/9*wh03 - 2/9*wh13
+h3 = wh33 + 5/16*wh03 + 5/16*wh13 + 5/16*wh23 - 135/1024*wh01 - 135/1024*wh02 - 135/1024*wh12
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

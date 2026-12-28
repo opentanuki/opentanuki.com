@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Pauli algebra squaring with 13 products and 30 gates | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/pauli-algebra-squaring/">Pauli algebra squaring</a> › C003944</nav>
+<h1>Pauli algebra squaring with 13 products and 30 gates</h1><p class="record-id">Circuit C003944</p><p>A common product enters both coordinates of a difference of squares, and its factors reuse differences from the vector coefficients.</p>
+<section><h2>Algorithm A003542</h2><p>Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>e</mi><mn>2</mn></msub><mo separator="true">,</mo><msub><mi>e</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">e_1,e_2,e_3</annotation></semantics></math></span> be the Pauli generators, with increasing subscripts denoting ordered products. Set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mi>i</mi><mo separator="true">,</mo><mi>j</mi><mo separator="true">,</mo><mi>k</mi><mo separator="true">,</mo><mi>h</mi><mo separator="true">,</mo><mi>h</mi><mi>i</mi><mo separator="true">,</mo><mi>h</mi><mi>j</mi><mo separator="true">,</mo><mi>h</mi><mi>k</mi><mo stretchy="false">)</mo><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mo form="prefix">−</mo><msub><mi>e</mi><mn>13</mn></msub><mo separator="true">,</mo><msub><mi>e</mi><mn>23</mn></msub><mo separator="true">,</mo><msub><mi>e</mi><mn>12</mn></msub><mo separator="true">,</mo><mo form="prefix">−</mo><msub><mi>e</mi><mn>123</mn></msub><mo separator="true">,</mo><msub><mi>e</mi><mn>2</mn></msub><mo separator="true">,</mo><msub><mi>e</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>e</mi><mn>3</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1,i,j,k,h,hi,hj,hk)\coloneqq(1,-e_{13},e_{23},e_{12},-e_{123},e_{2},e_{1},e_{3})</annotation></semantics></math></span>. The first three nonscalar units satisfy the quaternion relations, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span> is a central square root of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix">−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></span>. Set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mi>I</mi><mo separator="true">,</mo><mi>J</mi><mo separator="true">,</mo><mi>K</mi><mo separator="true">,</mo><mi>H</mi><mo separator="true">,</mo><mi>H</mi><mi>I</mi><mo separator="true">,</mo><mi>H</mi><mi>J</mi><mo separator="true">,</mo><mi>H</mi><mi>K</mi><mo stretchy="false">)</mo><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mo form="prefix">−</mo><mi>i</mi><mo separator="true">,</mo><mo form="prefix">−</mo><mi>h</mi><mi>j</mi><mo separator="true">,</mo><mi>h</mi><mi>k</mi><mo separator="true">,</mo><mo form="prefix">−</mo><mi>h</mi><mo separator="true">,</mo><mi>h</mi><mi>i</mi><mo separator="true">,</mo><mo form="prefix">−</mo><mi>j</mi><mo separator="true">,</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1,I,J,K,H,HI,HJ,HK)\coloneqq(1,-i,-hj,hk,-h,hi,-j,k)</annotation></semantics></math></span>. Then <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>I</mi><mn>2</mn></msup><mo>=</mo><mo form="prefix">−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">I^2=-1</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>J</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">J^2=1</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mi>J</mi><mo>=</mo><mi>K</mi><mo>=</mo><mo form="prefix">−</mo><mi>J</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">IJ=K=-JI</annotation></semantics></math></span>. In this basis the Pauli algebra is a split quaternion algebra over <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo stretchy="false">[</mo><mi>H</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">R[H]</annotation></semantics></math></span>. Write the input as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>+</mo><mi>X</mi><mi>I</mi><mo>+</mo><mi>Y</mi><mi>J</mi><mo>+</mo><mi>Z</mi><mi>K</mi></mrow><annotation encoding="application/x-tex">W+XI+YJ+ZK</annotation></semantics></math></span> over the central algebra. Compute <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>W</mi><mi>X</mi></mrow><annotation encoding="application/x-tex">2WX</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>W</mi><mi>Z</mi></mrow><annotation encoding="application/x-tex">2WZ</annotation></semantics></math></span> with three products each. Use <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>W</mi><mo>+</mo><mi>Y</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(W+Y)^2</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>W</mi><mo>−</mo><mi>Y</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(W-Y)^2</annotation></semantics></math></span> to recover <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>W</mi><mn>2</mn></msup><mo>+</mo><msup><mi>Y</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">W^2+Y^2</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>W</mi><mi>Y</mi></mrow><annotation encoding="application/x-tex">2WY</annotation></semantics></math></span> by averaging their sum and their difference. To obtain the remaining scalar contribution <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>Z</mi><mn>2</mn></msup><mo>−</mo><msup><mi>X</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">Z^2-X^2</annotation></semantics></math></span>, set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>+</mo><mi>H</mi><mi>u</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>Z</mi><mo>−</mo><mi>X</mi></mrow><annotation encoding="application/x-tex">s+Hu\coloneqq Z-X</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>+</mo><mi>H</mi><mi>v</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>Z</mi><mo>+</mo><mi>X</mi></mrow><annotation encoding="application/x-tex">t+Hv\coloneqq Z+X</annotation></semantics></math></span>. The component differences already used for the vector coefficients give <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>−</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">s-u</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>−</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">t-v</annotation></semantics></math></span> by one subtraction and one addition. With <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>u</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mi>v</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">p\coloneqq u(t-v)</annotation></semantics></math></span>, the two coordinates of the contribution are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>+</mo><mo stretchy="false">(</mo><mi>s</mi><mo>−</mo><mi>u</mi><mo stretchy="false">)</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">p+(s-u)t</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>+</mo><mo stretchy="false">(</mo><mi>s</mi><mo>+</mo><mi>u</mi><mo stretchy="false">)</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">p+(s+u)v</annotation></semantics></math></span>.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input a0 a1 a2 a3 a4 a5 a6 a7
+output c0 c1 c2 c3 c4 c5 c6 c7
+u = a0 + a1
+v = a6 + a7
+r = u * v
+d = u + v
+e = u - v
+m = d * e
+p0 = a0 + a7
+q0 = a0 - a7
+w = a0 - a1
+t = a6 - a7
+s = w * t
+c6 = s + r
+d2 = w - t
+e2 = w + t
+n = d2 * e2
+c1 = m/2 - n/2
+h1 = a2 - a5
+x1 = q0 * a5
+y1 = p0 * a2
+u1 = a7 * h1
+c5 = 2*x1 - 2*u1
+c2 = 2*y1 - 2*u1
+h3 = a4 - a3
+x3 = q0 * a4
+y3 = p0 * a3
+u3 = a7 * h3
+c4 = 2*x3 + 2*u3
+c3 = 2*y3 + 2*u3
+a = h3 + h1
+b = h3 - h1
+U = a3 - a2
+S = a + 2*U
+T = a4 + a5
+V = a3 + a2
+p = U * b
+q = S * V
+l = a * T
+c0 = m + p + l - c1
+c7 = r + p + q - s
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

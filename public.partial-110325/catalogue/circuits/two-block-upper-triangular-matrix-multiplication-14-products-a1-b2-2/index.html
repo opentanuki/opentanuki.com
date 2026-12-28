@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Two-block upper triangular matrix multiplication with fourteen products for a = 1, b = 2 | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/two-block-upper-triangular-matrix-multiplication/">Two-block upper triangular matrix multiplication</a> › C003928</nav>
+<h1>Two-block upper triangular matrix multiplication with fourteen products for a = 1, b = 2</h1><p class="record-id">Circuit C003928</p><p>Fourteen products and eighteen gates.</p>
+<section><h2>Algorithm A003527</h2><p>Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span> be block upper triangular matrices with diagonal blocks of sizes one and two over a commutative ring. Write the lower right block of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span> with rows <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>e</mi><mo separator="true">,</mo><mi>f</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(e,f)</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>g</mi><mo separator="true">,</mo><mi>h</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(g,h)</annotation></semantics></math></span>, and compute <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">fg</annotation></semantics></math></span> once. For a row <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(x,y)</annotation></semantics></math></span> define <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>x</mi><mo>−</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">p\coloneqq x-g</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>y</mi><mo>−</mo><mi>f</mi></mrow><annotation encoding="application/x-tex">q\coloneqq y-f</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>p</mi><mi>q</mi><mo>−</mo><mi>f</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">s\coloneqq pq-fg</annotation></semantics></math></span>. The row times the block is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">(</mo><mi>q</mi><mo>+</mo><mi>e</mi><mo stretchy="false">)</mo><mo>−</mo><mi>s</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">(</mo><mi>p</mi><mo>+</mo><mi>h</mi><mo stretchy="false">)</mo><mo>−</mo><mi>s</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(x(q+e)-s,y(p+h)-s)</annotation></semantics></math></span>. Use this formula on the last two rows and compute the first row directly. For the two columns <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">C_1</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">C_2</annotation></semantics></math></span> of the lower right block, this applies the even inner dimension construction of Rosowski to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>C</mi><mn>1</mn></msub><mo>−</mo><msub><mi>C</mi><mn>2</mn></msub><mo separator="true">,</mo><mo form="prefix">−</mo><msub><mi>C</mi><mn>1</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(C_1-C_2,-C_1)</annotation></semantics></math></span> and combines the output expressions to recover the original columns.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input a0 a1 a2 a3 a4 a5 a6
+input b0 b1 b2 b3 b4 b5 b6
+output c0 c1 c2 c3 c4 c5 c6
+c0 = a0 * b0
+h = b4 * b5
+dx0 = a1 * b3
+dy0 = a2 * b6
+lp = a2 * b5
+l = lp + dx0
+rp = a1 * b4
+r = rp + dy0
+p1 = a3 - b5
+q1 = a4 - b4
+pq1 = p1 * q1
+s1 = pq1 - h
+u1 = q1 + b3
+v1 = p1 + b6
+x1 = a3 * u1
+y1 = a4 * v1
+c3 = x1 - s1
+c4 = y1 - s1
+p2 = a5 - b5
+q2 = a6 - b4
+pq2 = p2 * q2
+s2 = pq2 - h
+u2 = q2 + b3
+v2 = p2 + b6
+x2 = a5 * u2
+y2 = a6 * v2
+c5 = x2 - s2
+c6 = y2 - s2
+c1p = a0 * b1
+c1 = c1p + l
+c2p = a0 * b2
+c2 = c2p + r
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

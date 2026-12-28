@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Three-by-four by four-by-four matrix multiplication with triangular row sums and 36 products | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/matrix-multiplication/">Matrix multiplication</a> › C004046</nav>
+<h1>Three-by-four by four-by-four matrix multiplication with triangular row sums and 36 products</h1><p class="record-id">Circuit C004046</p><p>In all 36 products and 88 gates.</p>
+<section><h2>Algorithm A003640</h2><p>Apply the transposed even pairing of Rosowski after a change of row basis. For a pair of inner indices, write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo separator="true">,</mo><mi>c</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(a,b,c)</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>d</mi><mo separator="true">,</mo><mi>e</mi><mo separator="true">,</mo><mi>f</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(d,e,f)</annotation></semantics></math></span> for the columns on the left, and write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>u</mi><mo separator="true">,</mo><mi>v</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(u,v)</annotation></semantics></math></span> for the corresponding entries in one column on the right. Set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>v</mi><mo stretchy="false">(</mo><mi>u</mi><mo>+</mo><mi>f</mi><mo>+</mo><mi>e</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P\coloneqq v(u+f+e)</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><mi>v</mi><mo>−</mo><mi>b</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>u</mi><mo>+</mo><mi>f</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Q\coloneqq (v-b)(u+f)</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><mi>v</mi><mo>+</mo><mi>a</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>u</mi><mo>+</mo><mi>f</mi><mo>+</mo><mi>e</mi><mo>+</mo><mi>d</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">R\coloneqq (v+a)(u+f+e+d)</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><mi>v</mi><mo>−</mo><mi>b</mi><mo>−</mo><mi>c</mi><mo stretchy="false">)</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">S\coloneqq (v-b-c)u</annotation></semantics></math></span>. Use the shared corrections <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>b</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">G\coloneqq bf</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>a</mi><mo stretchy="false">(</mo><mi>d</mi><mo>+</mo><mi>e</mi><mo>+</mo><mi>f</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">H\coloneqq a(d+e+f)</annotation></semantics></math></span>. Sum each quantity over both index pairs, and put <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>Q</mi><mo>+</mo><mi>G</mi></mrow><annotation encoding="application/x-tex">T\coloneqq Q+G</annotation></semantics></math></span>. The output column consists of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>−</mo><mi>P</mi><mo>−</mo><mi>H</mi></mrow><annotation encoding="application/x-tex">R-P-H</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>−</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">P-T</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>−</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">T-S</annotation></semantics></math></span>.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11
+input b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15
+output w93 w101 w109 w117 w94 w102 w110 w118 w95 w103 w111 w119
+w0 = b4 - a4
+w1 = b0 + a9
+w2 = w1 + a5
+w3 = w2 + a1
+p4 = b4 * w2
+p5 = w0 * w1
+w6 = b4 + a0
+p7 = w6 * w3
+w8 = w0 - a8
+p9 = w8 * b0
+w10 = b5 - a4
+w11 = b1 + a9
+w12 = w11 + a5
+w13 = w12 + a1
+p14 = b5 * w12
+p15 = w10 * w11
+w16 = b5 + a0
+p17 = w16 * w13
+w18 = w10 - a8
+p19 = w18 * b1
+w20 = b6 - a4
+w21 = b2 + a9
+w22 = w21 + a5
+w23 = w22 + a1
+p24 = b6 * w22
+p25 = w20 * w21
+w26 = b6 + a0
+p27 = w26 * w23
+w28 = w20 - a8
+p29 = w28 * b2
+w30 = b7 - a4
+w31 = b3 + a9
+w32 = w31 + a5
+w33 = w32 + a1
+p34 = b7 * w32
+p35 = w30 * w31
+w36 = b7 + a0
+p37 = w36 * w33
+w38 = w30 - a8
+p39 = w38 * b3
+p40 = a4 * a9
+w41 = w33 - b3
+p42 = a0 * w41
+w43 = b12 - a6
+w44 = b8 + a11
+w45 = w44 + a7
+w46 = w45 + a3
+p47 = b12 * w45
+p48 = w43 * w44
+w49 = b12 + a2
+p50 = w49 * w46
+w51 = w43 - a10
+p52 = w51 * b8
+w53 = b13 - a6
+w54 = b9 + a11
+w55 = w54 + a7
+w56 = w55 + a3
+p57 = b13 * w55
+p58 = w53 * w54
+w59 = b13 + a2
+p60 = w59 * w56
+w61 = w53 - a10
+p62 = w61 * b9
+w63 = b14 - a6
+w64 = b10 + a11
+w65 = w64 + a7
+w66 = w65 + a3
+p67 = b14 * w65
+p68 = w63 * w64
+w69 = b14 + a2
+p70 = w69 * w66
+w71 = w63 - a10
+p72 = w71 * b10
+w73 = b15 - a6
+w74 = b11 + a11
+w75 = w74 + a7
+w76 = w75 + a3
+p77 = b15 * w75
+p78 = w73 * w74
+w79 = b15 + a2
+p80 = w79 * w76
+w81 = w73 - a10
+p82 = w81 * b11
+p83 = a6 * a11
+w84 = w76 - b11
+p85 = a2 * w84
+w86 = p40 + p83
+w87 = p42 + p85
+w88 = p4 + p47
+w89 = p5 + p48
+w90 = p7 + p50
+w91 = p9 + p52
+w92 = w89 + w86
+w93 = w90 - w88 - w87
+w94 = w88 - w92
+w95 = w92 - w91
+w96 = p14 + p57
+w97 = p15 + p58
+w98 = p17 + p60
+w99 = p19 + p62
+w100 = w97 + w86
+w101 = w98 - w96 - w87
+w102 = w96 - w100
+w103 = w100 - w99
+w104 = p24 + p67
+w105 = p25 + p68
+w106 = p27 + p70
+w107 = p29 + p72
+w108 = w105 + w86
+w109 = w106 - w104 - w87
+w110 = w104 - w108
+w111 = w108 - w107
+w112 = p34 + p77
+w113 = p35 + p78
+w114 = p37 + p80
+w115 = p39 + p82
+w116 = w113 + w86
+w117 = w114 - w112 - w87
+w118 = w112 - w116
+w119 = w116 - w115
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

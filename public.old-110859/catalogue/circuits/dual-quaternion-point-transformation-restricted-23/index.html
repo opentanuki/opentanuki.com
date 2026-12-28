@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Dual quaternion point transformation with 23 products and 24 gates | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/dual-quaternion-point-transformation/">Dual quaternion transformation of points</a> › C000364</nav>
+<h1>Dual quaternion point transformation with 23 products and 24 gates</h1><p class="record-id">Circuit C000364</p><p>The point transformation uses 23 products and 24 gates.</p>
+<section><h2>Algorithm A000321</h2><p>Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>+</mo><mi>ε</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">p+\varepsilon q</annotation></semantics></math></span> be the dual quaternion, and let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> be the pure quaternion representing the point. Define <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>p</mi><mi>x</mi><mo>+</mo><mn>2</mn><mi>q</mi></mrow><annotation encoding="application/x-tex">v \coloneqq px+2q</annotation></semantics></math></span>. The transformed point is the imaginary part of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mover accent="true"><mi>p</mi><mo>ˉ</mo></mover></mrow><annotation encoding="application/x-tex">v\bar p</annotation></semantics></math></span> because <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>x</mi><mover accent="true"><mi>p</mi><mo>ˉ</mo></mover></mrow><annotation encoding="application/x-tex">px\bar p</annotation></semantics></math></span> is pure and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi mathvariant="normal">Im</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>q</mi><mover accent="true"><mi>p</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo><mo>=</mo><mi>q</mi><mover accent="true"><mi>p</mi><mo>ˉ</mo></mover><mo>−</mo><mi>p</mi><mover accent="true"><mi>q</mi><mo>ˉ</mo></mover></mrow><annotation encoding="application/x-tex">2\operatorname{Im}(q\bar p)=q\bar p-p\bar q</annotation></semantics></math></span>. The first stage computes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">px</annotation></semantics></math></span> with 11 products, and the second uses 12 products for the three imaginary coordinates.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input a0 a1 a2 a3 a4 a5 a6 a7
+input b1 b2 b3
+output c1 c2 c3
+g0 = a3 + a0
+d0 = b1 - b2
+m0 = a3 * b3
+m1 = a3 * b1
+m2 = a2 * b2
+m3 = a2 * b3
+m4 = a2 * b1
+m5 = a1 * b2
+m6 = a1 * b3
+m7 = a1 * b1
+m8 = a0 * b2
+m9 = a0 * b3
+m10 = g0 * d0
+v3 = 2*a7 + m5 + m9 - m4
+v2 = 2*a6 + m1 + m8 - m6
+v1 = 2*a5 + m3 + m10 + m8 - m1
+v0 = 2*a4 - m0 - m2 - m7
+n0 = a2 * v3
+n1 = a1 * v3
+n2 = a0 * v3
+n3 = a3 * v2
+n4 = a1 * v2
+n5 = a0 * v2
+n6 = a3 * v1
+n7 = a2 * v1
+n8 = a0 * v1
+n9 = a3 * v0
+n10 = a2 * v0
+n11 = a1 * v0
+c1 = n0 + n8 - n3 - n11
+c2 = n5 + n6 - n1 - n10
+c3 = n2 + n4 - n7 - n9
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

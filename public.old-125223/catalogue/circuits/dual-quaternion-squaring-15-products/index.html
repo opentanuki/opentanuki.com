@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Dual quaternion squaring with fifteen products | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/dual-quaternion-squaring/">Dual quaternion squaring</a> › C000151</nav>
+<h1>Dual quaternion squaring with fifteen products</h1><p class="record-id">Circuit C000151</p><p>Fifteen products and thirteen gates, which reuse the sum of the first two coordinates in the factored real square and in one mixed product.</p>
+<section><h2>Algorithm A000121</h2><p>Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mi>p</mi><mo>+</mo><mi>ε</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">\sigma = p + \varepsilon q</annotation></semantics></math></span>. The algorithm factors the real part as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>p</mi><mn>0</mn></msub><mo>+</mo><msub><mi>p</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msub><mi>p</mi><mn>0</mn></msub><mo>−</mo><msub><mi>p</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo>−</mo><msubsup><mi>p</mi><mn>2</mn><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>p</mi><mn>3</mn><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">(p_0 + p_1)(p_0 - p_1) - p_2^2 - p_3^2</annotation></semantics></math></span> and computes the dual coordinate on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mi>i</mi></mrow><annotation encoding="application/x-tex">\varepsilon i</annotation></semantics></math></span> from</p><div class="table-scroll"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>p</mi><mn>0</mn></msub><msub><mi>q</mi><mn>1</mn></msub><mo>+</mo><msub><mi>p</mi><mn>1</mn></msub><msub><mi>q</mi><mn>0</mn></msub><mo>=</mo><mo stretchy="false">(</mo><msub><mi>p</mi><mn>0</mn></msub><mo>+</mo><msub><mi>p</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msub><mi>q</mi><mn>0</mn></msub><mo>+</mo><msub><mi>q</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo>−</mo><msub><mi>p</mi><mn>0</mn></msub><msub><mi>q</mi><mn>0</mn></msub><mo>−</mo><msub><mi>p</mi><mn>1</mn></msub><msub><mi>q</mi><mn>1</mn></msub><mtext> </mtext><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">p_0q_1 + p_1q_0 = (p_0 + p_1)(q_0 + q_1) - p_0q_0 - p_1q_1\,.</annotation></semantics></math></span></div></section><section><h2>Circuit program</h2><pre class="table-scroll"><code># Dual quaternion squaring z = x^2 in the basis 1, i, j, k, eps, eps i, eps j, eps k,
+# with eps central and eps^2 = 0,
+# where x = a0 + a1 i + a2 j + a3 k + a4 eps + a5 eps i + a6 eps j + a7 eps k
+# and z = c0 + c1 i + c2 j + c3 k + c4 eps + c5 eps i + c6 eps j + c7 eps k.
+input a0 a1 a2 a3 a4 a5 a6 a7
+output c0 c1 c2 c3 c4 c5 c6 c7
+d = 2*a0
+u = a0 + a1
+v = a0 - a1
+w = u * v
+s2 = a2 * a2
+s3 = a3 * a3
+c0 = w - s2 - s3
+t0 = a0 * a4
+t1 = a1 * a5
+t2 = a2 * a6
+t3 = a3 * a7
+t = t1 + t2 + t3
+c4 = 2*t0 - 2*t
+c1 = d * a1
+v1 = a4 + a5
+k1 = u * v1
+l1 = t0 + t1
+c5 = 2*k1 - 2*l1
+c2 = d * a2
+x2 = a0 * a6
+y2 = a4 * a2
+c6 = 2*x2 + 2*y2
+c3 = d * a3
+x3 = a0 * a7
+y3 = a4 * a3
+c7 = 2*x3 + 2*y3
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Rotation matrix with nine products | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/quaternion-rotation-matrix/">Quaternion rotation matrix</a> › C000026</nav>
+<h1>Rotation matrix with nine products</h1><p class="record-id">Circuit C000026</p><p>Nine products of affine forms and fifteen gates, the point with the fewest products on the Pareto front of products and gates in dyadic programs over fields of characteristic 0.</p>
+<section><h2>Algorithm A000025</h2><p>Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi><mo>+</mo><mi>c</mi><mi>j</mi><mo>+</mo><mi>d</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">x = a + bi + cj + dk</annotation></semantics></math></span> and set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>1</mn></msub><mo><mi mathvariant="normal">≔</mi></mo><mi>a</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">f_1 \coloneqq a + b</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>2</mn></msub><mo><mi mathvariant="normal">≔</mi></mo><mi>a</mi><mo>−</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">f_2 \coloneqq a - b</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>3</mn></msub><mo><mi mathvariant="normal">≔</mi></mo><mi>c</mi><mo>+</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">f_3 \coloneqq c + d</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>4</mn></msub><mo><mi mathvariant="normal">≔</mi></mo><mi>c</mi><mo>−</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">f_4 \coloneqq c - d</annotation></semantics></math></span>. The algorithm forms the products in the identities</p><div class="table-scroll"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left right left" columnspacing="0em 1em 0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><msup><mi>b</mi><mn>2</mn></msup><mo>±</mo><mo stretchy="false">(</mo><msup><mi>c</mi><mn>2</mn></msup><mo>−</mo><msup><mi>d</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><msub><mi>f</mi><mn>1</mn></msub><msub><mi>f</mi><mn>2</mn></msub><mo>±</mo><msub><mi>f</mi><mn>3</mn></msub><msub><mi>f</mi><mn>4</mn></msub><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mn>2</mn><mo stretchy="false">(</mo><mi>b</mi><mi>c</mi><mo>+</mo><mi>a</mi><mi>d</mi><mo stretchy="false">)</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><msub><mi>f</mi><mn>1</mn></msub><msub><mi>f</mi><mn>3</mn></msub><mo>−</mo><msub><mi>f</mi><mn>2</mn></msub><msub><mi>f</mi><mn>4</mn></msub><mo separator="true">,</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mn>2</mn><mo stretchy="false">(</mo><mi>b</mi><mi>d</mi><mo>+</mo><mi>a</mi><mi>c</mi><mo stretchy="false">)</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><msub><mi>f</mi><mn>1</mn></msub><msub><mi>f</mi><mn>3</mn></msub><mo>+</mo><msub><mi>f</mi><mn>2</mn></msub><msub><mi>f</mi><mn>4</mn></msub><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mn>2</mn><mo stretchy="false">(</mo><mi>b</mi><mi>c</mi><mo>−</mo><mi>a</mi><mi>d</mi><mo stretchy="false">)</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><msub><mi>f</mi><mn>1</mn></msub><msub><mi>f</mi><mn>4</mn></msub><mo>−</mo><msub><mi>f</mi><mn>2</mn></msub><msub><mi>f</mi><mn>3</mn></msub><mo separator="true">,</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mo form="prefix">−</mo><mn>2</mn><mo stretchy="false">(</mo><mi>b</mi><mi>d</mi><mo>−</mo><mi>a</mi><mi>c</mi><mo stretchy="false">)</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><msub><mi>f</mi><mn>1</mn></msub><msub><mi>f</mi><mn>4</mn></msub><mo>+</mo><msub><mi>f</mi><mn>2</mn></msub><msub><mi>f</mi><mn>3</mn></msub><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mn>2</mn><mo stretchy="false">(</mo><mi>c</mi><mi>d</mi><mo>±</mo><mi>a</mi><mi>b</mi><mo stretchy="false">)</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mn>2</mn><mi>c</mi><mi>d</mi><mo>±</mo><mn>2</mn><mi>a</mi><mi>b</mi><mo separator="true">,</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><msup><mi>c</mi><mn>2</mn></msup><mo>−</mo><msup><mi>d</mi><mn>2</mn></msup></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mo stretchy="false">(</mo><msub><mi>f</mi><mn>1</mn></msub><mo>+</mo><msub><mi>f</mi><mn>3</mn></msub><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msub><mi>f</mi><mn>1</mn></msub><mo>−</mo><msub><mi>f</mi><mn>3</mn></msub><mo stretchy="false">)</mo><mo>+</mo><mn>2</mn><mo stretchy="false">(</mo><mi>c</mi><mi>d</mi><mo>−</mo><mi>a</mi><mi>b</mi><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">.</mi></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+a^2 - b^2 \pm (c^2 - d^2) &amp;= f_1f_2 \pm f_3f_4,\\
+2(bc + ad) &amp;= f_1f_3 - f_2f_4, &amp; 2(bd + ac) &amp;= f_1f_3 + f_2f_4,\\
+2(bc - ad) &amp;= f_1f_4 - f_2f_3, &amp; -2(bd - ac) &amp;= f_1f_4 + f_2f_3,\\
+2(cd \pm ab) &amp;= 2cd \pm 2ab, &amp; a^2 + b^2 - c^2 - d^2 &amp;= (f_1 + f_3)(f_1 - f_3) + 2(cd - ab)\,.
+\end{aligned}</annotation></semantics></math></span></div></section><section><h2>Circuit program</h2><pre class="table-scroll"><code># Matrix of v -&gt; x v conj(x) on the pure quaternions v = v1 i + v2 j + v3 k,
+# with entries r00 r01 r02 r10 r11 r12 r20 r21 r22 in row-major order,
+# for the quaternion x = a0 + a1 i + a2 j + a3 k.
+input a0 a1 a2 a3
+output r00 r01 r02 r10 r11 r12 r20 r21 r22
+f1 = a0 + a1
+f2 = a0 - a1
+f3 = a2 + a3
+f4 = a2 - a3
+f5 = f1 + f3
+f6 = f1 - f3
+P1 = f2 * f1
+P2 = f4 * f3
+P3 = f1 * f3
+P4 = f2 * f4
+P5 = f1 * f4
+P6 = f2 * f3
+M1 = a2 * a3
+M2 = a0 * a1
+P9 = f5 * f6
+r10 = P3 - P4
+r02 = P3 + P4
+r01 = P5 - P6
+t = P5 + P6
+r12 = 2*M1 - 2*M2
+r21 = 2*M1 + 2*M2
+r11 = P1 + P2
+r22 = P1 - P2
+r00 = P9 + r12
+r20 = -t
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

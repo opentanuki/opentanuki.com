@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Direct strictly upper triangular matrix squaring for n = 4 | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/strictly-upper-triangular-matrix-squaring/">Strictly upper triangular matrix squaring</a> › C003155</nav>
+<h1>Direct strictly upper triangular matrix squaring for n = 4</h1><p class="record-id">Circuit C003155</p><p>Four products and three gates.</p>
+<section><h2>Algorithm A002808</h2><p>The algorithm expands every output coordinate of the map in the basis of its objects and evaluates each term of the expansion as written.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code># Direct circuit of Strictly upper triangular matrix squaring
+input a0 a1 a2 a3 a4 a5
+output zero m_a0_a3 o2 zero m_a3_a5 zero
+zn = -a0
+zero = a0 + zn
+m_a0_a3 = a0 * a3
+m_a0_a4 = a0 * a4
+m_a1_a5 = a1 * a5
+o2 = m_a0_a4 + m_a1_a5
+m_a3_a5 = a3 * a5
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

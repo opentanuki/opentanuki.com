@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Eight-product truncated squaring with a shared half-sum | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/truncated-polynomial-squaring/">Truncated polynomial squaring</a> › C003362</nav>
+<h1>Eight-product truncated squaring with a shared half-sum</h1><p class="record-id">Circuit C003362</p><p>A half-sum of two products contributes to both the quadratic and quartic coefficients in a formula with forty-two operations when six is invertible.</p>
+<section><h2>Algorithm A002997</h2><p>Assume that six is invertible. Denote the input coefficients by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo separator="true">,</mo><mi>c</mi><mo separator="true">,</mo><mi>d</mi><mo separator="true">,</mo><mi>e</mi><mo separator="true">,</mo><mi>f</mi></mrow><annotation encoding="application/x-tex">a,b,c,d,e,f</annotation></semantics></math></span> in ascending order, and let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">y_i</annotation></semantics></math></span> be the coefficient of degree <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> in the square. Set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mn>0</mn></msub><mo><mi mathvariant="normal">≔</mi></mo><msup><mi>a</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y_0\coloneqq a^2</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mn>1</mn></msub><mo><mi mathvariant="normal">≔</mi></mo><mn>2</mn><mi>a</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">y_1\coloneqq 2ab</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>c</mi><mo stretchy="false">(</mo><mi>e</mi><mi mathvariant="normal">/</mi><mn>2</mn><mo>−</mo><mi>c</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Q\coloneqq c(e/2-c)</annotation></semantics></math></span>. For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>∈</mo><mo stretchy="false">{</mo><mn>1</mn><mo separator="true">,</mo><mo form="prefix">−</mo><mn>1</mn><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">s\in\{1,-1\}</annotation></semantics></math></span>, put
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>s</mi></msub><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><mn>2</mn><mi>a</mi><mo>+</mo><mi>c</mi><mi mathvariant="normal">/</mi><mn>2</mn><mo>+</mo><mi>s</mi><mi>b</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>e</mi><mo>+</mo><mn>2</mn><mi>s</mi><mi>d</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">H_s\coloneqq (2a+c/2+sb)(e+2sd)</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>s</mi></msub><mo><mi mathvariant="normal">≔</mi></mo><mi>a</mi><mo>+</mo><mi>c</mi><mo>+</mo><mi>s</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">L_s\coloneqq a+c+sb</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>s</mi></msub><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>L</mi><mi>s</mi></msub><mo stretchy="false">(</mo><mi>e</mi><mo>+</mo><mi>s</mi><mi>d</mi><mo>−</mo><mn>3</mn><msub><mi>L</mi><mi>s</mi></msub><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">K_s\coloneqq L_s(e+sd-3L_s/2)</annotation></semantics></math></span>.
+
+Define <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><msub><mi>H</mi><mn>1</mn></msub><mo>+</mo><msub><mi>H</mi><mrow><mo form="prefix">−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">U\coloneqq(H_1+H_{-1})/2</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>H</mi><mn>1</mn></msub><mo>−</mo><msub><mi>H</mi><mrow><mo form="prefix">−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">V\coloneqq H_1-H_{-1}</annotation></semantics></math></span>. The two highest coefficients are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mn>4</mn></msub><mo>=</mo><mi>U</mi><mo>−</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">y_4=U-Q</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mn>5</mn></msub><mo>=</mo><mi>V</mi><mo>+</mo><mn>2</mn><mi>a</mi><mo stretchy="false">(</mo><mi>f</mi><mo>−</mo><mn>4</mn><mi>d</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y_5=V+2a(f-4d)</annotation></semantics></math></span>. The middle coefficients are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mn>2</mn></msub><mo>=</mo><mo stretchy="false">(</mo><mi>U</mi><mo>−</mo><msub><mi>K</mi><mn>1</mn></msub><mo>−</mo><msub><mi>K</mi><mrow><mo form="prefix">−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>3</mn><mo>+</mo><mi>Q</mi><mo>−</mo><msub><mi>y</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">y_2=(U-K_1-K_{-1})/3+Q-y_0</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mn>3</mn></msub><mo>=</mo><mo stretchy="false">(</mo><mi>V</mi><mo>−</mo><msub><mi>K</mi><mn>1</mn></msub><mo>+</mo><msub><mi>K</mi><mrow><mo form="prefix">−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>3</mn><mo>−</mo><msub><mi>y</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">y_3=(V-K_1+K_{-1})/3-y_1</annotation></semantics></math></span>. The same values of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>+</mo><mi>s</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">e+sd</annotation></semantics></math></span> also enter <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">H_s</annotation></semantics></math></span> after a further addition of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">sd</annotation></semantics></math></span>.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input a0 a1 a2 a3 a4 a5
+output aa o1 o2 o3 o4 o5
+s = 2*a0
+z = a5 - 4*a3
+w = a4/2 - a2
+x = a0 + a2
+xp = x + a1
+xm = x - a1
+r = s + a2/2
+rp = r + a1
+rm = r - a1
+up = a4 + a3
+um = a4 - a3
+yp = up + a3
+ym = um - a3
+tp = up - 3/2*xp
+tm = um - 3/2*xm
+aa = a0 * a0
+o1 = s * a1
+q = a2 * w
+g = s * z
+hp = rp * yp
+hm = rm * ym
+kp = xp * tp
+km = xm * tm
+u = hp + hm
+v = hp - hm
+y = u/2
+o4 = y - q
+o5 = v + g
+j = y - kp - km
+k = v - kp + km
+o2 = j/3 + q - aa
+o3 = k/3 - o1
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

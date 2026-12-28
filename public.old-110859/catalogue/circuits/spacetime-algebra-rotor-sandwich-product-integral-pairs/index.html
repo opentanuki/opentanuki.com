@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Integral spacetime rotor sandwich with 40 products | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/spacetime-algebra-rotor-sandwich-product/">Spacetime algebra rotor sandwich product</a> › C001278</nav>
+<h1>Integral spacetime rotor sandwich with 40 products</h1><p class="record-id">Circuit C001278</p><p>In all 40 products and 74 gates.</p>
+<section><h2>Algorithm A001102</h2><p>Put <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>γ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">h\coloneqq\gamma_0</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>j</mi></msub><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>γ</mi><mi>j</mi></msub><mi>h</mi></mrow><annotation encoding="application/x-tex">g_j\coloneqq\gamma_j h</annotation></semantics></math></span> for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>j</mi><mo>≤</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">1\le j\le3</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo><mo><mi mathvariant="normal">≔</mi></mo><mi>h</mi><mover accent="true"><mi>A</mi><mo stretchy="true">~</mo></mover><mi>h</mi></mrow><annotation encoding="application/x-tex">\Theta(A)\coloneqq h\widetilde A h</annotation></semantics></math></span>, where the tilde denotes reversion. For a vector <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span> let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>v</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">H\coloneqq vh</annotation></semantics></math></span>. Multiplying the desired output on the right by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span> gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>H</mi><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>R</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">RH\Theta(R)</annotation></semantics></math></span>, where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span> is the even input.
+
+In the even blade basis, left and right multiplication by each <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">g_j</annotation></semantics></math></span> give symmetric signed permutations without fixed points. The scalar part of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">A\Theta(B)</annotation></semantics></math></span> is the coordinate dot product. Set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>R</mi><mi>H</mi></mrow><annotation encoding="application/x-tex">W\coloneqq RH</annotation></semantics></math></span>. The output coordinates are the dot products of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi></mrow><annotation encoding="application/x-tex">W</annotation></semantics></math></span> with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mn>1</mn></msub><mi>R</mi></mrow><annotation encoding="application/x-tex">g_1 R</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mn>2</mn></msub><mi>R</mi></mrow><annotation encoding="application/x-tex">g_2 R</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mn>3</mn></msub><mi>R</mi></mrow><annotation encoding="application/x-tex">g_3 R</annotation></semantics></math></span>.
+
+For a transposition with sign <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span> in right multiplication by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">g_j</annotation></semantics></math></span>, let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span> be the two rotor coordinates. Multiply <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mi>s</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">x+s y</annotation></semantics></math></span> by the corresponding vector coordinate, use the result with weights <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span>, and correct both diagonal terms. The corrected diagonal coefficient is the time coordinate minus the three spatial coordinates. For the output dot products, multiply the same rotor forms by the corresponding signed pairs of coordinates of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi></mrow><annotation encoding="application/x-tex">W</annotation></semantics></math></span>. Group the eight diagonal products by their correction signs and apply a four-point Walsh-Hadamard transform.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input a0 a1 a2 a3 a4 a5 a6 a7
+input b0 b1 b2 b3
+output w78 w79 w80 w81
+w0 = a0 - a1
+w1 = w0 * b1
+w2 = a2 - a3
+w3 = w2 * b1
+w4 = a4 - a5
+w5 = w4 * b1
+w6 = a6 - a7
+w7 = w6 * b1
+w8 = a0 - a2
+w9 = w8 * b2
+w10 = a1 + a3
+w11 = w10 * b2
+w12 = a4 - a6
+w13 = w12 * b2
+w14 = a5 + a7
+w15 = w14 * b2
+w16 = a0 - a4
+w17 = w16 * b3
+w18 = a1 + a5
+w19 = w18 * b3
+w20 = a2 + a6
+w21 = w20 * b3
+w22 = a3 - a7
+w23 = w22 * b3
+w24 = b0 - b1 - b2 - b3
+w25 = a0 * w24
+w26 = w1 + w9 + w17 + w25
+w27 = a1 * w24
+w28 = w11 + w19 + w27 - w1
+w29 = a2 * w24
+w30 = w3 + w21 + w29 - w9
+w31 = a3 * w24
+w32 = w11 + w23 + w31 - w3
+w33 = a4 * w24
+w34 = w5 + w13 + w33 - w17
+w35 = a5 * w24
+w36 = w15 + w19 + w35 - w5
+w37 = a6 * w24
+w38 = w7 + w21 + w37 - w13
+w39 = a7 * w24
+w40 = w15 + w39 - w7 - w23
+w41 = w26 - w28
+w42 = w0 * w41
+w43 = w30 - w32
+w44 = w2 * w43
+w45 = w34 - w36
+w46 = w4 * w45
+w47 = w38 - w40
+w48 = w6 * w47
+w49 = w26 - w30
+w50 = w8 * w49
+w51 = w28 + w32
+w52 = w10 * w51
+w53 = w34 - w38
+w54 = w12 * w53
+w55 = w36 + w40
+w56 = w14 * w55
+w57 = w26 - w34
+w58 = w16 * w57
+w59 = w28 + w36
+w60 = w18 * w59
+w61 = w30 + w38
+w62 = w20 * w61
+w63 = w32 - w40
+w64 = w22 * w63
+w65 = a0 * w26
+w66 = a1 * w28
+w67 = a2 * w30
+w68 = a3 * w32
+w69 = a4 * w34
+w70 = a5 * w36
+w71 = a6 * w38
+w72 = a7 * w40
+w73 = w65 + w72
+w74 = w66 + w71
+w75 = w67 + w70
+w76 = w68 + w69
+w77 = w74 + w75 + w76 - w73
+w78 = w77 + 2*w73
+w79 = w42 + w48 + w77 - w44 - w46 - 2*w74
+w80 = w50 + w56 + w77 - w52 - w54 - 2*w75
+w81 = w58 + w64 + w77 - w60 - w62 - 2*w76
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

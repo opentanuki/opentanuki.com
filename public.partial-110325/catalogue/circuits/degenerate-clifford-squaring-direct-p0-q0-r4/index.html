@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Direct degenerate Clifford squaring for p = 0, q = 0, r = 4 | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/degenerate-clifford-squaring/">Degenerate Clifford squaring</a> › C001418</nav>
+<h1>Direct degenerate Clifford squaring for p = 0, q = 0, r = 4</h1><p class="record-id">Circuit C001418</p><p>In all 31 products and 25 gates.</p>
+<section><h2>Algorithm A000188</h2><p>The algorithm expands every output coordinate of the map in the basis of its objects and evaluates each term of the expansion as written.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code># Direct circuit of Degenerate Clifford squaring
+input a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15
+output m_a0_a0 o1 o2 o3 o4 o5 o6 o7 o8 o9 o10 o11 o12 o13 o14 o15
+m_a0_a0 = a0 * a0
+m_a0_a1 = a0 * a1
+o1 = 2*m_a0_a1
+m_a0_a2 = a0 * a2
+o2 = 2*m_a0_a2
+m_a0_a3 = a0 * a3
+o3 = 2*m_a0_a3
+m_a0_a4 = a0 * a4
+o4 = 2*m_a0_a4
+m_a0_a5 = a0 * a5
+o5 = 2*m_a0_a5
+m_a0_a6 = a0 * a6
+o6 = 2*m_a0_a6
+m_a0_a7 = a0 * a7
+m_a1_a6 = a1 * a6
+m_a2_a5 = a2 * a5
+m_a3_a4 = a3 * a4
+o7 = 2*m_a0_a7 + 2*m_a1_a6 - 2*m_a2_a5 + 2*m_a3_a4
+m_a0_a8 = a0 * a8
+o8 = 2*m_a0_a8
+m_a0_a9 = a0 * a9
+o9 = 2*m_a0_a9
+m_a0_a10 = a0 * a10
+o10 = 2*m_a0_a10
+m_a0_a11 = a0 * a11
+m_a1_a10 = a1 * a10
+m_a2_a9 = a2 * a9
+m_a3_a8 = a3 * a8
+o11 = 2*m_a0_a11 + 2*m_a1_a10 - 2*m_a2_a9 + 2*m_a3_a8
+m_a0_a12 = a0 * a12
+o12 = 2*m_a0_a12
+m_a0_a13 = a0 * a13
+m_a1_a12 = a1 * a12
+m_a4_a9 = a4 * a9
+m_a5_a8 = a5 * a8
+o13 = 2*m_a0_a13 + 2*m_a1_a12 - 2*m_a4_a9 + 2*m_a5_a8
+m_a0_a14 = a0 * a14
+m_a2_a12 = a2 * a12
+m_a4_a10 = a4 * a10
+m_a6_a8 = a6 * a8
+o14 = 2*m_a0_a14 + 2*m_a2_a12 - 2*m_a4_a10 + 2*m_a6_a8
+m_a0_a15 = a0 * a15
+m_a3_a12 = a3 * a12
+m_a5_a10 = a5 * a10
+m_a6_a9 = a6 * a9
+o15 = 2*m_a0_a15 + 2*m_a3_a12 - 2*m_a5_a10 + 2*m_a6_a9
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

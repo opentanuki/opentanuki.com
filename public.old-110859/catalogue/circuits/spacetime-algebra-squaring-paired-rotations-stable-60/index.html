@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Spacetime squaring with 60 products and grouped rotation terms | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/spacetime-algebra-squaring/">Spacetime algebra squaring</a> › C003809</nav>
+<h1>Spacetime squaring with 60 products and grouped rotation terms</h1><p class="record-id">Circuit C003809</p><p>In all 60 products and 70 gates.</p>
+<section><h2>Algorithm A003413</h2><p>Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">x_i</annotation></semantics></math></span> denote the spacetime blade coordinates in mask order. Put <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>6</mn><mo separator="true">,</mo><mn>10</mn><mo separator="true">,</mo><mn>12</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">I\coloneqq(0,6,10,12)</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>i</mi></msub><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>x</mi><mi>i</mi></msub><mo>+</mo><msub><mi>x</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">u_i\coloneqq x_i+x_{i+1}</annotation></semantics></math></span> for each entry of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi></mrow><annotation encoding="application/x-tex">I</annotation></semantics></math></span>. These masks and their successors index the blades commuting with the positive generator. The coefficient of this generator is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo><mi mathvariant="normal">≔</mi></mo><mn>2</mn><mo stretchy="false">(</mo><msub><mi>x</mi><mn>0</mn></msub><msub><mi>x</mi><mn>1</mn></msub><mo>−</mo><msub><mi>x</mi><mn>6</mn></msub><msub><mi>x</mi><mn>7</mn></msub><mo>−</mo><msub><mi>x</mi><mn>10</mn></msub><msub><mi>x</mi><mn>11</mn></msub><mo>−</mo><msub><mi>x</mi><mn>12</mn></msub><msub><mi>x</mi><mn>13</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">h\coloneqq 2(x_0x_1-x_6x_7-x_{10}x_{11}-x_{12}x_{13})</annotation></semantics></math></span>. The commuting blades contribute <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>u</mi><mn>0</mn></msub><mo>+</mo><msub><mi>u</mi><mn>6</mn></msub><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msub><mi>u</mi><mn>0</mn></msub><mo>−</mo><msub><mi>u</mi><mn>6</mn></msub><mo stretchy="false">)</mo><mo>−</mo><msubsup><mi>u</mi><mn>10</mn><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>u</mi><mn>12</mn><mn>2</mn></msubsup><mo>−</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">(u_0+u_6)(u_0-u_6)-u_{10}^2-u_{12}^2-h</annotation></semantics></math></span> to the scalar part.
+
+For each nonzero <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi></mrow><annotation encoding="application/x-tex">I</annotation></semantics></math></span>, put <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>i</mi></msub><mo><mi mathvariant="normal">≔</mi></mo><mn>2</mn><mo stretchy="false">(</mo><msub><mi>x</mi><mn>0</mn></msub><msub><mi>x</mi><mi>i</mi></msub><mo>+</mo><msub><mi>x</mi><mn>1</mn></msub><msub><mi>x</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">w_i\coloneqq 2(x_0x_i+x_1x_{i+1})</annotation></semantics></math></span>. The contributions of the first two coordinates at masks <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">i+1</annotation></semantics></math></span> are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">w_i</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>u</mi><mn>0</mn></msub><msub><mi>u</mi><mi>i</mi></msub><mo>−</mo><msub><mi>w</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">2u_0u_i-w_i</annotation></semantics></math></span>, respectively.
+
+Take the ordered triples <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>2</mn><mo separator="true">,</mo><mn>5</mn><mo separator="true">,</mo><mn>7</mn><mo stretchy="false">)</mo><mo separator="true">,</mo><mo stretchy="false">(</mo><mn>3</mn><mo separator="true">,</mo><mn>4</mn><mo separator="true">,</mo><mn>7</mn><mo stretchy="false">)</mo><mo separator="true">,</mo><mo stretchy="false">(</mo><mn>8</mn><mo separator="true">,</mo><mn>14</mn><mo separator="true">,</mo><mn>6</mn><mo stretchy="false">)</mo><mo separator="true">,</mo><mo stretchy="false">(</mo><mn>9</mn><mo separator="true">,</mo><mn>15</mn><mo separator="true">,</mo><mn>6</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(2,5,7),(3,4,7),(8,14,6),(9,15,6)</annotation></semantics></math></span>. For each triple <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>i</mi><mo separator="true">,</mo><mi>j</mi><mo separator="true">,</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(i,j,k)</annotation></semantics></math></span> use the product <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>+</mo><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(x_i+x_j)(x_i-x_j)</annotation></semantics></math></span> with the sign of the square of blade <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> in the scalar output. Together these four products supply the other eight scalar terms.
+
+For a selected triple <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>i</mi><mo separator="true">,</mo><mi>j</mi><mo separator="true">,</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(i,j,k)</annotation></semantics></math></span> from the list, set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>−</mo><msub><mi>x</mi><mi>k</mi></msub><mo stretchy="false">)</mo><msub><mi>x</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">p\coloneqq(x_0-x_k)x_i</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><msub><mi>x</mi><mi>k</mi></msub><mo stretchy="false">)</mo><msub><mi>x</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">q\coloneqq(x_0+x_k)x_j</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>x</mi><mi>k</mi></msub><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">r\coloneqq x_k(x_i-x_j)</annotation></semantics></math></span>. Thus <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>+</mo><mi>r</mi><mo>=</mo><msub><mi>x</mi><mn>0</mn></msub><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><msub><mi>x</mi><mi>k</mi></msub><msub><mi>x</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">p+r=x_0x_i-x_kx_j</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>+</mo><mi>r</mi><mo>=</mo><msub><mi>x</mi><mn>0</mn></msub><msub><mi>x</mi><mi>j</mi></msub><mo>+</mo><msub><mi>x</mi><mi>k</mi></msub><msub><mi>x</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">q+r=x_0x_j+x_kx_i</annotation></semantics></math></span>. Double these contributions at masks <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span>, and reuse the two forms <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>±</mo><msub><mi>x</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">x_0\pm x_k</annotation></semantics></math></span> for the other triple with the same <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span>. Use the Clifford product directly for the remaining mixed terms, counting each unordered pair of commuting blades twice. The additions in each rotation output double the two contributing products and add them before combining the result with the other terms.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15
+output w81 w4 w82 w83 w84 w85 w86 w87 w88 w89 w90 w91 w92 w93 w94 w95
+gn6 = a0 - a6
+gu6 = a0 + a6
+gn7 = a0 - a7
+gu7 = a0 + a7
+gs0 = a2 + a5
+gd0 = a2 - a5
+gp0 = gs0 * gd0
+gl0 = gn7 * a2
+gr0 = gu7 * a5
+gm0 = a7 * gd0
+gs1 = a3 + a4
+gd1 = a3 - a4
+gp1 = gs1 * gd1
+gl1 = gn7 * a3
+gr1 = gu7 * a4
+gm1 = a7 * gd1
+gs2 = a8 + a14
+gd2 = a8 - a14
+gp2 = gs2 * gd2
+gl2 = gn6 * a8
+gr2 = gu6 * a14
+gm2 = a6 * gd2
+gs3 = a9 + a15
+gd3 = a9 - a15
+gp3 = gs3 * gd3
+gl3 = gn6 * a9
+gr3 = gu6 * a15
+gm3 = a6 * gd3
+w0 = a0 * a1
+w1 = a6 * a7
+w2 = a10 * a11
+w3 = a12 * a13
+merge34 = 2*w0 - 2*w1
+merge35 = 2*w2 + 2*w3
+w4 = merge34 - merge35
+w5 = a0 + a1
+w9 = a9 * a11
+w10 = a12 * a14
+w13 = a8 * a11
+w14 = a12 * a15
+w17 = a9 * a13
+w18 = a10 * a14
+w21 = a8 * a13
+w22 = a10 * a15
+w23 = a6 + a7
+diff = w5 - w23
+added = w5 + w23
+w6 = diff * added
+w25 = a0 * a6
+w26 = a1 * a7
+w27 = 2*w25 + 2*w26
+w28 = w5 * w23
+w29 = a8 * a14
+w30 = a9 * a15
+w31 = a2 * a5
+w32 = a3 * a4
+w34 = a3 * a11
+w35 = a5 * a13
+w38 = a2 * a11
+w39 = a4 * a13
+w41 = a10 + a11
+w42 = w41 * w41
+w43 = a0 * a10
+w44 = a1 * a11
+w45 = 2*w43 + 2*w44
+w46 = w5 * w41
+w47 = a4 * a14
+w48 = a5 * a15
+w49 = a2 * a9
+w50 = a3 * a8
+w51 = a12 + a13
+w52 = w51 * w51
+w53 = a0 * a12
+w54 = a1 * a13
+w55 = 2*w53 + 2*w54
+w56 = w5 * w51
+w57 = a2 * a14
+w58 = a3 * a15
+w59 = a4 * a9
+w60 = a5 * a8
+w62 = a2 * a12
+w63 = a4 * a10
+w66 = a3 * a12
+w67 = a5 * a10
+merge86 = gp1 + gp3
+merge87 = gp0 + gp2
+merge88 = merge86 - merge87
+merge89 = merge88 - w42
+merge90 = w6 - w4
+merge91 = merge90 - w52
+w81 = merge89 + merge91
+merge93 = 2*gl0 + 2*gm0
+merge94 = 2*w9 + 2*w10
+w82 = merge93 - merge94
+merge96 = 2*gl1 + 2*gm1
+merge97 = 2*w13 + 2*w14
+w83 = merge96 - merge97
+merge99 = 2*gr1 + 2*gm1
+merge100 = 2*w18 - 2*w17
+w84 = merge99 + merge100
+merge102 = 2*gr0 + 2*gm0
+merge103 = 2*w22 - 2*w21
+w85 = merge102 + merge103
+merge105 = 2*w30 - 2*w29
+w86 = w27 + merge105
+merge107 = 2*w28 - w27
+merge108 = 2*w32 - 2*w31
+w87 = merge107 + merge108
+merge110 = 2*gl2 + 2*gm2
+merge111 = 2*w34 + 2*w35
+w88 = merge110 + merge111
+merge113 = 2*gl3 + 2*gm3
+merge114 = 2*w38 + 2*w39
+w89 = merge113 + merge114
+merge116 = 2*w47 - 2*w48
+w90 = w45 + merge116
+merge118 = 2*w46 - w45
+merge119 = merge118 - 2*w49
+w91 = 2*w50 + merge119
+merge121 = 2*w58 - 2*w57
+w92 = w55 + merge121
+merge123 = 2*w56 - w55
+merge124 = 2*w60 - 2*w59
+w93 = merge123 + merge124
+merge126 = 2*gr2 + 2*gm2
+merge127 = 2*w62 - 2*w63
+w94 = merge126 + merge127
+merge129 = 2*gr3 + 2*gm3
+merge130 = 2*w66 - 2*w67
+w95 = merge129 + merge130
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

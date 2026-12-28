@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Eight-point DCT-III of Shao and Johnson | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/discrete-cosine-transform-iii/">Discrete cosine transform of type III</a> › C003465</nav>
+<h1>Eight-point DCT-III of Shao and Johnson</h1><p class="record-id">Circuit C003465</p><p>Zero products and 42 operations in all.</p>
+<section><h2>Algorithm A003091</h2><p>Pre-scale the DC input by one half. Reverse the edges of the cosine-sum graph of Algorithm 6, and accumulate the incoming contributions at each node as in the paper&#x27;s transposition.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input x0 x1 x2 x3 x4 x5 x6 x7
+constant c1 = root(128*c1^8 - 256*c1^6 + 160*c1^4 - 32*c1^2 + 1, 0.98078528040323044913)
+constant c2 = root(c2 - 2*c1^2 + 1, 0.92387953251128675613)
+constant c3 = root(c3 - 4*c1^3 + 3*c1, 0.83146961230254523708)
+constant c4 = root(c4 - 8*c1^4 + 8*c1^2 - 1, 0.70710678118654752440)
+constant c5 = root(c5 - 16*c1^5 + 20*c1^3 - 5*c1, 0.55557023301960222474)
+constant c6 = root(c6 - 32*c1^6 + 48*c1^4 - 18*c1^2 + 1, 0.38268343236508977173)
+constant c7 = root(c7 - 64*c1^7 + 112*c1^5 - 56*c1^3 + 7*c1, 0.19509032201612826785)
+constant sq2 = root(sq2 - 2*c4, 1.4142135623730950488016887242096980785696718753769481)
+constant w1 = root(w1 - c4*c1, 0.693519922661073730910809595783219315556749001371027)
+constant w3 = root(w3 - c4*c3, 0.58793780120967935848723355230563063895081267432264545)
+constant w5 = root(w5 - c4*c5, 0.39284747919355109063894868382860839802312105657069064)
+constant w7 = root(w7 - c4*c7, 0.13794968964147150616797878183468644118181181061622296)
+output y0 y1 y2 y3 y4 y5 y6 y7
+half_dc = x0/2
+dy4 = x4
+sy4 = c4 * dy4
+dy5 = x5
+dy3 = x3
+dic3 = -dy5
+sic3 = w3 * dic3
+drs3 = dy5
+srs3 = w5 * drs3
+dis3 = dy3
+sis3 = w5 * dis3
+drr3 = dy3
+srr3 = w3 * drr3
+dy6 = x6
+dy2 = x2
+dic2 = -dy6
+sic2 = c2 * dic2
+drs2 = dy6
+srs2 = c6 * drs2
+dis2 = dy2
+sis2 = c6 * dis2
+drr2 = dy2
+srr2 = c2 * drr2
+dy7 = x7
+dy1 = x1
+dic1 = -dy7
+sic1 = w1 * dic1
+drs1 = dy7
+srs1 = w7 * drs1
+dis1 = dy1
+sis1 = w7 * dis1
+drr1 = dy1
+srr1 = w1 * drr1
+dz3i = sic3 + sis3
+dz3r = srs3 + srr3
+dz1i = sic1 + sis1
+dz1r = srs1 + srr1
+duim2 = -dz3i + dz1i
+suim2 = sq2 * duim2
+dure2 = dz3r + dz1r
+sure2 = sq2 * dure2
+dpim = dz3i + dz1i
+dpre = -dz3r + dz1r
+dz2i = sic2 + sis2
+dz4 = sy4
+dy0 = half_dc
+dpairdc = -dz4 + dy0
+dbny = dpim + dpre
+dany = -dpim + dpre
+dbdc = dz2i + dpairdc
+dadc = -dz2i + dpairdc
+duim = suim2
+dure = sure2
+duny = srs2 + srr2
+dudc = dz4 + dy0
+deb = -duny + dudc
+dea = duny + dudc
+y0 = dure + dea
+y1 = dbny + dbdc
+y2 = dany + dadc
+y3 = duim + deb
+y4 = -duim + deb
+y5 = -dany + dadc
+y6 = -dbny + dbdc
+y7 = -dure + dea
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Motor algebra squaring with two doubled coordinates | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/motor-algebra-squaring/">Motor algebra squaring</a> › C001098</nav>
+<h1>Motor algebra squaring with two doubled coordinates</h1><p class="record-id">Circuit C001098</p><p>Sharing the doubled scalar and pseudoscalar coordinates limits the cost of scalar multiplication.</p>
+<section><h2>Algorithm A000942</h2><p>Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span> denote the scalar and pseudoscalar coordinates of a motor algebra element. The three spatial bivector coordinates of the square are the corresponding input coordinates multiplied by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>a</mi></mrow><annotation encoding="application/x-tex">2a</annotation></semantics></math></span>. Each remaining bivector combines one product with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>a</mi></mrow><annotation encoding="application/x-tex">2a</annotation></semantics></math></span> and one with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>b</mi></mrow><annotation encoding="application/x-tex">2b</annotation></semantics></math></span>. The pseudoscalar component is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>a</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">2ab</annotation></semantics></math></span> plus twice the signed sum of the three products of complementary bivectors.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input a0 a1 a2 a3 a4 a5 a6 a7
+output c0 c1 c2 c3 c4 c5 c6 c7
+d = 2*a0
+e = 2*a7
+u = a0 + a6
+v = a0 - a6
+s0 = u * v
+s3 = a3 * a3
+s5 = a5 * a5
+c0 = s0 - s3 - s5
+t0 = d * a7
+t1 = a1 * a6
+t2 = a2 * a5
+t4 = a4 * a3
+t = t1 - t2 + t4
+c7 = t0 + 2*t
+c3 = d * a3
+c5 = d * a5
+c6 = d * a6
+x1 = d * a1
+y1 = e * a6
+c1 = x1 - y1
+x2 = d * a2
+y2 = e * a5
+c2 = x2 + y2
+x4 = d * a4
+y4 = e * a3
+c4 = x4 - y4
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

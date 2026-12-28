@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Four-point type IV cosine transform with paired rotations | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/discrete-cosine-transform-iv/">Discrete cosine transform of type IV</a> › C000491</nav>
+<h1>Four-point type IV cosine transform with paired rotations</h1><p class="record-id">Circuit C000491</p><p>Zero products and twenty operations in all.</p>
+<section><h2>Algorithm A000429</h2><p>Let the input coordinates be indexed from zero. Scale the sum and difference of the middle two coordinates by the reciprocal of the square root of two. Combine each scaled value with the adjacent outer coordinate by a sum and a difference. The two sums give outputs zero and three by a rotation through one sixteenth of a half-turn and a sign change. The two differences give outputs one and two by a rotation through three sixteenths of a half-turn.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input a0 a1 a2 a3
+constant c1 = root(128*c1^8 - 256*c1^6 + 160*c1^4 - 32*c1^2 + 1, 0.98078528040323044913)
+constant c3 = root(c3 - 4*c1^3 + 3*c1, 0.83146961230254523708)
+constant c5 = root(c5 - 16*c1^5 + 20*c1^3 - 5*c1, 0.55557023301960222474)
+constant c7 = root(c7 - 64*c1^7 + 112*c1^5 - 56*c1^3 + 7*c1, 0.19509032201612826785)
+constant h = root(h - 8*c1^4 + 8*c1^2 - 1, 0.70710678118654752440)
+output o0 o1 o2 o3
+s = a1 + a2
+t = a1 - a2
+v = h * s
+w = h * t
+u0 = a0 + v
+u1 = a0 - v
+z0 = a3 + w
+z1 = a3 - w
+p0 = c1 * u0
+q0 = c7 * z0
+p3 = c7 * u0
+q3 = c1 * z0
+p1 = c3 * u1
+q1 = c5 * z1
+p2 = c5 * u1
+q2 = c3 * z1
+o0 = p0 + q0
+o3 = p3 - q3
+o1 = p1 - q1
+o2 = p2 + q2
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

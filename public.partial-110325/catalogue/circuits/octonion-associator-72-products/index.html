@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Octonion associator with two 22-product cross products | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/octonion-associator/">Octonion associator</a> › C000137</nav>
+<h1>Octonion associator with two 22-product cross products</h1><p class="record-id">Circuit C000137</p><p>Seventy-two products and 163 gates, which use the 22-product cross product for both cross products of the triple product.</p>
+<section><h2>Algorithm A000111</h2><p>Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span> for the imaginary parts of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span>, and let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>×</mo><mi>b</mi><mo><mi mathvariant="normal">≔</mi></mo><mi mathvariant="normal">Im</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>a</mi><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">a \times b \coloneqq \operatorname{Im}(ab)</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>⋅</mo><mi>b</mi><mo><mi mathvariant="normal">≔</mi></mo><mo>−</mo><mi mathvariant="normal">Re</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>a</mi><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">a \cdot b \coloneqq -\operatorname{Re}(ab)</annotation></semantics></math></span>. The algorithm evaluates</p><div class="table-scroll"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mi>y</mi><mo stretchy="false">)</mo><mi>z</mi><mo>−</mo><mi>x</mi><mo stretchy="false">(</mo><mi>y</mi><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><mo stretchy="false">(</mo><mi>a</mi><mo>×</mo><mi>b</mi><mo stretchy="false">)</mo><mo>×</mo><mi>d</mi><mo>+</mo><mo stretchy="false">(</mo><mi>b</mi><mo>⋅</mo><mi>d</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>a</mi><mo>−</mo><mo stretchy="false">(</mo><mi>a</mi><mo>⋅</mo><mi>d</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>b</mi><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo><mtext> </mtext><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">(xy)z - x(yz) = 2\big((a \times b) \times d + (b \cdot d)\,a - (a \cdot d)\,b\big)\,.</annotation></semantics></math></span></div></section><section><h2>Circuit program</h2><pre class="table-scroll"><code># Octonion associator w = (xy)z - x(yz) in the Cayley-Dickson basis e0, ..., e7,
+# where x = a0 e0 + a1 e1 + a2 e2 + a3 e3 + a4 e4 + a5 e5 + a6 e6 + a7 e7,
+# y = b0 e0 + b1 e1 + b2 e2 + b3 e3 + b4 e4 + b5 e5 + b6 e6 + b7 e7,
+# z = d0 e0 + d1 e1 + d2 e2 + d3 e3 + d4 e4 + d5 e5 + d6 e6 + d7 e7,
+# and w = c0 e0 + c1 e1 + c2 e2 + c3 e3 + c4 e4 + c5 e5 + c6 e6 + c7 e7.
+input a0 a1 a2 a3 a4 a5 a6 a7
+input b0 b1 b2 b3 b4 b5 b6 b7
+input d0 d1 d2 d3 d4 d5 d6 d7
+output c0 c1 c2 c3 c4 c5 c6 c7
+fxt0 = -a1 + a2
+fxt1 = a1 + a3
+fxt2 = -a2 + a3
+fxt3 = -a2 + a5
+fxt4 = a3 + a6
+fxt5 = -a4 + a6
+fxt6 = a5 + a6
+fxt7 = a1 + fxt2
+fxt8 = a3 + fxt0
+fxt9 = -a5 + a7
+fxt10 = fxt5 + fxt9
+fxt11 = -fxt7 + fxt9
+fxt12 = -a3 + a4
+fxt13 = a7 - fxt12
+fxt14 = fxt1 + fxt12
+fxt15 = a7 + fxt14
+fxt16 = -fxt2 + fxt6
+fxt17 = fxt13 + fxt16
+fxt18 = fxt15 - fxt16
+fxt19 = -fxt1 + fxt4
+fxt20 = a7 + fxt19
+fyt0 = b1 + b3
+fyt1 = -b2 + b3
+fyt2 = -b3 + b5
+fyt3 = -b4 + b5
+fyt4 = -b4 + b7
+fyt5 = b5 + b6
+fyt6 = b6 + b7
+fyt7 = b1 + fyt1
+fyt8 = b2 + fyt4
+fyt9 = 2*b3 - fyt7
+fyt10 = fyt6 - fyt7
+fyt11 = b4 + b5
+fyt12 = fyt6 - fyt11
+fyt13 = -b6 + b7
+fyt14 = -fyt3 + fyt13
+fyt15 = b1 + fyt14
+fm0 = fxt3 * fyt7
+fm1 = a7 * fyt9
+fm2 = a7 * fyt12
+fm3 = fxt0 * fyt1
+fm4 = fxt8 * fyt5
+fm5 = fxt2 * b7
+fm6 = fxt5 * fyt5
+fm7 = fxt6 * b7
+fm8 = fxt15 * b5
+fm9 = fxt18 * b2
+fm10 = fxt13 * b1
+fm11 = fxt17 * fyt6
+fm12 = fxt4 * fyt14
+fm13 = a3 * fyt15
+fm14 = a1 * fyt2
+fm15 = fxt1 * fyt3
+fm16 = fxt6 * fyt1
+fm17 = fxt20 * b3
+fm18 = fxt11 * fyt4
+fm19 = fxt7 * fyt8
+fm20 = fxt10 * fyt0
+fm21 = a2 * fyt10
+fzt14 = -fm17 + fm14
+fzt7 = fm8 - fm14 - fm7
+fzt6 = -fm10 + fm13
+fzt5 = fm1 - fm15 + fzt14
+fzt4 = fm0 - fm5 - fm21
+fzt2 = fm6 + fzt7
+fzt0 = fm2 + fm3
+u7 = fm4 + fm20 + fzt14 + fzt6 + fzt4
+u6 = -fm9 - fm5 + fzt5 + fm16 + fm19
+u5 = fm5 - fzt6 + fzt5
+u4 = -fzt14 + fzt4 - fm16
+u3 = -fm11 + 2*fm7 + fm21 + fzt2 + fzt0
+u2 = -fm12 + fm13 - fzt2
+u1 = -fm18 + fzt7 - fm19 + fzt0
+gxt0 = -u1 + u2
+gxt1 = u1 + u3
+gxt2 = -u2 + u3
+gxt3 = -u2 + u5
+gxt4 = u3 + u6
+gxt5 = -u4 + u6
+gxt6 = u5 + u6
+gxt7 = u1 + gxt2
+gxt8 = u3 + gxt0
+gxt9 = -u5 + u7
+gxt10 = gxt5 + gxt9
+gxt11 = -gxt7 + gxt9
+gxt12 = -u3 + u4
+gxt13 = u7 - gxt12
+gxt14 = gxt1 + gxt12
+gxt15 = u7 + gxt14
+gxt16 = -gxt2 + gxt6
+gxt17 = gxt13 + gxt16
+gxt18 = gxt15 - gxt16
+gxt19 = -gxt1 + gxt4
+gxt20 = u7 + gxt19
+gyt0 = d1 + d3
+gyt1 = -d2 + d3
+gyt2 = -d3 + d5
+gyt3 = -d4 + d5
+gyt4 = -d4 + d7
+gyt5 = d5 + d6
+gyt6 = d6 + d7
+gyt7 = d1 + gyt1
+gyt8 = d2 + gyt4
+gyt9 = 2*d3 - gyt7
+gyt10 = gyt6 - gyt7
+gyt11 = d4 + d5
+gyt12 = gyt6 - gyt11
+gyt13 = -d6 + d7
+gyt14 = -gyt3 + gyt13
+gyt15 = d1 + gyt14
+gm0 = gxt3 * gyt7
+gm1 = u7 * gyt9
+gm2 = u7 * gyt12
+gm3 = gxt0 * gyt1
+gm4 = gxt8 * gyt5
+gm5 = gxt2 * d7
+gm6 = gxt5 * gyt5
+gm7 = gxt6 * d7
+gm8 = gxt15 * d5
+gm9 = gxt18 * d2
+gm10 = gxt13 * d1
+gm11 = gxt17 * gyt6
+gm12 = gxt4 * gyt14
+gm13 = u3 * gyt15
+gm14 = u1 * gyt2
+gm15 = gxt1 * gyt3
+gm16 = gxt6 * gyt1
+gm17 = gxt20 * d3
+gm18 = gxt11 * gyt4
+gm19 = gxt7 * gyt8
+gm20 = gxt10 * gyt0
+gm21 = u2 * gyt10
+gzt14 = -gm17 + gm14
+gzt7 = gm8 - gm14 - gm7
+gzt6 = -gm10 + gm13
+gzt5 = gm1 - gm15 + gzt14
+gzt4 = gm0 - gm5 - gm21
+gzt2 = gm6 + gzt7
+gzt0 = gm2 + gm3
+v7 = gm4 + gm20 + gzt14 + gzt6 + gzt4
+v6 = -gm9 - gm5 + gzt5 + gm16 + gm19
+v5 = gm5 - gzt6 + gzt5
+v4 = -gzt14 + gzt4 - gm16
+v3 = -gm11 + 2*gm7 + gm21 + gzt2 + gzt0
+v2 = -gm12 + gm13 - gzt2
+v1 = -gm18 + gzt7 - gm19 + gzt0
+alias = v1
+c0 = v1 - alias
+dota1 = a1 * d1
+dota2 = a2 * d2
+dota3 = a3 * d3
+dota4 = a4 * d4
+dota5 = a5 * d5
+dota6 = a6 * d6
+dota7 = a7 * d7
+dota = dota1 + dota2 + dota3 + dota4 + dota5 + dota6 + dota7
+dotb1 = b1 * d1
+dotb2 = b2 * d2
+dotb3 = b3 * d3
+dotb4 = b4 * d4
+dotb5 = b5 * d5
+dotb6 = b6 * d6
+dotb7 = b7 * d7
+dotb = dotb1 + dotb2 + dotb3 + dotb4 + dotb5 + dotb6 + dotb7
+h1 = a1 * dotb
+k1 = b1 * dota
+r1 = h1 - k1
+c1 = 2*v1 + 2*r1
+h2 = a2 * dotb
+k2 = b2 * dota
+r2 = h2 - k2
+c2 = 2*v2 + 2*r2
+h3 = a3 * dotb
+k3 = b3 * dota
+r3 = h3 - k3
+c3 = 2*v3 + 2*r3
+h4 = a4 * dotb
+k4 = b4 * dota
+r4 = h4 - k4
+c4 = 2*v4 + 2*r4
+h5 = a5 * dotb
+k5 = b5 * dota
+r5 = h5 - k5
+c5 = 2*v5 + 2*r5
+h6 = a6 * dotb
+k6 = b6 * dota
+r6 = h6 - k6
+c6 = 2*v6 + 2*r6
+h7 = a7 * dotb
+k7 = b7 * dota
+r7 = h7 - k7
+c7 = 2*v7 + 2*r7
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

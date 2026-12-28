@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Direct dual quaternion point transformation | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/dual-quaternion-point-transformation/">Dual quaternion transformation of points</a> › C000162</nav>
+<h1>Direct dual quaternion point transformation</h1><p class="record-id">Circuit C000162</p><p>Forty-eight products and 41 gates, which form the rotation and the two translation products separately.</p>
+<section><h2>Algorithm A000130</h2><p>Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mi>p</mi><mo>+</mo><mi>ε</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">\sigma = p + \varepsilon q</annotation></semantics></math></span> and let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> be a pure quaternion. The algorithm evaluates</p><div class="table-scroll"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>w</mi><mo>=</mo><mi>p</mi><mtext> </mtext><mi>x</mi><mtext> </mtext><mover accent="true"><mi>p</mi><mo>ˉ</mo></mover><mo>+</mo><mi>q</mi><mover accent="true"><mi>p</mi><mo>ˉ</mo></mover><mo>−</mo><mi>p</mi><mover accent="true"><mi>q</mi><mo>ˉ</mo></mover><mtext> </mtext><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">w = p\,x\,\bar{p} + q\bar{p} - p\bar{q}\,.</annotation></semantics></math></span></div></section><section><h2>Circuit program</h2><pre class="table-scroll"><code># Point transformation w = p v conj(p) + q conj(p) - p conj(q) = c1 i + c2 j + c3 k
+# of the point v = b1 i + b2 j + b3 k by the dual quaternion p + eps q,
+# with p = a0 + a1 i + a2 j + a3 k and q = a4 + a5 i + a6 j + a7 k.
+input a0 a1 a2 a3 a4 a5 a6 a7
+input b1 b2 b3
+output c1 c2 c3
+tm11 = a1 * b1
+tm22 = a2 * b2
+tm33 = a3 * b3
+t0 = -tm11 - tm22 - tm33
+tm01 = a0 * b1
+tm23 = a2 * b3
+tm32 = a3 * b2
+t1 = tm01 + tm23 - tm32
+tm02 = a0 * b2
+tm13 = a1 * b3
+tm31 = a3 * b1
+t2 = tm02 - tm13 + tm31
+tm03 = a0 * b3
+tm12 = a1 * b2
+tm21 = a2 * b1
+t3 = tm03 + tm12 - tm21
+rotm01 = t0 * a1
+rotm10 = t1 * a0
+rotm23 = t2 * a3
+rotm32 = t3 * a2
+rot1 = -rotm01 + rotm10 - rotm23 + rotm32
+rotm02 = t0 * a2
+rotm13 = t1 * a3
+rotm20 = t2 * a0
+rotm31 = t3 * a1
+rot2 = -rotm02 + rotm13 + rotm20 - rotm31
+rotm03 = t0 * a3
+rotm12 = t1 * a2
+rotm21 = t2 * a1
+rotm30 = t3 * a0
+rot3 = -rotm03 - rotm12 + rotm21 + rotm30
+um01 = a4 * a1
+um10 = a5 * a0
+um23 = a6 * a3
+um32 = a7 * a2
+u1 = -um01 + um10 - um23 + um32
+um02 = a4 * a2
+um13 = a5 * a3
+um20 = a6 * a0
+um31 = a7 * a1
+u2 = -um02 + um13 + um20 - um31
+um03 = a4 * a3
+um12 = a5 * a2
+um21 = a6 * a1
+um30 = a7 * a0
+u3 = -um03 - um12 + um21 + um30
+vm01 = a0 * a5
+vm10 = a1 * a4
+vm23 = a2 * a7
+vm32 = a3 * a6
+v1 = -vm01 + vm10 - vm23 + vm32
+vm02 = a0 * a6
+vm13 = a1 * a7
+vm20 = a2 * a4
+vm31 = a3 * a5
+v2 = -vm02 + vm13 + vm20 - vm31
+vm03 = a0 * a7
+vm12 = a1 * a6
+vm21 = a2 * a5
+vm30 = a3 * a4
+v3 = -vm03 - vm12 + vm21 + vm30
+c1 = rot1 + u1 - v1
+c2 = rot2 + u2 - v2
+c3 = rot3 + u3 - v3
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Two-by-four by four-by-four matrix multiplication with an early subtraction and 26 products | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/matrix-multiplication/">Matrix multiplication</a> › C003291</nav>
+<h1>Two-by-four by four-by-four matrix multiplication with an early subtraction and 26 products</h1><p class="record-id">Circuit C003291</p><p>Combine both corrections before finishing the two output entries of each transposed row.</p>
+<section><h2>Algorithm A002932</h2><p>In the transposed product, split the four inner indices into two consecutive pairs. For each pair let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(x,y)</annotation></semantics></math></span> be the left row and let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>e</mi><mo separator="true">,</mo><mi>f</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(e,f)</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>g</mi><mo separator="true">,</mo><mi>h</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(g,h)</annotation></semantics></math></span> be the right rows. Set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>x</mi><mo>+</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">p\coloneqq x+g</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>y</mi><mo>+</mo><mi>f</mi></mrow><annotation encoding="application/x-tex">q\coloneqq y+f</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>p</mi><mi>q</mi><mo>−</mo><mi>f</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">d\coloneqq pq-fg</annotation></semantics></math></span>. The contributions are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>−</mo><mi>x</mi><mo stretchy="false">(</mo><mi>q</mi><mo>−</mo><mi>e</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">d-x(q-e)</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>−</mo><mi>y</mi><mo stretchy="false">(</mo><mi>p</mi><mo>−</mo><mi>h</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">d-y(p-h)</annotation></semantics></math></span>. Subtract the sum of the two products <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">fg</annotation></semantics></math></span> from the first product <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">pq</annotation></semantics></math></span>, then add the second product <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">pq</annotation></semantics></math></span>. Subtract the remaining terms separately from this shared sum.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input a0 a1 a2 a3 a4 a5 a6 a7
+input b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15
+output o0 o1 o2 o3 o4 o5 o6 o7
+w0 = a4 * a1
+w1 = a6 * a3
+w = w0 + w1
+p00 = b0 + a1
+q00 = b4 + a4
+m00 = p00 * q00
+u00 = q00 - a0
+v00 = p00 - a5
+s00 = b0 * u00
+t00 = b4 * v00
+p01 = b8 + a3
+q01 = b12 + a6
+m01 = p01 * q01
+u01 = q01 - a2
+v01 = p01 - a7
+s01 = b8 * u01
+t01 = b12 * v01
+c0 = m00 - w + m01
+o0 = c0 - s00 - s01
+o4 = c0 - t00 - t01
+p10 = b1 + a1
+q10 = b5 + a4
+m10 = p10 * q10
+u10 = q10 - a0
+v10 = p10 - a5
+s10 = b1 * u10
+t10 = b5 * v10
+p11 = b9 + a3
+q11 = b13 + a6
+m11 = p11 * q11
+u11 = q11 - a2
+v11 = p11 - a7
+s11 = b9 * u11
+t11 = b13 * v11
+c1 = m10 - w + m11
+o1 = c1 - s10 - s11
+o5 = c1 - t10 - t11
+p20 = b2 + a1
+q20 = b6 + a4
+m20 = p20 * q20
+u20 = q20 - a0
+v20 = p20 - a5
+s20 = b2 * u20
+t20 = b6 * v20
+p21 = b10 + a3
+q21 = b14 + a6
+m21 = p21 * q21
+u21 = q21 - a2
+v21 = p21 - a7
+s21 = b10 * u21
+t21 = b14 * v21
+c2 = m20 - w + m21
+o2 = c2 - s20 - s21
+o6 = c2 - t20 - t21
+p30 = b3 + a1
+q30 = b7 + a4
+m30 = p30 * q30
+u30 = q30 - a0
+v30 = p30 - a5
+s30 = b3 * u30
+t30 = b7 * v30
+p31 = b11 + a3
+q31 = b15 + a6
+m31 = p31 * q31
+u31 = q31 - a2
+v31 = p31 - a7
+s31 = b11 * u31
+t31 = b15 * v31
+c3 = m30 - w + m31
+o3 = c3 - s30 - s31
+o7 = c3 - t30 - t31
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

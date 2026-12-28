@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Octonion multiplication in characteristic 2 with 26 products | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/octonion-multiplication-characteristic-2/">Octonion multiplication in characteristic 2</a> › C001135</nav>
+<h1>Octonion multiplication in characteristic 2 with 26 products</h1><p class="record-id">Circuit C001135</p><p>In all 26 products and 49 gates.</p>
+<section><h2>Algorithm A000974</h2><p>Write [a,b,c] for the term with input linear forms a and b and output direction c. When two terms share a, replace [a,b,c] and [a,d,e] by [a,b+d,c] and [a,d,e-c]. Apply this identity with either sign and with any of the three positions held fixed. Splitting linear forms and collecting proportional terms then gives 26 summands. Shared partial sums on the input and output sides reduce the number of additions.</p><div class="table-scroll"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>m</mi><mn>0</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>x</mi><mn>0</mn></msub><mtext> </mtext><msub><mi>y</mi><mn>0</mn></msub><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>m</mi><mn>1</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy="false">(</mo><msub><mi>y</mi><mn>3</mn></msub><mo>−</mo><msub><mi>y</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>m</mi><mn>2</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>x</mi><mn>1</mn></msub><mtext> </mtext><msub><mi>y</mi><mn>2</mn></msub><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>m</mi><mn>3</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>x</mi><mn>1</mn></msub><mtext> </mtext><msub><mi>y</mi><mn>7</mn></msub><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>m</mi><mn>4</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>x</mi><mn>2</mn></msub><mtext> </mtext><msub><mi>y</mi><mn>1</mn></msub><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>m</mi><mn>5</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>x</mi><mn>2</mn></msub><mtext> </mtext><msub><mi>y</mi><mn>7</mn></msub><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>m</mi><mn>6</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>x</mi><mn>3</mn></msub><mo stretchy="false">(</mo><msub><mi>y</mi><mn>5</mn></msub><mo>+</mo><msub><mi>y</mi><mn>6</mn></msub><mo>−</mo><msub><mi>y</mi><mn>1</mn></msub><mo>−</mo><msub><mi>y</mi><mn>2</mn></msub><mo>−</mo><msub><mi>y</mi><mn>3</mn></msub><mo>−</mo><msub><mi>y</mi><mn>4</mn></msub><mo stretchy="false">)</mo><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>m</mi><mn>7</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>x</mi><mn>3</mn></msub><mtext> </mtext><msub><mi>y</mi><mn>7</mn></msub><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>m</mi><mn>8</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>x</mi><mn>3</mn></msub><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msub><mi>y</mi><mn>2</mn></msub><mo>+</mo><msub><mi>y</mi><mn>3</mn></msub><mo>+</mo><msub><mi>y</mi><mn>4</mn></msub><mo stretchy="false">)</mo><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>m</mi><mn>9</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>x</mi><mn>2</mn></msub><mo>+</mo><msub><mi>x</mi><mn>3</mn></msub><mo stretchy="false">)</mo><msub><mi>y</mi><mn>3</mn></msub><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>m</mi><mn>10</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>x</mi><mn>4</mn></msub><mtext> </mtext><msub><mi>y</mi><mn>0</mn></msub><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>m</mi><mn>11</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>x</mi><mn>4</mn></msub><mo stretchy="false">(</mo><msub><mi>y</mi><mn>5</mn></msub><mo>−</mo><msub><mi>y</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>m</mi><mn>12</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><msub><mi>x</mi><mn>4</mn></msub><mo stretchy="false">)</mo><msub><mi>y</mi><mn>1</mn></msub><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>m</mi><mn>13</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>x</mi><mn>5</mn></msub><mtext> </mtext><msub><mi>y</mi><mn>0</mn></msub><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>m</mi><mn>14</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>x</mi><mn>5</mn></msub><mtext> </mtext><msub><mi>y</mi><mn>4</mn></msub><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>m</mi><mn>15</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><msub><mi>x</mi><mn>6</mn></msub><mo>−</mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msub><mi>y</mi><mn>3</mn></msub><mo>−</mo><msub><mi>y</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>m</mi><mn>16</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>x</mi><mn>6</mn></msub><mtext> </mtext><msub><mi>y</mi><mn>0</mn></msub><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>m</mi><mn>17</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>x</mi><mn>6</mn></msub><mo stretchy="false">(</mo><msub><mi>y</mi><mn>2</mn></msub><mo>+</mo><msub><mi>y</mi><mn>4</mn></msub><mo>+</mo><msub><mi>y</mi><mn>5</mn></msub><mo>+</mo><msub><mi>y</mi><mn>6</mn></msub><mo>−</mo><msub><mi>y</mi><mn>3</mn></msub><mo stretchy="false">)</mo><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>m</mi><mn>18</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><msub><mi>x</mi><mn>4</mn></msub><mo>+</mo><msub><mi>x</mi><mn>6</mn></msub><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msub><mi>y</mi><mn>5</mn></msub><mo>+</mo><msub><mi>y</mi><mn>6</mn></msub><mo stretchy="false">)</mo><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>m</mi><mn>19</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><msub><mi>x</mi><mn>5</mn></msub><mo>+</mo><msub><mi>x</mi><mn>6</mn></msub><mo>−</mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy="false">)</mo><msub><mi>y</mi><mn>2</mn></msub><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>m</mi><mn>20</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><msub><mi>x</mi><mn>4</mn></msub><mo>+</mo><msub><mi>x</mi><mn>5</mn></msub><mo>+</mo><msub><mi>x</mi><mn>6</mn></msub><mo stretchy="false">)</mo><msub><mi>y</mi><mn>6</mn></msub><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>m</mi><mn>21</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>x</mi><mn>7</mn></msub><mtext> </mtext><msub><mi>y</mi><mn>6</mn></msub><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>m</mi><mn>22</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>x</mi><mn>7</mn></msub><mtext> </mtext><msub><mi>y</mi><mn>7</mn></msub><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>m</mi><mn>23</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><msub><mi>x</mi><mn>3</mn></msub><mo>+</mo><msub><mi>x</mi><mn>7</mn></msub><mo>−</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="false">)</mo><msub><mi>y</mi><mn>5</mn></msub><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>m</mi><mn>24</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><msub><mi>x</mi><mn>3</mn></msub><mo>+</mo><msub><mi>x</mi><mn>7</mn></msub><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msub><mi>y</mi><mn>5</mn></msub><mo>+</mo><msub><mi>y</mi><mn>6</mn></msub><mo>−</mo><msub><mi>y</mi><mn>4</mn></msub><mo stretchy="false">)</mo><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>m</mi><mn>25</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>x</mi><mn>3</mn></msub><mo>+</mo><msub><mi>x</mi><mn>7</mn></msub><mo stretchy="false">)</mo><msub><mi>y</mi><mn>4</mn></msub><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>z</mi><mn>0</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><msub><mi>m</mi><mn>0</mn></msub><mo>+</mo><msub><mi>m</mi><mn>24</mn></msub><mo>+</mo><msub><mi>m</mi><mn>25</mn></msub><mo>−</mo><msub><mi>m</mi><mn>21</mn></msub><mo>−</mo><msub><mi>m</mi><mn>23</mn></msub><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>z</mi><mn>1</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><msub><mi>m</mi><mn>3</mn></msub><mo>+</mo><msub><mi>m</mi><mn>11</mn></msub><mo>+</mo><msub><mi>m</mi><mn>12</mn></msub><mo>+</mo><msub><mi>m</mi><mn>20</mn></msub><mo>−</mo><msub><mi>m</mi><mn>18</mn></msub><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>z</mi><mn>2</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><msub><mi>m</mi><mn>1</mn></msub><mo>+</mo><msub><mi>m</mi><mn>5</mn></msub><mo>+</mo><msub><mi>m</mi><mn>11</mn></msub><mo>+</mo><msub><mi>m</mi><mn>12</mn></msub><mo>+</mo><msub><mi>m</mi><mn>15</mn></msub><mo>+</mo><msub><mi>m</mi><mn>17</mn></msub><mo>−</mo><msub><mi>m</mi><mn>18</mn></msub><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>z</mi><mn>3</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><msub><mi>m</mi><mn>1</mn></msub><mo>+</mo><msub><mi>m</mi><mn>7</mn></msub><mo>+</mo><msub><mi>m</mi><mn>11</mn></msub><mo>+</mo><msub><mi>m</mi><mn>12</mn></msub><mo>−</mo><msub><mi>m</mi><mn>14</mn></msub><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>z</mi><mn>4</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><msub><mi>m</mi><mn>2</mn></msub><mo>+</mo><msub><mi>m</mi><mn>9</mn></msub><mo>+</mo><msub><mi>m</mi><mn>10</mn></msub><mo>+</mo><msub><mi>m</mi><mn>25</mn></msub><mo>−</mo><msub><mi>m</mi><mn>8</mn></msub><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>z</mi><mn>5</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><msub><mi>m</mi><mn>2</mn></msub><mo>+</mo><msub><mi>m</mi><mn>13</mn></msub><mo>+</mo><msub><mi>m</mi><mn>24</mn></msub><mo>+</mo><msub><mi>m</mi><mn>25</mn></msub><mo>−</mo><msub><mi>m</mi><mn>6</mn></msub><mo>−</mo><msub><mi>m</mi><mn>8</mn></msub><mo>−</mo><msub><mi>m</mi><mn>21</mn></msub><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>z</mi><mn>6</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><msub><mi>m</mi><mn>2</mn></msub><mo>+</mo><msub><mi>m</mi><mn>16</mn></msub><mo>+</mo><msub><mi>m</mi><mn>21</mn></msub><mo>−</mo><msub><mi>m</mi><mn>4</mn></msub><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>z</mi><mn>7</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><msub><mi>m</mi><mn>1</mn></msub><mo>+</mo><msub><mi>m</mi><mn>12</mn></msub><mo>+</mo><msub><mi>m</mi><mn>15</mn></msub><mo>+</mo><msub><mi>m</mi><mn>19</mn></msub><mo>+</mo><msub><mi>m</mi><mn>22</mn></msub><mtext> </mtext><mi mathvariant="normal">.</mi></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+m_0 &amp;\coloneqq x_0\,y_0,\\
+m_1 &amp;\coloneqq x_0(y_3 - y_1),\\
+m_2 &amp;\coloneqq x_1\,y_2,\\
+m_3 &amp;\coloneqq x_1\,y_7,\\
+m_4 &amp;\coloneqq x_2\,y_1,\\
+m_5 &amp;\coloneqq x_2\,y_7,\\
+m_6 &amp;\coloneqq x_3(y_5 + y_6 - y_1 - y_2 - y_3 - y_4),\\
+m_7 &amp;\coloneqq x_3\,y_7,\\
+m_8 &amp;\coloneqq (x_1 + x_3)(y_2 + y_3 + y_4),\\
+m_9 &amp;\coloneqq (x_1 + x_2 + x_3)y_3,\\
+m_{10} &amp;\coloneqq x_4\,y_0,\\
+m_{11} &amp;\coloneqq x_4(y_5 - y_1),\\
+m_{12} &amp;\coloneqq (x_0 + x_4)y_1,\\
+m_{13} &amp;\coloneqq x_5\,y_0,\\
+m_{14} &amp;\coloneqq x_5\,y_4,\\
+m_{15} &amp;\coloneqq (x_6 - x_0)(y_3 - y_2),\\
+m_{16} &amp;\coloneqq x_6\,y_0,\\
+m_{17} &amp;\coloneqq x_6(y_2 + y_4 + y_5 + y_6 - y_3),\\
+m_{18} &amp;\coloneqq (x_4 + x_6)(y_5 + y_6),\\
+m_{19} &amp;\coloneqq (x_5 + x_6 - x_0)y_2,\\
+m_{20} &amp;\coloneqq (x_4 + x_5 + x_6)y_6,\\
+m_{21} &amp;\coloneqq x_7\,y_6,\\
+m_{22} &amp;\coloneqq x_7\,y_7,\\
+m_{23} &amp;\coloneqq (x_3 + x_7 - x_2)y_5,\\
+m_{24} &amp;\coloneqq (x_3 + x_7)(y_5 + y_6 - y_4),\\
+m_{25} &amp;\coloneqq (x_1 + x_3 + x_7)y_4,\\
+z_0 &amp;= m_0 + m_{24} + m_{25} - m_{21} - m_{23},\\
+z_1 &amp;= m_3 + m_{11} + m_{12} + m_{20} - m_{18},\\
+z_2 &amp;= m_1 + m_5 + m_{11} + m_{12} + m_{15} + m_{17} - m_{18},\\
+z_3 &amp;= m_1 + m_7 + m_{11} + m_{12} - m_{14},\\
+z_4 &amp;= m_2 + m_9 + m_{10} + m_{25} - m_8,\\
+z_5 &amp;= m_2 + m_{13} + m_{24} + m_{25} - m_6 - m_8 - m_{21},\\
+z_6 &amp;= m_2 + m_{16} + m_{21} - m_4,\\
+z_7 &amp;= m_1 + m_{12} + m_{15} + m_{19} + m_{22}\,.
+\end{aligned}</annotation></semantics></math></span></div></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input a0 a1 a2 a3 a4 a5 a6 a7
+input b0 b1 b2 b3 b4 b5 b6 b7
+output t62 t63 t64 t65 t66 t67 t68 t69
+t0 = a1 + a3
+t1 = a0 + a4
+t2 = a6 - a0
+t3 = a4 + a6
+t4 = a3 + a7
+t5 = a2 + t0
+t6 = a5 + t2
+t7 = a5 + t3
+t8 = t4 - a2
+t9 = a7 + t0
+t10 = b3 - b2
+t11 = b3 - b1
+t12 = b5 - b1
+t13 = b5 + b6
+t14 = t13 - b4
+t15 = b3 + b4
+t16 = b2 + t15
+t17 = t13 - t10
+t18 = b4 + t17
+t19 = t13 - t16
+t20 = t19 - b1
+p21 = a0 * b0
+p22 = a0 * t11
+p23 = a1 * b2
+p24 = a1 * b7
+p25 = a2 * b1
+p26 = a2 * b7
+p27 = a3 * t20
+p28 = a3 * b7
+p29 = t0 * t16
+p30 = t5 * b3
+p31 = a4 * b0
+p32 = a4 * t12
+p33 = t1 * b1
+p34 = a5 * b0
+p35 = a5 * b4
+p36 = t2 * t10
+p37 = a6 * b0
+p38 = a6 * t18
+p39 = t3 * t13
+p40 = t6 * b2
+p41 = t7 * b6
+p42 = a7 * b6
+p43 = a7 * b7
+p44 = t8 * b5
+p45 = t4 * t14
+p46 = t9 * b4
+t47 = p21 - p44
+t48 = p24 + p41
+t49 = p37 - p25
+t50 = p26 + p38
+t51 = p34 - p27
+t52 = p28 - p35
+t54 = p30 + p31
+t56 = p40 + p43
+t57 = p32 + p33
+t58 = p22 + p36
+t59 = p23 - p29
+t60 = p45 + p46 - p42
+t61 = t57 - p39
+t62 = t47 + t60
+t63 = t48 + t61
+t64 = t50 + t58 + t61
+t65 = p22 + t52 + t57
+t66 = p46 + t54 + t59
+t67 = t51 + t59 + t60
+t68 = p23 + p42 + t49
+t69 = p33 + t56 + t58
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Six-point Hartley transform by opposite pairs | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/discrete-hartley-transform/">Discrete Hartley transform</a> › C001127</nav>
+<h1>Six-point Hartley transform by opposite pairs</h1><p class="record-id">Circuit C001127</p><p>Zero products and 22 operations in all.</p>
+<section><h2>Algorithm A000968</h2><p>Pair each input with the entry three places away, starting at indices zero, four, and two. The sums contribute to the even frequencies, and the differences contribute to the odd ones. For either triple, subtract half the sum of the last two entries from the first. Add and subtract the scaled difference of the last two entries to recover the two nonconstant frequencies of the triple.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input a0 a1 a2 a3 a4 a5
+constant c1 = root(4*c1^2 - 3, 0.86602540378443864676)
+output o0 o1 o2 o3 o4 o5
+s0 = a0 + a3
+s1 = a4 + a1
+s2 = a2 + a5
+d0 = a0 - a3
+d1 = a4 - a1
+d2 = a2 - a5
+su = s1 + s2
+sv = s2 - s1
+o0 = s0 + su
+sr = s0 - su/2
+st = c1 * sv
+o4 = sr + st
+o2 = sr - st
+du = d1 + d2
+dv = d2 - d1
+o3 = d0 + du
+dr = d0 - du/2
+dt = c1 * dv
+o1 = dr + dt
+o5 = dr - dt
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

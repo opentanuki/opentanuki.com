@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Biquaternion squaring with 17 products and 20 gates | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/biquaternion-squaring/">Biquaternion squaring</a> › C001932</nav>
+<h1>Biquaternion squaring with 17 products and 20 gates</h1><p class="record-id">Circuit C001932</p><p>The scalar coefficient uses four complex squares whose input sums and differences also serve the vector coefficients.</p>
+<section><h2>Algorithm A001694</h2><p>Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span> denote the central imaginary unit, and write the input as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>+</mo><mi>X</mi><mi>i</mi><mo>+</mo><mi>Y</mi><mi>j</mi><mo>+</mo><mi>Z</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">W+Xi+Yj+Zk</annotation></semantics></math></span> over <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo stretchy="false">[</mo><mi>h</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">R[h]</annotation></semantics></math></span>. Compute the scalar coefficient <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>W</mi><mn>2</mn></msup><mo>−</mo><msup><mi>X</mi><mn>2</mn></msup><mo>−</mo><msup><mi>Y</mi><mn>2</mn></msup><mo>−</mo><msup><mi>Z</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">W^2-X^2-Y^2-Z^2</annotation></semantics></math></span> using the identity <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>h</mi><mi>b</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>=</mo><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo stretchy="false">)</mo><mo>+</mo><mn>2</mn><mi>h</mi><mi>a</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">(a+hb)^2=(a+b)(a-b)+2hab</annotation></semantics></math></span>. For each of the three remaining coefficients, let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>h</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">a+hb</annotation></semantics></math></span> be <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi></mrow><annotation encoding="application/x-tex">W</annotation></semantics></math></span>, and let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>+</mo><mi>h</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">c+hd</annotation></semantics></math></span> be the corresponding vector component. Set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>b</mi><mo stretchy="false">(</mo><mi>c</mi><mo>−</mo><mi>d</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">t\coloneqq b(c-d)</annotation></semantics></math></span>. The real and imaginary parts of twice the product are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false">(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo stretchy="false">)</mo><mi>c</mi><mo>+</mo><mn>2</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">2(a-b)c+2t</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="false">)</mo><mi>d</mi><mo>+</mo><mn>2</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">2(a+b)d+2t</annotation></semantics></math></span>. These three products reuse the linear forms from the squares.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input a0 a1 a2 a3 a4 a5 a6 a7
+output c0 c1 c2 c3 c4 c5 c6 c7
+p0 = a0 + a4
+q0 = a0 - a4
+m0 = p0 * q0
+n0 = a0 * a4
+p1 = a1 + a5
+q1 = a1 - a5
+m1 = p1 * q1
+n1 = a1 * a5
+x1 = q0 * a1
+y1 = p0 * a5
+u1 = a4 * q1
+c1 = 2*x1 + 2*u1
+c5 = 2*y1 + 2*u1
+p2 = a2 + a6
+q2 = a2 - a6
+m2 = p2 * q2
+n2 = a2 * a6
+x2 = q0 * a2
+y2 = p0 * a6
+u2 = a4 * q2
+c2 = 2*x2 + 2*u2
+c6 = 2*y2 + 2*u2
+p3 = a3 + a7
+q3 = a3 - a7
+m3 = p3 * q3
+n3 = a3 * a7
+x3 = q0 * a3
+y3 = p0 * a7
+u3 = a4 * q3
+c3 = 2*x3 + 2*u3
+c7 = 2*y3 + 2*u3
+c0 = m0 - m1 - m2 - m3
+c4 = 2*n0 - 2*n1 - 2*n2 - 2*n3
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

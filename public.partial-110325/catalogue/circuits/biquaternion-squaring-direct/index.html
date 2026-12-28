@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Direct biquaternion squaring | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/biquaternion-squaring/">Biquaternion squaring</a> › C000062</nav>
+<h1>Direct biquaternion squaring</h1><p class="record-id">Circuit C000062</p><p>Twenty-four products and sixteen gates, which form the complex squares and the doubled complex products of the square term by term.</p>
+<section><h2>Algorithm A000053</h2><p>Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>W</mi><mo>+</mo><mi>X</mi><mi>i</mi><mo>+</mo><mi>Y</mi><mi>j</mi><mo>+</mo><mi>Z</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">x = W + Xi + Yj + Zk</annotation></semantics></math></span> with complex coefficients <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi></mrow><annotation encoding="application/x-tex">W</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi></mrow><annotation encoding="application/x-tex">Y</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi></mrow><annotation encoding="application/x-tex">Z</annotation></semantics></math></span> in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo stretchy="false">[</mo><mi>h</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">R[h]</annotation></semantics></math></span>. Since the coefficients commute and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span> anticommute, the algorithm evaluates</p><div class="table-scroll"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mo stretchy="false">(</mo><msup><mi>W</mi><mn>2</mn></msup><mo>−</mo><msup><mi>X</mi><mn>2</mn></msup><mo>−</mo><msup><mi>Y</mi><mn>2</mn></msup><mo>−</mo><msup><mi>Z</mi><mn>2</mn></msup><mo stretchy="false">)</mo><mo>+</mo><mn>2</mn><mi>W</mi><mtext> </mtext><mo stretchy="false">(</mo><mi>X</mi><mi>i</mi><mo>+</mo><mi>Y</mi><mi>j</mi><mo>+</mo><mi>Z</mi><mi>k</mi><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">x^2 = (W^2 - X^2 - Y^2 - Z^2) + 2W\,(Xi + Yj + Zk)\,.</annotation></semantics></math></span></div></section><section><h2>Circuit program</h2><pre class="table-scroll"><code># Biquaternion squaring z = x^2 in the basis 1, i, j, k, h, hi, hj, hk, with h central and h^2 = -1,
+# where x = a0 + a1 i + a2 j + a3 k + a4 h + a5 hi + a6 hj + a7 hk
+# and z = c0 + c1 i + c2 j + c3 k + c4 h + c5 hi + c6 hj + c7 hk.
+input a0 a1 a2 a3 a4 a5 a6 a7
+output c0 c1 c2 c3 c4 c5 c6 c7
+p0 = a0 * a0
+q0 = a4 * a4
+r0 = a0 * a4
+d0 = p0 - q0
+p1 = a1 * a1
+q1 = a5 * a5
+r1 = a1 * a5
+d1 = p1 - q1
+p2 = a2 * a2
+q2 = a6 * a6
+r2 = a2 * a6
+d2 = p2 - q2
+p3 = a3 * a3
+q3 = a7 * a7
+r3 = a3 * a7
+d3 = p3 - q3
+c0 = d0 - d1 - d2 - d3
+s = r0 - r1 - r2
+c4 = 2*s - 2*r3
+x1 = a0 * a1
+y1 = a4 * a5
+z1 = a0 * a5
+w1 = a4 * a1
+c1 = 2*x1 - 2*y1
+c5 = 2*z1 + 2*w1
+x2 = a0 * a2
+y2 = a4 * a6
+z2 = a0 * a6
+w2 = a4 * a2
+c2 = 2*x2 - 2*y2
+c6 = 2*z2 + 2*w2
+x3 = a0 * a3
+y3 = a4 * a7
+z3 = a0 * a7
+w3 = a4 * a3
+c3 = 2*x3 - 2*y3
+c7 = 2*z3 + 2*w3
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

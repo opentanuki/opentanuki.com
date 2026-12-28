@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Three-by-four by four-by-four matrix multiplication with 40 products and opposite inner pairs | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/matrix-multiplication/">Matrix multiplication</a> › C004117</nav>
+<h1>Three-by-four by four-by-four matrix multiplication with 40 products and opposite inner pairs</h1><p class="record-id">Circuit C004117</p><p>In all 40 products and 76 gates.</p>
+<section><h2>Algorithm A003706</h2><p>Number the inner indices from zero. Use the transposed even pairing of Rosowski on indices <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0,2)</annotation></semantics></math></span> with sign <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo><mi mathvariant="normal">≔</mi></mo><mn>1</mn></mrow><annotation encoding="application/x-tex">z\coloneqq 1</annotation></semantics></math></span> and on indices <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1,3)</annotation></semantics></math></span> with sign <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo><mi mathvariant="normal">≔</mi></mo><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">z\coloneqq -1</annotation></semantics></math></span>. For each pair let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo separator="true">,</mo><mi>c</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(a,b,c)</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>d</mi><mo separator="true">,</mo><mi>e</mi><mo separator="true">,</mo><mi>f</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(d,e,f)</annotation></semantics></math></span> be the corresponding columns on the left, and let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>u</mi><mo separator="true">,</mo><mi>v</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(u,v)</annotation></semantics></math></span> be the two entries in one of the first three columns on the right. Form <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>v</mi><mo stretchy="false">(</mo><mi>u</mi><mo>−</mo><mi>z</mi><mi>f</mi><mo>−</mo><mi>z</mi><mi>e</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P\coloneqq v(u-zf-ze)</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><mi>v</mi><mo>+</mo><mi>z</mi><mi>b</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>u</mi><mo>−</mo><mi>z</mi><mi>f</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Q\coloneqq(v+zb)(u-zf)</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><mi>v</mi><mo>+</mo><mi>z</mi><mi>a</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>u</mi><mo>−</mo><mi>z</mi><mi>f</mi><mo>−</mo><mi>z</mi><mi>e</mi><mo>+</mo><mi>z</mi><mi>d</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">R\coloneqq(v+za)(u-zf-ze+zd)</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><mi>v</mi><mo>+</mo><mi>z</mi><mi>b</mi><mo>+</mo><mi>z</mi><mi>c</mi><mo stretchy="false">)</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">S\coloneqq(v+zb+zc)u</annotation></semantics></math></span>. Share <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>b</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">G\coloneqq bf</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>z</mi><mi>a</mi><mo stretchy="false">(</mo><mi>d</mi><mo>−</mo><mi>e</mi><mo>−</mo><mi>f</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">H\coloneqq za(d-e-f)</annotation></semantics></math></span> across the three columns. Recover the second factor of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span> in the form <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo stretchy="false">(</mo><mi>d</mi><mo>−</mo><mi>e</mi><mo>−</mo><mi>f</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">z(d-e-f)</annotation></semantics></math></span> by subtracting <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math></span> from the second factor of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span> in the first column. Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi></mrow><annotation encoding="application/x-tex">\Delta</annotation></semantics></math></span> for the first pair minus the second and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Σ</mi></mrow><annotation encoding="application/x-tex">\Sigma</annotation></semantics></math></span> for their sum. Put <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo><mi mathvariant="normal">≔</mi></mo><mi mathvariant="normal">Δ</mi><mi>Q</mi><mo>+</mo><mi mathvariant="normal">Δ</mi><mi>G</mi></mrow><annotation encoding="application/x-tex">T\coloneqq\Delta Q+\Delta G</annotation></semantics></math></span>. The row entries are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi mathvariant="normal">Δ</mi><mi>R</mi><mo>−</mo><mi mathvariant="normal">Σ</mi><mi>H</mi><mo stretchy="false">)</mo><mo>−</mo><mi mathvariant="normal">Δ</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">(\Delta R-\Sigma H)-\Delta P</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>−</mo><mi mathvariant="normal">Δ</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">T-\Delta P</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>S</mi><mo>−</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">\Delta S-T</annotation></semantics></math></span>. Use ordinary dot products for the last column.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11
+input b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15
+output w73 w81 w89 w98 w74 w82 w90 w105 w75 w83 w91 w112
+w0 = b0 - a10
+w1 = w0 - a6
+w2 = w1 + a2
+w3 = b8 + a4
+p4 = b8 * w1
+p5 = w3 * w0
+w6 = b8 + a0
+p7 = w6 * w2
+w8 = w3 + a8
+p9 = w8 * b0
+w10 = b1 - a10
+w11 = w10 - a6
+w12 = w11 + a2
+w13 = b9 + a4
+p14 = b9 * w11
+p15 = w13 * w10
+w16 = b9 + a0
+p17 = w16 * w12
+w18 = w13 + a8
+p19 = w18 * b1
+w20 = b2 - a10
+w21 = w20 - a6
+w22 = w21 + a2
+w23 = b10 + a4
+p24 = b10 * w21
+p25 = w23 * w20
+w26 = b10 + a0
+p27 = w26 * w22
+w28 = w23 + a8
+p29 = w28 * b2
+p30 = a4 * a10
+w31 = w2 - b0
+p32 = a0 * w31
+w33 = b4 + a11
+w34 = w33 + a7
+w35 = w34 - a3
+w36 = b12 - a5
+p37 = b12 * w34
+p38 = w36 * w33
+w39 = b12 - a1
+p40 = w39 * w35
+w41 = w36 - a9
+p42 = w41 * b4
+w43 = b5 + a11
+w44 = w43 + a7
+w45 = w44 - a3
+w46 = b13 - a5
+p47 = b13 * w44
+p48 = w46 * w43
+w49 = b13 - a1
+p50 = w49 * w45
+w51 = w46 - a9
+p52 = w51 * b5
+w53 = b6 + a11
+w54 = w53 + a7
+w55 = w54 - a3
+w56 = b14 - a5
+p57 = b14 * w54
+p58 = w56 * w53
+w59 = b14 - a1
+p60 = w59 * w55
+w61 = w56 - a9
+p62 = w61 * b6
+p63 = a5 * a11
+w64 = w35 - b4
+p65 = a1 * w64
+w66 = p30 - p63
+w67 = p32 + p65
+w68 = p4 - p37
+w69 = p5 - p38
+w70 = p7 - p40
+w71 = p9 - p42
+w72 = w69 + w66
+w73 = w70 - w67 - w68
+w74 = w72 - w68
+w75 = w71 - w72
+w76 = p14 - p47
+w77 = p15 - p48
+w78 = p17 - p50
+w79 = p19 - p52
+w80 = w77 + w66
+w81 = w78 - w67 - w76
+w82 = w80 - w76
+w83 = w79 - w80
+w84 = p24 - p57
+w85 = p25 - p58
+w86 = p27 - p60
+w87 = p29 - p62
+w88 = w85 + w66
+w89 = w86 - w67 - w84
+w90 = w88 - w84
+w91 = w87 - w88
+p92 = a0 * b3
+p93 = a1 * b7
+p94 = a2 * b11
+p95 = a3 * b15
+w96 = p92 + p93
+w97 = p94 + p95
+w98 = w96 + w97
+p99 = a4 * b3
+p100 = a5 * b7
+p101 = a6 * b11
+p102 = a7 * b15
+w103 = p99 + p100
+w104 = p101 + p102
+w105 = w103 + w104
+p106 = a8 * b3
+p107 = a9 * b7
+p108 = a10 * b11
+p109 = a11 * b15
+w110 = p106 + p107
+w111 = p108 + p109
+w112 = w110 + w111
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

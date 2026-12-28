@@ -1,0 +1,33 @@
+# Quaternion multiplication z = xy in the basis 1, i, j, k, where x = a0 + a1 i + a2 j + a3 k,
+# y = b0 + b1 i + b2 j + b3 k, and z = c0 + c1 i + c2 j + c3 k.
+input a0 a1 a2 a3
+input b0 b1 b2 b3
+output c0 c1 c2 c3
+m1 = a3 * b3
+m2 = a3 * b2
+m3 = a3 * b1
+m4 = a3 * b0
+m5 = a2 * b3
+m6 = a2 * b2
+m7 = a2 * b1
+m8 = a2 * b0
+m9 = a1 * b3
+m10 = a1 * b2
+m11 = a1 * b1
+m12 = a1 * b0
+m13 = a0 * b3
+m14 = a0 * b2
+m15 = a0 * b1
+m16 = a0 * b0
+c3_1 = m4 - m7
+c3_2 = c3_1 + m10
+c3 = c3_2 + m13
+c2_1 = m3 + m8
+c2_2 = c2_1 - m9
+c2 = c2_2 + m14
+c1_1 = m5 - m2
+c1_2 = c1_1 + m12
+c1 = c1_2 + m15
+c0_1 = m1 + m6
+c0_2 = c0_1 + m11
+c0 = m16 - c0_2

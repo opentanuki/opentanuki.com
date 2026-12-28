@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Pauli algebra squaring with six complex squares | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/pauli-algebra-squaring/">Pauli algebra squaring</a> › C000914</nav>
+<h1>Pauli algebra squaring with six complex squares</h1><p class="record-id">Circuit C000914</p><p>Three pairs of complex squares give all eight coordinates in twelve products when two is invertible.</p>
+<section><h2>Algorithm A000782</h2><p>Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>e</mi><mn>2</mn></msub><mo separator="true">,</mo><msub><mi>e</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">e_1,e_2,e_3</annotation></semantics></math></span> be the Pauli generators and use subscripts in increasing order for their products. Set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mi>i</mi><mo separator="true">,</mo><mi>j</mi><mo separator="true">,</mo><mi>k</mi><mo separator="true">,</mo><mi>h</mi><mo separator="true">,</mo><mi>h</mi><mi>i</mi><mo separator="true">,</mo><mi>h</mi><mi>j</mi><mo separator="true">,</mo><mi>h</mi><mi>k</mi><mo stretchy="false">)</mo><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><msub><mi>e</mi><mn>12</mn></msub><mo separator="true">,</mo><msub><mi>e</mi><mn>13</mn></msub><mo separator="true">,</mo><mo form="prefix">−</mo><msub><mi>e</mi><mn>23</mn></msub><mo separator="true">,</mo><msub><mi>e</mi><mn>123</mn></msub><mo separator="true">,</mo><mo form="prefix">−</mo><msub><mi>e</mi><mn>3</mn></msub><mo separator="true">,</mo><msub><mi>e</mi><mn>2</mn></msub><mo separator="true">,</mo><msub><mi>e</mi><mn>1</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1,i,j,k,h,hi,hj,hk)\coloneqq(1,e_{12},e_{13},-e_{23},e_{123},-e_{3},e_{2},e_{1})</annotation></semantics></math></span>. Then <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo separator="true">,</mo><mi>j</mi><mo separator="true">,</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">i,j,k</annotation></semantics></math></span> are quaternion units, and the central element <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span> satisfies <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>h</mi><mn>2</mn></msup><mo>=</mo><mo form="prefix">−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">h^2=-1</annotation></semantics></math></span>. Write the input as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>+</mo><mi>X</mi><mi>i</mi><mo>+</mo><mi>Y</mi><mi>j</mi><mo>+</mo><mi>Z</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">W+Xi+Yj+Zk</annotation></semantics></math></span> with coefficients in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo stretchy="false">[</mo><mi>h</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">R[h]</annotation></semantics></math></span>. For each <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span> in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mi>X</mi><mo separator="true">,</mo><mi>Y</mi><mo separator="true">,</mo><mi>h</mi><mi>Z</mi></mrow><annotation encoding="application/x-tex">hX,Y,hZ</annotation></semantics></math></span>, square both <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>+</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">W+T</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>−</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">W-T</annotation></semantics></math></span> with two base-ring products each. The half-sums are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>W</mi><mn>2</mn></msup><mo>−</mo><msup><mi>X</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">W^2-X^2</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>W</mi><mn>2</mn></msup><mo>+</mo><msup><mi>Y</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">W^2+Y^2</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>W</mi><mn>2</mn></msup><mo>−</mo><msup><mi>Z</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">W^2-Z^2</annotation></semantics></math></span>. Subtract the middle term from the sum of the others to recover the scalar part. The half-differences give <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>W</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">2WT</annotation></semantics></math></span>, which yields the three quaternion coordinates after removing the factors of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span>.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input a0 a1 a2 a3 a4 a5 a6 a7
+output c0 c1 c2 c3 c4 c5 c6 c7
+rp1 = a0 + a4
+tp1 = a7 + a3
+sp1 = rp1 + tp1
+dp1 = rp1 - tp1
+up1 = sp1 * dp1
+vp1 = rp1 * tp1
+rq1 = a0 - a4
+tq1 = a7 - a3
+sq1 = rq1 + tq1
+dq1 = rq1 - tq1
+uq1 = sq1 * dq1
+vq1 = rq1 * tq1
+c3 = vp1 - vq1
+c4 = up1/2 - uq1/2
+rp2 = a0 + a5
+tp2 = a7 + a2
+sp2 = rp2 + tp2
+dp2 = rp2 - tp2
+up2 = sp2 * dp2
+vp2 = rp2 * tp2
+rq2 = a0 - a5
+tq2 = a7 - a2
+sq2 = rq2 + tq2
+dq2 = rq2 - tq2
+uq2 = sq2 * dq2
+vq2 = rq2 * tq2
+c5 = up2/2 - uq2/2
+c2 = vp2 - vq2
+rp3 = a0 - a1
+tp3 = a7 - a6
+sp3 = rp3 + tp3
+dp3 = rp3 - tp3
+up3 = sp3 * dp3
+vp3 = rp3 * tp3
+rq3 = a0 + a1
+tq3 = a7 + a6
+sq3 = rq3 + tq3
+dq3 = rq3 - tq3
+uq3 = sq3 * dq3
+vq3 = rq3 * tq3
+c6 = vq3 - vp3
+c1 = uq3/2 - up3/2
+c0 = up1/2 + uq1/2 + up3/2 + uq3/2 - up2/2 - uq2/2
+c7 = vp1 + vq1 + vp3 + vq3 - vp2 - vq2
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

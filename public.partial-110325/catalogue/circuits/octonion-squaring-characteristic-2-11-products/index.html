@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Octonion squaring in characteristic 2 with eleven products | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/octonion-squaring-characteristic-2/">Octonion squaring in characteristic 2</a> › C001037</nav>
+<h1>Octonion squaring in characteristic 2 with eleven products</h1><p class="record-id">Circuit C001037</p><p>Eleven products and five gates.</p>
+<section><h2>Algorithm A000892</h2><p>Write the input in Zorn coordinates with two scalars and two three-dimensional vectors. Add the scalars to obtain the trace, then multiply each of the six vector coordinates by that trace. Add the dot product of the two vectors to the square of each scalar to recover the diagonal entries.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input a0 a1 a2 a3 a4 a5 a6 a7
+output c0 c1 c2 c3 c4 c5 c6 c7
+s = a0 + a7
+p1 = a1 * a4
+p2 = a2 * a5
+p3 = a3 * a6
+d = p1 + p2 + p3
+q0 = a0 * a0
+c0 = q0 + d
+q7 = a7 * a7
+c7 = q7 + d
+c1 = s * a1
+c2 = s * a2
+c3 = s * a3
+c4 = s * a4
+c5 = s * a5
+c6 = s * a6
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

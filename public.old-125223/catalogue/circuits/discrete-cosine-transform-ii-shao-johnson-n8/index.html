@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Eight-point DCT-II of Shao and Johnson | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/discrete-cosine-transform-ii/">Discrete cosine transform of type II</a> › C003451</nav>
+<h1>Eight-point DCT-II of Shao and Johnson</h1><p class="record-id">Circuit C003451</p><p>Zero products and 41 operations in all.</p>
+<section><h2>Algorithm A003078</h2><p>Reorder the even and odd inputs as in Algorithm 6. Evaluate the scaled real split-radix transform of Algorithm 5, then rotate its conjugate coefficient pairs. Omit the global factor two to match the cosine sum.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input x0 x1 x2 x3 x4 x5 x6 x7
+constant c1 = root(128*c1^8 - 256*c1^6 + 160*c1^4 - 32*c1^2 + 1, 0.98078528040323044913)
+constant c2 = root(c2 - 2*c1^2 + 1, 0.92387953251128675613)
+constant c3 = root(c3 - 4*c1^3 + 3*c1, 0.83146961230254523708)
+constant c4 = root(c4 - 8*c1^4 + 8*c1^2 - 1, 0.70710678118654752440)
+constant c5 = root(c5 - 16*c1^5 + 20*c1^3 - 5*c1, 0.55557023301960222474)
+constant c6 = root(c6 - 32*c1^6 + 48*c1^4 - 18*c1^2 + 1, 0.38268343236508977173)
+constant c7 = root(c7 - 64*c1^7 + 112*c1^5 - 56*c1^3 + 7*c1, 0.19509032201612826785)
+constant sq2 = root(sq2 - 2*c4, 1.4142135623730950488016887242096980785696718753769481)
+constant w1 = root(w1 - c4*c1, 0.693519922661073730910809595783219315556749001371027)
+constant w3 = root(w3 - c4*c3, 0.58793780120967935848723355230563063895081267432264545)
+constant w5 = root(w5 - c4*c5, 0.39284747919355109063894868382860839802312105657069064)
+constant w7 = root(w7 - c4*c7, 0.13794968964147150616797878183468644118181181061622296)
+output y0 y1 y2 y3 y4 y5 y6 y7
+ea = x0 + x7
+eb = x4 + x3
+udc = ea + eb
+uny = ea - eb
+ure = x0 - x7
+uim = x3 - x4
+adc = x2 + x5
+bdc = x1 + x6
+any = x2 - x5
+bny = x1 - x6
+pairdc = adc + bdc
+y0 = udc + pairdc
+z4 = udc - pairdc
+z2i = bdc - adc
+pre = any + bny
+pim = bny - any
+ure2 = sq2 * ure
+uim2 = sq2 * uim
+z1r = ure2 + pre
+z1i = uim2 + pim
+z3r = ure2 - pre
+z3i = pim - uim2
+rr1 = w1 * z1r
+is1 = w7 * z1i
+rs1 = w7 * z1r
+ic1 = w1 * z1i
+y1 = rr1 + is1
+y7 = rs1 - ic1
+rr2 = c2 * uny
+is2 = c6 * z2i
+rs2 = c6 * uny
+ic2 = c2 * z2i
+y2 = rr2 + is2
+y6 = rs2 - ic2
+rr3 = w3 * z3r
+is3 = w5 * z3i
+rs3 = w5 * z3r
+ic3 = w3 * z3i
+y3 = rr3 + is3
+y5 = rs3 - ic3
+y4 = c4 * z4
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

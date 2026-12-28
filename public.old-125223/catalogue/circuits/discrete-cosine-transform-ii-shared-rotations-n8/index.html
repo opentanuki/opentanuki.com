@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Eight-point type-II cosine transform with twelve scalar multiplications | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/discrete-cosine-transform-ii/">Discrete cosine transform of type II</a> › C000702</nav>
+<h1>Eight-point type-II cosine transform with twelve scalar multiplications</h1><p class="record-id">Circuit C000702</p><p>The transform uses twelve scalar multiplications and twenty-nine additions or subtractions.</p>
+<section><h2>Algorithm A000614</h2><p>For an input <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>j</mi><mo>&lt;</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">0 \le j &lt; 4</annotation></semantics></math></span>, write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>j</mi></msub><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>x</mi><mi>j</mi></msub><mo>+</mo><msub><mi>x</mi><mrow><mn>7</mn><mo>−</mo><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">s_j \coloneqq x_j+x_{7-j}</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>j</mi></msub><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>x</mi><mi>j</mi></msub><mo>−</mo><msub><mi>x</mi><mrow><mn>7</mn><mo>−</mo><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">d_j \coloneqq x_j-x_{7-j}</annotation></semantics></math></span>. Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>k</mi></msub><mo><mi mathvariant="normal">≔</mi></mo><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>k</mi><mi>π</mi><mi mathvariant="normal">/</mi><mn>16</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">c_k \coloneqq \cos(k\pi/16)</annotation></semantics></math></span> for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>k</mi><mo>≤</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">1 \le k \le 7</annotation></semantics></math></span>. Reflection reduces the even frequencies to a four-point type-II cosine transform of the sums. The odd frequencies form a four-point type-IV cosine transform of the differences. Set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>c</mi><mn>4</mn></msub><mo stretchy="false">(</mo><msub><mi>d</mi><mn>1</mn></msub><mo>+</mo><msub><mi>d</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">p \coloneqq c_4(d_1+d_2)</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>c</mi><mn>4</mn></msub><mo stretchy="false">(</mo><msub><mi>d</mi><mn>1</mn></msub><mo>−</mo><msub><mi>d</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">q \coloneqq c_4(d_1-d_2)</annotation></semantics></math></span>. For the odd frequencies, pair <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mn>0</mn></msub><mo>+</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">d_0+p</annotation></semantics></math></span> with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mn>3</mn></msub><mo>+</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">d_3+q</annotation></semantics></math></span> and pair <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mn>0</mn></msub><mo>−</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">d_0-p</annotation></semantics></math></span> with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mn>3</mn></msub><mo>−</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">d_3-q</annotation></semantics></math></span>. Use these pairs in order for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>∈</mo><mo stretchy="false">{</mo><mn>1</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">k \in \{1,3\}</annotation></semantics></math></span>, with the second component negated when <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">k=3</annotation></semantics></math></span>. For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k=2</annotation></semantics></math></span>, use <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>s</mi><mn>0</mn></msub><mo>−</mo><msub><mi>s</mi><mn>3</mn></msub><mo separator="true">,</mo><msub><mi>s</mi><mn>1</mn></msub><mo>−</mo><msub><mi>s</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(s_0-s_3,s_1-s_2)</annotation></semantics></math></span>. For each resulting pair <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(a,b)</annotation></semantics></math></span>, set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo><mi mathvariant="normal">≔</mi></mo><mn>8</mn><mo>−</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">j \coloneqq 8-k</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>c</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">w \coloneqq c_j(a-b)</annotation></semantics></math></span>. Frequencies <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span> are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>c</mi><mi>k</mi></msub><mo>+</mo><msub><mi>c</mi><mi>j</mi></msub><mo stretchy="false">)</mo><mi>a</mi><mo>−</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">(c_k+c_j)a-w</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>−</mo><mo stretchy="false">(</mo><msub><mi>c</mi><mi>k</mi></msub><mo>−</mo><msub><mi>c</mi><mi>j</mi></msub><mo stretchy="false">)</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">w-(c_k-c_j)b</annotation></semantics></math></span>, respectively. The sum and difference of the two cosines are fixed scalars.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input a0 a1 a2 a3 a4 a5 a6 a7
+constant c1 = root(128*c1^8 - 256*c1^6 + 160*c1^4 - 32*c1^2 + 1, 0.98078528040323044913)
+constant c2 = root(c2 - 2*c1^2 + 1, 0.92387953251128675613)
+constant c3 = root(c3 - 4*c1^3 + 3*c1, 0.83146961230254523708)
+constant c4 = root(c4 - 8*c1^4 + 8*c1^2 - 1, 0.70710678118654752440)
+constant c5 = root(c5 - 16*c1^5 + 20*c1^3 - 5*c1, 0.55557023301960222474)
+constant c6 = root(c6 - 32*c1^6 + 48*c1^4 - 18*c1^2 + 1, 0.38268343236508977173)
+constant c7 = root(c7 - 64*c1^7 + 112*c1^5 - 56*c1^3 + 7*c1, 0.19509032201612826785)
+constant k26p = root(k26p - c2 - c6, 1.30656296487637652786)
+constant k26m = root(k26m - c2 + c6, 0.54119610014619698440)
+constant k17p = root(k17p - c1 - c7, 1.17587560241935871697)
+constant k17m = root(k17m - c1 + c7, 0.78569495838710218128)
+constant k35p = root(k35p - c3 - c5, 1.38703984532214746182)
+constant k35m = root(k35m - c3 + c5, 0.27589937928294301234)
+output o0 o1 o2 o3 o4 o5 o6 o7
+s0 = a0 + a7
+s1 = a1 + a6
+s2 = a2 + a5
+s3 = a3 + a4
+d0 = a0 - a7
+d1 = a1 - a6
+d2 = a2 - a5
+d3 = a3 - a4
+r0 = s0 + s3
+r1 = s1 + s2
+r2 = s0 - s3
+r3 = s1 - s2
+o0 = r0 + r1
+r4 = r0 - r1
+o4 = c4 * r4
+t0 = d1 + d2
+t1 = d1 - d2
+t2 = c4 * t0
+t3 = c4 * t1
+u0 = d0 + t2
+u1 = d0 - t2
+v0 = d3 + t3
+v1 = d3 - t3
+h2 = r2 - r3
+w2 = c6 * h2
+p2 = k26p * r2
+q2 = k26m * r3
+o2 = p2 - w2
+o6 = w2 - q2
+h1 = u0 - v0
+w1 = c7 * h1
+p1 = k17p * u0
+q1 = k17m * v0
+o1 = p1 - w1
+o7 = w1 - q1
+h3 = u1 + v1
+w3 = c5 * h3
+p3 = k35p * u1
+q3 = k35m * v1
+o3 = p3 - w3
+o5 = w3 + q3
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

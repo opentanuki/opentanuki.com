@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Four-by-four characteristic polynomial in 36 products from a Pfaffian of minor sums | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/characteristic-polynomial/">Characteristic polynomial</a> › C003665</nav>
+<h1>Four-by-four characteristic polynomial in 36 products from a Pfaffian of minor sums</h1><p class="record-id">Circuit C003665</p><p>In all 36 products and 36 gates.</p>
+<section><h2>Algorithm A003275</h2><p>Use indices starting at zero and split the rows of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span> into <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">{</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">U\coloneqq\{0,1\}</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">{</mo><mn>2</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">V\coloneqq\{2,3\}</annotation></semantics></math></span>. For a row pair <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span> and a column pair <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span>, let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mrow><mi>P</mi><mo separator="true">,</mo><mi>L</mi></mrow></msub></mrow><annotation encoding="application/x-tex">m_{P,L}</annotation></semantics></math></span> denote the two-by-two minor with both pairs in increasing order. Form all six minors for each of the two row pairs.
+
+For a vector <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi></mrow><annotation encoding="application/x-tex">Y</annotation></semantics></math></span> whose six coordinates are indexed by column pairs, define the Pfaffian
+\[
+Q(Y)\coloneqq Y_{01}Y_{23}-Y_{02}Y_{13}+Y_{03}Y_{12}.
+\]
+Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>L</mi></msub><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>m</mi><mrow><mi>U</mi><mo separator="true">,</mo><mi>L</mi></mrow></msub><mo>+</mo><msub><mi>m</mi><mrow><mi>V</mi><mo separator="true">,</mo><mi>L</mi></mrow></msub></mrow><annotation encoding="application/x-tex">S_L\coloneqq m_{U,L}+m_{V,L}</annotation></semantics></math></span>. The six minors of either row pair satisfy the Plücker relation, so their Pfaffian vanishes. Thus <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false">(</mo><mi>S</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Q(S)</annotation></semantics></math></span> consists of the six mixed products with the signs of the Laplace expansion, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false">(</mo><mi>S</mi><mo stretchy="false">)</mo><mo>=</mo><mi>det</mi><mo>⁡</mo><mi>X</mi></mrow><annotation encoding="application/x-tex">Q(S)=\det X</annotation></semantics></math></span>.
+
+Take the coordinates in lexicographic order. Set
+\[
+H\coloneqq(X_{00}+X_{11},X_{12}-X_{30},X_{13}+X_{20},
+-X_{02}-X_{31},X_{21}-X_{03},X_{22}+X_{33}),\qquad E\coloneqq(1,0,0,0,0,1).
+\]
+For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>−</mo><mi>t</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">X-tI</annotation></semantics></math></span> the vector of minor sums is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>−</mo><mi>t</mi><mi>H</mi><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup><mi>E</mi></mrow><annotation encoding="application/x-tex">S-tH+t^2 E</annotation></semantics></math></span>. Since the order is even, its Pfaffian is the characteristic polynomial. The constant, quadratic, and cubic coefficients are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false">(</mo><mi>S</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Q(S)</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false">(</mo><mi>H</mi><mo stretchy="false">)</mo><mo>+</mo><msub><mi>S</mi><mn>01</mn></msub><mo>+</mo><msub><mi>S</mi><mn>23</mn></msub></mrow><annotation encoding="application/x-tex">Q(H)+S_{01}+S_{23}</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix">−</mo><msub><mi>H</mi><mn>01</mn></msub><mo>−</mo><msub><mi>H</mi><mn>23</mn></msub></mrow><annotation encoding="application/x-tex">-H_{01}-H_{23}</annotation></semantics></math></span>, respectively. For the linear coefficient, expand the mixed terms in the three products of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false">(</mo><mi>S</mi><mo>−</mo><mi>t</mi><mi>H</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Q(S-tH)</annotation></semantics></math></span> directly.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15
+output w45 w62 w63 w64
+w0 = a0 * a5
+w1 = a1 * a4
+w2 = w0 - w1
+w3 = a0 * a6
+w4 = a2 * a4
+w5 = w3 - w4
+w6 = a0 * a7
+w7 = a3 * a4
+w8 = w6 - w7
+w9 = a1 * a6
+w10 = a2 * a5
+w11 = w9 - w10
+w12 = a1 * a7
+w13 = a3 * a5
+w14 = w12 - w13
+w15 = a2 * a7
+w16 = a3 * a6
+w17 = w15 - w16
+w18 = a8 * a13
+w19 = a9 * a12
+w20 = w18 - w19
+w21 = a8 * a14
+w22 = a10 * a12
+w23 = w21 - w22
+w24 = a8 * a15
+w25 = a11 * a12
+w26 = w24 - w25
+w27 = a9 * a14
+w28 = a10 * a13
+w29 = w27 - w28
+w30 = a9 * a15
+w31 = a11 * a13
+w32 = w30 - w31
+w33 = a10 * a15
+w34 = a11 * a14
+w35 = w33 - w34
+w36 = w2 + w20
+w37 = w5 + w23
+w38 = w8 + w26
+w39 = w11 + w29
+w40 = w14 + w32
+w41 = w17 + w35
+w42 = w36 * w41
+w43 = w37 * w40
+w44 = w38 * w39
+l47 = w42 - w43
+w45 = w44 + l47
+w46 = a0 + a5
+w47 = a6 - a12
+w48 = a7 + a8
+w49 = a2 + a13
+w50 = a9 - a3
+w51 = a10 + a15
+w52 = w46 * w51
+w53 = w47 * w50
+w54 = w48 * w49
+l58 = w53 + w54
+w55 = w52 - l58
+w56 = w36 * w51
+w57 = w37 * w50
+w58 = w38 * w49
+w59 = w39 * w48
+w60 = w40 * w47
+w61 = w41 * w46
+l66 = w56 + w59
+l67 = w57 - w61
+l68 = w58 + w60
+l69 = l67 - l66
+w62 = l68 + l69
+l71 = w36 + w41
+w63 = w55 + l71
+w64 = -w46 - w51
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

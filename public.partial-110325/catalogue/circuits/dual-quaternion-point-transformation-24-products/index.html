@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Dual quaternion point transformation with 24 products | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/dual-quaternion-point-transformation/">Dual quaternion transformation of points</a> › C000163</nav>
+<h1>Dual quaternion point transformation with 24 products</h1><p class="record-id">Circuit C000163</p><p>Twenty-four products and 21 gates, which add twice the dual part <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi></mrow><annotation encoding="application/x-tex">q</annotation></semantics></math></span> to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">px</annotation></semantics></math></span> before one product with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>p</mi><mo>ˉ</mo></mover></mrow><annotation encoding="application/x-tex">\bar{p}</annotation></semantics></math></span>, for the dual quaternion <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>+</mo><mi>ε</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">p + \varepsilon q</annotation></semantics></math></span> and the point <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>.</p>
+<section><h2>Algorithm A000131</h2><p>Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mi>p</mi><mo>+</mo><mi>ε</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">\sigma = p + \varepsilon q</annotation></semantics></math></span> and let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> be a pure quaternion. The algorithm evaluates</p><div class="table-scroll"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>w</mi><mo>=</mo><mi mathvariant="normal">Im</mi><mo>⁡</mo><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><mo stretchy="false">(</mo><mi>p</mi><mi>x</mi><mo>+</mo><mn>2</mn><mi>q</mi><mo stretchy="false">)</mo><mtext> </mtext><mover accent="true"><mi>p</mi><mo>ˉ</mo></mover><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo><mtext> </mtext><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">w = \operatorname{Im}\big((px + 2q)\,\bar{p}\big)\,.</annotation></semantics></math></span></div></section><section><h2>Circuit program</h2><pre class="table-scroll"><code># Point transformation w = p v conj(p) + q conj(p) - p conj(q) = c1 i + c2 j + c3 k
+# of the point v = b1 i + b2 j + b3 k by the dual quaternion p + eps q,
+# with p = a0 + a1 i + a2 j + a3 k and q = a4 + a5 i + a6 j + a7 k.
+input a0 a1 a2 a3 a4 a5 a6 a7
+input b1 b2 b3
+output c1 c2 c3
+tm11 = a1 * b1
+tm22 = a2 * b2
+tm33 = a3 * b3
+t0 = -tm11 - tm22 - tm33
+tm01 = a0 * b1
+tm23 = a2 * b3
+tm32 = a3 * b2
+t1 = tm01 + tm23 - tm32
+tm02 = a0 * b2
+tm13 = a1 * b3
+tm31 = a3 * b1
+t2 = tm02 - tm13 + tm31
+tm03 = a0 * b3
+tm12 = a1 * b2
+tm21 = a2 * b1
+t3 = tm03 + tm12 - tm21
+u0 = t0 + 2*a4
+u1 = t1 + 2*a5
+u2 = t2 + 2*a6
+u3 = t3 + 2*a7
+cm01 = u0 * a1
+cm10 = u1 * a0
+cm23 = u2 * a3
+cm32 = u3 * a2
+c1 = -cm01 + cm10 - cm23 + cm32
+cm02 = u0 * a2
+cm13 = u1 * a3
+cm20 = u2 * a0
+cm31 = u3 * a1
+c2 = -cm02 + cm13 + cm20 - cm31
+cm03 = u0 * a3
+cm12 = u1 * a2
+cm21 = u2 * a1
+cm30 = u3 * a0
+c3 = -cm03 - cm12 + cm21 + cm30
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

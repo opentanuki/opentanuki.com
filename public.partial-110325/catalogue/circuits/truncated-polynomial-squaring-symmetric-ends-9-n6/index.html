@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Truncated squaring through degree five with paired high coefficients | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/truncated-polynomial-squaring/">Truncated polynomial squaring</a> › C003299</nav>
+<h1>Truncated squaring through degree five with paired high coefficients</h1><p class="record-id">Circuit C003299</p><p>Nine products and sixteen dyadic gates give the six coefficients of a truncated square over every commutative ring.</p>
+<section><h2>Algorithm A002940</h2><p>Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo separator="true">,</mo><mi>c</mi><mo separator="true">,</mo><mi>d</mi><mo separator="true">,</mo><mi>e</mi><mo separator="true">,</mo><mi>f</mi></mrow><annotation encoding="application/x-tex">a,b,c,d,e,f</annotation></semantics></math></span> for the input coefficients in ascending order. Set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>b</mi><mo>+</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">U\coloneqq b+c</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>a</mi><mo>+</mo><mi>U</mi></mrow><annotation encoding="application/x-tex">V\coloneqq a+U</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>V</mi><mo>−</mo><mn>2</mn><mi>b</mi></mrow><annotation encoding="application/x-tex">W\coloneqq V-2b</annotation></semantics></math></span>. The quadratic coefficient is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>2</mn><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="false">)</mo><mi>U</mi><mo>−</mo><mn>2</mn><mi>a</mi><mi>b</mi><mo>−</mo><mi>b</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">(2a+b)U-2ab-bc</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">ad</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">bc</annotation></semantics></math></span> supply the cubic coefficient.
+
+Form <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>V</mi><mo stretchy="false">(</mo><mi>e</mi><mo>+</mo><mi>d</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">H\coloneqq V(e+d)</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>W</mi><mo stretchy="false">(</mo><mi>e</mi><mo>−</mo><mi>d</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">K\coloneqq W(e-d)</annotation></semantics></math></span>. Then <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>+</mo><mi>K</mi><mo>−</mo><mi>c</mi><mo stretchy="false">(</mo><mn>2</mn><mi>e</mi><mo>−</mo><mi>c</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">H+K-c(2e-c)</annotation></semantics></math></span> gives the quartic coefficient, while <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>−</mo><mi>K</mi><mo>+</mo><mn>2</mn><mi>a</mi><mo stretchy="false">(</mo><mi>f</mi><mo>−</mo><mi>d</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">H-K+2a(f-d)</annotation></semantics></math></span> gives the quintic coefficient.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input a0 a1 a2 a3 a4 a5
+output aa o1 o2 o3 o4 o5
+s = 2*a0 + a1
+t = a1 + a2
+x = a0 + t
+y = x - 2*a1
+u = a4 + a3
+v = a4 - a3
+w = 2*a4 - a2
+z = a5 - a3
+aa = a0 * a0
+ab = a0 * a1
+bc = a1 * a2
+p = s * t
+ad = a0 * a3
+h = x * u
+k = y * v
+q = a2 * w
+g = a0 * z
+o1 = 2*ab
+o2 = p - o1 - bc
+o3 = 2*ad + 2*bc
+o4 = h + k - q
+o5 = h - k + 2*g
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

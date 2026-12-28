@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Eight-point type-II sine transform with three shears | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/discrete-sine-transform-ii/">Discrete sine transform of type II</a> › C004222</nav>
+<h1>Eight-point type-II sine transform with three shears</h1><p class="record-id">Circuit C004222</p><p>Three shears rotate two sums of reflected differences, and a four-point type-IV cosine transform with alternating input signs completes the transform.</p>
+<section><h2>Algorithm A003806</h2><p>For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>j</mi><mo>&lt;</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">0\le j&lt;4</annotation></semantics></math></span> set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>j</mi></msub><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>x</mi><mi>j</mi></msub><mo>+</mo><msub><mi>x</mi><mrow><mn>7</mn><mo>−</mo><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">s_j\coloneqq x_j+x_{7-j}</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>j</mi></msub><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>x</mi><mi>j</mi></msub><mo>−</mo><msub><mi>x</mi><mrow><mn>7</mn><mo>−</mo><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">d_j\coloneqq x_j-x_{7-j}</annotation></semantics></math></span>. Define <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>k</mi></msub><mo><mi mathvariant="normal">≔</mi></mo><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>k</mi><mi>π</mi><mi mathvariant="normal">/</mi><mn>16</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">c_k\coloneqq\cos(k\pi/16)</annotation></semantics></math></span> for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>k</mi><mo>≤</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">1\le k\le7</annotation></semantics></math></span> and put <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>tan</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>π</mi><mi mathvariant="normal">/</mi><mn>16</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\tau\coloneqq\tan(\pi/16)</annotation></semantics></math></span>. Put <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>d</mi><mn>0</mn></msub><mo>+</mo><msub><mi>d</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">p\coloneqq d_0+d_3</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>d</mi><mn>1</mn></msub><mo>+</mo><msub><mi>d</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">q\coloneqq d_1+d_2</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>q</mi><mo>+</mo><mi>τ</mi><mi>p</mi></mrow><annotation encoding="application/x-tex">h\coloneqq q+\tau p</annotation></semantics></math></span>. With output indices starting at zero, the sixth and second frequencies are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mn>5</mn></msub><mo><mi mathvariant="normal">≔</mi></mo><mi>p</mi><mo>−</mo><msub><mi>c</mi><mn>6</mn></msub><mi>h</mi></mrow><annotation encoding="application/x-tex">y_5\coloneqq p-c_6h</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mn>1</mn></msub><mo><mi mathvariant="normal">≔</mi></mo><mi>h</mi><mo>+</mo><mi>τ</mi><msub><mi>y</mi><mn>5</mn></msub></mrow><annotation encoding="application/x-tex">y_1\coloneqq h+\tau y_5</annotation></semantics></math></span>. Combining <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mn>0</mn></msub><mo>−</mo><msub><mi>d</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">d_0-d_3</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mn>2</mn></msub><mo>−</mo><msub><mi>d</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">d_2-d_1</annotation></semantics></math></span> gives the eighth frequency as their sum and the fourth as their difference times <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">c_4</annotation></semantics></math></span>. A four-point type-IV cosine transform on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>s</mi><mn>0</mn></msub><mo separator="true">,</mo><mo form="prefix">−</mo><msub><mi>s</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>s</mi><mn>2</mn></msub><mo separator="true">,</mo><mo form="prefix">−</mo><msub><mi>s</mi><mn>3</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(s_0,-s_1,s_2,-s_3)</annotation></semantics></math></span> gives the remaining frequencies in reverse order. Its four output weights are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>5</mn></msub></mrow><annotation encoding="application/x-tex">c_5</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>1</mn></msub><mo>+</mo><msub><mi>c</mi><mn>3</mn></msub><mo>+</mo><msub><mi>c</mi><mn>5</mn></msub></mrow><annotation encoding="application/x-tex">c_1+c_3+c_5</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>7</mn></msub><mo>+</mo><msub><mi>c</mi><mn>3</mn></msub><mo>−</mo><msub><mi>c</mi><mn>5</mn></msub></mrow><annotation encoding="application/x-tex">c_7+c_3-c_5</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">c_3</annotation></semantics></math></span>.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input a0 a1 a2 a3 a4 a5 a6 a7
+constant c1 = root(128*c1^8 - 256*c1^6 + 160*c1^4 - 32*c1^2 + 1, 0.98078528040323044913)
+constant c2 = root(c2 - 2*c1^2 + 1, 0.92387953251128675613)
+constant c3 = root(c3 - 4*c1^3 + 3*c1, 0.83146961230254523708)
+constant c4 = root(c4 - 8*c1^4 + 8*c1^2 - 1, 0.70710678118654752440)
+constant c5 = root(c5 - 16*c1^5 + 20*c1^3 - 5*c1, 0.55557023301960222474)
+constant c6 = root(c6 - 32*c1^6 + 48*c1^4 - 18*c1^2 + 1, 0.38268343236508977173)
+constant c7 = root(c7 - 64*c1^7 + 112*c1^5 - 56*c1^3 + 7*c1, 0.19509032201612826785)
+constant k0 = root(k0 - 2*c2 + 2*c6, 1.08239220029239396880)
+constant k1 = root(k1 - 2*c4 + 1, 0.41421356237309504880)
+constant k2 = root(k2 - 2*c6, 0.76536686473017954346)
+constant k3 = root(k3 - c1 - c3 - c5, 2.36782512572537791095)
+constant k4 = root(k4 - c7 - c3 + c5, 0.47098970129907128019)
+constant tau = root(tau - 2*c2 - 2*c6 + 2*c4 + 1, 0.19891236737965800691)
+output o0 o1 o2 o3 o4 o5 o6 o7
+s0 = a0 + a7
+s1 = a1 + a6
+s2 = a2 + a5
+s3 = a3 + a4
+d0 = a0 - a7
+d1 = a1 - a6
+d2 = a2 - a5
+d3 = a3 - a4
+e0 = d0 - d3
+e1 = d2 - d1
+e2 = d0 + d3
+e3 = d1 + d2
+o7 = e0 + e1
+e4 = e0 - e1
+o3 = c4 * e4
+h0 = tau * e2
+h1 = e3 + h0
+h2 = c6 * h1
+o5 = e2 - h2
+h3 = tau * o5
+o1 = h3 + h1
+u = s3 - s1
+v = s0 - s3
+w = s0 + s2
+a = k0 * s1
+b = k1 * u
+d = k2 * v
+f = k1 * w
+r = w + b
+s = f - u
+t = d - a
+z = d + a
+g1 = r + t
+g3 = z - s
+g5 = s + z
+g7 = r - t
+o6 = c5 * g1
+o4 = k3 * g3
+o2 = k4 * g5
+o0 = c3 * g7
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

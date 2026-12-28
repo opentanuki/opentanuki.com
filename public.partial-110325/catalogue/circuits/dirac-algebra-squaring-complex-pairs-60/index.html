@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Dirac algebra squaring with 60 products and shared complex pairs | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/dirac-algebra-squaring/">Dirac algebra squaring</a> › C003310</nav>
+<h1>Dirac algebra squaring with 60 products and shared complex pairs</h1><p class="record-id">Circuit C003310</p><p>In all 60 products and 68 gates.</p>
+<section><h2>Algorithm A002951</h2><p>Index the ordered blades by their four-bit masks, and write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">E_j</annotation></semantics></math></span> for blade <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span>. Denote the scalar and time coordinates by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span>. For each <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span> in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>6</mn><mo separator="true">,</mo><mn>10</mn><mo separator="true">,</mo><mn>12</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(6,10,12)</annotation></semantics></math></span> let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>j</mi></msub><mo separator="true">,</mo><msub><mi>y</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">x_j,y_j</annotation></semantics></math></span> be the coordinates at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo separator="true">,</mo><mi>j</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">j,j+1</annotation></semantics></math></span>. Set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>t</mi><mo>+</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">U\coloneqq t+z</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>j</mi></msub><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>x</mi><mi>j</mi></msub><mo>+</mo><msub><mi>y</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">X_j\coloneqq x_j+y_j</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>j</mi></msub><mo><mi mathvariant="normal">≔</mi></mo><mi>U</mi><msub><mi>X</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">P_j\coloneqq UX_j</annotation></semantics></math></span>. For each pair, set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>j</mi></msub><mo><mi mathvariant="normal">≔</mi></mo><mn>2</mn><mo stretchy="false">(</mo><mi>t</mi><msub><mi>x</mi><mi>j</mi></msub><mo>+</mo><mi>z</mi><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">R_j\coloneqq 2(tx_j+zy_j)</annotation></semantics></math></span>. The contributions to coordinates <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo separator="true">,</mo><mi>j</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">j,j+1</annotation></semantics></math></span> are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">R_j</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>P</mi><mi>j</mi></msub><mo>−</mo><msub><mi>R</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">2P_j-R_j</annotation></semantics></math></span>. Compute the time coordinate <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo><mi mathvariant="normal">≔</mi></mo><mn>2</mn><mo stretchy="false">(</mo><mi>t</mi><mi>z</mi><mo>−</mo><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>x</mi><mi>j</mi></msub><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">T\coloneqq 2(tz-\sum_j x_jy_j)</annotation></semantics></math></span> directly. The eight blades commuting with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">E_1</annotation></semantics></math></span> contribute <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>U</mi><mn>2</mn></msup><mo>−</mo><msub><mo>∑</mo><mi>j</mi></msub><msubsup><mi>X</mi><mi>j</mi><mn>2</mn></msubsup><mo>−</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">U^2-\sum_j X_j^2-T</annotation></semantics></math></span> to the scalar part. Use <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>U</mi><mo>+</mo><msub><mi>X</mi><mn>6</mn></msub><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>U</mi><mo>−</mo><msub><mi>X</mi><mn>6</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(U+X_6)(U-X_6)</annotation></semantics></math></span> for the first difference of squares.
+
+For the remaining blades take triples <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>j</mi><mo separator="true">,</mo><mi>i</mi><mo separator="true">,</mo><mi>h</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(j,i,h)</annotation></semantics></math></span> from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>6</mn><mo separator="true">,</mo><mn>9</mn><mo separator="true">,</mo><mn>15</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(6,9,15)</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>6</mn><mo separator="true">,</mo><mn>14</mn><mo separator="true">,</mo><mn>8</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(6,14,8)</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>7</mn><mo separator="true">,</mo><mn>3</mn><mo separator="true">,</mo><mn>4</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(7,3,4)</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>7</mn><mo separator="true">,</mo><mn>5</mn><mo separator="true">,</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(7,5,2)</annotation></semantics></math></span>. In each triple the blades commute, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>E</mi><mi>j</mi><mn>2</mn></msubsup><mo>=</mo><msubsup><mi>E</mi><mi>h</mi><mn>2</mn></msubsup><mo>=</mo><mo form="prefix">−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">E_j^2=E_h^2=-1</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>E</mi><mi>i</mi><mn>2</mn></msubsup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">E_i^2=1</annotation></semantics></math></span>. Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo separator="true">,</mo><mi>p</mi><mo separator="true">,</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">e,p,q</annotation></semantics></math></span> for the respective coordinates and choose <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span> by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>j</mi></msub><msub><mi>E</mi><mi>i</mi></msub><mo>=</mo><mi>s</mi><msub><mi>E</mi><mi>h</mi></msub></mrow><annotation encoding="application/x-tex">E_jE_i=sE_h</annotation></semantics></math></span>. Use <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>p</mi><mo>+</mo><mi>q</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>p</mi><mo>−</mo><mi>q</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(p+q)(p-q)</annotation></semantics></math></span> for their scalar contribution from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo separator="true">,</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">i,h</annotation></semantics></math></span>. With <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>p</mi><mo stretchy="false">(</mo><mi>t</mi><mo>+</mo><mi>e</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">m\coloneqq p(t+e)</annotation></semantics></math></span>, the terms in coordinates <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo separator="true">,</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">i,h</annotation></semantics></math></span> coming from these products with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo separator="true">,</mo><mi>e</mi></mrow><annotation encoding="application/x-tex">t,e</annotation></semantics></math></span> are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false">(</mo><mi>m</mi><mo>−</mo><mi>e</mi><mo stretchy="false">(</mo><mi>p</mi><mo>+</mo><mi>s</mi><mi>q</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">2(m-e(p+sq))</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>s</mi><mo stretchy="false">(</mo><mi>m</mi><mo>−</mo><mi>t</mi><mo stretchy="false">(</mo><mi>p</mi><mo>−</mo><mi>s</mi><mi>q</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">2s(m-t(p-sq))</annotation></semantics></math></span>. Thus each of the two sums <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>+</mo><mi>e</mi></mrow><annotation encoding="application/x-tex">t+e</annotation></semantics></math></span> serves two pairs. Expand all remaining mixed terms as twice the signed product of the coordinates of two distinct commuting blades.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15
+output o0 o1 o2 o3 o4 o5 o6 o7 o8 o9 o10 o11 o12 o13 o14 o15
+U = a0 + a1
+x6 = a6 + a7
+x10 = a10 + a11
+x12 = a12 + a13
+p0_1 = a0 * a1
+p2_5 = a2 * a5
+p2_9 = a2 * a9
+p2_11 = a2 * a11
+p2_12 = a2 * a12
+p2_14 = a2 * a14
+p3_4 = a3 * a4
+p3_8 = a3 * a8
+p3_11 = a3 * a11
+p3_12 = a3 * a12
+p3_15 = a3 * a15
+p4_9 = a4 * a9
+p4_10 = a4 * a10
+p4_13 = a4 * a13
+p4_14 = a4 * a14
+p5_8 = a5 * a8
+p5_10 = a5 * a10
+p5_13 = a5 * a13
+p5_15 = a5 * a15
+p6_7 = a6 * a7
+p8_11 = a8 * a11
+p8_13 = a8 * a13
+p8_14 = a8 * a14
+p9_11 = a9 * a11
+p9_13 = a9 * a13
+p9_15 = a9 * a15
+p10_11 = a10 * a11
+p10_14 = a10 * a14
+p10_15 = a10 * a15
+p12_13 = a12 * a13
+p12_14 = a12 * a14
+p12_15 = a12 * a15
+P6 = U * x6
+u6 = a0 * a6
+v6 = a1 * a7
+R6 = 2*u6 + 2*v6
+P10 = U * x10
+u10 = a0 * a10
+v10 = a1 * a11
+R10 = 2*u10 + 2*v10
+P12 = U * x12
+u12 = a0 * a12
+v12 = a1 * a13
+R12 = 2*u12 + 2*v12
+sptop = U + x6
+dptop = U - x6
+ptop = sptop * dptop
+stop10 = x10 * x10
+stop12 = x12 * x12
+o1 = 2*p0_1 - 2*p6_7 - 2*p10_11 - 2*p12_13
+sf3 = a3 + a4
+df3 = a3 - a4
+f3 = sf3 * df3
+sf5 = a5 + a2
+df5 = a5 - a2
+f5 = sf5 * df5
+sf9 = a9 + a15
+df9 = a9 - a15
+f9 = sf9 * df9
+sf14 = a14 + a8
+df14 = a14 - a8
+f14 = sf14 * df14
+b6 = a0 + a6
+b7 = a0 + a7
+m9 = b6 * a9
+c9 = a6 * sf9
+d9 = a0 * df9
+m14 = b6 * a14
+c14 = a6 * df14
+d14 = a0 * sf14
+m3 = b7 * a3
+c3 = a7 * sf3
+d3 = a0 * df3
+m5 = b7 * a5
+c5 = a7 * df5
+d5 = a0 * sf5
+o0 = ptop + f3 + f5 + f9 + f14 - stop10 - stop12 - o1
+o2 = 2*d5 - 2*m5 - 2*p9_11 - 2*p12_14
+o3 = 2*m3 - 2*c3 - 2*p8_11 - 2*p12_15
+o4 = 2*m3 + 2*p10_14 - 2*d3 - 2*p9_13
+o5 = 2*m5 + 2*p10_15 - 2*c5 - 2*p8_13
+o6 = 2*p9_15 + R6 - 2*p8_14
+o7 = 2*p3_4 + 2*P6 - R6 - 2*p2_5
+o8 = 2*d14 + 2*p3_11 + 2*p5_13 - 2*m14
+o9 = 2*m9 + 2*p2_11 + 2*p4_13 - 2*c9
+o10 = 2*p4_14 + R10 - 2*p5_15
+o11 = 2*p3_8 + 2*P10 - R10 - 2*p2_9
+o12 = 2*p3_15 + R12 - 2*p2_14
+o13 = 2*p5_8 + 2*P12 - R12 - 2*p4_9
+o14 = 2*m14 + 2*p2_12 - 2*c14 - 2*p4_10
+o15 = 2*m9 + 2*p3_12 - 2*d9 - 2*p5_10
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

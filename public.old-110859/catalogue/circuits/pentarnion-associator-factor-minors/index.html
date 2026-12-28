@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Pentarnion associator using four minors per product | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/pentarnion-associator/">Pentarnion associator</a> › C000745</nav>
+<h1>Pentarnion associator using four minors per product</h1><p class="record-id">Circuit C000745</p><p>In all 56 products and 84 gates.</p>
+<section><h2>Algorithm A000339</h2><p>Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo separator="true">,</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">a,b,d</annotation></semantics></math></span> for the imaginary parts of the three inputs. Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><mi>t</mi><mo separator="true">,</mo><mi>r</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">F(t,r)</annotation></semantics></math></span> denote the imaginary part of the product of imaginary vectors <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span>, and write their ordinary dot product as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>⋅</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">t\cdot r</annotation></semantics></math></span>. Each imaginary coordinate is a minor of two linear forms. The program precomputes the eight forms for each of the three inputs and reuses them in the second multiplication. Put <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>F</mi><mo stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">p\coloneqq F(a,b)</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>F</mi><mo stretchy="false">(</mo><mi>d</mi><mo separator="true">,</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">q\coloneqq F(d,b)</annotation></semantics></math></span>. Since conjugation reverses the order of multiplication, the associator has scalar part <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix">−</mo><mn>2</mn><mo stretchy="false">(</mo><mi>p</mi><mo>⋅</mo><mi>d</mi><mo>+</mo><mi>q</mi><mo>⋅</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">-2(p\cdot d+q\cdot a)</annotation></semantics></math></span> and imaginary part <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><mi>p</mi><mo separator="true">,</mo><mi>d</mi><mo stretchy="false">)</mo><mo>−</mo><mi>F</mi><mo stretchy="false">(</mo><mi>q</mi><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">)</mo><mo>+</mo><mn>2</mn><mo stretchy="false">(</mo><mi>d</mi><mo>⋅</mo><mi>b</mi><mo stretchy="false">)</mo><mi>a</mi><mo>−</mo><mn>2</mn><mo stretchy="false">(</mo><mi>a</mi><mo>⋅</mo><mi>b</mi><mo stretchy="false">)</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">F(p,d)-F(q,a)+2(d\cdot b)a-2(a\cdot b)d</annotation></semantics></math></span>. Combine corresponding minors before taking their signed sums.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input a0 a1 a2 a3 a4
+input b0 b1 b2 b3 b4
+input d0 d1 d2 d3 d4
+output c0 c1 c2 c3 c4
+am0 = a2 + a4
+am1 = a3 - a4
+am2 = a3 + a4
+am3 = a1 + a3
+am4 = a1 + a4
+am5 = a2 - a4
+am6 = a1 - a3
+am7 = a2 - a3
+bm0 = b2 + b4
+bm1 = b3 - b4
+bm2 = b3 + b4
+bm3 = b1 + b3
+bm4 = b1 + b4
+bm5 = b2 - b4
+bm6 = b1 - b3
+bm7 = b2 - b3
+dm0 = d2 + d4
+dm1 = d3 - d4
+dm2 = d3 + d4
+dm3 = d1 + d3
+dm4 = d1 + d4
+dm5 = d2 - d4
+dm6 = d1 - d3
+dm7 = d2 - d3
+lv1 = am0 * bm1
+lw1 = am1 * bm0
+lt1 = lv1 - lw1
+lv2 = am2 * bm3
+lw2 = am3 * bm2
+lt2 = lv2 - lw2
+lv3 = am4 * bm5
+lw3 = am5 * bm4
+lt3 = lv3 - lw3
+lv4 = am6 * bm7
+lw4 = am7 * bm6
+lt4 = lv4 - lw4
+lf1 = lt1
+lf2 = lt2
+lf3 = lt3
+lf4 = lt4
+ld1 = a1 * b1
+ld2 = a2 * b2
+ld3 = a3 * b3
+ld4 = a4 * b4
+ldot = ld1 + ld2 + ld3 + ld4
+lbias = 2*ldot
+lfm0 = lf2 + lf4
+lfm1 = lf3 - lf4
+lfm2 = lf3 + lf4
+lfm3 = lf1 + lf3
+lfm4 = lf1 + lf4
+lfm5 = lf2 - lf4
+lfm6 = lf1 - lf3
+lfm7 = lf2 - lf3
+lev1 = lfm0 * dm1
+lew1 = lfm1 * dm0
+let1 = lev1 - lew1
+lev2 = lfm2 * dm3
+lew2 = lfm3 * dm2
+let2 = lev2 - lew2
+lev3 = lfm4 * dm5
+lew3 = lfm5 * dm4
+let3 = lev3 - lew3
+lev4 = lfm6 * dm7
+lew4 = lfm7 * dm6
+let4 = lev4 - lew4
+led1 = lf1 * d1
+led2 = lf2 * d2
+led3 = lf3 * d3
+led4 = lf4 * d4
+ledot = led1 + led2 + led3 + led4
+lh1 = lbias * d1
+lh2 = lbias * d2
+lh3 = lbias * d3
+lh4 = lbias * d4
+rv1 = dm0 * bm1
+rw1 = dm1 * bm0
+rt1 = rv1 - rw1
+rv2 = dm2 * bm3
+rw2 = dm3 * bm2
+rt2 = rv2 - rw2
+rv3 = dm4 * bm5
+rw3 = dm5 * bm4
+rt3 = rv3 - rw3
+rv4 = dm6 * bm7
+rw4 = dm7 * bm6
+rt4 = rv4 - rw4
+rf1 = rt1
+rf2 = rt2
+rf3 = rt3
+rf4 = rt4
+rd1 = d1 * b1
+rd2 = d2 * b2
+rd3 = d3 * b3
+rd4 = d4 * b4
+rdot = rd1 + rd2 + rd3 + rd4
+rbias = 2*rdot
+rfm0 = rf2 + rf4
+rfm1 = rf3 - rf4
+rfm2 = rf3 + rf4
+rfm3 = rf1 + rf3
+rfm4 = rf1 + rf4
+rfm5 = rf2 - rf4
+rfm6 = rf1 - rf3
+rfm7 = rf2 - rf3
+rev1 = rfm0 * am1
+rew1 = rfm1 * am0
+ret1 = rev1 - rew1
+rev2 = rfm2 * am3
+rew2 = rfm3 * am2
+ret2 = rev2 - rew2
+rev3 = rfm4 * am5
+rew3 = rfm5 * am4
+ret3 = rev3 - rew3
+rev4 = rfm6 * am7
+rew4 = rfm7 * am6
+ret4 = rev4 - rew4
+red1 = rf1 * a1
+red2 = rf2 * a2
+red3 = rf3 * a3
+red4 = rf4 * a4
+redot = red1 + red2 + red3 + red4
+rh1 = rbias * a1
+rh2 = rbias * a2
+rh3 = rbias * a3
+rh4 = rbias * a4
+gt1 = let1 - ret1
+gt2 = let2 - ret2
+gt3 = let3 - ret3
+gt4 = let4 - ret4
+c1 = gt1 + rh1 - lh1
+c2 = gt2 + rh2 - lh2
+c3 = gt3 + rh3 - lh3
+c4 = gt4 + rh4 - lh4
+tot = ledot + redot
+c0 = -2*tot
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

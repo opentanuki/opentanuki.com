@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Jordan spin factor product with one scalar correction | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/jordan-spin-factor-product/">Jordan product of the spin factors</a> › C003904</nav>
+<h1>Jordan spin factor product with one scalar correction</h1><p class="record-id">Circuit C003904</p><p>A common scalar difference supplies all three vector entries, and the first entry also recovers part of the scalar sum.</p>
+<section><h2>Algorithm A003504</h2><p>Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(a,x)</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>b</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(b,y)</annotation></semantics></math></span> for the inputs, with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span> vectors of length three. Put <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>:</mo><mo>=</mo><mi>a</mi><mo>−</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">d:=a-b</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>i</mi></msub><mo>:</mo><mo>=</mo><msub><mi>x</mi><mi>i</mi></msub><mo>+</mo><msub><mi>y</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">s_i:=x_i+y_i</annotation></semantics></math></span>. The identity <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><msub><mi>y</mi><mi>i</mi></msub><mo>+</mo><mi>b</mi><msub><mi>x</mi><mi>i</mi></msub><mo>=</mo><mi>b</mi><msub><mi>s</mi><mi>i</mi></msub><mo>+</mo><mi>d</mi><msub><mi>y</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">ay_i+bx_i=b s_i+d y_i</annotation></semantics></math></span> reuses the scalar difference across the vector coordinates. Set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>:</mo><mo>=</mo><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>b</mi><mo>+</mo><msub><mi>y</mi><mn>1</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">u:=(a+x_1)(b+y_1)</annotation></semantics></math></span>. Subtract the first vector entry from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math></span> to obtain <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>b</mi><mo>+</mo><msub><mi>x</mi><mn>1</mn></msub><msub><mi>y</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">ab+x_1y_1</annotation></semantics></math></span>, and add the remaining diagonal products.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input a0 a1 a2 a3
+input b0 b1 b2 b3
+output c0 c1 c2 c3
+d = a0 - b0
+s1 = a1 + b1
+f1 = s1 * b0
+g1 = d * b1
+c1 = f1 + g1
+s2 = a2 + b2
+f2 = s2 * b0
+g2 = d * b2
+c2 = f2 + g2
+s3 = a3 + b3
+f3 = s3 * b0
+g3 = d * b3
+c3 = f3 + g3
+
+p = a0 + a1
+q = b0 + b1
+r = p * q
+w = r - c1
+t2 = a2 * b2
+t3 = a3 * b3
+t = t2 + t3
+c0 = w + t
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

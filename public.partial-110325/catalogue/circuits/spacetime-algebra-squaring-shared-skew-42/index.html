@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Spacetime algebra squaring with 42 products | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/spacetime-algebra-squaring/">Spacetime algebra squaring</a> › C001249</nav>
+<h1>Spacetime algebra squaring with 42 products</h1><p class="record-id">Circuit C001249</p><p>In all 42 products and 110 gates.</p>
+<section><h2>Algorithm A001074</h2><p>For each blade, write its subscript as the increasing list of its generator indices. Set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>γ</mi><mn>012</mn></msub></mrow><annotation encoding="application/x-tex">i\coloneqq\gamma_{012}</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>γ</mi><mn>013</mn></msub></mrow><annotation encoding="application/x-tex">j\coloneqq\gamma_{013}</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>i</mi><mi>j</mi></mrow><annotation encoding="application/x-tex">k\coloneqq ij</annotation></semantics></math></span>. These three elements generate a quaternion subalgebra. Set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>γ</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">u\coloneqq\gamma_1</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>γ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">v\coloneqq\gamma_0</annotation></semantics></math></span>. They commute with this subalgebra and satisfy <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>u</mi><mn>2</mn></msup><mo>=</mo><mo form="prefix">−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">u^2=-1</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">v^2=1</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mi>u</mi><mo>=</mo><mo form="prefix">−</mo><mi>u</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">vu=-uv</annotation></semantics></math></span>.
+
+Write the input as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>u</mi><mi>b</mi><mo>+</mo><mi>v</mi><mi>c</mi><mo>+</mo><mi>u</mi><mi>v</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">a+ub+vc+uvd</annotation></semantics></math></span> with quaternion coefficients. Denote a quaternion by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo separator="true">,</mo><mover accent="true"><mi>x</mi><mo>⃗</mo></mover><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x=(x_0,\vec x)</annotation></semantics></math></span>. Put <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>d</mi><mo>−</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">B\coloneqq d-b</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>d</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">C\coloneqq d+b</annotation></semantics></math></span>, and define
+$<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mo>±</mo></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><msub><mi>a</mi><mn>0</mn></msub><msub><mi>x</mi><mn>0</mn></msub><mo>−</mo><mover accent="true"><mi>a</mi><mo>⃗</mo></mover><mo>⋅</mo><mover accent="true"><mi>x</mi><mo>⃗</mo></mover><mo separator="true">,</mo><mtext> </mtext><msub><mi>a</mi><mn>0</mn></msub><mover accent="true"><mi>x</mi><mo>⃗</mo></mover><mo>+</mo><msub><mi>x</mi><mn>0</mn></msub><mover accent="true"><mi>a</mi><mo>⃗</mo></mover><mo>±</mo><mover accent="true"><mi>c</mi><mo>⃗</mo></mover><mo>×</mo><mover accent="true"><mi>x</mi><mo>⃗</mo></mover><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">L_\pm(x)\coloneqq(a_0x_0-\vec a\cdot\vec x,\ a_0\vec x+x_0\vec a\pm\vec c\times\vec x).</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>h</mi><mi>e</mi><mi>c</mi><mi>o</mi><mi>e</mi><mi>f</mi><mi>f</mi><mi>i</mi><mi>c</mi><mi>i</mi><mi>e</mi><mi>n</mi><mi>t</mi><mi>s</mi><mi>o</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">
+The coefficients of </annotation></semantics></math></span>u<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>n</mi><mi>d</mi></mrow><annotation encoding="application/x-tex"> and </annotation></semantics></math></span>uv<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mi>n</mi><mi>t</mi><mi>h</mi><mi>e</mi><mi>s</mi><mi>q</mi><mi>u</mi><mi>a</mi><mi>r</mi><mi>e</mi><mi>a</mi><mi>r</mi><mi>e</mi></mrow><annotation encoding="application/x-tex"> in the square are </annotation></semantics></math></span>L_-(C)-L_+(B)<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>n</mi><mi>d</mi></mrow><annotation encoding="application/x-tex"> and </annotation></semantics></math></span>L_-(C)+L_+(B)<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo separator="true">,</mo><mi>r</mi><mi>e</mi><mi>s</mi><mi>p</mi><mi>e</mi><mi>c</mi><mi>t</mi><mi>i</mi><mi>v</mi><mi>e</mi><mi>l</mi><mi>y</mi><mi mathvariant="normal">.</mi><mi>D</mi><mi>e</mi><mi>f</mi><mi>i</mi><mi>n</mi><mi>e</mi></mrow><annotation encoding="application/x-tex">, respectively. Define </annotation></semantics></math></span>R\coloneqq(B_0C_0-\vec B\cdot\vec C,\ B_0\vec C+C_0\vec B)<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>n</mi><mi>d</mi></mrow><annotation encoding="application/x-tex"> and </annotation></semantics></math></span>Q\coloneqq(0,\vec B\times\vec C)<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">.</mi><mi>T</mi><mi>h</mi><mi>e</mi><mi>c</mi><mi>o</mi><mi>e</mi><mi>f</mi><mi>f</mi><mi>i</mi><mi>c</mi><mi>i</mi><mi>e</mi><mi>n</mi><mi>t</mi><mi>s</mi><mi>o</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">. The coefficients of </annotation></semantics></math></span>1<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>n</mi><mi>d</mi></mrow><annotation encoding="application/x-tex"> and </annotation></semantics></math></span>v<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>r</mi><mi>e</mi></mrow><annotation encoding="application/x-tex"> are </annotation></semantics></math></span>a^2+c^2+R<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>n</mi><mi>d</mi></mrow><annotation encoding="application/x-tex"> and </annotation></semantics></math></span>ac+ca+Q<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">.</mi><mi>F</mi><mi>o</mi><mi>r</mi><mi>e</mi><mi>i</mi><mi>t</mi><mi>h</mi><mi>e</mi><mi>r</mi><mi>s</mi><mi>i</mi><mi>g</mi><mi>n</mi><mo separator="true">,</mo><mi>w</mi><mi>r</mi><mi>i</mi><mi>t</mi><mi>e</mi><mi>t</mi><mi>h</mi><mi>e</mi><mi>o</mi><mi>p</mi><mi>e</mi><mi>r</mi><mi>a</mi><mi>t</mi><mi>o</mi><mi>r</mi><mi>a</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">.
+
+For either sign, write the operator as </annotation></semantics></math></span>a_0 I+K<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mi>i</mi><mi>t</mi><mi>h</mi></mrow><annotation encoding="application/x-tex"> with </annotation></semantics></math></span>K<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mi>k</mi><mi>e</mi><mi>w</mi><mo>−</mo><mi>s</mi><mi>y</mi><mi>m</mi><mi>m</mi><mi>e</mi><mi>t</mi><mi>r</mi><mi>i</mi><mi>c</mi><mi mathvariant="normal">.</mi><mi>F</mi><mi>o</mi><mi>r</mi></mrow><annotation encoding="application/x-tex"> skew-symmetric. For </annotation></semantics></math></span>i&lt;j<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo separator="true">,</mo><mi>a</mi><mi>s</mi><mi>i</mi><mi>g</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">, a sign </annotation></semantics></math></span>t<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mi>i</mi><mi>v</mi><mi>e</mi><mi>s</mi><mi>t</mi><mi>h</mi><mi>e</mi><mi>p</mi><mi>r</mi><mi>o</mi><mi>d</mi><mi>u</mi><mi>c</mi><mi>t</mi></mrow><annotation encoding="application/x-tex"> gives the product </annotation></semantics></math></span>p\coloneqq K_{ij}(x_i+t x_j)<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">.</mi><mi>U</mi><mi>s</mi><mi>e</mi></mrow><annotation encoding="application/x-tex">. Use </annotation></semantics></math></span>tp<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mi>n</mi><mi>p</mi><mi>o</mi><mi>s</mi><mi>i</mi><mi>t</mi><mi>i</mi><mi>o</mi><mi>n</mi></mrow><annotation encoding="application/x-tex"> in position </annotation></semantics></math></span>i<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>n</mi><mi>d</mi></mrow><annotation encoding="application/x-tex"> and </annotation></semantics></math></span>-p<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mi>n</mi><mi>p</mi><mi>o</mi><mi>s</mi><mi>i</mi><mi>t</mi><mi>i</mi><mi>o</mi><mi>n</mi></mrow><annotation encoding="application/x-tex"> in position </annotation></semantics></math></span>j<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo separator="true">,</mo><mi>a</mi><mi>n</mi><mi>d</mi><mi>c</mi><mi>o</mi><mi>r</mi><mi>r</mi><mi>e</mi><mi>c</mi><mi>t</mi><mi>t</mi><mi>h</mi><mi>e</mi><mi>i</mi><mi>r</mi><mi>d</mi><mi>i</mi><mi>a</mi><mi>g</mi><mi>o</mi><mi>n</mi><mi>a</mi><mi>l</mi><mi>c</mi><mi>o</mi><mi>e</mi><mi>f</mi><mi>f</mi><mi>i</mi><mi>c</mi><mi>i</mi><mi>e</mi><mi>n</mi><mi>t</mi><mi>s</mi><mi>b</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">, and correct their diagonal coefficients by </annotation></semantics></math></span>-tK_{ij}<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>n</mi><mi>d</mi></mrow><annotation encoding="application/x-tex"> and </annotation></semantics></math></span>tK_{ij}<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">.</mi><mi>C</mi><mi>h</mi><mi>o</mi><mi>o</mi><mi>s</mi><mi>e</mi></mrow><annotation encoding="application/x-tex">. Choose </annotation></semantics></math></span>t=1<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>o</mi><mi>n</mi></mrow><annotation encoding="application/x-tex"> on </annotation></semantics></math></span>B<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo separator="true">,</mo><mi>a</mi><mi>n</mi><mi>d</mi><mi>o</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">, and on </annotation></semantics></math></span>C<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>h</mi><mi>a</mi><mi>n</mi><mi>g</mi><mi>e</mi><mi>t</mi><mi>h</mi><mi>e</mi><mi>s</mi><mi>i</mi><mi>g</mi><mi>n</mi><mi>i</mi><mi>f</mi></mrow><annotation encoding="application/x-tex"> change the sign if </annotation></semantics></math></span>i&gt;0<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">.</mi><mi>T</mi><mi>h</mi><mi>e</mi><mi>t</mi><mi>w</mi><mi>o</mi><mi>o</mi><mi>p</mi><mi>e</mi><mi>r</mi><mi>a</mi><mi>t</mi><mi>o</mi><mi>r</mi><mi>s</mi><mi>n</mi><mi>o</mi><mi>w</mi><mi>u</mi><mi>s</mi><mi>e</mi><mi>t</mi><mi>h</mi><mi>e</mi><mi>s</mi><mi>a</mi><mi>m</mi><mi>e</mi><mi>f</mi><mi>o</mi><mi>u</mi><mi>r</mi><mi>c</mi><mi>o</mi><mi>r</mi><mi>r</mi><mi>e</mi><mi>c</mi><mi>t</mi><mi>e</mi><mi>d</mi><mi>d</mi><mi>i</mi><mi>a</mi><mi>g</mi><mi>o</mi><mi>n</mi><mi>a</mi><mi>l</mi><mi>c</mi><mi>o</mi><mi>e</mi><mi>f</mi><mi>f</mi><mi>i</mi><mi>c</mi><mi>i</mi><mi>e</mi><mi>n</mi><mi>t</mi><mi>s</mi><mi mathvariant="normal">.</mi><mi>M</mi><mi>u</mi><mi>l</mi><mi>t</mi><mi>i</mi><mi>p</mi><mi>l</mi><mi>y</mi><mi>t</mi><mi>h</mi><mi>e</mi><mi>s</mi><mi>a</mi><mi>m</mi><mi>e</mi><mi>p</mi><mi>a</mi><mi>i</mi><mi>r</mi><mi>w</mi><mi>i</mi><mi>s</mi><mi>e</mi><mi>f</mi><mi>o</mi><mi>r</mi><mi>m</mi><mi>s</mi><mi>o</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">. The two operators now use the same four corrected diagonal coefficients.
+
+Multiply the same pairwise forms of </annotation></semantics></math></span>B<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>n</mi><mi>d</mi></mrow><annotation encoding="application/x-tex"> and </annotation></semantics></math></span>C<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>n</mi><mi>d</mi><mi>s</mi><mi>u</mi><mi>b</mi><mi>t</mi><mi>r</mi><mi>a</mi><mi>c</mi><mi>t</mi><mi>t</mi><mi>h</mi><mi>e</mi><mi>i</mi><mi>r</mi><mi>d</mi><mi>i</mi><mi>a</mi><mi>g</mi><mi>o</mi><mi>n</mi><mi>a</mi><mi>l</mi><mi>t</mi><mi>e</mi><mi>r</mi><mi>m</mi><mi>s</mi><mi>t</mi><mi>o</mi><mi>o</mi><mi>b</mi><mi>t</mi><mi>a</mi><mi>i</mi><mi>n</mi><mi>t</mi><mi>h</mi><mi>e</mi><mi>m</mi><mi>i</mi><mi>x</mi><mi>e</mi><mi>d</mi><mi>c</mi><mi>o</mi><mi>m</mi><mi>p</mi><mi>o</mi><mi>n</mi><mi>e</mi><mi>n</mi><mi>t</mi><mi>s</mi><mi>o</mi><mi>f</mi></mrow><annotation encoding="application/x-tex"> and subtract their diagonal terms to obtain the mixed components of </annotation></semantics></math></span>R<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>n</mi><mi>d</mi></mrow><annotation encoding="application/x-tex"> and </annotation></semantics></math></span>Q<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">.</mi><mi>F</mi><mi>i</mi><mi>n</mi><mi>a</mi><mi>l</mi><mi>l</mi><mi>y</mi><mo separator="true">,</mo><mi>t</mi><mi>a</mi><mi>k</mi><mi>e</mi><mi>t</mi><mi>h</mi><mi>e</mi><mi>h</mi><mi>a</mi><mi>l</mi><mi>f</mi><mo>−</mo><mi>s</mi><mi>u</mi><mi>m</mi><mi>a</mi><mi>n</mi><mi>d</mi><mi>h</mi><mi>a</mi><mi>l</mi><mi>f</mi><mo>−</mo><mi>d</mi><mi>i</mi><mi>f</mi><mi>f</mi><mi>e</mi><mi>r</mi><mi>e</mi><mi>n</mi><mi>c</mi><mi>e</mi><mi>o</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">. Finally, take the half-sum and half-difference of </annotation></semantics></math></span>(a+c)^2<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>n</mi><mi>d</mi></mrow><annotation encoding="application/x-tex"> and </annotation></semantics></math></span>(a-c)^2<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mi>o</mi><mi>r</mi><mi>e</mi><mi>c</mi><mi>o</mi><mi>v</mi><mi>e</mi><mi>r</mi></mrow><annotation encoding="application/x-tex"> to recover </annotation></semantics></math></span>a^2+c^2<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>n</mi><mi>d</mi></mrow><annotation encoding="application/x-tex"> and </annotation></semantics></math></span>ac+ca$. In each quaternion square use a difference of squares in the scalar part.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15
+output w89 w90 w91 w93 w95 w96 w97 w98 w100 w101 w102 w103 w104 w105 w106 w108
+w0 = a3 + a2
+w1 = a4 + a5
+w2 = a8 + a9
+w3 = a15 + a14
+w4 = a2 - a3
+w5 = a5 - a4
+w6 = a9 - a8
+w7 = a14 - a15
+w8 = a0 + a1
+w9 = a7 + a6
+w10 = a11 + a10
+w11 = a12 + a13
+w12 = a0 - a1
+w13 = a7 - a6
+w14 = a11 - a10
+w15 = a12 - a13
+w16 = w8 + w9
+w17 = w8 - w9
+w18 = w16 * w17
+w19 = w10 * w10
+w20 = w11 * w11
+w21 = w18 - w19 - w20
+w22 = w8 * w9
+w23 = w8 * w10
+w24 = w8 * w11
+w25 = w12 + w13
+w26 = w12 - w13
+w27 = w25 * w26
+w28 = w14 * w14
+w29 = w15 * w15
+w30 = w27 - w28 - w29
+w31 = w12 * w13
+w32 = w12 * w14
+w33 = w12 * w15
+w34 = w21/2 + w30/2
+w35 = w0 * w4
+w36 = w1 * w5
+w37 = w2 * w6
+w38 = w3 * w7
+w39 = w0 + w1
+w40 = w4 + w5
+w41 = a7 * w39
+w42 = a7 * w40
+w43 = w39 * w40
+w44 = w0 + w2
+w45 = w4 + w6
+w46 = a11 * w44
+w47 = a11 * w45
+w48 = w44 * w45
+w49 = w0 + w3
+w50 = w4 + w7
+w51 = a12 * w49
+w52 = a12 * w50
+w53 = w49 * w50
+w54 = w1 + w2
+w55 = w5 - w6
+w56 = a13 * w54
+w57 = a13 * w55
+w58 = w54 * w55
+w59 = w1 + w3
+w60 = w5 - w7
+w61 = a10 * w59
+w62 = a10 * w60
+w63 = w59 * w60
+w64 = w2 + w3
+w65 = w6 - w7
+w66 = a6 * w64
+w67 = a6 * w65
+w68 = w64 * w65
+w69 = a0 + a7 + a11 + a12
+w70 = w0 * w69
+w71 = w41 + w46 + w51 - w70
+w72 = w4 * w69
+w73 = w72 - w42 - w47 - w52
+w74 = a0 + a13 - a7 - a10
+w75 = w1 * w74
+w76 = w56 - w41 - w61 - w75
+w77 = w5 * w74
+w78 = w42 + w62 + w77 - w57
+w79 = a0 + a6 - a11 - a13
+w80 = w2 * w79
+w81 = w66 - w46 - w56 - w80
+w82 = w6 * w79
+w83 = w47 + w82 - w57 - w67
+w84 = a0 + a10 - a12 - a6
+w85 = w3 * w84
+w86 = w61 - w51 - w66 - w85
+w87 = w7 * w84
+w88 = w52 + w62 + w87 - w67
+w89 = w34 + w36 + w37 + w38 - w35
+w90 = w21 - w34
+w91 = w73 - w71
+w92 = w73 + w71
+w93 = -w92
+w94 = w78 + w76
+w95 = -w94
+w96 = w78 - w76
+w97 = w22 + w68 + w38 - w31 - w37
+w98 = w22 + w31 + w35 + w36 - w43
+w99 = w83 + w81
+w100 = -w99
+w101 = w83 - w81
+w102 = w23 + w36 - w32 - w63 - w38
+w103 = w23 + w32 + w35 + w37 - w48
+w104 = w24 + w33 + w35 + w38 - w53
+w105 = w24 + w58 + w37 - w33 - w36
+w106 = w88 - w86
+w107 = w88 + w86
+w108 = -w107
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

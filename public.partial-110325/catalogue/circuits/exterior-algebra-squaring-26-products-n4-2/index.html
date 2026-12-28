@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Exterior algebra squaring with 26 products for n = 4 | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/exterior-algebra-squaring/">Exterior algebra squaring</a> › C003481</nav>
+<h1>Exterior algebra squaring with 26 products for n = 4</h1><p class="record-id">Circuit C003481</p><p>In all 26 products and 41 gates.</p>
+<section><h2>Algorithm A003107</h2><p>Write the input as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>+</mo><mi>v</mi><mo>+</mo><mi>B</mi><mo>+</mo><mi>w</mi><mo>+</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">s+v+B+w+t</annotation></semantics></math></span> with components in increasing degree. Adjoin a generator <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">e_0</annotation></semantics></math></span> before the other four and set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>e</mi><mn>0</mn></msub><mo>∧</mo><mi>v</mi><mo>+</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">X\coloneqq e_0\wedge v+B</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>e</mi><mn>0</mn></msub><mo>∧</mo><mi>w</mi><mo>+</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">U\coloneqq e_0\wedge w+t</annotation></semantics></math></span>. The first three components of the square are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>s</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">s^2</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>s</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">2sv</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>s</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">2sB</annotation></semantics></math></span>. Encoding the remaining components as a four-form gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>s</mi><mi>U</mi><mo>+</mo><msup><mi>X</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">2sU+X^2</annotation></semantics></math></span>.
+
+In the ordered five-dimensional basis, define <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span> by its action on a column <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span> indexed from zero. Put
+$<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>z</mi><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><mo form="prefix">−</mo><msub><mi>z</mi><mn>0</mn></msub><mo separator="true">,</mo><mo form="prefix">−</mo><msub><mi>z</mi><mn>0</mn></msub><mo>+</mo><msub><mi>z</mi><mn>3</mn></msub><mo separator="true">,</mo><msub><mi>z</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>z</mi><mn>1</mn></msub><mo>+</mo><msub><mi>z</mi><mn>4</mn></msub><mo separator="true">,</mo><msub><mi>z</mi><mn>2</mn></msub><msup><mo stretchy="false">)</mo><mi mathvariant="sans-serif">T</mi></msup><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">Tz\coloneqq(-z_0,-z_0+z_3,z_1,z_1+z_4,z_2)^\mathsf{T}.</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>h</mi><mi>i</mi><mi>s</mi><mi>m</mi><mi>a</mi><mi>t</mi><mi>r</mi><mi>i</mi><mi>x</mi><mi>h</mi><mi>a</mi><mi>s</mi><mi>d</mi><mi>e</mi><mi>t</mi><mi>e</mi><mi>r</mi><mi>m</mi><mi>i</mi><mi>n</mi><mi>a</mi><mi>n</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">
+This matrix has determinant </annotation></semantics></math></span>1<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">.</mi><mi>W</mi><mi>r</mi><mi>i</mi><mi>t</mi><mi>e</mi></mrow><annotation encoding="application/x-tex">. Write </annotation></semantics></math></span>h\coloneqq(\bigwedge^2T)X<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo separator="true">,</mo><mi>w</mi><mi>i</mi><mi>t</mi><mi>h</mi><mi>c</mi><mi>o</mi><mi>o</mi><mi>r</mi><mi>d</mi><mi>i</mi><mi>n</mi><mi>a</mi><mi>t</mi><mi>e</mi><mi>s</mi><mi>i</mi><mi>n</mi><mi>d</mi><mi>e</mi><mi>x</mi><mi>e</mi><mi>d</mi><mi>b</mi><mi>y</mi><mi>p</mi><mi>a</mi><mi>i</mi><mi>r</mi><mi>s</mi><mi>i</mi><mi>n</mi><mi>l</mi><mi>e</mi><mi>x</mi><mi>i</mi><mi>c</mi><mi>o</mi><mi>g</mi><mi>r</mi><mi>a</mi><mi>p</mi><mi>h</mi><mi>i</mi><mi>c</mi><mi>o</mi><mi>r</mi><mi>d</mi><mi>e</mi><mi>r</mi><mi mathvariant="normal">.</mi><mi>F</mi><mi>o</mi><mi>r</mi><mi>t</mi><mi>w</mi><mi>o</mi><mi>d</mi><mi>i</mi><mi>s</mi><mi>j</mi><mi>o</mi><mi>i</mi><mi>n</mi><mi>t</mi><mi>p</mi><mi>a</mi><mi>i</mi><mi>r</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">, with coordinates indexed by pairs in lexicographic order. For two disjoint pairs </annotation></semantics></math></span>I,J<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo separator="true">,</mo><mi>l</mi><mi>e</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">, let </annotation></semantics></math></span>\epsilon(I,J)<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mi>e</mi><mi>t</mi><mi>h</mi><mi>e</mi><mi>s</mi><mi>i</mi><mi>g</mi><mi>n</mi><mi>o</mi><mi>f</mi><mi>t</mi><mi>h</mi><mi>e</mi><mi>p</mi><mi>e</mi><mi>r</mi><mi>m</mi><mi>u</mi><mi>t</mi><mi>a</mi><mi>t</mi><mi>i</mi><mi>o</mi><mi>n</mi><mi>l</mi><mi>i</mi><mi>s</mi><mi>t</mi><mi>i</mi><mi>n</mi><mi>g</mi><mi>t</mi><mi>h</mi><mi>e</mi><mi>m</mi><mi>e</mi><mi>m</mi><mi>b</mi><mi>e</mi><mi>r</mi><mi>s</mi><mi>o</mi><mi>f</mi><mi>e</mi><mi>a</mi><mi>c</mi><mi>h</mi><mi>p</mi><mi>a</mi><mi>i</mi><mi>r</mi><mi>i</mi><mi>n</mi><mi>i</mi><mi>n</mi><mi>c</mi><mi>r</mi><mi>e</mi><mi>a</mi><mi>s</mi><mi>i</mi><mi>n</mi><mi>g</mi><mi>o</mi><mi>r</mi><mi>d</mi><mi>e</mi><mi>r</mi><mi>a</mi><mi>n</mi><mi>d</mi><mi>t</mi><mi>h</mi><mi>e</mi><mi>n</mi><mi>t</mi><mi>h</mi><mi>e</mi><mi>m</mi><mi>i</mi><mi>s</mi><mi>s</mi><mi>i</mi><mi>n</mi><mi>g</mi><mi>i</mi><mi>n</mi><mi>d</mi><mi>e</mi><mi>x</mi><mi mathvariant="normal">.</mi><mi>D</mi><mi>e</mi><mi>f</mi><mi>i</mi><mi>n</mi><mi>e</mi></mrow><annotation encoding="application/x-tex"> be the sign of the permutation listing the members of each pair in increasing order and then the missing index. Define
+</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>I</mi></msub><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>h</mi><mi>I</mi></msub><msub><mo>∑</mo><mrow><mi>J</mi><mo>∩</mo><mi>I</mi><mo>=</mo><mi mathvariant="normal">∅</mi></mrow></msub><mi>ϵ</mi><mo stretchy="false">(</mo><mi>I</mi><mo separator="true">,</mo><mi>J</mi><mo stretchy="false">)</mo><msub><mi>h</mi><mi>J</mi></msub><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">p_I\coloneqq h_I\sum_{J\cap I=\varnothing}\epsilon(I,J)h_J.</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>h</mi><mi>a</mi><mi>n</mi><mi>g</mi><mi>i</mi><mi>n</mi><mi>g</mi><mi>t</mi><mi>h</mi><mi>e</mi><mi>s</mi><mi>i</mi><mi>g</mi><mi>n</mi><mi>s</mi><mi>o</mi><mi>f</mi><mi>i</mi><mi>n</mi><mi>d</mi><mi>i</mi><mi>v</mi><mi>i</mi><mi>d</mi><mi>u</mi><mi>a</mi><mi>l</mi><mi>f</mi><mi>a</mi><mi>c</mi><mi>t</mi><mi>o</mi><mi>r</mi><mi>s</mi><mi>c</mi><mi>a</mi><mi>n</mi><mi>b</mi><mi>e</mi><mi>c</mi><mi>o</mi><mi>m</mi><mi>p</mi><mi>e</mi><mi>n</mi><mi>s</mi><mi>a</mi><mi>t</mi><mi>e</mi><mi>d</mi><mi>i</mi><mi>n</mi><mi>t</mi><mi>h</mi><mi>e</mi><mi>o</mi><mi>u</mi><mi>t</mi><mi>p</mi><mi>u</mi><mi>t</mi><mi>s</mi><mi>u</mi><mi>m</mi><mi>s</mi><mi mathvariant="normal">.</mi><mi>F</mi><mi>o</mi><mi>r</mi><mi>e</mi><mi>a</mi><mi>c</mi><mi>h</mi><mi>i</mi><mi>n</mi><mi>d</mi><mi>e</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">
+Changing the signs of individual factors can be compensated in the output sums.
+
+For each index </annotation></semantics></math></span>k<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo separator="true">,</mo><mi>t</mi><mi>h</mi><mi>e</mi><mi>c</mi><mi>o</mi><mi>m</mi><mi>p</mi><mi>o</mi><mi>n</mi><mi>e</mi><mi>n</mi><mi>t</mi><mi>o</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">, the component of </annotation></semantics></math></span>h^2<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>o</mi><mi>m</mi><mi>i</mi><mi>t</mi><mi>t</mi><mi>i</mi><mi>n</mi><mi>g</mi></mrow><annotation encoding="application/x-tex"> omitting </annotation></semantics></math></span>k<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mi>s</mi></mrow><annotation encoding="application/x-tex"> is
+</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mi>k</mi></msup><msub><mo>∑</mo><mi>I</mi></msub><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mn>2</mn><msub><mn mathvariant="bold">1</mn><mrow><mi>k</mi><mo>∈</mo><mi>I</mi></mrow></msub><mo stretchy="false">)</mo><msub><mi>p</mi><mi>I</mi></msub><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">(-1)^k\sum_I(1-2\mathbf{1}_{k\in I})p_I.</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mi>n</mi><mi>d</mi><mi>e</mi><mi>e</mi><mi>d</mi><mo separator="true">,</mo><mi>t</mi><mi>h</mi><mi>e</mi><mi>t</mi><mi>w</mi><mi>o</mi><mi>o</mi><mi>c</mi><mi>c</mi><mi>u</mi><mi>r</mi><mi>r</mi><mi>e</mi><mi>n</mi><mi>c</mi><mi>e</mi><mi>s</mi><mi>o</mi><mi>f</mi><mi>a</mi><mi>d</mi><mi>i</mi><mi>s</mi><mi>j</mi><mi>o</mi><mi>i</mi><mi>n</mi><mi>t</mi><mi>p</mi><mi>a</mi><mi>i</mi><mi>r</mi><mi>o</mi><mi>f</mi><mi>p</mi><mi>a</mi><mi>i</mi><mi>r</mi><mi>s</mi><mi>h</mi><mi>a</mi><mi>v</mi><mi>e</mi><mi>t</mi><mi>h</mi><mi>e</mi><mi>s</mi><mi>a</mi><mi>m</mi><mi>e</mi><mi>s</mi><mi>i</mi><mi>g</mi><mi>n</mi><mi>w</mi><mi>h</mi><mi>e</mi><mi>n</mi><mi>t</mi><mi>h</mi><mi>e</mi><mi>i</mi><mi>r</mi><mi>u</mi><mi>n</mi><mi>i</mi><mi>o</mi><mi>n</mi><mi>o</mi><mi>m</mi><mi>i</mi><mi>t</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">
+Indeed, the two occurrences of a disjoint pair of pairs have the same sign when their union omits </annotation></semantics></math></span>k<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">.</mi><mi>T</mi><mi>h</mi><mi>e</mi><mi>y</mi><mi>c</mi><mi>a</mi><mi>n</mi><mi>c</mi><mi>e</mi><mi>l</mi><mi>o</mi><mi>t</mi><mi>h</mi><mi>e</mi><mi>r</mi><mi>w</mi><mi>i</mi><mi>s</mi><mi>e</mi><mi mathvariant="normal">.</mi><mi>A</mi><mi>p</mi><mi>p</mi><mi>l</mi><mi>y</mi><mi>t</mi><mi>h</mi><mi>e</mi><mi>i</mi><mi>n</mi><mi>v</mi><mi>e</mi><mi>r</mi><mi>s</mi><mi>e</mi><mi>f</mi><mi>o</mi><mi>u</mi><mi>r</mi><mi>t</mi><mi>h</mi><mi>e</mi><mi>x</mi><mi>t</mi><mi>e</mi><mi>r</mi><mi>i</mi><mi>o</mi><mi>r</mi><mi>p</mi><mi>o</mi><mi>w</mi><mi>e</mi><mi>r</mi><mi>o</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">. They cancel otherwise. Apply the inverse fourth exterior power of </annotation></semantics></math></span>T<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mi>o</mi><mi>r</mi><mi>e</mi><mi>c</mi><mi>o</mi><mi>v</mi><mi>e</mi><mi>r</mi></mrow><annotation encoding="application/x-tex"> to recover </annotation></semantics></math></span>X^2<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">.</mi><mi>N</mi><mi>i</mi><mi>n</mi><mi>e</mi><mi>t</mi><mi>e</mi><mi>e</mi><mi>n</mi><mi>a</mi><mi>d</mi><mi>d</mi><mi>i</mi><mi>t</mi><mi>i</mi><mi>o</mi><mi>n</mi><mi>s</mi><mi>a</mi><mi>n</mi><mi>d</mi><mi>s</mi><mi>u</mi><mi>b</mi><mi>t</mi><mi>r</mi><mi>a</mi><mi>c</mi><mi>t</mi><mi>i</mi><mi>o</mi><mi>n</mi><mi>s</mi><mi>f</mi><mi>o</mi><mi>r</mi><mi>m</mi><mi>t</mi><mi>h</mi><mi>e</mi><mi>f</mi><mi>a</mi><mi>c</mi><mi>t</mi><mi>o</mi><mi>r</mi><mi>s</mi><mi>o</mi><mi>f</mi><mi>t</mi><mi>h</mi><mi>e</mi><mi>t</mi><mi>e</mi><mi>n</mi><mi>p</mi><mi>r</mi><mi>o</mi><mi>d</mi><mi>u</mi><mi>c</mi><mi>t</mi><mi>s</mi><mi mathvariant="normal">.</mi><mi>S</mi><mi>i</mi><mi>x</mi><mi>t</mi><mi>e</mi><mi>e</mi><mi>n</mi><mi>w</mi><mi>e</mi><mi>i</mi><mi>g</mi><mi>h</mi><mi>t</mi><mi>e</mi><mi>d</mi><mi>a</mi><mi>d</mi><mi>d</mi><mi>i</mi><mi>t</mi><mi>i</mi><mi>o</mi><mi>n</mi><mi>s</mi><mi>s</mi><mi>u</mi><mi>f</mi><mi>f</mi><mi>i</mi><mi>c</mi><mi>e</mi><mi>f</mi><mi>o</mi><mi>r</mi><mi>t</mi><mi>h</mi><mi>e</mi><mi>i</mi><mi>r</mi><mi>o</mi><mi>u</mi><mi>t</mi><mi>p</mi><mi>u</mi><mi>t</mi><mi>c</mi><mi>o</mi><mi>m</mi><mi>b</mi><mi>i</mi><mi>n</mi><mi>a</mi><mi>t</mi><mi>i</mi><mi>o</mi><mi>n</mi><mi>s</mi><mi mathvariant="normal">.</mi><mi>T</mi><mi>h</mi><mi>e</mi><mi>s</mi><mi>c</mi><mi>a</mi><mi>l</mi><mi>a</mi><mi>r</mi><mi>s</mi><mi>q</mi><mi>u</mi><mi>a</mi><mi>r</mi><mi>e</mi><mi>a</mi><mi>n</mi><mi>d</mi><mi>t</mi><mi>h</mi><mi>e</mi><mi>f</mi><mi>i</mi><mi>f</mi><mi>t</mi><mi>e</mi><mi>e</mi><mi>n</mi><mi>p</mi><mi>r</mi><mi>o</mi><mi>d</mi><mi>u</mi><mi>c</mi><mi>t</mi><mi>s</mi><mi>o</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">.
+
+Nineteen additions and subtractions form the factors of the ten products. Sixteen weighted additions suffice for their output combinations. The scalar square and the fifteen products of </annotation></semantics></math></span>2s<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mi>i</mi><mi>t</mi><mi>h</mi><mi>p</mi><mi>o</mi><mi>s</mi><mi>i</mi><mi>t</mi><mi>i</mi><mi>v</mi><mi>e</mi><mo>−</mo><mi>d</mi><mi>e</mi><mi>g</mi><mi>r</mi><mi>e</mi><mi>e</mi><mi>c</mi><mi>o</mi><mi>o</mi><mi>r</mi><mi>d</mi><mi>i</mi><mi>n</mi><mi>a</mi><mi>t</mi><mi>e</mi><mi>s</mi><mi>b</mi><mi>r</mi><mi>i</mi><mi>n</mi><mi>g</mi><mi>t</mi><mi>h</mi><mi>e</mi><mi>p</mi><mi>r</mi><mi>o</mi><mi>d</mi><mi>u</mi><mi>c</mi><mi>t</mi><mi>c</mi><mi>o</mi><mi>u</mi><mi>n</mi><mi>t</mi><mi>t</mi><mi>o</mi></mrow><annotation encoding="application/x-tex"> with positive-degree coordinates bring the product count to </annotation></semantics></math></span>26<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">.</mi><mi>D</mi><mi>o</mi><mi>u</mi><mi>b</mi><mi>l</mi><mi>i</mi><mi>n</mi><mi>g</mi><mi>t</mi><mi>h</mi><mi>e</mi><mi>s</mi><mi>c</mi><mi>a</mi><mi>l</mi><mi>a</mi><mi>r</mi><mi>a</mi><mi>n</mi><mi>d</mi><mi>a</mi><mi>d</mi><mi>d</mi><mi>i</mi><mi>n</mi><mi>g</mi><mi>f</mi><mi>i</mi><mi>v</mi><mi>e</mi><mi>c</mi><mi>o</mi><mi>r</mi><mi>r</mi><mi>e</mi><mi>c</mi><mi>t</mi><mi>i</mi><mi>o</mi><mi>n</mi><mi>s</mi><mi>b</mi><mi>r</mi><mi>i</mi><mi>n</mi><mi>g</mi><mi>t</mi><mi>h</mi><mi>e</mi><mi>g</mi><mi>a</mi><mi>t</mi><mi>e</mi><mi>c</mi><mi>o</mi><mi>u</mi><mi>n</mi><mi>t</mi><mi>t</mi><mi>o</mi></mrow><annotation encoding="application/x-tex">. Doubling the scalar and adding five corrections bring the gate count to </annotation></semantics></math></span>41$.
+
+Four of these products contain a square of the first vector coordinate. Group them in pairs with opposite square terms before adding the remaining contributions. This cancels the squares algebraically, but rounding the individual products can still cause a loss of precision.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15
+output o0 o1 o2 o3 o4 o5 o6 o7 o8 o9 o10 o11 o12 o13 o14 o15
+s = 2*a0
+o0 = a0 * a0
+o1 = s * a1
+o2 = s * a2
+o3 = s * a3
+o4 = s * a4
+o5 = s * a5
+o6 = s * a6
+w7 = s * a7
+o8 = s * a8
+o9 = s * a9
+o10 = s * a10
+w11 = s * a11
+o12 = s * a12
+w13 = s * a13
+w14 = s * a14
+w15 = s * a15
+h0 = a1 + a8
+h1 = a1 + a5
+h2 = a2 + a6
+h3 = a3 - a10
+h4 = a9 - a10
+h5 = a8 + a9
+h6 = a4 + a6
+h7 = a4 + a5
+h8 = h5 - a12
+h9 = h7 - a12
+h10 = a3 + h2
+h11 = h1 - h10
+h12 = a6 + h0
+h13 = h10 - h12
+h14 = a10 - h13
+h15 = a8 + h13
+h16 = h6 - h9
+h17 = h12 - h16
+h18 = h14 - h16
+p0 = a4 * h4
+p1 = a1 * h18
+p2 = h0 * h11
+p3 = a2 * h8
+p4 = h1 * h14
+p5 = h17 * h15
+p6 = h2 * h5
+p7 = a9 * h6
+p8 = a3 * h9
+p9 = h3 * h7
+d6 = p6 - p7
+d3 = p3 - d6
+d9 = p9 - p0
+d4 = p4 - p1 + d9
+d5 = p5 + p2 - p8 - d3
+d0 = d4 + d5
+t11 = p1 - p2 - d6
+t14 = p0 - d3
+t15 = d9 + p7 - p8
+o7 = d4 - d5 + w7
+o11 = 2*t11 + d0 + w11
+o13 = d0 + w13
+o14 = 2*t14 + w14
+o15 = 2*t15 + w15
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Cayley-Dickson commutator after three doublings with balanced direct sums | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/cayley-dickson-commutator/">Cayley-Dickson commutator</a> › C003288</nav>
+<h1>Cayley-Dickson commutator after three doublings with balanced direct sums</h1><p class="record-id">Circuit C003288</p><p>Each imaginary coordinate is twice a signed sum of six products, and the real coordinate vanishes.</p>
+<section><h2>Algorithm A000247</h2><p>The algorithm expands every output coordinate of the map in the basis of its objects and evaluates each term of the expansion as written.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input a0 a1 a2 a3 a4 a5 a6 a7
+input b0 b1 b2 b3 b4 b5 b6 b7
+output c0 c1 c2 c3 c4 c5 c6 c7
+p0 = a2 * b3
+p1 = a3 * b2
+p2 = a4 * b5
+p3 = a5 * b4
+p4 = a6 * b7
+p5 = a7 * b6
+g0 = 2*p0 + 2*p2
+g1 = 2*p5 - 2*p1
+g2 = 2*p3 + 2*p4
+g3 = g0 + g1
+c1 = g3 - g2
+p6 = a1 * b3
+p7 = a3 * b1
+p8 = a4 * b6
+p9 = a5 * b7
+p10 = a6 * b4
+p11 = a7 * b5
+g5 = 2*p7 + 2*p8
+g6 = 2*p9 - 2*p10
+g7 = 2*p11 + 2*p6
+g8 = g5 + g6
+c2 = g8 - g7
+p12 = a1 * b2
+p13 = a2 * b1
+p14 = a4 * b7
+p15 = a5 * b6
+p16 = a6 * b5
+p17 = a7 * b4
+g10 = 2*p12 + 2*p14
+g11 = 2*p16 - 2*p13
+g12 = 2*p15 + 2*p17
+g13 = g10 + g11
+c3 = g13 - g12
+p18 = a1 * b5
+p19 = a2 * b6
+p20 = a3 * b7
+p21 = a5 * b1
+p22 = a6 * b2
+p23 = a7 * b3
+g15 = 2*p21 + 2*p22
+g16 = 2*p23 - 2*p18
+g17 = 2*p19 + 2*p20
+g18 = g15 + g16
+c4 = g18 - g17
+p24 = a1 * b4
+p25 = a2 * b7
+p26 = a3 * b6
+p27 = a4 * b1
+p28 = a6 * b3
+p29 = a7 * b2
+g20 = 2*p24 + 2*p26
+g21 = 2*p29 - 2*p25
+g22 = 2*p27 + 2*p28
+g23 = g20 + g21
+c5 = g23 - g22
+p30 = a1 * b7
+p31 = a2 * b4
+p32 = a3 * b5
+p33 = a4 * b2
+p34 = a5 * b3
+p35 = a7 * b1
+g25 = 2*p30 + 2*p31
+g26 = 2*p34 - 2*p32
+g27 = 2*p33 + 2*p35
+g28 = g25 + g26
+c6 = g28 - g27
+p36 = a1 * b6
+p37 = a2 * b5
+p38 = a3 * b4
+p39 = a4 * b3
+p40 = a5 * b2
+p41 = a6 * b1
+g30 = 2*p37 + 2*p38
+g31 = 2*p41 - 2*p36
+g32 = 2*p39 + 2*p40
+g33 = g30 + g31
+c7 = g33 - g32
+alias = p0
+c0 = p0 - alias
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

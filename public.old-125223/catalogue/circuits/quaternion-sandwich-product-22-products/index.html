@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Sandwich product with 22 products | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/quaternion-sandwich-product/">Quaternion sandwich product</a> › C000031</nav>
+<h1>Sandwich product with 22 products</h1><p class="record-id">Circuit C000031</p><p>Twenty-two products and fourteen gates, which expand <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mi>v</mi><mover accent="true"><mi>q</mi><mo>ˉ</mo></mover></mrow><annotation encoding="application/x-tex">q v \bar{q}</annotation></semantics></math></span> through the dot and cross products of the imaginary part of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi></mrow><annotation encoding="application/x-tex">q</annotation></semantics></math></span> with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span>.</p>
+<section><h2>Algorithm A000030</h2><p>Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><msub><mi>q</mi><mn>0</mn></msub><mo>+</mo><mi mathvariant="bold">q</mi></mrow><annotation encoding="application/x-tex">q = q_0 + \mathbf{q}</annotation></semantics></math></span> with imaginary part <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">q</mi></mrow><annotation encoding="application/x-tex">\mathbf{q}</annotation></semantics></math></span> and let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span> be a pure quaternion. The algorithm evaluates</p><div class="table-scroll"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>q</mi><mi>v</mi><mover accent="true"><mi>q</mi><mo>ˉ</mo></mover><mo>=</mo><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><msubsup><mi>q</mi><mn>0</mn><mn>2</mn></msubsup><mo>−</mo><mi mathvariant="bold">q</mi><mo>⋅</mo><mi mathvariant="bold">q</mi><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo><mtext> </mtext><mi>v</mi><mo>+</mo><mn>2</mn><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><mo stretchy="false">(</mo><mi mathvariant="bold">q</mi><mo>⋅</mo><mi>v</mi><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="bold">q</mi><mo>+</mo><msub><mi>q</mi><mn>0</mn></msub><mtext> </mtext><mo stretchy="false">(</mo><mi mathvariant="bold">q</mi><mo>×</mo><mi>v</mi><mo stretchy="false">)</mo><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo><mtext> </mtext><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">q v \bar{q} = \big(q_0^2 - \mathbf{q} \cdot \mathbf{q}\big)\,v + 2\big((\mathbf{q} \cdot v)\,\mathbf{q} + q_0\,(\mathbf{q} \times v)\big)\,.</annotation></semantics></math></span></div></section><section><h2>Circuit program</h2><pre class="table-scroll"><code># Sandwich product q v conj(q) = c1 i + c2 j + c3 k of the quaternion q = a0 + a1 i + a2 j + a3 k
+# and the pure quaternion v = b1 i + b2 j + b3 k.
+input a0 a1 a2 a3
+input b1 b2 b3
+output c1 c2 c3
+p11 = a1 * b1
+p22 = a2 * b2
+p33 = a3 * b3
+d1 = p11 + p22
+dd = d1 + p33
+q23 = a2 * b3
+q32 = a3 * b2
+q31 = a3 * b1
+q13 = a1 * b3
+q12 = a1 * b2
+q21 = a2 * b1
+c1x = q23 - q32
+c2x = q31 - q13
+c3x = q12 - q21
+S0 = a0 * a0
+S1 = a1 * a1
+S2 = a2 * a2
+S3 = a3 * a3
+e1 = S0 - S1
+e2 = e1 - S2
+e = e2 - S3
+k1 = dd * a1
+k2 = dd * a2
+k3 = dd * a3
+l1 = a0 * c1x
+l2 = a0 * c2x
+l3 = a0 * c3x
+j1 = k1 + l1
+j2 = k2 + l2
+j3 = k3 + l3
+m1 = e * b1
+m2 = e * b2
+m3 = e * b3
+c1 = m1 + 2*j1
+c2 = m2 + 2*j2
+c3 = m3 + 2*j3
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

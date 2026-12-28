@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Projective geometric algebra squaring with six complex squares | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/projective-geometric-algebra-squaring/">Projective geometric algebra squaring</a> › C000858</nav>
+<h1>Projective geometric algebra squaring with six complex squares</h1><p class="record-id">Circuit C000858</p><p>In all 32 products and 84 gates.</p>
+<section><h2>Algorithm A000738</h2><p>Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>i</mi><mn>2</mn></msup><mo>=</mo><mo form="prefix">−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">i^2=-1</annotation></semantics></math></span>. Group the coordinates without the null generator into <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mn>0</mn></msub><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>a</mi><mn>0</mn></msub><mo>+</mo><mi>i</mi><msub><mi>a</mi><mn>14</mn></msub></mrow><annotation encoding="application/x-tex">z_0\coloneqq a_0+i a_{14}</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mn>1</mn></msub><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>a</mi><mn>6</mn></msub><mo>−</mo><mi>i</mi><msub><mi>a</mi><mn>8</mn></msub></mrow><annotation encoding="application/x-tex">z_1\coloneqq a_6-i a_8</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mn>2</mn></msub><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>a</mi><mn>12</mn></msub><mo>−</mo><mi>i</mi><msub><mi>a</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">z_2\coloneqq a_{12}-i a_2</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mn>3</mn></msub><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>a</mi><mn>10</mn></msub><mo>+</mo><mi>i</mi><msub><mi>a</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">z_3\coloneqq a_{10}+i a_4</annotation></semantics></math></span>. For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>t</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>t</mi><mn>2</mn></msub><mo separator="true">,</mo><msub><mi>t</mi><mn>3</mn></msub><mo stretchy="false">)</mo><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mi>i</mi><mo separator="true">,</mo><mi>i</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(t_1,t_2,t_3)\coloneqq (1,i,i)</annotation></semantics></math></span>, compute the six squares <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>t</mi><mi>j</mi></msub><msub><mi>z</mi><mn>0</mn></msub><mo>±</mo><msub><mi>z</mi><mi>j</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(t_j z_0\pm z_j)^2</annotation></semantics></math></span> by two real products each. Their sum times <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix">−</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-1/2</annotation></semantics></math></span> gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>z</mi><mn>0</mn><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>z</mi><mn>1</mn><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>z</mi><mn>2</mn><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>z</mi><mn>3</mn><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">z_0^2-z_1^2-z_2^2-z_3^2</annotation></semantics></math></span>. Dividing each pairwise difference by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>t</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">2t_j</annotation></semantics></math></span> gives the corresponding component <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>z</mi><mn>0</mn></msub><msub><mi>z</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">2z_0 z_j</annotation></semantics></math></span>.
+
+For each blade containing the null generator, index its coordinate by its bit mask <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span>. Two distinct such masks <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span> have paired terms when their common multiplier, with mask <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo lspace="0.22em" rspace="0.22em"><mrow><mi mathvariant="normal">x</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi></mrow></mo><mi>k</mi></mrow><annotation encoding="application/x-tex">j\mathbin{\mathrm{xor}}k</annotation></semantics></math></span>, commutes with both blades. Multiply the common coordinate by a signed sum of the two coordinates, send the result to both outputs, and absorb the two corrections into their diagonal coefficients. This uses twelve shared products and eight diagonal products.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15
+output o0 o1 o2 o3 o4 o5 o6 o7 o8 o9 o10 o11 o12 o13 o14 o15
+t0 = a0 + a6
+t1 = a14 - a8
+t2 = t0 + t1
+t3 = t0 - t1
+p1 = t2 * t3
+p2 = t0 * t1
+t6 = a0 - a6
+t7 = a14 + a8
+t8 = t6 + t7
+t9 = t6 - t7
+p3 = t8 * t9
+p4 = t6 * t7
+t12 = a14 - a12
+t13 = a0 - a2
+t14 = t12 - t13
+t15 = t12 + t13
+p5 = t14 * t15
+p6 = t12 * t13
+t18 = a14 + a12
+t19 = a0 + a2
+t20 = t18 - t19
+t21 = t18 + t19
+p7 = t20 * t21
+p8 = t18 * t19
+t24 = a14 - a10
+t25 = a0 + a4
+t26 = t24 - t25
+t27 = t24 + t25
+p9 = t26 * t27
+p10 = t24 * t25
+t30 = a14 + a10
+t31 = a0 - a4
+t32 = t30 - t31
+t33 = t30 + t31
+p11 = t32 * t33
+p12 = t30 * t31
+t36 = a1 - a7
+p13 = a6 * t36
+t38 = a1 + a11
+p14 = a10 * t38
+t40 = a1 - a13
+p15 = a12 * t40
+t42 = a3 - a7
+p16 = a4 * t42
+t44 = a3 + a11
+p17 = a8 * t44
+t46 = a3 + a15
+p18 = a12 * t46
+t48 = a5 + a7
+p19 = a2 * t48
+t50 = a5 + a13
+p20 = a8 * t50
+t52 = a5 + a15
+p21 = a10 * t52
+t54 = a9 + a11
+p22 = a2 * t54
+t56 = a9 + a13
+p23 = a4 * t56
+t58 = a9 + a15
+p24 = a6 * t58
+t60 = t6 + a10 - a12
+p25 = a1 * t60
+t62 = t25 - a8 + a12
+p26 = a3 * t62
+t64 = t19 - a8 - a10
+p27 = a5 * t64
+t66 = t0 + a4 + a2
+p28 = a7 * t66
+p29 = a9 * t66
+p30 = a11 * t64
+p31 = a13 * t62
+p32 = a15 * t60
+o0 = -p1/2 - p3/2 - p5/2 - p7/2 - p9/2 - p11/2
+o1 = 2*p13 - 2*p14 + 2*p15 + 2*p25
+o2 = p5/2 - p7/2
+o3 = -2*p16 + 2*p17 - 2*p18 + 2*p26
+o4 = -p9/2 + p11/2
+o5 = -2*p19 + 2*p20 + 2*p21 + 2*p27
+o6 = p1/2 - p3/2
+o7 = 2*p13 + 2*p16 - 2*p19 + 2*p28
+o8 = -p2 + p4
+o9 = -2*p22 - 2*p23 - 2*p24 + 2*p29
+o10 = -p10 + p12
+o11 = 2*p14 + 2*p17 - 2*p22 + 2*p30
+o12 = -p6 + p8
+o13 = 2*p15 + 2*p20 - 2*p23 + 2*p31
+o14 = -p2 - p4 + p6 + p8 + p10 + p12
+o15 = 2*p18 - 2*p21 + 2*p24 + 2*p32
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

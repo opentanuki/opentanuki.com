@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Four-by-four matrix multiplication with 48 products | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/matrix-multiplication/">Matrix multiplication</a> › C001844</nav>
+<h1>Four-by-four matrix multiplication with 48 products</h1><p class="record-id">Circuit C001844</p><p>In all 48 products and 120 gates.</p>
+<section><h2>Algorithm A001611</h2><p>Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span> be the left and right matrices, with indices starting at zero. For each <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo separator="true">,</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">i,j</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>∈</mo><mo stretchy="false">{</mo><mn>0</mn><mo separator="true">,</mo><mn>2</mn><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">k\in\{0,2\}</annotation></semantics></math></span>, write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>A</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">x\coloneqq A_{ik}</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>A</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">s\coloneqq A_{i,k+1}</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>B</mi><mrow><mi>k</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">u\coloneqq B_{kj}</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>B</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn><mo separator="true">,</mo><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">y\coloneqq B_{k+1,j}</annotation></semantics></math></span>. Put <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo><mi mathvariant="normal">≔</mi></mo><msub><mo>∑</mo><mi>k</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>u</mi><mo>+</mo><mi>s</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P_{ij}\coloneqq\sum_k(x+y)(u+s)</annotation></semantics></math></span>. The difference <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>P</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>−</mo><mo stretchy="false">(</mo><mi>A</mi><mi>B</mi><msub><mo stretchy="false">)</mo><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">D_{ij}\coloneqq P_{ij}-(AB)_{ij}</annotation></semantics></math></span> is the sum of a row term <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>k</mi></msub><mi>x</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">\sum_k xs</annotation></semantics></math></span> and a column term <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>k</mi></msub><mi>u</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">\sum_k uy</annotation></semantics></math></span>. Evaluate each of the three row terms and four column terms once, then subtract the corresponding pair from each sum.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15
+input b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15
+output w136 w137 w138 w139 w140 w141 w142 w143 w144 w145 w146 w147 w148 w149 w150 w151
+w0 = a0 + b4
+w1 = b0 + a1
+p2 = w0 * w1
+w3 = a2 + b12
+w4 = b8 + a3
+p5 = w3 * w4
+w6 = p2 + p5
+w7 = a0 + b5
+w8 = b1 + a1
+p9 = w7 * w8
+w10 = a2 + b13
+w11 = b9 + a3
+p12 = w10 * w11
+w13 = p9 + p12
+w14 = a0 + b6
+w15 = b2 + a1
+p16 = w14 * w15
+w17 = a2 + b14
+w18 = b10 + a3
+p19 = w17 * w18
+w20 = p16 + p19
+w21 = a0 + b7
+w22 = b3 + a1
+p23 = w21 * w22
+w24 = a2 + b15
+w25 = b11 + a3
+p26 = w24 * w25
+w27 = p23 + p26
+w28 = a4 + b4
+w29 = b0 + a5
+p30 = w28 * w29
+w31 = a6 + b12
+w32 = b8 + a7
+p33 = w31 * w32
+w34 = p30 + p33
+w35 = a4 + b5
+w36 = b1 + a5
+p37 = w35 * w36
+w38 = a6 + b13
+w39 = b9 + a7
+p40 = w38 * w39
+w41 = p37 + p40
+w42 = a4 + b6
+w43 = b2 + a5
+p44 = w42 * w43
+w45 = a6 + b14
+w46 = b10 + a7
+p47 = w45 * w46
+w48 = p44 + p47
+w49 = a4 + b7
+w50 = b3 + a5
+p51 = w49 * w50
+w52 = a6 + b15
+w53 = b11 + a7
+p54 = w52 * w53
+w55 = p51 + p54
+w56 = a8 + b4
+w57 = b0 + a9
+p58 = w56 * w57
+w59 = a10 + b12
+w60 = b8 + a11
+p61 = w59 * w60
+w62 = p58 + p61
+w63 = a8 + b5
+w64 = b1 + a9
+p65 = w63 * w64
+w66 = a10 + b13
+w67 = b9 + a11
+p68 = w66 * w67
+w69 = p65 + p68
+w70 = a8 + b6
+w71 = b2 + a9
+p72 = w70 * w71
+w73 = a10 + b14
+w74 = b10 + a11
+p75 = w73 * w74
+w76 = p72 + p75
+w77 = a8 + b7
+w78 = b3 + a9
+p79 = w77 * w78
+w80 = a10 + b15
+w81 = b11 + a11
+p82 = w80 * w81
+w83 = p79 + p82
+w84 = a12 + b4
+w85 = b0 + a13
+p86 = w84 * w85
+w87 = a14 + b12
+w88 = b8 + a15
+p89 = w87 * w88
+w90 = p86 + p89
+w91 = a12 + b5
+w92 = b1 + a13
+p93 = w91 * w92
+w94 = a14 + b13
+w95 = b9 + a15
+p96 = w94 * w95
+w97 = p93 + p96
+w98 = a12 + b6
+w99 = b2 + a13
+p100 = w98 * w99
+w101 = a14 + b14
+w102 = b10 + a15
+p103 = w101 * w102
+w104 = p100 + p103
+w105 = a12 + b7
+w106 = b3 + a13
+p107 = w105 * w106
+w108 = a14 + b15
+w109 = b11 + a15
+p110 = w108 * w109
+w111 = p107 + p110
+p112 = a0 * a1
+p113 = a2 * a3
+w114 = p112 + p113
+p115 = a4 * a5
+p116 = a6 * a7
+w117 = p115 + p116
+p118 = a8 * a9
+p119 = a10 * a11
+w120 = p118 + p119
+p121 = a12 * a13
+p122 = a14 * a15
+w123 = p121 + p122
+p124 = b0 * b4
+p125 = b8 * b12
+w126 = p124 + p125
+p127 = b1 * b5
+p128 = b9 * b13
+w129 = p127 + p128
+p130 = b2 * b6
+p131 = b10 * b14
+w132 = p130 + p131
+p133 = b3 * b7
+p134 = b11 * b15
+w135 = p133 + p134
+w136 = w6 - w114 - w126
+w137 = w13 - w114 - w129
+w138 = w20 - w114 - w132
+w139 = w27 - w114 - w135
+w140 = w34 - w117 - w126
+w141 = w41 - w117 - w129
+w142 = w48 - w117 - w132
+w143 = w55 - w117 - w135
+w144 = w62 - w120 - w126
+w145 = w69 - w120 - w129
+w146 = w76 - w120 - w132
+w147 = w83 - w120 - w135
+w148 = w90 - w123 - w126
+w149 = w97 - w123 - w129
+w150 = w104 - w123 - w132
+w151 = w111 - w123 - w135
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

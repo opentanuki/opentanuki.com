@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Group algebra inverse for the dihedral groups with three products for N = 3 | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/group-algebra-inverse-for-the-dihedral-groups/">Group algebra inverse for the dihedral groups</a> › C003418</nav>
+<h1>Group algebra inverse for the dihedral groups with three products for N = 3</h1><p class="record-id">Circuit C003418</p><p>Three products and 37 operations in all.</p>
+<section><h2>Algorithm A003048</h2><p>Write the input as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo stretchy="false">(</mo><mi>r</mi><mo stretchy="false">)</mo><mo>+</mo><mi>B</mi><mo stretchy="false">(</mo><mi>r</mi><mo stretchy="false">)</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">A(r)+B(r)s</annotation></semantics></math></span>, where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span> generates the rotation group of order three and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span> is a reflection. Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>0</mn></msub><mo separator="true">,</mo><msub><mi>a</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>a</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">a_0,a_1,a_2</annotation></semantics></math></span> be the coefficients of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span> and let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>3</mn></msub><mo separator="true">,</mo><msub><mi>a</mi><mn>4</mn></msub><mo separator="true">,</mo><msub><mi>a</mi><mn>5</mn></msub></mrow><annotation encoding="application/x-tex">a_3,a_4,a_5</annotation></semantics></math></span> be those of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span>, both in ascending powers of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span>. Set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>A</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">X\coloneqq A(1)</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>B</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Y\coloneqq B(1)</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><mi>X</mi><mo>+</mo><mi>Y</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>X</mi><mo>−</mo><mi>Y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">L\coloneqq (X+Y)(X-Y)</annotation></semantics></math></span>. Denote by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span> the sum of pairwise products in the first triple minus the corresponding sum in the second. Define <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>L</mi><mo>−</mo><mn>3</mn><mi>T</mi></mrow><annotation encoding="application/x-tex">D\coloneqq L-3T</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo><mi mathvariant="normal">≔</mi></mo><mn>1</mn><mo>+</mo><mi>r</mi><mo>+</mo><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">J\coloneqq 1+r+r^2</annotation></semantics></math></span>.
+
+Multiplying by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo stretchy="false">(</mo><msup><mi>r</mi><mrow><mo form="prefix">−</mo><mn>1</mn></mrow></msup><mo stretchy="false">)</mo><mo>−</mo><mi>B</mi><mo stretchy="false">(</mo><mi>r</mi><mo stretchy="false">)</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">A(r^{-1})-B(r)s</annotation></semantics></math></span> gives the central element <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>+</mo><mi>T</mi><mi>J</mi></mrow><annotation encoding="application/x-tex">D+TJ</annotation></semantics></math></span>. Since <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>J</mi><mn>2</mn></msup><mo>=</mo><mn>3</mn><mi>J</mi></mrow><annotation encoding="application/x-tex">J^2=3J</annotation></semantics></math></span>, its inverse is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mo stretchy="false">(</mo><mi>T</mi><mi mathvariant="normal">/</mi><mi>L</mi><mo stretchy="false">)</mo><mi>J</mi><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mi>D</mi></mrow><annotation encoding="application/x-tex">(1-(T/L)J)/D</annotation></semantics></math></span>.
+
+Assume that three is invertible. Define <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>a</mi><mn>0</mn></msub><mo>−</mo><msub><mi>a</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">u\coloneqq a_0-a_2</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>a</mi><mn>1</mn></msub><mo>−</mo><msub><mi>a</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">v\coloneqq a_1-a_2</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>a</mi><mn>3</mn></msub><mo>−</mo><msub><mi>a</mi><mn>5</mn></msub></mrow><annotation encoding="application/x-tex">w\coloneqq a_3-a_5</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>a</mi><mn>4</mn></msub><mo>−</mo><msub><mi>a</mi><mn>5</mn></msub></mrow><annotation encoding="application/x-tex">k\coloneqq a_4-a_5</annotation></semantics></math></span>. Reuse the difference <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>w</mi><mo>−</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">t\coloneqq w-v</annotation></semantics></math></span> to compute <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mo stretchy="false">(</mo><mi>u</mi><mo>−</mo><mi>w</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>u</mi><mo>+</mo><mi>t</mi><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mi>v</mi><mo>−</mo><mi>k</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>k</mi><mo>−</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">D=(u-w)(u+t)+(v-k)(k-t)</annotation></semantics></math></span>. This places differences between corresponding coordinates of the two triples in the first factor of each product.
+
+For a triple with sum <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi></mrow><annotation encoding="application/x-tex">Z</annotation></semantics></math></span> and differences <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo separator="true">,</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">p,q</annotation></semantics></math></span> from its last coordinate, set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>Z</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>3</mn><mi>L</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x\coloneqq Z/(3L)</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>p</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>3</mn><mi>D</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">a\coloneqq p/(3D)</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>q</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>3</mn><mi>D</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">b\coloneqq q/(3D)</annotation></semantics></math></span>. Form the coordinates <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mn>2</mn><mi>a</mi><mo>−</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">x+2a-b</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>−</mo><mi>a</mi><mo>+</mo><mn>2</mn><mi>b</mi></mrow><annotation encoding="application/x-tex">x-a+2b</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>−</mo><mi>a</mi><mo>−</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">x-a-b</annotation></semantics></math></span>. Exchange the second and third rotation coordinates for the inversion of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span>, and negate the reflection triple.</p></section><section><h2>Circuit program</h2><p>The two linear character values and the quadratic determinant are invertible.</p><pre class="table-scroll"><code>input a0 a1 a2 a3 a4 a5
+output o0 o1 o2 o3 o4 o5
+u = a0 - a2
+v = a1 - a2
+w = a3 - a5
+k = a4 - a5
+X = a0 + a1 + a2
+Y = a3 + a4 + a5
+m = X + Y
+n = X - Y
+L = m * n
+l = 3*L
+t = w - v
+i = u - w
+j = u + t
+h = v - k
+g = k - t
+p = i * j
+q = h * g
+D = p + q
+d = 3*D
+x = X / l
+a = u / d
+b = v / d
+y = Y / l
+c = w / d
+e = k / d
+iA = x - a
+jA = x - b
+o0 = jA + 2*a
+o1 = jA - a
+o2 = iA + 2*b
+iB = c - y
+jB = e - y
+o3 = jB - 2*c
+o4 = iB - 2*e
+o5 = jB + c
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

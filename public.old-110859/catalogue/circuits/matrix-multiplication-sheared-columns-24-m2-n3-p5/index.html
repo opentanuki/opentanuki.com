@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Two-by-three times three-by-five matrix multiplication with 24 products by two column additions | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/matrix-multiplication/">Matrix multiplication</a> › C003298</nav>
+<h1>Two-by-three times three-by-five matrix multiplication with 24 products by two column additions</h1><p class="record-id">Circuit C003298</p><p>The circuit computes ten entries with 24 products and 72 additions or subtractions.</p>
+<section><h2>Algorithm A002939</h2><p>Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi></mrow><annotation encoding="application/x-tex">Y</annotation></semantics></math></span> be the two inputs, and write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">J_n</annotation></semantics></math></span> for the matrix that reverses <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span> coordinates. Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mn>1</mn></msub><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><msub><mi>Y</mi><mn>5</mn></msub></mrow><annotation encoding="application/x-tex">Y_1,\ldots,Y_5</annotation></semantics></math></span> for the columns of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi></mrow><annotation encoding="application/x-tex">Y</annotation></semantics></math></span>, and put <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">[</mo><msub><mi>Y</mi><mn>4</mn></msub><mo separator="true">,</mo><msub><mi>Y</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>Y</mi><mn>5</mn></msub><mo separator="true">,</mo><msub><mi>Y</mi><mn>3</mn></msub><mo>+</mo><msub><mi>Y</mi><mn>4</mn></msub><mo separator="true">,</mo><msub><mi>Y</mi><mn>2</mn></msub><mo>+</mo><msub><mi>Y</mi><mn>5</mn></msub><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">D\coloneqq[Y_4,Y_1,Y_5,Y_3+Y_4,Y_2+Y_5]</annotation></semantics></math></span>. Apply Rosowski&#x27;s shifted-pair construction to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mn>2</mn></msub><mi>X</mi><msub><mi>J</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">J_2XJ_3</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mn>3</mn></msub><mi>D</mi></mrow><annotation encoding="application/x-tex">J_3D</annotation></semantics></math></span>, then reverse the two rows in the output. For the resulting columns <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>1</mn></msub><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><msub><mi>P</mi><mn>5</mn></msub></mrow><annotation encoding="application/x-tex">P_1,\ldots,P_5</annotation></semantics></math></span>, return <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><msub><mi>P</mi><mn>2</mn></msub><mo separator="true">,</mo><msub><mi>P</mi><mn>5</mn></msub><mo>−</mo><msub><mi>P</mi><mn>3</mn></msub><mo separator="true">,</mo><msub><mi>P</mi><mn>4</mn></msub><mo>−</mo><msub><mi>P</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>P</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>P</mi><mn>3</mn></msub><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[P_2,P_5-P_3,P_4-P_1,P_1,P_3]</annotation></semantics></math></span>. Combine the changes of basis with the linear factors and the output sums.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input a0 a1 a2 a3 a4 a5
+input b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14
+output o0 o1 o2 o3 o4 o5 o6 o7 o8 o9
+s0 = a4 + b0
+s1 = b10 + a1
+d2 = b2 - a5
+s3 = a2 + b8
+d4 = b7 - a2
+s5 = a4 + b10
+s6 = a2 + b3
+d7 = b6 - a0
+d8 = b6 - a3
+d9 = b11 - a0
+d10 = b11 - a3
+d11 = b2 - a2
+s12 = a5 + b8
+s13 = a3 + b14
+s14 = a0 + b14
+d15 = b7 - a5
+s16 = a5 + b3
+s17 = b0 + a1
+s18 = a3 + b9
+s19 = a0 + b9
+d20 = s13 - b13
+s21 = s5 + d20
+s22 = s0 + s16
+d23 = b4 - s22
+d24 = b12 - d10
+d25 = s21 - d24
+d26 = d25 - a4
+s27 = d26 + a1
+s28 = s18 + s12
+d29 = s28 - b5
+s30 = d23 + b1
+d31 = s30 - d2
+s32 = a4 + d31
+d33 = s32 - a1
+d34 = s19 - b5
+s35 = s3 + d34
+s36 = s6 + s17
+d37 = b4 - s36
+d38 = s14 - b13
+s39 = s1 + d38
+p40 = b8 * b10
+p41 = b3 * b14
+p42 = b0 * b9
+p43 = b7 * d26
+p44 = b2 * b11
+p45 = s32 * b6
+p46 = s12 * s5
+p47 = s16 * s13
+p48 = s0 * s18
+p49 = a5 * s21
+p50 = a4 * d29
+p51 = a3 * d23
+p52 = d15 * d25
+p53 = d2 * d10
+p54 = d31 * d8
+p55 = s3 * s1
+p56 = s6 * s14
+p57 = s17 * s19
+p58 = a2 * s39
+p59 = a1 * s35
+p60 = a0 * d37
+p61 = d4 * s27
+p62 = d11 * d9
+p63 = d33 * d7
+d64 = p47 - p41
+d65 = p44 - p53
+d66 = p46 - p40
+d67 = p44 - p62
+d68 = p48 - p42
+d69 = p57 - p42
+d70 = p55 - p40
+d71 = p56 - p41
+d72 = d69 - p59
+s73 = d72 + d70
+s74 = p63 + p60
+d75 = p45 - s74
+s76 = d75 + d67
+d77 = p61 - p43
+s78 = d77 + d67
+s79 = s78 + p58
+d80 = d70 - p58
+s81 = d80 + d71
+s82 = p60 + d69
+s83 = s82 + d71
+d84 = d66 - p50
+s85 = d84 + d68
+d86 = d65 - p54
+s87 = d86 + p45
+d88 = s87 - p51
+s89 = p52 + p49
+s90 = s89 + d65
+d91 = s90 - p43
+d92 = d64 - p49
+s93 = d92 + d66
+s94 = d64 + p51
+s95 = s94 + d68
+o0 = s73
+o1 = s76
+o2 = s79
+o3 = s81
+o4 = s83
+o5 = s85
+o6 = d88
+o7 = d91
+o8 = s93
+o9 = s95
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

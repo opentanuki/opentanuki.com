@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Clifford versor action in signature (0,4) with 46 products | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/clifford-versor-sandwich-product/">Clifford versor sandwich product</a> › C001718</nav>
+<h1>Clifford versor action in signature (0,4) with 46 products</h1><p class="record-id">Circuit C001718</p><p>In all 46 products and 81 gates.</p>
+<section><h2>Algorithm A001491</h2><p>Number the generators from one and take the quaternion units <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>e</mi><mn>23</mn></msub></mrow><annotation encoding="application/x-tex">i\coloneqq e_{23}</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>e</mi><mn>34</mn></msub></mrow><annotation encoding="application/x-tex">j\coloneqq e_{34}</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>i</mi><mi>j</mi></mrow><annotation encoding="application/x-tex">k\coloneqq ij</annotation></semantics></math></span>. Set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>e</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">u\coloneqq e_1</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>e</mi><mn>1234</mn></msub></mrow><annotation encoding="application/x-tex">v\coloneqq e_{1234}</annotation></semantics></math></span>. Write the first argument as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>u</mi><mi>b</mi><mo>+</mo><mi>v</mi><mi>c</mi><mo>+</mo><mi>u</mi><mi>v</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">a+ub+vc+uvd</annotation></semantics></math></span> with quaternion coefficients. Define <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>a</mi><mo>+</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">A\coloneqq a+c</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>a</mi><mo>−</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">D\coloneqq a-c</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>d</mi><mo>−</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">X\coloneqq d-b</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>d</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">Y\coloneqq d+b</annotation></semantics></math></span>. Its matrix has rows <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>A</mi><mo separator="true">,</mo><mi>X</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(A,X)</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>Y</mi><mo separator="true">,</mo><mi>D</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(Y,D)</annotation></semantics></math></span>, while the reversed element has rows <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mover accent="true"><mi>A</mi><mo>ˉ</mo></mover><mo separator="true">,</mo><mo form="prefix">−</mo><mover accent="true"><mi>Y</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(\bar A,-\bar Y)</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mo form="prefix">−</mo><mover accent="true"><mi>X</mi><mo>ˉ</mo></mover><mo separator="true">,</mo><mover accent="true"><mi>D</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(-\bar X,\bar D)</annotation></semantics></math></span>. For the vector with coordinates <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo separator="true">,</mo><msub><mi>x</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>x</mi><mn>2</mn></msub><mo separator="true">,</mo><msub><mi>x</mi><mn>3</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(x_0,x_1,x_2,x_3)</annotation></semantics></math></span> put <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><msub><mi>x</mi><mn>3</mn></msub><mi>i</mi><mo>+</mo><msub><mi>x</mi><mn>1</mn></msub><mi>j</mi><mo>+</mo><msub><mi>x</mi><mn>2</mn></msub><mi>k</mi></mrow><annotation encoding="application/x-tex">r\coloneqq x_0+x_3i+x_1j+x_2k</annotation></semantics></math></span>. The vector matrix has rows <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mo form="prefix">−</mo><mover accent="true"><mi>r</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0,-\bar r)</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>r</mi><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(r,0)</annotation></semantics></math></span>. Put <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>D</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">P\coloneqq Dr</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>X</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">Q\coloneqq Xr</annotation></semantics></math></span>. In the same vector coordinates the sandwich has quaternion <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mover accent="true"><mi>A</mi><mo>ˉ</mo></mover><mo>+</mo><mi>Y</mi><mover accent="true"><mi>Q</mi><mo>ˉ</mo></mover></mrow><annotation encoding="application/x-tex">P\bar A+Y\bar Q</annotation></semantics></math></span>, as seen in the lower-left entry of the matrix product. This identity requires only integral coefficients. Evaluate the two initial products with 11 scalar multiplications apiece, sharing the input forms of the vector. In the final pair of quaternion products use 12 multiplications each, and add the corresponding products before applying the linear output map.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15
+input x0 x1 x2 x3
+output s127 s122 s120 s128
+s0 = a0 + a15
+s1 = a6 - a9
+s2 = a12 - a3
+s3 = a10 + a5
+s4 = a0 - a15
+s5 = a6 + a9
+s6 = a12 + a3
+s7 = a10 - a5
+s8 = a1 + a14
+s9 = a7 - a8
+s10 = a13 - a2
+s11 = a11 + a4
+s12 = a1 - a14
+s13 = a7 + a8
+s14 = a13 + a2
+s15 = a11 - a4
+s16 = s6 + s7
+s17 = s4 + s5
+s18 = s16 - s17
+s19 = x1 - x2
+s20 = x1 + x2
+s21 = x0 - x3
+s22 = x0 - x2
+s23 = x0 + x3
+p24 = s7 * s19
+p25 = s7 * s23
+p26 = s6 * s20
+p27 = s6 * s21
+p28 = s16 * x0
+p29 = s5 * s19
+p30 = s5 * s23
+p31 = s4 * s20
+p32 = s4 * s21
+p33 = s17 * x2
+p34 = s18 * s22
+s35 = p28 - p34
+s36 = p33 + s35
+s37 = p28 - p33
+s38 = p27 + p29
+s39 = s37 - s38
+s40 = p25 - p31
+s41 = s37 - s40
+s42 = p24 - p32
+s43 = s36 + s42
+s44 = p26 + p30
+s45 = s36 - s44
+s46 = s39 + s41
+s47 = s43 + s45
+s48 = s2 + s3
+s49 = s0 - s1
+p50 = s39 * s2
+p51 = s39 * s1
+p52 = s41 * s3
+p53 = s41 * s0
+p54 = s46 * s48
+p55 = s46 * s49
+p56 = s43 * s2
+p57 = s43 * s1
+p58 = s45 * s3
+p59 = s45 * s0
+p60 = s47 * s48
+p61 = s47 * s49
+s62 = s10 + s11
+s63 = s8 + s9
+s64 = s62 - s63
+p65 = s11 * s19
+p66 = s11 * s23
+p67 = s10 * s20
+p68 = s10 * s21
+p69 = s62 * x0
+p70 = s9 * s19
+p71 = s9 * s23
+p72 = s8 * s20
+p73 = s8 * s21
+p74 = s63 * x2
+p75 = s64 * s22
+s76 = p69 - p75
+s77 = p74 + s76
+s78 = p69 - p74
+s79 = p68 + p70
+s80 = s78 - s79
+s81 = p66 - p72
+s82 = s78 - s81
+s83 = p65 - p73
+s84 = s77 + s83
+s85 = p67 + p71
+s86 = s77 - s85
+s87 = s14 + s15
+s88 = s12 + s13
+s89 = s80 + s82
+s90 = s84 - s86
+p91 = s15 * s82
+p92 = s15 * s84
+p93 = s14 * s80
+p94 = s14 * s86
+p95 = s87 * s89
+p96 = s87 * s90
+p97 = s13 * s82
+p98 = s13 * s84
+p99 = s12 * s80
+p100 = s12 * s86
+p101 = s88 * s89
+p102 = s88 * s90
+s103 = p50 - p91
+s104 = p51 - p92
+s105 = p52 - p93
+s106 = p53 - p94
+s107 = p54 - p95
+s108 = p55 + p96
+s109 = p56 - p97
+s110 = p57 - p98
+s111 = p58 - p99
+s112 = p100 - p59
+s113 = p101 - p60
+s114 = p102 + p61
+s115 = s103 - s110
+s116 = s105 + s112
+s117 = s106 + s111
+s118 = s104 + s109
+s119 = s108 + s118
+s120 = s117 - s119
+s121 = s113 + s118
+s122 = s117 + s121
+s123 = s114 + s116
+s124 = s115 - s123
+s125 = s107 - s116
+s126 = s115 - s125
+s127 = -s126
+s128 = -s124
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

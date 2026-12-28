@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Motor sandwich product on points with 30 products | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/motor-sandwich-product-on-points/">Motor sandwich product on points</a> › C003597</nav>
+<h1>Motor sandwich product on points with 30 products</h1><p class="record-id">Circuit C003597</p><p>In all 30 products and 21 gates.</p>
+<section><h2>Algorithm A003210</h2><p>For the point coordinates <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span> write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><msub><mi>b</mi><mn>0</mn></msub><mo separator="true">,</mo><msub><mi>b</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>b</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">v\coloneqq(b_0,b_1,b_2)</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>b</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">d\coloneqq b_3</annotation></semantics></math></span>. For the even coefficients <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span> put <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>a</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">s\coloneqq a_0</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><msub><mi>a</mi><mn>3</mn></msub><mo separator="true">,</mo><msub><mi>a</mi><mn>5</mn></msub><mo separator="true">,</mo><msub><mi>a</mi><mn>6</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">w\coloneqq(a_3,a_5,a_6)</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><msub><mi>a</mi><mn>4</mn></msub><mo separator="true">,</mo><mo form="prefix">−</mo><msub><mi>a</mi><mn>2</mn></msub><mo separator="true">,</mo><msub><mi>a</mi><mn>1</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">u\coloneqq(a_4,-a_2,a_1)</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>a</mi><mn>7</mn></msub></mrow><annotation encoding="application/x-tex">t\coloneqq a_7</annotation></semantics></math></span>. The squared quaternion norm is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo><mi mathvariant="normal">≔</mi></mo><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mi>w</mi><mo>⋅</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">n\coloneqq s^2+w\cdot w</annotation></semantics></math></span>.
+
+Put <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>d</mi><mi>u</mi><mo>−</mo><mi>w</mi><mo>×</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">h\coloneqq du-w\times v</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">k\coloneqq dt</annotation></semantics></math></span>. The first three coordinates are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>v</mi><mo>+</mo><mn>2</mn><mo stretchy="false">(</mo><mi>s</mi><mi>h</mi><mo>−</mo><mi>w</mi><mo>×</mo><mi>h</mi><mo>+</mo><mi>k</mi><mi>w</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">nv+2(sh-w\times h+kw)</annotation></semantics></math></span>, and the last coordinate is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">nd</annotation></semantics></math></span>. This shares the intermediate <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span> between a scaled vector and a cross product.
+
+The vector triple product gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>×</mo><mo stretchy="false">(</mo><mi>w</mi><mo>×</mo><mi>v</mi><mo stretchy="false">)</mo><mo>=</mo><mi>w</mi><mo stretchy="false">(</mo><mi>w</mi><mo>⋅</mo><mi>v</mi><mo stretchy="false">)</mo><mo>−</mo><mo stretchy="false">(</mo><mi>w</mi><mo>⋅</mo><mi>w</mi><mo stretchy="false">)</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">w\times(w\times v)=w(w\cdot v)-(w\cdot w)v</annotation></semantics></math></span>. Expanding the formulas therefore gives the sandwich action in the indicated blade order over any commutative ring, with no normalization of the even element.
+
+The four squares of the quaternion coordinates are summed in two pairs. The remaining four-term sums are also evaluated in pairs.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input a0 a1 a2 a3 a4 a5 a6 a7
+input b0 b1 b2 b3
+output o0 o1 o2 o3
+p0 = a0 * a0
+p1 = a3 * a3
+p2 = a5 * a5
+p3 = a6 * a6
+n0 = p0 + p2
+n1 = p1 + p3
+n = n0 + n1
+p4 = b3 * a4
+p5 = b3 * a2
+p6 = b3 * a1
+p7 = a6 * b1
+p8 = a5 * b2
+p9 = a3 * b2
+p10 = a6 * b0
+p11 = a5 * b0
+p12 = a3 * b1
+h0 = p4 - p8 + p7
+h1 = -p5 - p10 + p9
+h2 = p6 - p12 + p11
+p13 = b3 * a7
+p14 = a6 * h1
+p15 = a5 * h2
+p16 = a3 * h2
+p17 = a6 * h0
+p18 = a5 * h0
+p19 = a3 * h1
+p20 = a0 * h0
+p21 = p13 * a3
+l0a = p14 + p20
+l0b = p21 - p15
+l0 = l0a + l0b
+p22 = n * b0
+o0 = p22 + 2*l0
+p23 = a0 * h1
+p24 = p13 * a5
+l1a = p16 + p23
+l1b = p24 - p17
+l1 = l1a + l1b
+p25 = n * b1
+o1 = p25 + 2*l1
+p26 = a0 * h2
+p27 = p13 * a6
+l2a = p18 + p26
+l2b = p27 - p19
+l2 = l2a + l2b
+p28 = n * b2
+o2 = p28 + 2*l2
+o3 = n * b3
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

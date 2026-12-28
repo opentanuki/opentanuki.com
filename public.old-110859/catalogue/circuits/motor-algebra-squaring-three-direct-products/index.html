@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Motor algebra squaring with three direct and nine mixed products | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/motor-algebra-squaring/">Motor algebra squaring</a> › C001111</nav>
+<h1>Motor algebra squaring with three direct and nine mixed products</h1><p class="record-id">Circuit C001111</p><p>Twelve products and thirty-five gates give the square when two is invertible.</p>
+<section><h2>Algorithm A000954</h2><p>In motor coordinates <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><msub><mi>x</mi><mn>7</mn></msub></mrow><annotation encoding="application/x-tex">x_0,\ldots,x_7</annotation></semantics></math></span>, define the quaternions <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo separator="true">,</mo><mo form="prefix">−</mo><msub><mi>x</mi><mn>6</mn></msub><mo separator="true">,</mo><msub><mi>x</mi><mn>5</mn></msub><mo separator="true">,</mo><mo form="prefix">−</mo><msub><mi>x</mi><mn>3</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">p\coloneqq(x_0,-x_6,x_5,-x_3)</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><msub><mi>x</mi><mn>7</mn></msub><mo separator="true">,</mo><msub><mi>x</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>x</mi><mn>2</mn></msub><mo separator="true">,</mo><msub><mi>x</mi><mn>4</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">q\coloneqq(x_7,x_1,x_2,x_4)</annotation></semantics></math></span>. Then the motor element corresponds to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>+</mo><mi>ϵ</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">p+\epsilon q</annotation></semantics></math></span>, where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">\epsilon</annotation></semantics></math></span> is central and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ϵ</mi><mn>2</mn></msup><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\epsilon^2=0</annotation></semantics></math></span>. Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo separator="true">,</mo><mi>z</mi><mo separator="true">,</mo><mi>w</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">p=(x,y,z,w)</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>u</mi><mo separator="true">,</mo><mi>v</mi><mo separator="true">,</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">q=(s,u,v,t)</annotation></semantics></math></span>, and define <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>u</mi><mo>−</mo><mn>2</mn><mi>y</mi></mrow><annotation encoding="application/x-tex">g\coloneqq u-2y</annotation></semantics></math></span>. Use the product <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo stretchy="false">(</mo><mn>2</mn><mi>g</mi><mo>+</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y(2g+y)</annotation></semantics></math></span> and six paired products <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>±</mo><mi>y</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>s</mi><mo>±</mo><mi>g</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(x\pm y)(s\pm g)</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>±</mo><mi>z</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>s</mi><mo>±</mo><mi>v</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(x\pm z)(s\pm v)</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>±</mo><mi>w</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>s</mi><mo>±</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(x\pm w)(s\pm t)</annotation></semantics></math></span>. The remaining mixed products are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>z</mi><mo>±</mo><mi>w</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>s</mi><mo>+</mo><mi>v</mi><mo>±</mo><mi>t</mi><mo>+</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>z</mi><mo>∓</mo><mi>w</mi><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(x+z\pm w)(s+v\pm t+(x-z\mp w)/2)</annotation></semantics></math></span>. Their sum and the six paired products supply the scalar coordinate after subtracting <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo stretchy="false">(</mo><mn>2</mn><mi>g</mi><mo>+</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y(2g+y)</annotation></semantics></math></span>. Together with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>x</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">2xy</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>x</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">2xz</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>x</mi><mi>w</mi></mrow><annotation encoding="application/x-tex">2xw</annotation></semantics></math></span>, these nine products give the full square.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input a0 a1 a2 a3 a4 a5 a6 a7
+output c0 c5 c6 c3 c7 c2 c1 c4
+d = 2*a0
+c1 = d * a6
+c2 = d * a5
+c3 = d * a3
+xp = a0 - a6
+xm = a0 + a6
+yp = a0 + a5
+ym = a0 - a5
+zp = a0 - a3
+zm = a0 + a3
+g = 2*a6 + a1
+h = 2*g - a6
+m = a6 * h
+up = a7 + g
+um = a7 - g
+vp = a7 + a2
+vm = a7 - a2
+wp = a7 + a4
+wm = a7 - a4
+xa = yp - a3
+xb = yp + a3
+yc = vp + ym/2
+yd = a4 + a3/2
+ya = yc + yd
+yb = yc - yd
+ap = xp * up
+am = xm * um
+bp = yp * vp
+bm = ym * vm
+cp = zp * wp
+cm = zm * wm
+dp = xa * ya
+dm = xb * yb
+c5 = ap - am - 2*c1
+c6 = bp - bm
+c7 = cp - cm
+sa = am + ap
+vv = sa + m
+ww = vv - cm - cp - 2*bp
+c0 = dm + dp + ww
+c4 = 2*vv + c6 + ww + m
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Complex norm of a biquaternion with six products | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/biquaternion-norm/">Biquaternion norm</a> › C000074</nav>
+<h1>Complex norm of a biquaternion with six products</h1><p class="record-id">Circuit C000074</p><p>Six products and eighteen gates, which apply Gauss&#x27;s identity to the two complex products of the factored norm.</p>
+<section><h2>Algorithm A000065</h2><p>Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>W</mi><mo>+</mo><mi>X</mi><mi>i</mi><mo>+</mo><mi>Y</mi><mi>j</mi><mo>+</mo><mi>Z</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">x = W + Xi + Yj + Zk</annotation></semantics></math></span> with complex coefficients, and write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>r</mi></msub><mo>+</mo><msub><mi>p</mi><mi>i</mi></msub><mi>h</mi></mrow><annotation encoding="application/x-tex">p_r + p_ih</annotation></semantics></math></span> for the complex numbers <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>+</mo><mi>h</mi><mi>X</mi></mrow><annotation encoding="application/x-tex">W + hX</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>+</mo><mi>h</mi><mi>Z</mi></mrow><annotation encoding="application/x-tex">Y + hZ</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>r</mi></msub><mo>+</mo><msub><mi>q</mi><mi>i</mi></msub><mi>h</mi></mrow><annotation encoding="application/x-tex">q_r + q_ih</annotation></semantics></math></span> for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>−</mo><mi>h</mi><mi>X</mi></mrow><annotation encoding="application/x-tex">W - hX</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>−</mo><mi>h</mi><mi>Z</mi></mrow><annotation encoding="application/x-tex">Y - hZ</annotation></semantics></math></span>. The algorithm adds the products <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>r</mi></msub><msub><mi>q</mi><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">p_rq_r</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>i</mi></msub><msub><mi>q</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">p_iq_i</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>p</mi><mi>r</mi></msub><mo>+</mo><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msub><mi>q</mi><mi>r</mi></msub><mo>+</mo><msub><mi>q</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(p_r + p_i)(q_r + q_i)</annotation></semantics></math></span> over the two pairs, and returns the sums <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">S_r</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">S_i</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">S_s</annotation></semantics></math></span> combined as</p><div class="table-scroll"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>N</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><msub><mi>S</mi><mi>r</mi></msub><mo>−</mo><msub><mi>S</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><msub><mi>S</mi><mi>s</mi></msub><mo>−</mo><msub><mi>S</mi><mi>r</mi></msub><mo>−</mo><msub><mi>S</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mtext> </mtext><mi>h</mi><mtext> </mtext><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">N(x) = (S_r - S_i) + (S_s - S_r - S_i)\,h\,.</annotation></semantics></math></span></div></section><section><h2>Circuit program</h2><pre class="table-scroll"><code># Complex norm c0 + c1 h = x conj(x) = W^2 + X^2 + Y^2 + Z^2
+# of the biquaternion x = W + X i + Y j + Z k = a0 + a1 i + a2 j + a3 k + a4 h + a5 hi + a6 hj
+# + a7 hk, with W = a0 + a4 h, X = a1 + a5 h, Y = a2 + a6 h, and Z = a3 + a7 h.
+input a0 a1 a2 a3 a4 a5 a6 a7
+output c0 c1
+fr0 = a0 - a5
+fi0 = a4 + a1
+gr0 = a0 + a5
+gi0 = a4 - a1
+fs0 = fr0 + fi0
+gs0 = gr0 + gi0
+m0r = fr0 * gr0
+m0i = fi0 * gi0
+m0s = fs0 * gs0
+fr1 = a2 - a7
+fi1 = a6 + a3
+gr1 = a2 + a7
+gi1 = a6 - a3
+fs1 = fr1 + fi1
+gs1 = gr1 + gi1
+m1r = fr1 * gr1
+m1i = fi1 * gi1
+m1s = fs1 * gs1
+mr = m0r + m1r
+mi = m0i + m1i
+ms = m0s + m1s
+c0 = mr - mi
+c1 = ms - mr - mi
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

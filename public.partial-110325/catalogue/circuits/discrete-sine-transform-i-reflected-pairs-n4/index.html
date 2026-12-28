@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Four-point type I sine transform with eight additions and eight scalar multiplications | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/discrete-sine-transform-i/">Discrete sine transform of type I</a> › C000636</nav>
+<h1>Four-point type I sine transform with eight additions and eight scalar multiplications</h1><p class="record-id">Circuit C000636</p><p>Zero products and sixteen operations in all.</p>
+<section><h2>Algorithm A000561</h2><p>Form the sum and difference of the outer inputs, and do the same for the inner inputs. Scale each of these four quantities by both sine weights from the original transform. The weighted sums supply the first and third outputs, while the weighted differences supply the second and fourth outputs.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input a0 a1 a2 a3
+constant c1 = root(16*c1^4 - 20*c1^2 + 5, 0.95105651629515357212)
+constant c3 = root(c3 - 4*c1^3 + 3*c1, 0.58778525229247312917)
+output w6 w12 w9 w15
+w0 = a0 + a3
+w1 = a0 - a3
+w2 = a1 + a2
+w3 = a1 - a2
+w4 = c3 * w0
+w5 = c1 * w2
+w6 = w4 + w5
+w7 = c1 * w0
+w8 = c3 * w2
+w9 = w7 - w8
+w10 = c1 * w1
+w11 = c3 * w3
+w12 = w10 + w11
+w13 = c3 * w1
+w14 = c1 * w3
+w15 = w13 - w14
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

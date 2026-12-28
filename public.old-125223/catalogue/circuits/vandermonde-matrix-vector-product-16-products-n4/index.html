@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Vandermonde matrix-vector product with sixteen products for n = 4 | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/vandermonde-matrix-vector-product/">Vandermonde matrix-vector product</a> › C002750</nav>
+<h1>Vandermonde matrix-vector product with sixteen products for n = 4</h1><p class="record-id">Circuit C002750</p><p>Sixteen products and twelve gates.</p>
+<section><h2>Algorithm A002477</h2><p>Index the four coefficients <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>0</mn></msub><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><msub><mi>v</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">v_0,\ldots,v_3</annotation></semantics></math></span> by increasing degree, and let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> be any one of the four nodes. Form <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>v</mi><mn>0</mn></msub><mo>+</mo><mi>x</mi><msub><mi>v</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">a \coloneqq v_0+xv_1</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>v</mi><mn>2</mn></msub><mo>+</mo><mi>x</mi><msub><mi>v</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">b \coloneqq v_2+xv_3</annotation></semantics></math></span> independently while computing <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x^2</annotation></semantics></math></span>. The value at this node is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mi>b</mi></mrow><annotation encoding="application/x-tex">a+x^2 b</annotation></semantics></math></span>. The longest chain of additions and multiplications has four operations.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input x0 x1 x2 x3
+input v0 v1 v2 v3
+output o0 o1 o2 o3
+m3 = v1 * x0
+m4 = v0 + m3
+m5 = v3 * x0
+m6 = v2 + m5
+w0_2 = x0 * x0
+m8 = m6 * w0_2
+o0 = m4 + m8
+m10 = v1 * x1
+m11 = v0 + m10
+m12 = v3 * x1
+m13 = v2 + m12
+w1_2 = x1 * x1
+m15 = m13 * w1_2
+o1 = m11 + m15
+m17 = v1 * x2
+m18 = v0 + m17
+m19 = v3 * x2
+m20 = v2 + m19
+w2_2 = x2 * x2
+m22 = m20 * w2_2
+o2 = m18 + m22
+m24 = v1 * x3
+m25 = v0 + m24
+m26 = v3 * x3
+m27 = v2 + m26
+w3_2 = x3 * x3
+m29 = m27 * w3_2
+o3 = m25 + m29
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

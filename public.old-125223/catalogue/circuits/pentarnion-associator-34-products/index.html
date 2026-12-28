@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Pentarnion associator with 34 products | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/pentarnion-associator/">Pentarnion associator</a> › C000044</nav>
+<h1>Pentarnion associator with 34 products</h1><p class="record-id">Circuit C000044</p><p>Thirty-four products and 87 gates, which drop the real coordinates and share the transform of the middle factor between the two bracketings.</p>
+<section><h2>Algorithm A000041</h2><p>Replace <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span> by their imaginary parts. Compute <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mi>y</mi><mo stretchy="false">)</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">(xy)z</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>z</mi><mi>y</mi><mo stretchy="false">)</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">(zy)x</annotation></semantics></math></span> with the signed sums of the eleven-product multiplication, using the same transform of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span> in both, and return <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mi>y</mi><mo stretchy="false">)</mo><mi>z</mi><mo>+</mo><mover accent="true"><mrow><mo stretchy="false">(</mo><mi>z</mi><mi>y</mi><mo stretchy="false">)</mo><mi>x</mi></mrow><mo stretchy="true">‾</mo></mover></mrow><annotation encoding="application/x-tex">(xy)z + \overline{(zy)x}</annotation></semantics></math></span>.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code># Pentarnion associator w = (xy)z - x(yz) in the basis 1, I, J, K, L,
+# where x = a0 + a1 I + a2 J + a3 K + a4 L, y = b0 + b1 I + b2 J + b3 K + b4 L,
+# z = d0 + d1 I + d2 J + d3 K + d4 L, and w = c0 + c1 I + c2 J + c3 K + c4 L.
+input a0 a1 a2 a3 a4
+input b0 b1 b2 b3 b4
+input d0 d1 d2 d3 d4
+output c0 c1 c2 c3 c4
+as = a1 + a2 + a3 - a4
+af1 = as - 2*a3
+af2 = as - 2*a1
+af3 = as - 2*a2
+af4 = as + 2*a4
+bs = b1 + b2 + b3 - b4
+bf1 = bs - 2*b3
+bf2 = bs - 2*b1
+bf3 = bs - 2*b2
+bf4 = bs + 2*b4
+ds = d1 + d2 + d3 - d4
+df1 = ds - 2*d3
+df2 = ds - 2*d1
+df3 = ds - 2*d2
+df4 = ds + 2*d4
+lm1 = af1 * b1
+ln1 = a1 * bf1
+lp1 = lm1 - ln1
+lm2 = af2 * b2
+ln2 = a2 * bf2
+lp2 = lm2 - ln2
+lm3 = af3 * b3
+ln3 = a3 * bf3
+lp3 = lm3 - ln3
+lm4 = af4 * b4
+ln4 = a4 * bf4
+lp4 = lm4 - ln4
+lg = lp1 + lp2 + lp3 + lp4
+lt = ln1 + ln2 + ln3 + ln4
+lh = lt + lp4
+ld = -2*lt - lg
+lb1 = -2*lh - 2*lp3
+lb2 = -2*lh - 2*lp1
+lb3 = -2*lh - 2*lp2
+lb4 = ld - lg
+lc1 = lp1 - lg/2
+lu1 = lb1 * d1
+lv1 = lc1 * df1
+lc2 = lp2 - lg/2
+lu2 = lb2 * d2
+lv2 = lc2 * df2
+lc3 = lp3 - lg/2
+lu3 = lb3 * d3
+lv3 = lc3 * df3
+lc4 = lp4 - lg/2
+lu4 = lb4 * d4
+lv4 = lc4 * df4
+ltau = ld * df4
+rm1 = df1 * b1
+rn1 = d1 * bf1
+rp1 = rm1 - rn1
+rm2 = df2 * b2
+rn2 = d2 * bf2
+rp2 = rm2 - rn2
+rm3 = df3 * b3
+rn3 = d3 * bf3
+rp3 = rm3 - rn3
+rm4 = df4 * b4
+rn4 = d4 * bf4
+rp4 = rm4 - rn4
+rg = rp1 + rp2 + rp3 + rp4
+rt = rn1 + rn2 + rn3 + rn4
+rh = rt + rp4
+rd = -2*rt - rg
+rb1 = -2*rh - 2*rp3
+rb2 = -2*rh - 2*rp1
+rb3 = -2*rh - 2*rp2
+rb4 = rd - rg
+rc1 = rp1 - rg/2
+ru1 = rb1 * a1
+rv1 = rc1 * af1
+rc2 = rp2 - rg/2
+ru2 = rb2 * a2
+rv2 = rc2 * af2
+rc3 = rp3 - rg/2
+ru3 = rb3 * a3
+rv3 = rc3 * af3
+rc4 = rp4 - rg/2
+ru4 = rb4 * a4
+rv4 = rc4 * af4
+rtau = rd * af4
+u1 = lu1 + rv1
+v1 = lv1 + ru1
+w1 = u1 - v1
+u2 = lu2 + rv2
+v2 = lv2 + ru2
+w2 = u2 - v2
+u3 = lu3 + rv3
+v3 = lv3 + ru3
+w3 = u3 - v3
+u4 = lu4 + rv4
+v4 = lv4 + ru4
+w4 = u4 - v4
+tau = ltau - rtau
+q = w1 + w2 + w3 + w4 - tau
+v = v1 + v2 + v3 + v4 - rtau
+c0 = -q - 2*v
+c1 = w1 - q/2
+c2 = w2 - q/2
+c3 = w3 - q/2
+c4 = w4 - q/2
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

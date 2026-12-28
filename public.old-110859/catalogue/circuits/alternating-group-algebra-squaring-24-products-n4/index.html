@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Alternating group squaring on four letters with two character transforms and shared coset sums | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/alternating-group-algebra-squaring/">Group algebra squaring for the alternating groups</a> › C003961</nav>
+<h1>Alternating group squaring on four letters with two character transforms and shared coset sums</h1><p class="record-id">Circuit C003961</p><p>Transforming only the two cosets outside the Klein subgroup gives 24 products and 55 dyadic gates when two is invertible.</p>
+<section><h2>Algorithm A003558</h2><p>Identify the four letters with the Klein four-group, indexed from zero, and let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span> cycle the three nonzero elements in order. Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>v</mi><mo separator="true">,</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(v,k)</annotation></semantics></math></span> for the permutation <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>↦</mo><mi>v</mi><mo>+</mo><msup><mi>R</mi><mi>k</mi></msup><mi>w</mi></mrow><annotation encoding="application/x-tex">w\mapsto v+R^k w</annotation></semantics></math></span>, with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span> modulo three. In lexicographic order these twelve permutations give the alternating group on four letters. For each <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span> let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">a_k</annotation></semantics></math></span> be the four coefficients indexed by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span>. Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>0</mn></msub><mo>=</mo><mo stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo separator="true">,</mo><mi>c</mi><mo separator="true">,</mo><mi>d</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">a_0=(a,b,c,d)</annotation></semantics></math></span>, and let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">s_k</annotation></semantics></math></span> be the sum of the entries of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">a_k</annotation></semantics></math></span>. Define the four-by-four character table <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span> with first row constant, and with row <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> positive at positions <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo separator="true">,</mo><mi>i</mi></mrow><annotation encoding="application/x-tex">0,i</annotation></semantics></math></span> and negative elsewhere for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>i</mi><mo>≤</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">1\le i\le 3</annotation></semantics></math></span>. For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo separator="true">,</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">i,j</annotation></semantics></math></span> distinct in this range, put <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><mi>H</mi><msub><mi>a</mi><mrow><mi>i</mi><mo>−</mo><mi>j</mi></mrow></msub><msub><mo stretchy="false">)</mo><mi>i</mi></msub><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">X_{ij}\coloneqq (Ha_{i-j})_i/2</annotation></semantics></math></span>, taking the coset index modulo three. The rule <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>v</mi><mo separator="true">,</mo><mi>k</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>w</mi><mo separator="true">,</mo><mi>l</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mi>v</mi><mo>+</mo><msup><mi>R</mi><mi>k</mi></msup><mi>w</mi><mo separator="true">,</mo><mi>k</mi><mo>+</mo><mi>l</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(v,k)(w,l)=(v+R^k w,k+l)</annotation></semantics></math></span> gives matrix multiplication on these three nonconstant characters. Use <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>i</mi></msub><mo><mi mathvariant="normal">≔</mi></mo><mi>a</mi><mo>−</mo><mo stretchy="false">(</mo><msub><mi>a</mi><mn>0</mn></msub><msub><mo stretchy="false">)</mo><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">D_i\coloneqq a-(a_0)_i</annotation></semantics></math></span> directly for the sum of the two diagonal entries complementary to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span>. Set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>i</mi></msub><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>X</mi><mrow><mi>j</mi><mi>t</mi></mrow></msub><msub><mi>X</mi><mrow><mi>t</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">P_i\coloneqq X_{jt}X_{tj}</annotation></semantics></math></span> for the two remaining indices <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo separator="true">,</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">j,t</annotation></semantics></math></span>. Form <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>c</mi><mo>+</mo><mi>d</mi><mo stretchy="false">)</mo><mo>+</mo><msub><mi>s</mi><mn>1</mn></msub><msub><mi>s</mi><mn>2</mn></msub><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">T\coloneqq(a+b)(c+d)+s_1s_2/2</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>D</mi><mn>1</mn></msub><mo stretchy="false">(</mo><mi>c</mi><mo>−</mo><mi>d</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">u\coloneqq D_1(c-d)</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>D</mi><mn>2</mn></msub><mo stretchy="false">(</mo><mi>b</mi><mo>−</mo><mi>d</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">v\coloneqq D_2(b-d)</annotation></semantics></math></span>. On the Klein subgroup the last three coefficients are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>−</mo><mi>u</mi><mo>+</mo><mn>2</mn><mi>v</mi><mo>−</mo><mn>2</mn><msub><mi>P</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">T-u+2v-2P_1</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>+</mo><mi>u</mi><mo>−</mo><mn>2</mn><msub><mi>P</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">T+u-2P_2</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>−</mo><mi>u</mi><mo>−</mo><mn>2</mn><msub><mi>P</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">T-u-2P_3</annotation></semantics></math></span>. Subtract their sum from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>s</mi><mn>0</mn><mn>2</mn></msubsup><mo>+</mo><mn>2</mn><msub><mi>s</mi><mn>1</mn></msub><msub><mi>s</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">s_0^2+2s_1s_2</annotation></semantics></math></span> to obtain the identity coefficient. For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k=1,2</annotation></semantics></math></span> form <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mn>0</mn></msub><mo><mi mathvariant="normal">≔</mi></mo><msubsup><mi>s</mi><mrow><mo form="prefix">−</mo><mi>k</mi></mrow><mn>2</mn></msubsup><mi mathvariant="normal">/</mi><mn>4</mn><mo>+</mo><msub><mi>s</mi><mn>0</mn></msub><msub><mi>s</mi><mi>k</mi></msub><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">r_0\coloneqq s_{-k}^2/4+s_0s_k/2</annotation></semantics></math></span>. For nonzero <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> take <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span> with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>−</mo><mi>j</mi><mo>=</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">i-j=k</annotation></semantics></math></span> modulo three, and let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span> be the third index. Put <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>i</mi></msub><mo><mi mathvariant="normal">≔</mi></mo><msub><mi>D</mi><mi>t</mi></msub><msub><mi>X</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>+</mo><msub><mi>X</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><msub><mi>X</mi><mrow><mi>t</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">r_i\coloneqq D_t X_{ij}+X_{it}X_{tj}</annotation></semantics></math></span>. The output on coset <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span> is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">Hr</annotation></semantics></math></span>. To transform <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>u</mi><mo separator="true">,</mo><mi>v</mi><mo separator="true">,</mo><mi>w</mi><mo separator="true">,</mo><mi>z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(u,v,w,z)</annotation></semantics></math></span>, compute <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><mi>u</mi><mo>+</mo><mi>v</mi><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mi>w</mi><mo>+</mo><mi>z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">s\coloneqq(u+v)+(w+z)</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>s</mi><mi mathvariant="normal">/</mi><mn>2</mn><mo>−</mo><mo stretchy="false">(</mo><mi>w</mi><mo>+</mo><mi>z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">h\coloneqq s/2-(w+z)</annotation></semantics></math></span>. Then <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>−</mo><mi>h</mi><mo>−</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">u-h-z</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>−</mo><mi>h</mi><mo>−</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">u-h-w</annotation></semantics></math></span> are the three halved nonconstant coefficients. Use the full sums <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>s</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">s_1,s_2</annotation></semantics></math></span> and compute <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>r</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">2r_0</annotation></semantics></math></span> directly. Insert its half in the transform, so the coefficients of the program need only signs, doubling, and halving.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11
+output t35 t51 t70 t31 t71 t52 t53 t72 t32 t73 t54 t33
+t0 = a6 + a10
+t1 = a1 + a5
+t2 = t1 + t0
+t3 = t2/2 - t0
+t4 = a1 - t3
+t5 = t4 - a10
+t6 = t4 - a6
+t7 = a7 + a9
+t8 = a2 + a4
+t9 = t8 + t7
+t10 = t9/2 - t7
+t11 = a2 - t10
+t12 = t11 - a9
+t13 = t11 - a7
+t14 = a0 + a3
+t15 = a8 + a11
+t16 = t14 + t15
+t17 = a0 - a3
+t18 = a0 - a8
+t19 = a0 - a11
+p20 = t14 * t15
+t21 = a3 - a11
+p22 = t18 * t21
+t23 = a8 - a11
+p24 = t17 * t23
+p25 = t12 * t6
+p26 = t13 * t3
+p27 = t10 * t5
+p28 = t2 * t9
+t29 = p20 + p28/2
+t30 = t29 - p24
+t31 = t30 + 2*p22 - 2*p25
+t32 = t29 + p24 - 2*p26
+t33 = t30 - 2*p27
+p34 = t16 * t16
+t35 = p34 + 2*p28 - t31 - t32 - t33
+p36 = t9 * t9
+p37 = t16 * t2
+t38 = p36/2 + p37
+p39 = t18 * t3
+p40 = t10 * t12
+t41 = p39 + p40
+p42 = t19 * t5
+p43 = t12 * t13
+t44 = p42 + p43
+p45 = t17 * t6
+p46 = t13 * t10
+t47 = p45 + p46
+t48 = t38/2 + t47
+t49 = t44 - t41
+t50 = t48 + t49
+t51 = t50 + 2*t41
+t52 = t38 - t50
+t53 = t50 - 2*t47
+t54 = t50 - 2*t44
+p55 = t2 * t2
+p56 = t16 * t9
+t57 = p55/2 + p56
+p58 = t19 * t10
+p59 = t3 * t6
+t60 = p58 + p59
+p61 = t17 * t12
+p62 = t5 * t3
+t63 = p61 + p62
+p64 = t18 * t13
+p65 = t6 * t5
+t66 = p64 + p65
+t67 = t57/2 + t66
+t68 = t63 - t60
+t69 = t67 + t68
+t70 = t69 + 2*t60
+t71 = t57 - t69
+t72 = t69 - 2*t66
+t73 = t69 - 2*t63
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

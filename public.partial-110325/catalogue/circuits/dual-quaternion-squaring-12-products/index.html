@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Dual quaternion squaring with three direct vector products | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/dual-quaternion-squaring/">Dual quaternion squaring</a> › C002560</nav>
+<h1>Dual quaternion squaring with three direct vector products</h1><p class="record-id">Circuit C002560</p><p>Three direct vector products and nine mixed products give the square with twelve multiplications and thirty-five additions.</p>
+<section><h2>Algorithm A002292</h2><p>Write the input as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>+</mo><mi>ε</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">p+\varepsilon q</annotation></semantics></math></span>, where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo separator="true">,</mo><mi>z</mi><mo separator="true">,</mo><mi>w</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">p\coloneqq(x,y,z,w)</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo><mi mathvariant="normal">≔</mi></mo><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>u</mi><mo separator="true">,</mo><mi>v</mi><mo separator="true">,</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">q\coloneqq(s,u,v,t)</annotation></semantics></math></span>. The three vector coordinates of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">p^2</annotation></semantics></math></span> use the products <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>x</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">2xy</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>x</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">2xz</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>x</mi><mi>w</mi></mrow><annotation encoding="application/x-tex">2xw</annotation></semantics></math></span>. Replace <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math></span> by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo><mi mathvariant="normal">≔</mi></mo><mi>u</mi><mo>−</mo><mn>2</mn><mi>y</mi></mrow><annotation encoding="application/x-tex">g\coloneqq u-2y</annotation></semantics></math></span> in the first signed pair and form the additional product <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo stretchy="false">(</mo><mn>2</mn><mi>g</mi><mo>+</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y(2g+y)</annotation></semantics></math></span>. For the dual vector coordinates, subtract products with opposite signs in each pair of factors and correct the first coordinate by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>x</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">4xy</annotation></semantics></math></span>. In the last pair, use the factors <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mi>z</mi><mo>+</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">x+z+w</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mi>z</mi><mo>−</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">x+z-w</annotation></semantics></math></span> with the respective right factors <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>+</mo><mi>v</mi><mo>+</mo><mi>t</mi><mo>+</mo><mi>x</mi><mo>−</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">s+v+t+x-w</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>+</mo><mi>v</mi><mo>−</mo><mi>t</mi><mo>−</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">s+v-t-z</annotation></semantics></math></span>. The sum of the two products differs from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>z</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>s</mi><mo>+</mo><mi>v</mi><mo stretchy="false">)</mo><mo>+</mo><mn>2</mn><mi>w</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">2(x+z)(s+v)+2wt</annotation></semantics></math></span> by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><msup><mi>z</mi><mn>2</mn></msup><mo>−</mo><msup><mi>w</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x^2-z^2-w^2</annotation></semantics></math></span>, so both scalar coordinates follow by integer linear combinations.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input a0 a1 a2 a3 a4 a5 a6 a7
+output o0 o1 o2 o3 o4 o5 o6 o7
+dx = 2*a0
+o1 = dx * a1
+o2 = dx * a2
+o3 = dx * a3
+yp = a0 + a1
+ym = a0 - a1
+zp = a0 + a2
+zm = a0 - a2
+wp = a0 + a3
+wm = a0 - a3
+tp = zp + a3
+tm = zp - a3
+g = a5 - 2*a1
+h = 2*g + a1
+up = a4 + g
+um = a4 - g
+vp = a4 + a6
+vm = a4 - a6
+kp = a4 + a7
+km = a4 - a7
+rp = vp + a7 + wm
+rm = vp - a7 - a2
+m = a1 * h
+ap = yp * up
+am = ym * um
+bp = zp * vp
+bm = zm * vm
+cp = wp * kp
+cm = wm * km
+dp = tp * rp
+dm = tm * rm
+o5 = ap - am + 2*o1
+o6 = bp - bm
+o7 = cp - cm
+f = ap + am - m
+j = f - 2*bp - cp - cm
+o0 = j + dp + dm
+o4 = j + 2*f - m + o6
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>

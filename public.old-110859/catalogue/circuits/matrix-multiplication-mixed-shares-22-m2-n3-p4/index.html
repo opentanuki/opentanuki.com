@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Two-by-three by three-by-four matrix product with mixed factors in 3 columns | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
+<a href="../../maps/matrix-multiplication/">Matrix multiplication</a> › C003759</nav>
+<h1>Two-by-three by three-by-four matrix product with mixed factors in 3 columns</h1><p class="record-id">Circuit C003759</p><p>Share one correction across 3 columns to compute the eight outputs with 22 products.</p>
+<section><h2>Algorithm A003366</h2><p>Write the leading square of the first matrix as rows (a, b) and (c, d). For a column beginning with x and y, set s := x - b, t := y - c, and h := st - bc. Its first two inner indices contribute x(t + a) - h and y(s + d) - h. Reuse the product bc, and evaluate all remaining contributions directly.</p></section><section><h2>Circuit program</h2><pre class="table-scroll"><code>input a0 a1 a2 a3 a4 a5
+input b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11
+output m38 m40 m42 m44 m46 m48 m50 m52
+m0 = a1 * a3
+m1 = b0 - a1
+m2 = b4 - a3
+m3 = m1 * m2
+m4 = m3 - m0
+m5 = a0 + m2
+m6 = b0 * m5
+m7 = m6 - m4
+m8 = a4 + m1
+m9 = b4 * m8
+m10 = m9 - m4
+m11 = b1 - a1
+m12 = b5 - a3
+m13 = m11 * m12
+m14 = m13 - m0
+m15 = a0 + m12
+m16 = b1 * m15
+m17 = m16 - m14
+m18 = a4 + m11
+m19 = b5 * m18
+m20 = m19 - m14
+m21 = b2 - a1
+m22 = b6 - a3
+m23 = m21 * m22
+m24 = m23 - m0
+m25 = a0 + m22
+m26 = b2 * m25
+m27 = m26 - m24
+m28 = a4 + m21
+m29 = b6 * m28
+m30 = m29 - m24
+m31 = b3 * a0
+m32 = b7 * a1
+m33 = m31 + m32
+m34 = b3 * a3
+m35 = b7 * a4
+m36 = m34 + m35
+m37 = a2 * b8
+m38 = m37 + m7
+m39 = a2 * b9
+m40 = m17 + m39
+m41 = a2 * b10
+m42 = m27 + m41
+m43 = a2 * b11
+m44 = m33 + m43
+m45 = a5 * b8
+m46 = m10 + m45
+m47 = a5 * b9
+m48 = m20 + m47
+m49 = a5 * b10
+m50 = m30 + m49
+m51 = a5 * b11
+m52 = m36 + m51
+</code></pre></section></article>
+</main>
+<footer class="site-footer"><span>Open TANUKI catalogue of the complexity of multilinear and polynomial maps</span><span>Content CC BY 4.0 · code MIT</span></footer>
+</body>
+</html>
