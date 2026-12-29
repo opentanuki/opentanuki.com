@@ -1,0 +1,23 @@
+# Pentarnion inverse z = conj(x)/(a0^2 + 2(a1^2 + a2^2 + a3^2 + a4^2)) in the basis 1, I, J, K, L,
+# where x = a0 + a1 I + a2 J + a3 K + a4 L and z = c0 + c1 I + c2 J + c3 K + c4 L.
+input a0 a1 a2 a3 a4
+output c0 c1 c2 c3 c4
+p0 = a0 * a0
+p1 = a1 * a1
+p2 = a2 * a2
+p3 = a3 * a3
+p4 = a4 * a4
+u = p1 + p2
+v = p3 + p4
+s = u + v
+twice = 2*s
+n = p0 + twice
+c0 = a0 / n
+r1 = a1 / n
+r2 = a2 / n
+r3 = a3 / n
+r4 = a4 / n
+c1 = -r1
+c2 = -r2
+c3 = -r3
+c4 = -r4

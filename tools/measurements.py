@@ -9,6 +9,7 @@ import re
 
 import yaml
 
+import incremental
 import leaders
 from layout import ROOT
 
@@ -35,7 +36,7 @@ def collect(kernels, revision, timing, stability, *, dtype="float64", backend="a
         if candidate is not None and not re.fullmatch("[a-z0-9-]+", candidate):
             raise ValueError("Expected the implementation directory name")
         paths = [base / candidate / "implementation.yml"] if candidate else base.glob("*/implementation.yml")
-        manifests = {p.parent.name: yaml.safe_load(p.read_text(encoding="utf-8")) for p in paths}
+        manifests = {p.parent.name: incremental.read_yaml(p) for p in paths}
     map_ids = {m["map"] for m in manifests.values()}
     if len(map_ids) != 1 or not groups:
         raise ValueError(f"Missing or inconsistent manifests or stability groups for {slug}")

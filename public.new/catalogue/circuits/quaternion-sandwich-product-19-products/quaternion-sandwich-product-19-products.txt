@@ -1,0 +1,37 @@
+input a0 a1 a2 a3
+input b0 b1 b2
+output c0 c1 c2
+w = a0 * a0
+x = a1 * a1
+y = a2 * a2
+z = a3 * a3
+xy = a1 * a2
+yz = a2 * a3
+zx = a3 * a1
+wx = a0 * a1
+wy = a0 * a2
+wz = a0 * a3
+p = w - x
+q = y - z
+r = w - z
+m11 = p + q
+m22 = p - q
+m00 = 2*r - m11
+m01 = xy - wz
+m10 = xy + wz
+m12 = yz - wx
+m21 = yz + wx
+m20 = zx - wy
+m02 = zx + wy
+t00 = m00 * b0
+t01 = m01 * b1
+t02 = m02 * b2
+c0 = t00 + 2*t01 + 2*t02
+t11 = m11 * b1
+t12 = m12 * b2
+t10 = m10 * b0
+c1 = t11 + 2*t12 + 2*t10
+t22 = m22 * b2
+t20 = m20 * b0
+t21 = m21 * b1
+c2 = t22 + 2*t20 + 2*t21

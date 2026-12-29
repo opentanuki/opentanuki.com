@@ -1,0 +1,38 @@
+# Seven-product 2 by 2 matrix multiplication, a rational approximation of the most accurate orbit point
+input a11 a12 a21 a22
+input b11 b12 b21 b22
+output c11 c12 c21 c22
+u1 = a12/2 + a22
+t1 = 10/9*u1
+t2 = 8/9*a11 - 2/3*a12
+t4 = 10/9*a12
+q3 = a11 + u1
+t3 = 8/9*a21 + 4/9*q3
+t0 = t2 - t3
+t5 = t1 + t0
+t6 = t4 + t0
+v1 = b12/2
+s1 = v1 - b22
+s2 = v1 - b11
+s3 = 5/4*b12
+s4 = 2/5*b22 - 4/5*b21 + 3/5*s2
+s0 = s1 + s4
+s5 = s0 - s2
+s6 = s3 - s0
+p0 = t0 * s0
+p1 = t1 * s1
+p2 = t2 * s2
+p3 = t3 * s3
+p4 = t4 * s4
+p5 = t5 * s5
+p6 = t6 * s6
+w1 = p6 + p0 + p4
+w2 = p5 + p6
+w3 = p3 + w1
+w4 = p2 + p4
+w5 = p1 + w1
+w6 = 9/20*w3
+c11 = w6 - 9/8*w4
+c12 = 9/10*w3
+c21 = 27/40*w5 - 9/8*w2 + c11/2
+c22 = w6 - 9/10*w5

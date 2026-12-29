@@ -1,0 +1,21 @@
+input a0 a1 a2 a3 a4 a5 a6 a7
+output r0 r1
+ap = a0 - a5
+aq = a0 + a5
+bp = a4 + a1
+bq = a4 - a1
+sp = ap + bp
+sq = aq + bq
+rp = ap * aq
+ip = bp * bq
+tp = sp * sq
+d2 = a2 - a6
+s2 = a2 + a6
+d3 = a3 - a7
+s3 = a3 + a7
+p2 = d2 * s2
+p3 = d3 * s3
+q2 = a2 * a6
+q3 = a3 * a7
+r0 = rp - ip + p2 + p3
+r1 = tp - rp - ip + 2*q2 + 2*q3

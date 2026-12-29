@@ -1,0 +1,42 @@
+# Pentarnion multiplication z = xy in the basis 1, I, J, K, L,
+# where x = a0 + a1 I + a2 J + a3 K + a4 L, y = b0 + b1 I + b2 J + b3 K + b4 L,
+# and z = c0 + c1 I + c2 J + c3 K + c4 L.
+input a0 a1 a2 a3 a4
+input b0 b1 b2 b3 b4
+output c0 c1 c2 c3 c4
+t1 = a0 + a1
+t2 = a0 + a2
+t3 = a0 + a3
+t4 = a0 + a4
+base = t1 + a2 + a3 - a4
+x1 = base - 2*a3
+x2 = base - 2*a1
+x3 = base - 2*a2
+x4 = base + 2*a4
+s = b1 + b2 + b3 + b4
+y4 = b0 - s
+k = b0 + 2*s
+f = y4 + 2*b4
+y1 = f + 2*b3
+y2 = f + 2*b1
+y3 = f + 2*b2
+m1 = x1 * b1
+n1 = a1 * y1
+m2 = x2 * b2
+n2 = a2 * y2
+m3 = x3 * b3
+n3 = a3 * y3
+m4 = x4 * b4
+n4 = a4 * y4
+d1 = t1 * b1
+d2 = t2 * b2
+d3 = t3 * b3
+d4 = t4 * b4
+u = d1 + d2 + d3 + d4
+w = a0 * k
+c0 = w - 2*u
+g = m1 + m2 + m3 + m4 - u
+c1 = m1 + n1 - g
+c2 = m2 + n2 - g
+c3 = m3 + n3 - g
+c4 = m4 + n4 - g

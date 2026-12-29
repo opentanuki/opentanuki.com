@@ -1,0 +1,28 @@
+# Direct circuit of Split octonion squaring
+input a0 a1 a2 a3 a4 a5 a6 a7
+output o0 o1 o2 o3 o4 o5 o6 o7
+m_a0_a0 = a0 * a0
+m_a1_a4 = a1 * a4
+m_a2_a5 = a2 * a5
+m_a3_a6 = a3 * a6
+o0 = m_a0_a0 + m_a1_a4 + m_a2_a5 + m_a3_a6
+m_a0_a1 = a0 * a1
+m_a1_a7 = a1 * a7
+o1 = m_a0_a1 + m_a1_a7
+m_a0_a2 = a0 * a2
+m_a2_a7 = a2 * a7
+o2 = m_a0_a2 + m_a2_a7
+m_a0_a3 = a0 * a3
+m_a3_a7 = a3 * a7
+o3 = m_a0_a3 + m_a3_a7
+m_a0_a4 = a0 * a4
+m_a4_a7 = a4 * a7
+o4 = m_a0_a4 + m_a4_a7
+m_a0_a5 = a0 * a5
+m_a5_a7 = a5 * a7
+o5 = m_a0_a5 + m_a5_a7
+m_a0_a6 = a0 * a6
+m_a6_a7 = a6 * a7
+o6 = m_a0_a6 + m_a6_a7
+m_a7_a7 = a7 * a7
+o7 = m_a1_a4 + m_a2_a5 + m_a3_a6 + m_a7_a7

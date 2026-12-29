@@ -1,0 +1,23 @@
+# Bicomplex inverse z = x^(-1) in the basis 1, i1, i2, j, with i1^2 = i2^2 = -1 and j = i1 i2,
+# where x = a0 + a1 i1 + a2 i2 + a3 j and z = c0 + c1 i1 + c2 i2 + c3 j.
+input a0 a1 a2 a3
+output c0 c1 c2 c3
+p = a0 + a3
+p2 = p * p
+r = a1 - a2
+r2 = r * r
+q = a0 - a3
+q2 = q * q
+s = a1 + a2
+s2 = s * s
+A = 2*p2 + 2*r2
+B = 2*q2 + 2*s2
+pn = p / A
+qn = q / B
+rn = r / A
+sn = s / B
+c0 = pn + qn
+h = rn + sn
+c1 = -h
+c2 = rn - sn
+c3 = pn - qn

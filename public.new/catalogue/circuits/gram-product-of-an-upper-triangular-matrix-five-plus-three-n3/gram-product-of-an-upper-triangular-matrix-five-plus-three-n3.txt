@@ -1,0 +1,26 @@
+input a0 a1 a2 a3 a4 a5
+output c0 c1 c2 c3 c4 c5
+t = a1/2 - a3/2
+z = a2 - a4
+u = a1 + t
+h = a1 - t
+p0 = a0 + h
+p1 = a0 - h
+q0 = z + a2/2
+r0 = t + a2/2
+r1 = 2*t - a2
+s0 = a1 + z
+s1 = a1 - z
+w0 = u + a4
+w1 = u - a4
+p = p0 * p1
+q = q0 * q0
+r = r0 * r1
+s = s0 * s1
+w = w0 * w1
+c1 = q - w + r/2 + 2*s
+c0 = p + w - s + 2*c1
+c2 = a2 * a5
+c3 = 2*c1 + 2*r - s
+c4 = a4 * a5
+c5 = a5 * a5

@@ -1,0 +1,52 @@
+# Point transformation w = p v conj(p) + q conj(p) - p conj(q) = c1 i + c2 j + c3 k
+# of the point v = b1 i + b2 j + b3 k by the dual quaternion p + eps q,
+# with p = a0 + a1 i + a2 j + a3 k and q = a4 + a5 i + a6 j + a7 k.
+input a0 a1 a2 a3 a4 a5 a6 a7
+input b1 b2 b3
+output c1 c2 c3
+ag0 = -a0 + a2
+ag1 = -a0 + a3
+ag2 = -a1 + a2
+ag3 = -a1 + a3
+ag4 = a0 + a3
+ag5 = -ag2 + ag4
+bg0 = b1 + b3
+bg1 = b2 + b3
+bg2 = b1 + bg1
+bg3 = 2*b3 - bg2
+m0 = ag1 * bg2
+m1 = a3 * bg0
+m2 = ag2 * bg3
+m3 = a2 * b2
+m4 = ag3 * b1
+m5 = ag0 * bg1
+m6 = ag5 * b3
+ug2 = m6 - m1
+ug1 = -m5 + m3
+u3 = m2 + m3 + ug2 + m4
+u2 = -ug2 + ug1
+u1 = -m0 + m1 - ug1
+u0 = -m3 - m1 + m4
+v0 = u0 + 2*a4
+v1 = u1 + 2*a5
+v2 = u2 + 2*a6
+v3 = u3 + 2*a7
+vg0 = -v0 + v2
+vg1 = v1 + v3
+vg2 = -v2 + v3
+vg3 = -v0 + v1
+vg4 = vg2 + vg3
+vg5 = -v1 + v3
+vg6 = vg0 + vg5
+n0 = ag2 * vg0
+n1 = ag3 * v0
+n2 = ag0 * v3
+n3 = a3 * vg4
+n4 = a2 * vg6
+n5 = ag1 * vg1
+n6 = ag5 * vg2
+cg2 = -n1 - n2
+cg1 = -n0 + cg2
+c3 = n4 + cg1
+c2 = -n6 - 2*n2 - cg1 + n3
+c1 = -n5 - cg2 + n3

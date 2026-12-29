@@ -1,0 +1,22 @@
+input a0 a1 a2 a3 a4 a5
+output det
+s = a5 + a4
+xp = a5 + a1/2
+xm = a5 - a1/2
+yp = a4 + a0/2
+ym = a4 - a0/2
+cp = 2*a2 + s
+cm = 2*a2 - s
+t = cp - xp
+u = t - yp
+v = u - a3
+m = xm * cp
+n = xp * cm
+l = a5 * v
+z = a3 * a3
+r = m - l
+w = n - l
+p = ym * r
+q = yp * w
+d = a2 * z
+det = p + q - d

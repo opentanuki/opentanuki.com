@@ -1,0 +1,50 @@
+# Pentarnion multiplication z = xy in the basis 1, I, J, K, L, where
+# x = a0 + a1 I + a2 J + a3 K + a4 L, y = b0 + b1 I + b2 J + b3 K + b4 L,
+# and z = c0 + c1 I + c2 J + c3 K + c4 L.
+input a0 a1 a2 a3 a4
+input b0 b1 b2 b3 b4
+output c0 c1 c2 c3 c4
+a23 = a3 + a2
+a123 = a23 + a1
+a04 = a0 - a4
+a_base = a123 + a04
+a_flip1 = a_base - 2*a1
+a_flip2 = a_base - 2*a2
+a_flip3 = a_base - 2*a3
+a_all = a_base + 2*a4
+b23 = b3 + b2
+b123 = b23 + b1
+b1234 = b4 + b123
+b_diff = b0 - b1234
+b_scalar = b0 + 2*b1234
+b_base = b_diff + 2*b4
+b_flip3 = b_base + 2*b3
+b_flip2 = b_base + 2*b2
+b_flip1 = b_base + 2*b1
+m0 = a_all * b4
+m1 = a123 * b_diff
+m2 = a_flip1 * b2
+m3 = a_flip2 * b3
+m4 = a_flip3 * b1
+m5 = a_all * b123
+m6 = a3 * b_flip2
+m7 = a2 * b_flip1
+m8 = a1 * b_flip3
+m9 = a4 * b_diff
+m10 = a0 * b_scalar
+p = m8 + m4
+r = m6 + m3
+q = m7 + m2
+s = m5 + m1
+pq = p + q
+rs = r - s
+twice = pq + rs
+unshift = m0 - twice/2
+u4 = unshift + m4
+h23 = m2 + m3
+w = u4 + h23
+c0 = m10 - 2*w
+c1 = p - twice/2
+c2 = q - twice/2
+c3 = r - twice/2
+c4 = m9 + unshift

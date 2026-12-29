@@ -1,0 +1,35 @@
+input a0 a1 a2 a3 a4
+input b0 b1 b2 b3 b4
+output c0 c1 c2 c3 c4
+base = a0 + a1 + a2 + a3 - a4
+af1 = base - 2*a3
+af2 = base - 2*a1
+af3 = base - 2*a2
+af4 = base + 2*a4
+bsum = b1 + b2 + b3 + b4
+bf4 = b0 - bsum
+aux = bf4 + 2*b4
+bf1 = aux + 2*b3
+bf2 = aux + 2*b1
+bf3 = aux + 2*b2
+m1 = af1 * b1
+m2 = af2 * b2
+m3 = af3 * b3
+m4 = af4 * b4
+n1 = a1 * bf1
+n2 = a2 * bf2
+n3 = a3 * bf3
+n4 = a4 * bf4
+p0 = a0 * b0
+p1 = a1 * b1
+p2 = a2 * b2
+p3 = a3 * b3
+p4 = a4 * b4
+dot = p1 + p2 + p3 + p4
+corr = a0 * bsum
+shift = m1 + m2 + m3 + m4 - dot - corr
+c0 = p0 - 2*dot
+c1 = m1 + n1 - shift
+c2 = m2 + n2 - shift
+c3 = m3 + n3 - shift
+c4 = m4 + n4 - shift

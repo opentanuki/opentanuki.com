@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 
+import incremental
 from layout import page
 
 
@@ -31,8 +32,10 @@ def build(tool, database, out, math, keys=None):
     documents = {}
     with tempfile.TemporaryDirectory() as folder:
         built = Path(folder)
+        # the tool redraws only the circuits whose fingerprints are not in its cache
         run = subprocess.run([sys.executable, str(script), str(database), *(keys or ["--all"]), "--fragments",
-                              "--link-root", "../../", "--asset-root", "../../../assets/", "--output", str(built)],
+                              "--link-root", "../../", "--asset-root", "../../../assets/", "--output", str(built),
+                              "--cache", str(incremental.CACHE / "circuits")],
                              capture_output=True, text=True)
         if run.returncode:
             raise SystemExit(run.stderr or run.stdout)
@@ -44,7 +47,7 @@ def build(tool, database, out, math, keys=None):
             documents[f"catalogue/circuits/{item['slug']}/index.html"] = page(item["name"], reserve_panel(body), "algorithms", False, root="../../../", head=head)
             folder_out = out / "catalogue" / "circuits" / item["slug"]
             folder_out.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(built / item["slug"] / item["file"], folder_out / item["file"])
+            incremental.copy(built / item["slug"] / item["file"], folder_out / item["file"])
         for name in ("circuit.css", "circuit.js"):
-            shutil.copyfile(built / "assets" / name, out / "assets" / name)
+            incremental.copy(built / "assets" / name, out / "assets" / name)
     return documents

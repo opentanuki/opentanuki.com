@@ -1,0 +1,25 @@
+input a b c d e f g h
+output c0 c1 c2 c3
+p = a - d
+q = b + c
+r = e - h
+s = f + g
+pq = p * q
+rs = r * s
+ad = a * d
+bc = b * c
+eh = e * h
+fg = f * g
+c3 = 2*ad + 2*bc + 2*eh + 2*fg
+ac = a * c
+bd = b * d
+eg = e * g
+fh = f * h
+c2 = 2*ac - 2*bd + 2*eg - 2*fh
+c1 = 2*pq + 2*rs - c2
+j = p + q
+k = p - q
+jk = j * k
+rr = r * r
+ss = s * s
+c0 = jk + rr - ss + c3

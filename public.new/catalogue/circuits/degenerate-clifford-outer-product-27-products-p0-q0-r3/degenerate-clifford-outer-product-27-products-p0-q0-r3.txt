@@ -1,0 +1,38 @@
+input a0 a1 a2 a3 a4 a5 a6 a7
+input b0 b1 b2 b3 b4 b5 b6 b7
+output c0 c1 c2 c3 c4 c5 c6 c7
+p00 = a0 * b0
+c0 = p00
+p01 = a0 * b1
+p10 = a1 * b0
+c1 = p01 + p10
+p02 = a0 * b2
+p20 = a2 * b0
+c2 = p02 + p20
+p03 = a0 * b3
+p12 = a1 * b2
+p21 = a2 * b1
+p30 = a3 * b0
+c3 = p03 + p12 - p21 + p30
+p04 = a0 * b4
+p40 = a4 * b0
+c4 = p04 + p40
+p05 = a0 * b5
+p14 = a1 * b4
+p41 = a4 * b1
+p50 = a5 * b0
+c5 = p05 + p14 - p41 + p50
+p06 = a0 * b6
+p24 = a2 * b4
+p42 = a4 * b2
+p60 = a6 * b0
+c6 = p06 + p24 - p42 + p60
+p07 = a0 * b7
+p16 = a1 * b6
+p25 = a2 * b5
+p34 = a3 * b4
+p43 = a4 * b3
+p52 = a5 * b2
+p61 = a6 * b1
+p70 = a7 * b0
+c7 = p07 + p16 - p25 + p34 + p43 - p52 + p61 + p70

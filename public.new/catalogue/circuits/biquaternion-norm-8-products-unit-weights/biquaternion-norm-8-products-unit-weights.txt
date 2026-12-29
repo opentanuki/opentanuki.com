@@ -1,0 +1,23 @@
+# Complex norm c0 + c1 h = x conj(x) = W^2 + X^2 + Y^2 + Z^2
+# of the biquaternion x = W + X i + Y j + Z k = a0 + a1 i + a2 j + a3 k + a4 h + a5 hi + a6 hj
+# + a7 hk, with W = a0 + a4 h, X = a1 + a5 h, Y = a2 + a6 h, and Z = a3 + a7 h.
+input a0 a1 a2 a3 a4 a5 a6 a7
+output c0 c1
+fr0 = a0 - a5
+fi0 = a4 + a1
+gr0 = a0 + a5
+gi0 = a4 - a1
+p00 = fr0 * gr0
+p01 = fi0 * gi0
+p02 = fr0 * gi0
+p03 = fi0 * gr0
+fr1 = a2 - a7
+fi1 = a6 + a3
+gr1 = a2 + a7
+gi1 = a6 - a3
+p10 = fr1 * gr1
+p11 = fi1 * gi1
+p12 = fr1 * gi1
+p13 = fi1 * gr1
+c0 = p00 - p01 + p10 - p11
+c1 = p02 + p03 + p12 + p13

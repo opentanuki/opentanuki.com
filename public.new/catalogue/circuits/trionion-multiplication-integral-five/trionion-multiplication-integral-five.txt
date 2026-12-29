@@ -1,0 +1,20 @@
+input x0 x1 x2
+input y0 y1 y2
+output m16 m14 m13
+m0 = x0 + 2*x2
+m1 = y0 - 2*y2
+m2 = m0 * m1
+m3 = x1 * y1
+m4 = m0 + x1
+m5 = m1 + y1
+m6 = m4 * m5
+m7 = y2 - 2*y0
+m8 = x2 * m7
+m9 = 3*x2
+m10 = m0 + m9
+m11 = y0 - y2
+m12 = m10 * m11
+m13 = m12 + m8 - m2
+m14 = m6 - m2 - m3
+m15 = 3*m3
+m16 = m2 + 2*m13 + 2*m8 - 2*m15

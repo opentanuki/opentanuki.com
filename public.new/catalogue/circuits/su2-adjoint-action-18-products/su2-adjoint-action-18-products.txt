@@ -1,0 +1,39 @@
+input a0 a1 a2 a3
+input b0 b1 b2
+output o0 o1 o2
+s = a0 + a3
+t = a0 - a3
+v = a2 - a1
+h = a2 + a1
+f = s + v
+g = s - v
+p = t * s
+q = h * v
+m = s * v
+n = t * h
+k = s * h
+l = t * v
+yz = a2 * a1
+wx = a0 * a3
+d = f * g
+r10 = m - n
+r02 = m + n
+r01 = k - l
+r20 = k + l
+r12 = yz + wx
+r21 = wx - yz
+r11 = p + q
+r22 = p - q
+r00 = d - 2*r12
+p00 = r00 * b0
+p01 = r01 * b1
+p02 = r02 * b2
+p10 = r10 * b0
+p11 = r11 * b1
+p12 = r12 * b2
+p20 = r20 * b0
+p21 = r21 * b1
+p22 = r22 * b2
+o0 = p00 + p01 + p02
+o1 = p10 + p11 - 2*p12
+o2 = 2*p21 + p22 - p20

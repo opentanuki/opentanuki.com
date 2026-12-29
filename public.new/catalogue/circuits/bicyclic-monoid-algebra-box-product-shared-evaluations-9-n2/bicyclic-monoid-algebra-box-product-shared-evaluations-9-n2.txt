@@ -1,0 +1,36 @@
+input a0 a1 a2 a3
+input b0 b1 b2 b3
+output c0 c1 p3 c3 c4 p0 p2 p1 zero
+ua = a0 + a3
+va = a1 + a2
+ha = ua + va
+ja = ua - va
+da = a1 - a2
+ta = a0 + a2
+ub = b0 + b3
+vb = b1 + b2
+hb = ub + vb
+jb = ub - vb
+db = b1 - b2
+tb = b0 + b1
+p0 = a3 * b1
+p1 = a2 * b3
+p2 = a2 * b2
+p3 = a1 * b1
+p4 = ja * jb
+p5 = ha * hb
+p6 = da * hb
+p7 = ta * tb
+p8 = ha * db
+r = p4/2 - p5/2
+v = p8/2 - p3 - r/2
+u = p2 + p6/2
+s = p0 - v
+t = p1 + u
+w = p7 + s + t
+c0 = w - p2 - p3
+c1 = u - s
+c3 = -r - v - t
+c4 = p5 + r - w
+copy = p0
+zero = p0 - copy

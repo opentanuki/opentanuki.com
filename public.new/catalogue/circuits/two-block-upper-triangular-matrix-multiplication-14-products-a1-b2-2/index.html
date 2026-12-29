@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Two-block upper triangular matrix multiplication with fourteen products for a = 1, b = 2 | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/circuit.css">
+<style>
+body:not(.cg-live):has(#n4:target,#L4:target) #n4 .cg-shape,
+body:not(.cg-live):has(#n5:target,#L5:target) #n5 .cg-shape,
+body:not(.cg-live):has(#n6:target,#L6:target) #n6 .cg-shape,
+body:not(.cg-live):has(#n7:target,#L7:target) #n7 .cg-shape,
+body:not(.cg-live):has(#n8:target,#L8:target) #n8 .cg-shape,
+body:not(.cg-live):has(#n9:target,#L9:target) #n9 .cg-shape,
+body:not(.cg-live):has(#n10:target,#L10:target) #n10 .cg-shape,
+body:not(.cg-live):has(#n11:target,#L11:target) #n11 .cg-shape,
+body:not(.cg-live):has(#n12:target,#L12:target) #n12 .cg-shape,
+body:not(.cg-live):has(#n13:target,#L13:target) #n13 .cg-shape,
+body:not(.cg-live):has(#n14:target,#L14:target) #n14 .cg-shape,
+body:not(.cg-live):has(#n15:target,#L15:target) #n15 .cg-shape,
+body:not(.cg-live):has(#n16:target,#L16:target) #n16 .cg-shape,
+body:not(.cg-live):has(#n17:target,#L17:target) #n17 .cg-shape,
+body:not(.cg-live):has(#n18:target,#L18:target) #n18 .cg-shape,
+body:not(.cg-live):has(#n19:target,#L19:target) #n19 .cg-shape,
+body:not(.cg-live):has(#n20:target,#L20:target) #n20 .cg-shape,
+body:not(.cg-live):has(#n21:target,#L21:target) #n21 .cg-shape,
+body:not(.cg-live):has(#n22:target,#L22:target) #n22 .cg-shape,
+body:not(.cg-live):has(#n23:target,#L23:target) #n23 .cg-shape,
+body:not(.cg-live):has(#n24:target,#L24:target) #n24 .cg-shape,
+body:not(.cg-live):has(#n25:target,#L25:target) #n25 .cg-shape,
+body:not(.cg-live):has(#n26:target,#L26:target) #n26 .cg-shape,
+body:not(.cg-live):has(#n27:target,#L27:target) #n27 .cg-shape,
+body:not(.cg-live):has(#n28:target,#L28:target) #n28 .cg-shape,
+body:not(.cg-live):has(#n29:target,#L29:target) #n29 .cg-shape,
+body:not(.cg-live):has(#n30:target,#L30:target) #n30 .cg-shape,
+body:not(.cg-live):has(#n31:target,#L31:target) #n31 .cg-shape,
+body:not(.cg-live):has(#n32:target,#L32:target) #n32 .cg-shape,
+body:not(.cg-live):has(#n33:target,#L33:target) #n33 .cg-shape,
+body:not(.cg-live):has(#n34:target,#L34:target) #n34 .cg-shape,
+body:not(.cg-live):has(#n35:target,#L35:target) #n35 .cg-shape { fill: color-mix(in srgb, var(--c) 24%, var(--panel)); stroke: var(--c); stroke-width: 2; }
+body:not(.cg-live):has(#n4:target,#L4:target) #L4,
+body:not(.cg-live):has(#n5:target,#L5:target) #L5,
+body:not(.cg-live):has(#n6:target,#L6:target) #L6,
+body:not(.cg-live):has(#n7:target,#L7:target) #L7,
+body:not(.cg-live):has(#n8:target,#L8:target) #L8,
+body:not(.cg-live):has(#n9:target,#L9:target) #L9,
+body:not(.cg-live):has(#n10:target,#L10:target) #L10,
+body:not(.cg-live):has(#n11:target,#L11:target) #L11,
+body:not(.cg-live):has(#n12:target,#L12:target) #L12,
+body:not(.cg-live):has(#n13:target,#L13:target) #L13,
+body:not(.cg-live):has(#n14:target,#L14:target) #L14,
+body:not(.cg-live):has(#n15:target,#L15:target) #L15,
+body:not(.cg-live):has(#n16:target,#L16:target) #L16,
+body:not(.cg-live):has(#n17:target,#L17:target) #L17,
+body:not(.cg-live):has(#n18:target,#L18:target) #L18,
+body:not(.cg-live):has(#n19:target,#L19:target) #L19,
+body:not(.cg-live):has(#n20:target,#L20:target) #L20,
+body:not(.cg-live):has(#n21:target,#L21:target) #L21,
+body:not(.cg-live):has(#n22:target,#L22:target) #L22,
+body:not(.cg-live):has(#n23:target,#L23:target) #L23,
+body:not(.cg-live):has(#n24:target,#L24:target) #L24,
+body:not(.cg-live):has(#n25:target,#L25:target) #L25,
+body:not(.cg-live):has(#n26:target,#L26:target) #L26,
+body:not(.cg-live):has(#n27:target,#L27:target) #L27,
+body:not(.cg-live):has(#n28:target,#L28:target) #L28,
+body:not(.cg-live):has(#n29:target,#L29:target) #L29,
+body:not(.cg-live):has(#n30:target,#L30:target) #L30,
+body:not(.cg-live):has(#n31:target,#L31:target) #L31,
+body:not(.cg-live):has(#n32:target,#L32:target) #L32,
+body:not(.cg-live):has(#n33:target,#L33:target) #L33,
+body:not(.cg-live):has(#n34:target,#L34:target) #L34,
+body:not(.cg-live):has(#n35:target,#L35:target) #L35,
+body:not(.cg-live):has(#n-a0:target,#n-a1:target,#n-a2:target,#n-a3:target,#n-a4:target,#n-a5:target,#n-a6:target) #L1,
+body:not(.cg-live):has(#n-b0:target,#n-b1:target,#n-b2:target,#n-b3:target,#n-b4:target,#n-b5:target,#n-b6:target) #L2 { background: var(--accent-soft); box-shadow: inset 3px 0 var(--heading); }
+body:not(.cg-live):has(#n-a0:target) .e-n-a0,
+body:not(.cg-live):has(#n-a1:target) .e-n-a1,
+body:not(.cg-live):has(#n-a2:target) .e-n-a2,
+body:not(.cg-live):has(#n-a3:target) .e-n-a3,
+body:not(.cg-live):has(#n-a4:target) .e-n-a4,
+body:not(.cg-live):has(#n-a5:target) .e-n-a5,
+body:not(.cg-live):has(#n-a6:target) .e-n-a6,
+body:not(.cg-live):has(#n-b0:target) .e-n-b0,
+body:not(.cg-live):has(#n-b1:target) .e-n-b1,
+body:not(.cg-live):has(#n-b2:target) .e-n-b2,
+body:not(.cg-live):has(#n-b3:target) .e-n-b3,
+body:not(.cg-live):has(#n-b4:target) .e-n-b4,
+body:not(.cg-live):has(#n-b5:target) .e-n-b5,
+body:not(.cg-live):has(#n-b6:target) .e-n-b6,
+body:not(.cg-live):has(#n4:target,#L4:target) .e-n4,
+body:not(.cg-live):has(#n5:target,#L5:target) .e-n5,
+body:not(.cg-live):has(#n6:target,#L6:target) .e-n6,
+body:not(.cg-live):has(#n7:target,#L7:target) .e-n7,
+body:not(.cg-live):has(#n8:target,#L8:target) .e-n8,
+body:not(.cg-live):has(#n9:target,#L9:target) .e-n9,
+body:not(.cg-live):has(#n10:target,#L10:target) .e-n10,
+body:not(.cg-live):has(#n11:target,#L11:target) .e-n11,
+body:not(.cg-live):has(#n12:target,#L12:target) .e-n12,
+body:not(.cg-live):has(#n13:target,#L13:target) .e-n13,
+body:not(.cg-live):has(#n14:target,#L14:target) .e-n14,
+body:not(.cg-live):has(#n15:target,#L15:target) .e-n15,
+body:not(.cg-live):has(#n16:target,#L16:target) .e-n16,
+body:not(.cg-live):has(#n17:target,#L17:target) .e-n17,
+body:not(.cg-live):has(#n18:target,#L18:target) .e-n18,
+body:not(.cg-live):has(#n19:target,#L19:target) .e-n19,
+body:not(.cg-live):has(#n20:target,#L20:target) .e-n20,
+body:not(.cg-live):has(#n21:target,#L21:target) .e-n21,
+body:not(.cg-live):has(#n22:target,#L22:target) .e-n22,
+body:not(.cg-live):has(#n23:target,#L23:target) .e-n23,
+body:not(.cg-live):has(#n24:target,#L24:target) .e-n24,
+body:not(.cg-live):has(#n25:target,#L25:target) .e-n25,
+body:not(.cg-live):has(#n26:target,#L26:target) .e-n26,
+body:not(.cg-live):has(#n27:target,#L27:target) .e-n27,
+body:not(.cg-live):has(#n28:target,#L28:target) .e-n28,
+body:not(.cg-live):has(#n29:target,#L29:target) .e-n29,
+body:not(.cg-live):has(#n30:target,#L30:target) .e-n30,
+body:not(.cg-live):has(#n31:target,#L31:target) .e-n31,
+body:not(.cg-live):has(#n32:target,#L32:target) .e-n32,
+body:not(.cg-live):has(#n33:target,#L33:target) .e-n33,
+body:not(.cg-live):has(#n34:target,#L34:target) .e-n34,
+body:not(.cg-live):has(#n35:target,#L35:target) .e-n35,
+body:not(.cg-live):has(#n-out0:target) .e-n-out0,
+body:not(.cg-live):has(#n-out1:target) .e-n-out1,
+body:not(.cg-live):has(#n-out2:target) .e-n-out2,
+body:not(.cg-live):has(#n-out3:target) .e-n-out3,
+body:not(.cg-live):has(#n-out4:target) .e-n-out4,
+body:not(.cg-live):has(#n-out5:target) .e-n-out5,
+body:not(.cg-live):has(#n-out6:target) .e-n-out6 { stroke: var(--heading); stroke-width: 2; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<div class="cg-page">
+<div class="cg-heading"><div><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Catalogue</a> › <a href="../../objects/two-block-upper-triangular-matrix-algebras/">Two-block upper triangular matrix algebras</a> › <a href="../../maps/two-block-upper-triangular-matrix-multiplication/">Two-block upper triangular matrix multiplication</a> › Two-block upper triangular matrix multiplication with fourteen products for a = 1, b = 2</nav>
+<h1>Two-block upper triangular matrix multiplication with fourteen products for a = 1, b = 2</h1><p class="cg-summary">Fourteen products and eighteen gates.</p></div>
+<p class="cg-direction">Inputs at the top → outputs at the bottom</p></div>
+<section class="cg-viewer" id="drawing" aria-label="Drawing and program">
+<div class="cg-toolbar"><span class="cg-toolbar-count">C003928 · 32 lines · 14 products</span>
+<span class="cg-toolbar-help js-only">Drag to pan · scroll or pinch to zoom · select a node or a line</span>
+<span class="cg-toolbar-help nojs-only">Scroll the drawing to move around · select a node or a line</span>
+<div class="cg-zoom js-only" role="group" aria-label="Drawing view"><button type="button" id="cg-zoom-out" title="Zoom out" aria-label="Zoom out">−</button><button type="button" id="cg-zoom-in" title="Zoom in" aria-label="Zoom in">+</button><button type="button" id="cg-fit">Fit</button></div></div>
+<div class="cg-workspace"><div class="cg-stage"><div class="cg-viewport" id="cg-viewport"><svg class="cg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890 390" width="890" height="390" aria-labelledby="cg-title"><title id="cg-title">Drawing of the circuit Two-block upper triangular matrix multiplication with fourteen products for a = 1, b = 2</title><g><path class="cg-edge e-n-a0 e-n4" d="M22.0,41.0 C22.0,63.0 182.4,63.0 182.4,85.0"/><path class="cg-edge e-n-b0 e-n4" d="M492.0,41.0 C492.0,63.0 196.4,63.0 196.4,85.0"/><path class="cg-edge e-n-b4 e-n5" d="M737.3,41.0 C737.3,63.0 603.3,63.0 603.3,85.0"/><path class="cg-edge e-n-b5 e-n5" d="M797.3,41.0 C797.3,63.0 617.3,63.0 617.3,85.0"/><path class="cg-edge e-n-a1 e-n6" d="M82.0,41.0 C82.0,63.0 266.4,63.0 266.4,85.0"/><path class="cg-edge e-n-b3 e-n6" d="M656.0,41.0 C656.0,63.0 280.4,63.0 280.4,85.0"/><path class="cg-edge e-n-a2 e-n7" d="M174.0,41.0 C174.0,63.0 434.4,63.0 434.4,85.0"/><path class="cg-edge e-n-b6 e-n7" d="M836.0,41.0 C836.0,63.0 448.4,63.0 448.4,85.0"/><path class="cg-edge e-n-a2 e-n8" d="M142.0,41.0 C142.0,63.0 308.4,63.0 308.4,85.0"/><path class="cg-edge e-n-b5 e-n8" d="M776.0,41.0 C776.0,63.0 322.4,63.0 322.4,85.0"/><path class="cg-edge e-n8 e-n9" d="M315.4,107.0 C315.4,131.5 287.8,131.5 287.8,156.1"/><path class="cg-edge e-n6 e-n9" d="M273.4,107.0 C273.4,131.5 269.3,131.5 269.3,156.1"/><path class="cg-edge e-n-a1 e-n10" d="M114.0,41.0 C114.0,63.0 392.4,63.0 392.4,85.0"/><path class="cg-edge e-n-b4 e-n10" d="M716.0,41.0 C716.0,63.0 406.4,63.0 406.4,85.0"/><path class="cg-edge e-n10 e-n11" d="M399.4,107.0 C399.4,131.5 395.3,131.5 395.3,156.1"/><path class="cg-edge e-n7 e-n11" d="M441.4,107.0 C441.4,131.5 413.8,131.5 413.8,156.1"/><path class="cg-edge e-n-a3 e-n12" d="M234.0,41.0 C234.0,65.5 533.8,65.5 533.8,90.1"/><path class="cg-edge e-n-b5 e-n12" d="M786.7,41.0 C786.7,65.5 552.4,65.5 552.4,90.1"/><path class="cg-edge e-n-a4 e-n13" d="M262.0,41.0 C262.0,65.5 491.8,65.5 491.8,90.1"/><path class="cg-edge e-n-b4 e-n13" d="M726.7,41.0 C726.7,65.5 510.4,65.5 510.4,90.1"/><path class="cg-edge e-n12 e-n14" d="M535.2,103.7 C535.2,127.3 529.7,127.3 529.7,151.0"/><path class="cg-edge e-n13 e-n14" d="M509.0,103.7 C509.0,127.3 515.7,127.3 515.7,151.0"/><path class="cg-edge e-n14 e-n15" d="M522.7,173.0 C522.7,197.5 513.9,197.5 513.9,222.1"/><path class="cg-edge e-n5 e-n15" d="M603.3,107.0 C603.3,134.5 542.7,134.5 542.7,162.0 C542.7,192.0 532.4,192.0 532.4,222.1"/><path class="cg-edge e-n13 e-n16" d="M493.2,103.7 C493.2,129.9 490.0,129.9 490.0,156.1"/><path class="cg-edge e-n-b3 e-n16" d="M672.0,41.0 C672.0,68.5 480.7,68.5 480.7,96.0 C480.7,126.0 471.5,126.0 471.5,156.1"/><path class="cg-edge e-n12 e-n17" d="M551.0,103.7 C551.0,129.9 562.5,129.9 562.5,156.1"/><path class="cg-edge e-n-b6 e-n17" d="M852.0,41.0 C852.0,68.5 572.1,68.5 572.1,96.0 C572.1,126.0 581.0,126.0 581.0,156.1"/><path class="cg-edge e-n-a3 e-n18" d="M202.0,41.0 C202.0,68.5 461.4,68.5 461.4,96.0 C461.4,129.0 460.7,129.0 460.7,162.0 C460.7,189.5 474.1,189.5 474.1,217.0"/><path class="cg-edge e-n16 e-n18" d="M480.7,173.0 C480.7,195.0 488.1,195.0 488.1,217.0"/><path class="cg-edge e-n-a4 e-n19" d="M294.0,41.0 C294.0,68.5 563.1,68.5 563.1,96.0 C563.1,129.0 551.7,129.0 551.7,162.0 C551.7,189.5 558.1,189.5 558.1,217.0"/><path class="cg-edge e-n17 e-n19" d="M571.7,173.0 C571.7,195.0 572.1,195.0 572.1,217.0"/><path class="cg-edge e-n18 e-n20" d="M481.1,239.0 C481.1,263.5 483.9,263.5 483.9,288.1"/><path class="cg-edge e-n15 e-n20" d="M515.2,235.7 C515.2,261.9 502.4,261.9 502.4,288.1"/><path class="cg-edge e-n19 e-n21" d="M565.1,239.0 C565.1,263.5 562.4,263.5 562.4,288.1"/><path class="cg-edge e-n15 e-n21" d="M531.0,235.7 C531.0,261.9 543.9,261.9 543.9,288.1"/><path class="cg-edge e-n-a5 e-n22" d="M354.0,41.0 C354.0,65.5 683.1,65.5 683.1,90.1"/><path class="cg-edge e-n-b5 e-n22" d="M808.0,41.0 C808.0,65.5 701.6,65.5 701.6,90.1"/><path class="cg-edge e-n-a6 e-n23" d="M382.0,41.0 C382.0,65.5 641.1,65.5 641.1,90.1"/><path class="cg-edge e-n-b4 e-n23" d="M748.0,41.0 C748.0,65.5 659.6,65.5 659.6,90.1"/><path class="cg-edge e-n22 e-n24" d="M684.4,103.7 C684.4,127.3 675.3,127.3 675.3,151.0"/><path class="cg-edge e-n23 e-n24" d="M658.2,103.7 C658.2,127.3 661.3,127.3 661.3,151.0"/><path class="cg-edge e-n24 e-n25" d="M668.3,173.0 C668.3,197.5 659.5,197.5 659.5,222.1"/><path class="cg-edge e-n5 e-n25" d="M617.3,107.0 C617.3,134.5 688.3,134.5 688.3,162.0 C688.3,192.0 678.0,192.0 678.0,222.1"/><path class="cg-edge e-n23 e-n26" d="M642.4,103.7 C642.4,129.9 635.6,129.9 635.6,156.1"/><path class="cg-edge e-n-b3 e-n26" d="M688.0,41.0 C688.0,68.5 630.3,68.5 630.3,96.0 C630.3,126.0 617.1,126.0 617.1,156.1"/><path class="cg-edge e-n22 e-n27" d="M700.2,103.7 C700.2,129.9 708.1,129.9 708.1,156.1"/><path class="cg-edge e-n-b6 e-n27" d="M868.0,41.0 C868.0,68.5 721.3,68.5 721.3,96.0 C721.3,126.0 726.6,126.0 726.6,156.1"/><path class="cg-edge e-n-a5 e-n28" d="M322.0,41.0 C322.0,68.5 590.3,68.5 590.3,96.0 C590.3,129.0 606.3,129.0 606.3,162.0 C606.3,189.5 619.8,189.5 619.8,217.0"/><path class="cg-edge e-n26 e-n28" d="M626.3,173.0 C626.3,195.0 633.8,195.0 633.8,217.0"/><path class="cg-edge e-n-a6 e-n29" d="M414.0,41.0 C414.0,68.5 712.3,68.5 712.3,96.0 C712.3,129.0 697.3,129.0 697.3,162.0 C697.3,189.5 703.8,189.5 703.8,217.0"/><path class="cg-edge e-n27 e-n29" d="M717.3,173.0 C717.3,195.0 717.8,195.0 717.8,217.0"/><path class="cg-edge e-n28 e-n30" d="M626.8,239.0 C626.8,263.5 628.7,263.5 628.7,288.1"/><path class="cg-edge e-n25 e-n30" d="M660.9,235.7 C660.9,261.9 647.2,261.9 647.2,288.1"/><path class="cg-edge e-n29 e-n31" d="M710.8,239.0 C710.8,263.5 708.8,263.5 708.8,288.1"/><path class="cg-edge e-n25 e-n31" d="M676.7,235.7 C676.7,261.9 690.3,261.9 690.3,288.1"/><path class="cg-edge e-n-a0 e-n32" d="M38.0,41.0 C38.0,63.0 224.4,63.0 224.4,85.0"/><path class="cg-edge e-n-b1 e-n32" d="M552.0,41.0 C552.0,63.0 238.4,63.0 238.4,85.0"/><path class="cg-edge e-n32 e-n33" d="M231.4,107.0 C231.4,134.5 258.5,134.5 258.5,162.0 C258.5,192.0 263.5,192.0 263.5,222.1"/><path class="cg-edge e-n9 e-n33" d="M278.5,173.0 C278.5,197.5 282.1,197.5 282.1,222.1"/><path class="cg-edge e-n-a0 e-n34" d="M54.0,41.0 C54.0,63.0 350.4,63.0 350.4,85.0"/><path class="cg-edge e-n-b2 e-n34" d="M612.0,41.0 C612.0,63.0 364.4,63.0 364.4,85.0"/><path class="cg-edge e-n34 e-n35" d="M357.4,107.0 C357.4,134.5 384.5,134.5 384.5,162.0 C384.5,192.0 389.5,192.0 389.5,222.1"/><path class="cg-edge e-n11 e-n35" d="M404.5,173.0 C404.5,197.5 408.1,197.5 408.1,222.1"/><path class="cg-edge e-n4 e-n-out0" d="M189.4,107.0 C189.4,134.5 199.3,134.5 199.3,162.0 C199.3,195.0 199.3,195.0 199.3,228.0 C199.3,261.0 199.3,261.0 199.3,294.0 C199.3,321.5 199.3,321.5 199.3,349.0"/><path class="cg-edge e-n33 e-n-out1" d="M272.8,239.0 C272.8,266.5 272.8,266.5 272.8,294.0 C272.8,321.5 272.8,321.5 272.8,349.0"/><path class="cg-edge e-n35 e-n-out2" d="M398.8,239.0 C398.8,266.5 398.8,266.5 398.8,294.0 C398.8,321.5 398.8,321.5 398.8,349.0"/><path class="cg-edge e-n20 e-n-out3" d="M493.1,305.0 C493.1,327.0 493.1,327.0 493.1,349.0"/><path class="cg-edge e-n21 e-n-out4" d="M553.1,305.0 C553.1,327.0 553.1,327.0 553.1,349.0"/><path class="cg-edge e-n30 e-n-out5" d="M638.0,305.0 C638.0,327.0 638.0,327.0 638.0,349.0"/><path class="cg-edge e-n31 e-n-out6" d="M699.6,305.0 C699.6,327.0 699.6,327.0 699.6,349.0"/></g><g><g class="cg-negative" transform="translate(566.6337 80.5248)"><circle class="cg-sign-ring e-n-b5 e-n12" r="5.5"/><path class="cg-sign" d="M-3,0h6"/></g><g class="cg-negative" transform="translate(523.5402 80.5248)"><circle class="cg-sign-ring e-n-b4 e-n13" r="5.5"/><path class="cg-sign" d="M-3,0h6"/></g><g class="cg-negative" transform="translate(533.4712 207.1712)"><circle class="cg-sign-ring e-n5 e-n15" r="5.5"/><path class="cg-sign" d="M-3,0h6"/></g><g class="cg-negative" transform="translate(503.7312 275.1048)"><circle class="cg-sign-ring e-n15 e-n20" r="5.5"/><path class="cg-sign" d="M-3,0h6"/></g><g class="cg-negative" transform="translate(542.5584 275.1048)"><circle class="cg-sign-ring e-n15 e-n21" r="5.5"/><path class="cg-sign" d="M-3,0h6"/></g><g class="cg-negative" transform="translate(712.6656 77.8992)"><circle class="cg-sign-ring e-n-b5 e-n22" r="5.5"/><path class="cg-sign" d="M-3,0h6"/></g><g class="cg-negative" transform="translate(668.7936 77.8992)"><circle class="cg-sign-ring e-n-b4 e-n23" r="5.5"/><path class="cg-sign" d="M-3,0h6"/></g><g class="cg-negative" transform="translate(679.0712 207.1712)"><circle class="cg-sign-ring e-n5 e-n25" r="5.5"/><path class="cg-sign" d="M-3,0h6"/></g><g class="cg-negative" transform="translate(648.6248 275.1048)"><circle class="cg-sign-ring e-n25 e-n30" r="5.5"/><path class="cg-sign" d="M-3,0h6"/></g><g class="cg-negative" transform="translate(688.8856 275.1048)"><circle class="cg-sign-ring e-n25 e-n31" r="5.5"/><path class="cg-sign" d="M-3,0h6"/></g></g><g><a class="cg-node cg-input" id="n-a0" href="#L1"><title>input a0</title><rect class="cg-shape" x="18.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="38.0" y="30.0">a0</text></a><a class="cg-node cg-input" id="n-a1" href="#L1"><title>input a1</title><rect class="cg-shape" x="78.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="98.0" y="30.0">a1</text></a><a class="cg-node cg-input" id="n-a2" href="#L1"><title>input a2</title><rect class="cg-shape" x="138.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="158.0" y="30.0">a2</text></a><a class="cg-node cg-input" id="n-a3" href="#L1"><title>input a3</title><rect class="cg-shape" x="198.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="218.0" y="30.0">a3</text></a><a class="cg-node cg-input" id="n-a4" href="#L1"><title>input a4</title><rect class="cg-shape" x="258.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="278.0" y="30.0">a4</text></a><a class="cg-node cg-input" id="n-a5" href="#L1"><title>input a5</title><rect class="cg-shape" x="318.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="338.0" y="30.0">a5</text></a><a class="cg-node cg-input" id="n-a6" href="#L1"><title>input a6</title><rect class="cg-shape" x="378.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="398.0" y="30.0">a6</text></a><a class="cg-node cg-input" id="n-b0" href="#L2"><title>input b0</title><rect class="cg-shape" x="472.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="492.0" y="30.0">b0</text></a><a class="cg-node cg-input" id="n-b1" href="#L2"><title>input b1</title><rect class="cg-shape" x="532.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="552.0" y="30.0">b1</text></a><a class="cg-node cg-input" id="n-b2" href="#L2"><title>input b2</title><rect class="cg-shape" x="592.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="612.0" y="30.0">b2</text></a><a class="cg-node cg-input" id="n-b3" href="#L2"><title>input b3</title><rect class="cg-shape" x="652.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="672.0" y="30.0">b3</text></a><a class="cg-node cg-input" id="n-b4" href="#L2"><title>input b4</title><rect class="cg-shape" x="712.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="732.0" y="30.0">b4</text></a><a class="cg-node cg-input" id="n-b5" href="#L2"><title>input b5</title><rect class="cg-shape" x="772.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="792.0" y="30.0">b5</text></a><a class="cg-node cg-input" id="n-b6" href="#L2"><title>input b6</title><rect class="cg-shape" x="832.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="852.0" y="30.0">b6</text></a><a class="cg-node cg-product" id="n4" href="#L4"><title>c0 = a0 * b0</title><rect class="cg-shape" x="178.4" y="85.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="189.4" y="96.0">×</text></a><a class="cg-node cg-product" id="n5" href="#L5"><title>h = b4 * b5</title><rect class="cg-shape" x="599.3" y="85.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="610.3" y="96.0">×</text></a><a class="cg-node cg-product" id="n6" href="#L6"><title>dx0 = a1 * b3</title><rect class="cg-shape" x="262.4" y="85.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="273.4" y="96.0">×</text></a><a class="cg-node cg-product" id="n7" href="#L7"><title>dy0 = a2 * b6</title><rect class="cg-shape" x="430.4" y="85.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="441.4" y="96.0">×</text></a><a class="cg-node cg-product" id="n8" href="#L8"><title>lp = a2 * b5</title><rect class="cg-shape" x="304.4" y="85.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="315.4" y="96.0">×</text></a><a class="cg-node cg-add" id="n9" href="#L9"><title>l = lp + dx0</title><circle class="cg-shape" cx="278.5" cy="162.0" r="11.0"/><text class="cg-label cg-symbol" x="278.5" y="162.0">+</text></a><a class="cg-node cg-product" id="n10" href="#L10"><title>rp = a1 * b4</title><rect class="cg-shape" x="388.4" y="85.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="399.4" y="96.0">×</text></a><a class="cg-node cg-add" id="n11" href="#L11"><title>r = rp + dy0</title><circle class="cg-shape" cx="404.5" cy="162.0" r="11.0"/><text class="cg-label cg-symbol" x="404.5" y="162.0">+</text></a><a class="cg-node cg-add" id="n12" href="#L12"><title>p1 = a3 - b5</title><circle class="cg-shape" cx="543.1" cy="96.0" r="11.0"/><text class="cg-label cg-symbol" x="543.1" y="96.0">+</text></a><a class="cg-node cg-add" id="n13" href="#L13"><title>q1 = a4 - b4</title><circle class="cg-shape" cx="501.1" cy="96.0" r="11.0"/><text class="cg-label cg-symbol" x="501.1" y="96.0">+</text></a><a class="cg-node cg-product" id="n14" href="#L14"><title>pq1 = p1 * q1</title><rect class="cg-shape" x="511.7" y="151.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="522.7" y="162.0">×</text></a><a class="cg-node cg-add" id="n15" href="#L15"><title>s1 = pq1 - h</title><circle class="cg-shape" cx="523.1" cy="228.0" r="11.0"/><text class="cg-label cg-symbol" x="523.1" y="228.0">+</text></a><a class="cg-node cg-add" id="n16" href="#L16"><title>u1 = q1 + b3</title><circle class="cg-shape" cx="480.7" cy="162.0" r="11.0"/><text class="cg-label cg-symbol" x="480.7" y="162.0">+</text></a><a class="cg-node cg-add" id="n17" href="#L17"><title>v1 = p1 + b6</title><circle class="cg-shape" cx="571.7" cy="162.0" r="11.0"/><text class="cg-label cg-symbol" x="571.7" y="162.0">+</text></a><a class="cg-node cg-product" id="n18" href="#L18"><title>x1 = a3 * u1</title><rect class="cg-shape" x="470.1" y="217.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="481.1" y="228.0">×</text></a><a class="cg-node cg-product" id="n19" href="#L19"><title>y1 = a4 * v1</title><rect class="cg-shape" x="554.1" y="217.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="565.1" y="228.0">×</text></a><a class="cg-node cg-add" id="n20" href="#L20"><title>c3 = x1 - s1</title><circle class="cg-shape" cx="493.1" cy="294.0" r="11.0"/><text class="cg-label cg-symbol" x="493.1" y="294.0">+</text></a><a class="cg-node cg-add" id="n21" href="#L21"><title>c4 = y1 - s1</title><circle class="cg-shape" cx="553.1" cy="294.0" r="11.0"/><text class="cg-label cg-symbol" x="553.1" y="294.0">+</text></a><a class="cg-node cg-add" id="n22" href="#L22"><title>p2 = a5 - b5</title><circle class="cg-shape" cx="692.3" cy="96.0" r="11.0"/><text class="cg-label cg-symbol" x="692.3" y="96.0">+</text></a><a class="cg-node cg-add" id="n23" href="#L23"><title>q2 = a6 - b4</title><circle class="cg-shape" cx="650.3" cy="96.0" r="11.0"/><text class="cg-label cg-symbol" x="650.3" y="96.0">+</text></a><a class="cg-node cg-product" id="n24" href="#L24"><title>pq2 = p2 * q2</title><rect class="cg-shape" x="657.3" y="151.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="668.3" y="162.0">×</text></a><a class="cg-node cg-add" id="n25" href="#L25"><title>s2 = pq2 - h</title><circle class="cg-shape" cx="668.8" cy="228.0" r="11.0"/><text class="cg-label cg-symbol" x="668.8" y="228.0">+</text></a><a class="cg-node cg-add" id="n26" href="#L26"><title>u2 = q2 + b3</title><circle class="cg-shape" cx="626.3" cy="162.0" r="11.0"/><text class="cg-label cg-symbol" x="626.3" y="162.0">+</text></a><a class="cg-node cg-add" id="n27" href="#L27"><title>v2 = p2 + b6</title><circle class="cg-shape" cx="717.3" cy="162.0" r="11.0"/><text class="cg-label cg-symbol" x="717.3" y="162.0">+</text></a><a class="cg-node cg-product" id="n28" href="#L28"><title>x2 = a5 * u2</title><rect class="cg-shape" x="615.8" y="217.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="626.8" y="228.0">×</text></a><a class="cg-node cg-product" id="n29" href="#L29"><title>y2 = a6 * v2</title><rect class="cg-shape" x="699.8" y="217.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="710.8" y="228.0">×</text></a><a class="cg-node cg-add" id="n30" href="#L30"><title>c5 = x2 - s2</title><circle class="cg-shape" cx="638.0" cy="294.0" r="11.0"/><text class="cg-label cg-symbol" x="638.0" y="294.0">+</text></a><a class="cg-node cg-add" id="n31" href="#L31"><title>c6 = y2 - s2</title><circle class="cg-shape" cx="699.6" cy="294.0" r="11.0"/><text class="cg-label cg-symbol" x="699.6" y="294.0">+</text></a><a class="cg-node cg-product" id="n32" href="#L32"><title>c1p = a0 * b1</title><rect class="cg-shape" x="220.4" y="85.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="231.4" y="96.0">×</text></a><a class="cg-node cg-add" id="n33" href="#L33"><title>c1 = c1p + l</title><circle class="cg-shape" cx="272.8" cy="228.0" r="11.0"/><text class="cg-label cg-symbol" x="272.8" y="228.0">+</text></a><a class="cg-node cg-product" id="n34" href="#L34"><title>c2p = a0 * b2</title><rect class="cg-shape" x="346.4" y="85.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="357.4" y="96.0">×</text></a><a class="cg-node cg-add" id="n35" href="#L35"><title>c2 = c2p + r</title><circle class="cg-shape" cx="398.8" cy="228.0" r="11.0"/><text class="cg-label cg-symbol" x="398.8" y="228.0">+</text></a><a class="cg-node cg-output" id="n-out0" href="#L4"><title>output c0</title><rect class="cg-shape" x="179.3" y="349.0" width="40" height="22" rx="2"/><text class="cg-label" x="199.3" y="360.0">c0</text></a><a class="cg-node cg-output" id="n-out1" href="#L33"><title>output c1</title><rect class="cg-shape" x="252.8" y="349.0" width="40" height="22" rx="2"/><text class="cg-label" x="272.8" y="360.0">c1</text></a><a class="cg-node cg-output" id="n-out2" href="#L35"><title>output c2</title><rect class="cg-shape" x="378.8" y="349.0" width="40" height="22" rx="2"/><text class="cg-label" x="398.8" y="360.0">c2</text></a><a class="cg-node cg-output" id="n-out3" href="#L20"><title>output c3</title><rect class="cg-shape" x="473.1" y="349.0" width="40" height="22" rx="2"/><text class="cg-label" x="493.1" y="360.0">c3</text></a><a class="cg-node cg-output" id="n-out4" href="#L21"><title>output c4</title><rect class="cg-shape" x="533.1" y="349.0" width="40" height="22" rx="2"/><text class="cg-label" x="553.1" y="360.0">c4</text></a><a class="cg-node cg-output" id="n-out5" href="#L30"><title>output c5</title><rect class="cg-shape" x="618.0" y="349.0" width="40" height="22" rx="2"/><text class="cg-label" x="638.0" y="360.0">c5</text></a><a class="cg-node cg-output" id="n-out6" href="#L31"><title>output c6</title><rect class="cg-shape" x="679.6" y="349.0" width="40" height="22" rx="2"/><text class="cg-label" x="699.6" y="360.0">c6</text></a></g></svg></div><div class="cg-key" aria-label="Key to the drawing"><ul><li><svg class="cg-swatch cg-input" viewBox="0 0 22 20" width="18" height="16" aria-hidden="true"><rect class="cg-shape" x="1" y="4" width="20" height="12" rx="4"/></svg>Input</li><li><svg class="cg-swatch cg-add" viewBox="0 0 22 20" width="18" height="16" aria-hidden="true"><circle class="cg-shape" cx="11" cy="10" r="7"/></svg>Addition</li><li><svg class="cg-swatch cg-product" viewBox="0 0 22 20" width="18" height="16" aria-hidden="true"><rect class="cg-shape" x="4" y="3" width="14" height="14" rx="1.5"/></svg>Product</li><li><svg class="cg-swatch cg-scale" viewBox="0 0 22 20" width="18" height="16" aria-hidden="true"><polygon class="cg-shape" points="11,3 20,10 11,17 2,10"/></svg>Constant factor</li><li><svg class="cg-swatch cg-output" viewBox="0 0 22 20" width="18" height="16" aria-hidden="true"><rect class="cg-shape" x="1" y="4" width="20" height="12" rx="1"/></svg>Output</li><li><span class="cg-key-sign" aria-hidden="true">−</span>Subtracted</li></ul></div></div>
+<aside class="cg-program" id="program" aria-label="Program"><section class="ac-panel" id="performance" aria-label="Circuit details"><div class="ac-panel-title"><a href="../../../algorithms/?q=A003527" title="Algorithm A003527">Shifted pairs for two-block upper triangular multiplication with 14 products</a></div><dl><div><dt>Object</dt><dd><a href="../../objects/two-block-upper-triangular-matrix-algebras/">Two-block upper triangular matrix algebras</a></dd></div><div><dt>Map</dt><dd><a href="../../maps/two-block-upper-triangular-matrix-multiplication-a1-b2/#circuits">Two-block upper triangular matrix multiplication, a = 1, b = 2</a></dd></div><div><dt>In</dt><dd><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>a</mi><mo separator="true">,</mo><mi>b</mi></mrow></msub><mo stretchy="false">(</mo><mi>R</mi><mo stretchy="false">)</mo><mo>×</mo><msub><mi>T</mi><mrow><mi>a</mi><mo separator="true">,</mo><mi>b</mi></mrow></msub><mo stretchy="false">(</mo><mi>R</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">T_{a,b}(R) \times T_{a,b}(R)</annotation></semantics></math></span><code>(…, 7) × 2</code></dd></div><div><dt>Out</dt><dd><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>a</mi><mo separator="true">,</mo><mi>b</mi></mrow></msub><mo stretchy="false">(</mo><mi>R</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">T_{a,b}(R)</annotation></semantics></math></span><code>(…, 7)</code></dd></div></dl><div class="ac-primary"><span><small>Operations</small>32</span><span><small>Products</small>14</span><span><small>Depth</small>4</span></div><div class="ac-secondary"><span><b>18</b> adds / subs</span><span><b>0</b> scalings</span><span><b>0</b> divisions</span></div><div class="ac-use"><div class="ac-use-title">opentanuki <small>Proposed API</small></div><div class="ac-python" title="Proposed Python call with import opentanuki as ot"><code>z = <span>ot.algorithm.get</span>(<wbr><i>circuit</i>=<em>"C003928"</em>)(x, y)</code><button hidden type="button" aria-label="Copy Python for C003928" title="Copy proposed opentanuki call"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button></div><details><summary>Install and run with opentanuki-kernels</summary><p>Requires Git, Python 3.10+, CMake and a C compiler.</p><div class="ac-command"><code>python -m pip install &quot;git+https://github.com/opentanuki/kernels.git&quot;</code><button type="button" hidden aria-label="Copy install command" title="Copy install command"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button></div><div class="ac-command"><code>import opentanuki_kernels as otk
+z = otk.apply(&quot;two-block-upper-triangular-matrix-multiplication-a1-b2&quot;, x, y, implementation=&quot;I002664&quot;)</code><button type="button" hidden aria-label="Copy kernel call" title="Copy kernel call"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button></div></details></div><span class="sr-only" role="status"></span></section><script defer src="../../../assets/copy-call.js"></script><div class="cg-program-head"><span>Program</span></div>
+<div class="cg-code" tabindex="0"><pre><code><span class="code-line" id="L1"><a class="ln" href="#L1">1</a><span class="kw">input</span> <a href="#n-a0">a0</a> <a href="#n-a1">a1</a> <a href="#n-a2">a2</a> <a href="#n-a3">a3</a> <a href="#n-a4">a4</a> <a href="#n-a5">a5</a> <a href="#n-a6">a6</a></span>
+<span class="code-line" id="L2"><a class="ln" href="#L2">2</a><span class="kw">input</span> <a href="#n-b0">b0</a> <a href="#n-b1">b1</a> <a href="#n-b2">b2</a> <a href="#n-b3">b3</a> <a href="#n-b4">b4</a> <a href="#n-b5">b5</a> <a href="#n-b6">b6</a></span>
+<span class="code-line" id="L3"><a class="ln" href="#L3">3</a><span class="kw">output</span> <a href="#n-out0">c0</a> <a href="#n-out1">c1</a> <a href="#n-out2">c2</a> <a href="#n-out3">c3</a> <a href="#n-out4">c4</a> <a href="#n-out5">c5</a> <a href="#n-out6">c6</a></span>
+<span class="code-line" id="L4"><a class="ln" href="#n4" title="Show in the drawing">4</a>c0 = a0 * b0</span>
+<span class="code-line" id="L5"><a class="ln" href="#n5" title="Show in the drawing">5</a>h = b4 * b5</span>
+<span class="code-line" id="L6"><a class="ln" href="#n6" title="Show in the drawing">6</a>dx0 = a1 * b3</span>
+<span class="code-line" id="L7"><a class="ln" href="#n7" title="Show in the drawing">7</a>dy0 = a2 * b6</span>
+<span class="code-line" id="L8"><a class="ln" href="#n8" title="Show in the drawing">8</a>lp = a2 * b5</span>
+<span class="code-line" id="L9"><a class="ln" href="#n9" title="Show in the drawing">9</a>l = lp + dx0</span>
+<span class="code-line" id="L10"><a class="ln" href="#n10" title="Show in the drawing">10</a>rp = a1 * b4</span>
+<span class="code-line" id="L11"><a class="ln" href="#n11" title="Show in the drawing">11</a>r = rp + dy0</span>
+<span class="code-line" id="L12"><a class="ln" href="#n12" title="Show in the drawing">12</a>p1 = a3 - b5</span>
+<span class="code-line" id="L13"><a class="ln" href="#n13" title="Show in the drawing">13</a>q1 = a4 - b4</span>
+<span class="code-line" id="L14"><a class="ln" href="#n14" title="Show in the drawing">14</a>pq1 = p1 * q1</span>
+<span class="code-line" id="L15"><a class="ln" href="#n15" title="Show in the drawing">15</a>s1 = pq1 - h</span>
+<span class="code-line" id="L16"><a class="ln" href="#n16" title="Show in the drawing">16</a>u1 = q1 + b3</span>
+<span class="code-line" id="L17"><a class="ln" href="#n17" title="Show in the drawing">17</a>v1 = p1 + b6</span>
+<span class="code-line" id="L18"><a class="ln" href="#n18" title="Show in the drawing">18</a>x1 = a3 * u1</span>
+<span class="code-line" id="L19"><a class="ln" href="#n19" title="Show in the drawing">19</a>y1 = a4 * v1</span>
+<span class="code-line" id="L20"><a class="ln" href="#n20" title="Show in the drawing">20</a>c3 = x1 - s1</span>
+<span class="code-line" id="L21"><a class="ln" href="#n21" title="Show in the drawing">21</a>c4 = y1 - s1</span>
+<span class="code-line" id="L22"><a class="ln" href="#n22" title="Show in the drawing">22</a>p2 = a5 - b5</span>
+<span class="code-line" id="L23"><a class="ln" href="#n23" title="Show in the drawing">23</a>q2 = a6 - b4</span>
+<span class="code-line" id="L24"><a class="ln" href="#n24" title="Show in the drawing">24</a>pq2 = p2 * q2</span>
+<span class="code-line" id="L25"><a class="ln" href="#n25" title="Show in the drawing">25</a>s2 = pq2 - h</span>
+<span class="code-line" id="L26"><a class="ln" href="#n26" title="Show in the drawing">26</a>u2 = q2 + b3</span>
+<span class="code-line" id="L27"><a class="ln" href="#n27" title="Show in the drawing">27</a>v2 = p2 + b6</span>
+<span class="code-line" id="L28"><a class="ln" href="#n28" title="Show in the drawing">28</a>x2 = a5 * u2</span>
+<span class="code-line" id="L29"><a class="ln" href="#n29" title="Show in the drawing">29</a>y2 = a6 * v2</span>
+<span class="code-line" id="L30"><a class="ln" href="#n30" title="Show in the drawing">30</a>c5 = x2 - s2</span>
+<span class="code-line" id="L31"><a class="ln" href="#n31" title="Show in the drawing">31</a>c6 = y2 - s2</span>
+<span class="code-line" id="L32"><a class="ln" href="#n32" title="Show in the drawing">32</a>c1p = a0 * b1</span>
+<span class="code-line" id="L33"><a class="ln" href="#n33" title="Show in the drawing">33</a>c1 = c1p + l</span>
+<span class="code-line" id="L34"><a class="ln" href="#n34" title="Show in the drawing">34</a>c2p = a0 * b2</span>
+<span class="code-line" id="L35"><a class="ln" href="#n35" title="Show in the drawing">35</a>c2 = c2p + r</span></code></pre></div>
+</aside></div>
+<div class="cg-bottom"><a href="https://github.com/opentanuki/database/blob/main/circuits/two-block-upper-triangular-matrix-multiplication-14-products-a1-b2-2/two-block-upper-triangular-matrix-multiplication-14-products-a1-b2-2.txt">Source ↗</a><a href="two-block-upper-triangular-matrix-multiplication-14-products-a1-b2-2.txt" download>two-block-upper-triangular-matrix-multiplication-14-products-a1-b2-2.txt ↓</a></div>
+</section>
+</div>
+<script src="../../../assets/circuit.js"></script>
+</main>
+<footer class="site-footer">
+<div class="footer-brand"><span class="brand-wordmark">Open TANUKI</span>Open database for algebraic complexity theory and arithmetic algorithms</div>
+<nav aria-label="Footer"><a href="../../../catalogue/">Catalogue</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a><a href="https://github.com/orgs/opentanuki/repositories">GitHub</a></nav>
+<span class="footer-license">Content CC BY 4.0 · code MIT</span>
+</footer>
+</body>
+</html>

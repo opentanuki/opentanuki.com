@@ -73,12 +73,27 @@ main { max-width: 1120px; margin: 0 auto; padding: 0 28px 48px; }
 /* Sections and family cards */
 .block { margin-top: 38px; }
 .block > h2 { font-size: 26px; margin-bottom: 14px; }
-.family-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); gap: 12px; align-items: start; }
-.family { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
-.family[open] { border-color: var(--line-strong); }
+/* every row is as tall as the tallest card, so the cards line up; an open card's list floats, so it adds no height */
+.family-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); grid-auto-rows: 1fr;
+  gap: 12px; align-items: stretch; }
+.family { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s; }
+.family > summary:hover { background: var(--panel-strong); border-radius: 10px; }
+/* An open card rises a little with a lightly lit edge, and its list floats over the cards below it, so the grid
+   never moves. The list scrolls inside the panel when it is long. */
+.family[open] { z-index: 5; transform: translateY(-2px); border-color: rgba(170, 188, 235, 0.55);
+  border-radius: 10px 10px 0 0; box-shadow: 0 0 0 3px var(--accent-soft), 0 12px 28px rgba(0, 0, 0, 0.45); }
+.family[open] > summary:hover { border-radius: 10px 10px 0 0; }
+.family-panel { position: absolute; top: 100%; left: -1px; right: -1px; max-height: min(65vh, 560px); overflow-y: auto;
+  background: var(--panel); border: 1px solid rgba(170, 188, 235, 0.55); border-top: 1px solid var(--line);
+  border-radius: 0 0 10px 10px; box-shadow: 0 0 0 3px var(--accent-soft), 0 18px 36px rgba(0, 0, 0, 0.5);
+  clip-path: inset(0 -40px -60px -40px); }
+.family-panel > .entry-list { padding-top: 4px; }
+.family-panel > .empty { padding-top: 12px; }
+@media (prefers-reduced-motion: reduce) { .family, .family[open] { transition: none; transform: none; } }
 .family > summary {
-  display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; gap: 8px 12px;
-  padding: 14px 16px; cursor: pointer; list-style: none;
+  display: grid; grid-template-columns: 1fr auto; grid-template-rows: 1fr auto; gap: 8px 12px; box-sizing: border-box;
+  height: 100%; padding: 14px 16px; cursor: pointer; list-style: none;
 }
 .family > summary::-webkit-details-marker { display: none; }
 .family-title { font: 400 18px/1.3 var(--serif); color: var(--ink); }

@@ -1,0 +1,29 @@
+input a0 a1 a2 a3
+input b0 b1 b2 b3
+output c0 c1 c2 c3
+u0 = a2 + a0
+u1 = a3 + a0
+u2 = a2 + a1
+u3 = a1 - a3
+v0 = b1 + b0
+v1 = b2 + b0
+v2 = b1 - b3
+v3 = b3 - b2
+p0 = a1 * b3
+p1 = a0 * b0
+p2 = u0 * v1
+p3 = a2 * b2
+p4 = a3 * b1
+p5 = u1 * v0
+p6 = u2 * v3
+p7 = u3 * v1
+p8 = u0 * v2
+p9 = u3 * v2
+h0 = p0 - p6 - p3
+h1 = p3 + p0
+h2 = p4 + p1 - p5
+h3 = p1 - p4
+c0 = h3 - p9 - h1
+c1 = p7 - h2 - h0
+c2 = p2 - h3 - h1
+c3 = h0 - p8 - h2

@@ -1,0 +1,17 @@
+input x0 x1 x2
+input y0 y1 y2
+output w6 w11 w12 w13 w10
+w0 = x0 + x1 + x2
+w1 = x0 - x1 + x2
+w2 = x0 + 2*x1 + 4*x2
+w3 = y0 + y1 + y2
+w4 = y0 - y1 + y2
+w5 = y0 + 2*y1 + 4*y2
+w6 = x0 * y0
+w7 = w0 * w3
+w8 = w1 * w4
+w9 = w2 * w5
+w10 = x2 * y2
+w11 = w7 + 2*w10 - w6/2 - w8/3 - w9/6
+w12 = w7/2 + w8/2 - w6 - w10
+w13 = w6/2 - w7/2 - w8/6 + w9/6 - 2*w10

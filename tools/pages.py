@@ -6,6 +6,7 @@ import re
 import subprocess
 
 import figures
+import incremental
 from layout import ROOT, page
 
 try:  # the database's evaluator, to specialize a bound such as 2^(n+1) to a fixed n
@@ -150,6 +151,15 @@ def prefix_minus(mathml):
     return re.sub(before + r"<mo>([−±])</mo>", r'\1<mo form="prefix">\2</mo>', mathml)
 
 
+FORMULAS = incremental.Store("formulas")
+
+
+def katex_version():
+    """A digest of the typesetting code: the script and the KaTeX package it loads."""
+    package = ROOT / "node_modules" / "katex" / "package.json"
+    return incremental.code_version(ROOT / "tools" / "katex.cjs", *([package] if package.is_file() else []))
+
+
 class MathML:
     """Collects formulas while pages are written and typesets them in one KaTeX run."""
 
@@ -161,13 +171,25 @@ class MathML:
         return f"\x00math{len(self.formulas) - 1}\x00"
 
     def finish(self, documents):
+        """The documents with their formulas typeset. KaTeX runs only on formulas that no earlier build typeset
+        with the same KaTeX, since its output for a formula never changes."""
         if not self.formulas:
             return documents
-        run = subprocess.run(["node", str(ROOT / "tools/katex.cjs")], input=json.dumps(self.formulas),
-                             capture_output=True, text=True)
-        if run.returncode:
-            raise SystemExit(run.stderr)
-        rendered = [prefix_minus(double_struck(text)) for text in json.loads(run.stdout)]
+        version = katex_version()
+        keys = [incremental.digest(version, f["tex"], f["display"]) for f in self.formulas]
+        raw = {key: FORMULAS.get(key) for key in dict.fromkeys(keys)}
+        missing = [key for key, text in raw.items() if text is None]
+        if missing:
+            first = {key: i for i, key in reversed(list(enumerate(keys)))}
+            run = subprocess.run(["node", str(ROOT / "tools/katex.cjs")],
+                                 input=json.dumps([self.formulas[first[key]] for key in missing]),
+                                 capture_output=True, text=True)
+            if run.returncode:
+                raise SystemExit(run.stderr)
+            for key, text in zip(missing, json.loads(run.stdout)):
+                FORMULAS.put(key, text)
+                raw[key] = text
+        rendered = [prefix_minus(double_struck(raw[key])) for key in keys]
         token = re.compile("\x00math(\\d+)\x00")
         return {path: token.sub(lambda m: rendered[int(m[1])], text) for path, text in documents.items()}
 
@@ -823,11 +845,22 @@ def tighter(old, new, pick):
     return old
 
 
+def results_of(data, map_id):
+    """The results on one map, in the order of data["results"], from an index built once for the results list."""
+    index = data.get("_results_by_map")
+    if index is None or index[0] is not data["results"] or index[1] != len(data["results"]):
+        by_map = {}
+        for r in data["results"]:
+            by_map.setdefault(r["map"], []).append(r)
+        index = data["_results_by_map"] = (data["results"], len(data["results"]), by_map)
+    return index[2].get(map_id, ())
+
+
 def recorded_rows(m, slug, data, models=None):
     """Accepted, established bounds on one measure of a map, one row for each scalar domain, set of extra
     assumptions, and choice of fixed parameters, under any of the given models."""
     rows = {}
-    for r in data["results"]:
+    for r in results_of(data, m["id"]):
         measure = data["measures"].get((r["measure"]["id"], r["measure"]["version"]), {})
         if models is not None and r["model"]["id"] not in models:
             continue
@@ -1036,6 +1069,15 @@ def inherit(rows, m, data):
     the bound comes from."""
     base = m.get("parameters", {}).get(m.get("base_ring", ""), {}).get("type")
     domains, math = data["domains"], data.get("math")
+    memo = {}
+
+    def cover(a, b):
+        # covers() is pure, and the loops below ask about the same pairs many times
+        key = (id(a), id(b))
+        if key not in memo:
+            memo[key] = covers(a, b, base, domains)
+        return memo[key]
+
     home = {r["id"]: i for i, row in enumerate(rows) for r in row["results"]}
     sources = [(r, i) for i, row in enumerate(rows) for r in row["results"]]
     found = []
@@ -1046,11 +1088,11 @@ def inherit(rows, m, data):
                 continue
             allowed = BOTH
             for r in row["results"]:
-                allowed = allowed & covers(g, r, base, domains)
+                allowed = allowed & cover(g, r)
             if not allowed:
                 continue
             # of two rows that cover each other, the earlier one is the source
-            if j > i and all(covers(r, g2, base, domains) == BOTH for r in row["results"] for g2 in rows[j]["results"]):
+            if j > i and all(cover(r, g2) == BOTH for r in row["results"] for g2 in rows[j]["results"]):
                 continue
             cells, raw = specialized(g, row["fixed"], math)
             for cell, pick in (("lower", max), ("upper", min)):
@@ -1293,7 +1335,7 @@ def total_row(m, data, field=REALS):
     """Bounds over a field on the total number of operations of a map, with the short name of the model in which
     they hold, preferring the dyadic models without divisions."""
     models = {}
-    for r in data["results"]:
+    for r in results_of(data, m["id"]):
         measure = data["measures"].get((r["measure"]["id"], r["measure"]["version"]), {})
         if r["map"] == m["id"] and measure.get("slug") in TOTAL_MEASURES:
             models.setdefault((r["model"]["id"], r["model"]["version"]), measure["slug"])
@@ -1336,7 +1378,7 @@ def db_triple(row):
 def frontier_sections(m, data, math, cites, root):
     """For each model with a recorded Pareto front, the model's definition and a table of the front and its least total."""
     fronts, totals = {}, {}
-    for r in data["results"]:
+    for r in results_of(data, m["id"]):
         measure = data["measures"].get((r["measure"]["id"], r["measure"]["version"]), {})
         if r["map"] != m["id"] or r.get("status") != "established" or r.get("review") != "accepted":
             continue
@@ -1378,7 +1420,7 @@ def total_sections(m, data, math, cites, root):
     parts = []
     for slug in TOTAL_COUNTS:
         models, fronts = {}, set()
-        for r in data["results"]:
+        for r in results_of(data, m["id"]):
             measure = data["measures"].get((r["measure"]["id"], r["measure"]["version"]), {})
             if r["map"] != m["id"] or r.get("status") != "established" or r.get("review") != "accepted":
                 continue
@@ -1405,7 +1447,7 @@ def other_sections(m, data, math, cites, root):
     """For every other combination of model and measure with recorded bounds on the map, such as the products of a
     quadratic algorithm, the model's definition and a table of the bounds over each field."""
     pairs = {}
-    for r in data["results"]:
+    for r in results_of(data, m["id"]):
         if r["map"] != m["id"] or r.get("status") != "established" or r.get("review") != "accepted":
             continue
         measure = data["measures"].get((r["measure"]["id"], r["measure"]["version"]), {})
@@ -2000,7 +2042,7 @@ def object_page(o, content, data, settings, math):
             overview = paragraphs(content["complexity"], math, cites) + overview
         table = "" if not listed else table
     if not recorded and not ranked:
-        elsewhere = any(r["map"] in {m["id"] for m in maps} for r in data["results"])
+        elsewhere = any(results_of(data, m["id"]) for m in maps)
         after.append('<p class="note">' + (f"The recorded bounds hold over other fields than {over}, and the pages "
                                            "of the maps list them." if elsewhere else
                                            "No complexity results are recorded for these maps yet.") + '</p>')

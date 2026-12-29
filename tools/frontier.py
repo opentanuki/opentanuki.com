@@ -17,6 +17,7 @@ from urllib.parse import quote
 
 import yaml
 
+import incremental
 import pages
 
 QUESTION = "QM000001"
@@ -38,7 +39,7 @@ def load(database, kind):
     """The active records of one type, stored as id.yml or slug.yml, or as kind.yml in a directory."""
     folder = database / f"{kind}s"
     paths = sorted(folder.glob("*.yml")) + sorted(folder.rglob(f"*/{kind}.yml")) if folder.is_dir() else []
-    found = [yaml.safe_load(path.read_text(encoding="utf-8")) for path in paths]
+    found = [incremental.read_yaml(path) for path in paths]
     return [r for r in found if r.get("lifecycle", {}).get("status", "active") == "active"]
 
 

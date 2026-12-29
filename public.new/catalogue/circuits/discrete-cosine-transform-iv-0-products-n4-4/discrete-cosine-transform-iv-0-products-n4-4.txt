@@ -1,0 +1,33 @@
+input x0 x1 x2 x3
+constant theta = root(128*theta^8 - 256*theta^6 + 160*theta^4 - 32*theta^2 + 1, 0.98078528040323044913)
+constant k0 = root(k0 + 64*theta^7 - 128*theta^5 + 80*theta^3 - 16*theta, 0.5097955791041591689419398039878439)
+constant k1 = root(k1 - 64*theta^7 + 96*theta^5 - 40*theta^3 + 4*theta, 2.5629154477415061787960862961776999)
+constant k2 = root(k2 + 32*theta^6 - 48*theta^4 + 16*theta^2, 0.5411961001461969843997232053663894)
+constant k3 = root(k3 - 64*theta^7 + 96*theta^5 - 40*theta^3 + 6*theta, 0.6013448869350452805437218239092218)
+constant k4 = root(k4 - 64*theta^7 + 96*theta^5 - 32*theta^3 - 2*theta, 0.8999762231364157046385095409418884)
+constant k5 = root(k5 - 32*theta^6 + 48*theta^4 - 20*theta^2 + 2, 1.3065629648763765278566431734271872)
+constant k6 = root(k6 - 8*theta^4 + 8*theta^2 - 1, 0.7071067811865475244008443621048490)
+output w18 w20 w21 w22
+w0 = k0 * x0
+w1 = k1 * x3
+w2 = w0 + w1
+w3 = w0 - w1
+w4 = k2 * w3
+w5 = w2 + w4
+w6 = k3 * x1
+w7 = k4 * x2
+w8 = w6 + w7
+w9 = w6 - w7
+w10 = k5 * w9
+w11 = w10 + w8
+w12 = w11 + w5
+w13 = w11 - w5
+w14 = k6 * w13
+w15 = w10 + w4
+w16 = w10 - w4
+w17 = k6 * w16
+w18 = w12 - w17
+w19 = w14 - w15
+w20 = -w19
+w21 = -w14
+w22 = -w17

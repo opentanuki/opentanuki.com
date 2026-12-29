@@ -1,0 +1,17 @@
+input a0 a1 a2 a3 a4 a5 a6 a7
+constant one = 1
+output o0
+g0 = a0 + a1
+g1 = a1 + a7
+g2 = a2 + a5
+g3 = a4 + a3
+g4 = g0 + a2
+g5 = g0 + g3
+g6 = g2 + g3
+g7 = a0 + g6
+g8 = g1 + g6
+v0 = fma(a5, g5, one)
+v1 = fma(a6, g8, v0)
+v2 = a3 * g4
+v3 = fma(a7, g7, v2)
+o0 = v1 + v3

@@ -1,0 +1,13 @@
+input a0 a1 a2 a3
+input b0 b1 b2 b3
+output out
+left = a0 + a1
+right = a2 + a3
+total = left + right
+d1 = b1 - b0
+d2 = b2 - b3
+d3 = b3 - b0
+p = total * b0
+q = fma(a1, d1, p)
+r = fma(a2, d2, q)
+out = fma(right, d3, r)

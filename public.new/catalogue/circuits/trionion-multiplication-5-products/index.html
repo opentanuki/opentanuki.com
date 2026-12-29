@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Trionion multiplication with five products and two shifts by triples | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/circuit.css">
+<style>
+body:not(.cg-live):has(#n4:target,#L4:target) #n4 .cg-shape,
+body:not(.cg-live):has(#n5:target,#L5:target) #n5 .cg-shape,
+body:not(.cg-live):has(#n6:target,#L6:target) #n6 .cg-shape,
+body:not(.cg-live):has(#n7:target,#L7:target) #n7 .cg-shape,
+body:not(.cg-live):has(#n8:target,#L8:target) #n8 .cg-shape,
+body:not(.cg-live):has(#n9:target,#L9:target) #n9 .cg-shape,
+body:not(.cg-live):has(#n10:target,#L10:target) #n10 .cg-shape,
+body:not(.cg-live):has(#n11:target,#L11:target) #n11 .cg-shape,
+body:not(.cg-live):has(#n12:target,#L12:target) #n12 .cg-shape,
+body:not(.cg-live):has(#n13:target,#L13:target) #n13 .cg-shape,
+body:not(.cg-live):has(#n14:target,#L14:target) #n14 .cg-shape,
+body:not(.cg-live):has(#n15:target,#L15:target) #n15 .cg-shape,
+body:not(.cg-live):has(#n16:target,#L16:target) #n16 .cg-shape,
+body:not(.cg-live):has(#n17:target,#L17:target) #n17 .cg-shape,
+body:not(.cg-live):has(#n18:target,#L18:target) #n18 .cg-shape,
+body:not(.cg-live):has(#n19:target,#L19:target) #n19 .cg-shape { fill: color-mix(in srgb, var(--c) 24%, var(--panel)); stroke: var(--c); stroke-width: 2; }
+body:not(.cg-live):has(#n4:target,#L4:target) #L4,
+body:not(.cg-live):has(#n5:target,#L5:target) #L5,
+body:not(.cg-live):has(#n6:target,#L6:target) #L6,
+body:not(.cg-live):has(#n7:target,#L7:target) #L7,
+body:not(.cg-live):has(#n8:target,#L8:target) #L8,
+body:not(.cg-live):has(#n9:target,#L9:target) #L9,
+body:not(.cg-live):has(#n10:target,#L10:target) #L10,
+body:not(.cg-live):has(#n11:target,#L11:target) #L11,
+body:not(.cg-live):has(#n12:target,#L12:target) #L12,
+body:not(.cg-live):has(#n13:target,#L13:target) #L13,
+body:not(.cg-live):has(#n14:target,#L14:target) #L14,
+body:not(.cg-live):has(#n15:target,#L15:target) #L15,
+body:not(.cg-live):has(#n16:target,#L16:target) #L16,
+body:not(.cg-live):has(#n17:target,#L17:target) #L17,
+body:not(.cg-live):has(#n18:target,#L18:target) #L18,
+body:not(.cg-live):has(#n19:target,#L19:target) #L19,
+body:not(.cg-live):has(#n-a0:target,#n-a1:target,#n-a2:target) #L1,
+body:not(.cg-live):has(#n-b0:target,#n-b1:target,#n-b2:target) #L2 { background: var(--accent-soft); box-shadow: inset 3px 0 var(--heading); }
+body:not(.cg-live):has(#n-a0:target) .e-n-a0,
+body:not(.cg-live):has(#n-a1:target) .e-n-a1,
+body:not(.cg-live):has(#n-a2:target) .e-n-a2,
+body:not(.cg-live):has(#n-b0:target) .e-n-b0,
+body:not(.cg-live):has(#n-b1:target) .e-n-b1,
+body:not(.cg-live):has(#n-b2:target) .e-n-b2,
+body:not(.cg-live):has(#n4:target,#L4:target) .e-n4,
+body:not(.cg-live):has(#n5:target,#L5:target) .e-n5,
+body:not(.cg-live):has(#n6:target,#L6:target) .e-n6,
+body:not(.cg-live):has(#n7:target,#L7:target) .e-n7,
+body:not(.cg-live):has(#n8:target,#L8:target) .e-n8,
+body:not(.cg-live):has(#n9:target,#L9:target) .e-n9,
+body:not(.cg-live):has(#n10:target,#L10:target) .e-n10,
+body:not(.cg-live):has(#n11:target,#L11:target) .e-n11,
+body:not(.cg-live):has(#n12:target,#L12:target) .e-n12,
+body:not(.cg-live):has(#n13:target,#L13:target) .e-n13,
+body:not(.cg-live):has(#n14:target,#L14:target) .e-n14,
+body:not(.cg-live):has(#n15:target,#L15:target) .e-n15,
+body:not(.cg-live):has(#n16:target,#L16:target) .e-n16,
+body:not(.cg-live):has(#n17:target,#L17:target) .e-n17,
+body:not(.cg-live):has(#n18:target,#L18:target) .e-n18,
+body:not(.cg-live):has(#n19:target,#L19:target) .e-n19,
+body:not(.cg-live):has(#n-out0:target) .e-n-out0,
+body:not(.cg-live):has(#n-out1:target) .e-n-out1,
+body:not(.cg-live):has(#n-out2:target) .e-n-out2 { stroke: var(--heading); stroke-width: 2; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<div class="cg-page">
+<div class="cg-heading"><div><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Catalogue</a> › <a href="../../objects/trionions/">Trionions</a> › <a href="../../maps/trionion-multiplication/">Trionion multiplication</a> › Trionion multiplication with five products and two shifts by triples</nav>
+<h1>Trionion multiplication with five products and two shifts by triples</h1><p class="cg-summary">Shift a linear form on each side by three times the middle coordinate to recover the product with thirteen dyadic gates.</p></div>
+<p class="cg-direction">Inputs at the top → outputs at the bottom</p></div>
+<section class="cg-viewer" id="drawing" aria-label="Drawing and program">
+<div class="cg-toolbar"><span class="cg-toolbar-count">C003058 · 16 lines · 5 products</span>
+<span class="cg-toolbar-help js-only">Drag to pan · scroll or pinch to zoom · select a node or a line</span>
+<span class="cg-toolbar-help nojs-only">Scroll the drawing to move around · select a node or a line</span>
+<div class="cg-zoom js-only" role="group" aria-label="Drawing view"><button type="button" id="cg-zoom-out" title="Zoom out" aria-label="Zoom out">−</button><button type="button" id="cg-zoom-in" title="Zoom in" aria-label="Zoom in">+</button><button type="button" id="cg-fit">Fit</button></div></div>
+<div class="cg-workspace"><div class="cg-stage"><div class="cg-viewport" id="cg-viewport"><svg class="cg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 456" width="410" height="456" aria-labelledby="cg-title"><title id="cg-title">Drawing of the circuit Trionion multiplication with five products and two shifts by triples</title><g><path class="cg-edge e-n-a0 e-n4" d="M22.0,41.0 C22.0,65.5 82.7,65.5 82.7,90.1"/><path class="cg-edge e-n-a2 e-n4" d="M142.0,41.0 C142.0,65.5 101.2,65.5 101.2,90.1"/><path class="cg-edge e-n-a1 e-n5" d="M82.0,41.0 C82.0,63.5 138.0,63.5 138.0,86.0"/><path class="cg-edge e-n4 e-n6" d="M99.9,103.7 C99.9,129.9 128.5,129.9 128.5,156.1"/><path class="cg-edge e-n5 e-n6" d="M138.0,106.0 C138.0,131.0 147.1,131.0 147.1,156.1"/><path class="cg-edge e-n-b0 e-n7" d="M236.0,41.0 C236.0,65.5 242.7,65.5 242.7,90.1"/><path class="cg-edge e-n-b2 e-n7" d="M356.0,41.0 C356.0,65.5 261.2,65.5 261.2,90.1"/><path class="cg-edge e-n-b1 e-n8" d="M328.0,41.0 C328.0,63.5 296.0,63.5 296.0,86.0"/><path class="cg-edge e-n7 e-n9" d="M259.9,103.7 C259.9,129.0 270.0,129.0 270.0,154.4"/><path class="cg-edge e-n-b2 e-n9" d="M372.0,41.0 C372.0,68.5 320.0,68.5 320.0,96.0 C320.0,125.2 293.6,125.2 293.6,154.4"/><path class="cg-edge e-n8 e-n9" d="M296.0,106.0 C296.0,127.0 281.8,127.0 281.8,148.0"/><path class="cg-edge e-n7 e-n10" d="M244.1,103.7 C244.1,129.9 239.1,129.9 239.1,156.1"/><path class="cg-edge e-n-b1 e-n10" d="M296.0,41.0 C296.0,68.5 223.0,68.5 223.0,96.0 C223.0,126.0 220.5,126.0 220.5,156.1"/><path class="cg-edge e-n-a2 e-n11" d="M174.0,41.0 C174.0,68.5 162.0,68.5 162.0,96.0 C162.0,129.0 157.8,129.0 157.8,162.0 C157.8,189.5 212.4,189.5 212.4,217.0"/><path class="cg-edge e-n-b0 e-n11" d="M268.0,41.0 C268.0,68.5 272.0,68.5 272.0,96.0 C272.0,129.0 258.8,129.0 258.8,162.0 C258.8,189.5 226.4,189.5 226.4,217.0"/><path class="cg-edge e-n-a0 e-n12" d="M54.0,41.0 C54.0,68.5 180.0,68.5 180.0,96.0 C180.0,129.0 175.8,129.0 175.8,162.0 C175.8,189.5 296.4,189.5 296.4,217.0"/><path class="cg-edge e-n-b2 e-n12" d="M388.0,41.0 C388.0,68.5 329.0,68.5 329.0,96.0 C329.0,129.0 304.8,129.0 304.8,162.0 C304.8,189.5 310.4,189.5 310.4,217.0"/><path class="cg-edge e-n4 e-n13" d="M84.1,103.7 C84.1,132.8 117.8,132.8 117.8,162.0 C117.8,189.5 128.4,189.5 128.4,217.0"/><path class="cg-edge e-n10 e-n13" d="M229.8,173.0 C229.8,195.0 142.4,195.0 142.4,217.0"/><path class="cg-edge e-n6 e-n14" d="M137.8,173.0 C137.8,195.0 170.4,195.0 170.4,217.0"/><path class="cg-edge e-n-b1 e-n14" d="M312.0,41.0 C312.0,68.5 232.0,68.5 232.0,96.0 C232.0,129.0 249.8,129.0 249.8,162.0 C249.8,189.5 184.4,189.5 184.4,217.0"/><path class="cg-edge e-n-a1 e-n15" d="M114.0,41.0 C114.0,68.5 171.0,68.5 171.0,96.0 C171.0,129.0 166.8,129.0 166.8,162.0 C166.8,189.5 254.4,189.5 254.4,217.0"/><path class="cg-edge e-n9 e-n15" d="M281.8,176.0 C281.8,196.5 268.4,196.5 268.4,217.0"/><path class="cg-edge e-n11 e-n16" d="M212.4,239.0 C212.4,263.5 188.6,263.5 188.6,288.1"/><path class="cg-edge e-n14 e-n16" d="M170.4,239.0 C170.4,263.5 170.1,263.5 170.1,288.1"/><path class="cg-edge e-n13 e-n17" d="M135.4,239.0 C135.4,266.5 159.4,266.5 159.4,294.0 C159.4,323.2 167.6,323.2 167.6,352.4"/><path class="cg-edge e-n12 e-n17" d="M296.4,239.0 C296.4,266.5 199.4,266.5 199.4,294.0 C199.4,323.2 191.2,323.2 191.2,352.4"/><path class="cg-edge e-n16 e-n17" d="M179.4,305.0 C179.4,325.5 179.4,325.5 179.4,346.0"/><path class="cg-edge e-n14 e-n18" d="M184.4,239.0 C184.4,263.5 230.1,263.5 230.1,288.1"/><path class="cg-edge e-n15 e-n18" d="M261.4,239.0 C261.4,263.5 248.6,263.5 248.6,288.1"/><path class="cg-edge e-n11 e-n19" d="M226.4,239.0 C226.4,263.5 290.1,263.5 290.1,288.1"/><path class="cg-edge e-n12 e-n19" d="M310.4,239.0 C310.4,263.5 308.6,263.5 308.6,288.1"/><path class="cg-edge e-n17 e-n-out0" d="M179.4,374.0 C179.4,394.5 179.4,394.5 179.4,415.0"/><path class="cg-edge e-n18 e-n-out1" d="M239.4,305.0 C239.4,332.5 239.4,332.5 239.4,360.0 C239.4,387.5 239.4,387.5 239.4,415.0"/><path class="cg-edge e-n19 e-n-out2" d="M299.4,305.0 C299.4,332.5 299.4,332.5 299.4,360.0 C299.4,387.5 299.4,387.5 299.4,415.0"/></g><g><g class="cg-coef"><polygon class="cg-shape" points="115.6,61.2 128.6,69.2 115.6,77.2 102.6,69.2"/><text class="cg-label cg-small" x="115.6" y="69.2">×2</text></g><g class="cg-coef"><polygon class="cg-shape" points="221.4,122.6 234.4,130.6 221.4,138.6 208.4,130.6"/><text class="cg-label cg-small" x="221.4" y="130.6">×2</text></g><g class="cg-coef"><polygon class="cg-shape" points="179.4,320.6 192.4,328.6 179.4,336.6 166.4,328.6"/><text class="cg-label cg-small" x="179.4" y="328.6">×2</text></g><g class="cg-negative" transform="translate(329.2901 59.8264)"><circle class="cg-sign-ring e-n-b2 e-n7" r="5.5"/><path class="cg-sign" d="M-3,0h6"/></g><g class="cg-negative" transform="translate(296.3456 139.9168)"><circle class="cg-sign-ring e-n-b2 e-n9" r="5.5"/><path class="cg-sign" d="M-3,0h6"/></g><g class="cg-negative" transform="translate(282.6626 139.8257)"><circle class="cg-sign-ring e-n8 e-n9" r="5.5"/><path class="cg-sign" d="M-3,0h6"/></g><g class="cg-negative" transform="translate(179.4000 312.9796)"><circle class="cg-sign-ring e-n16 e-n17" r="5.5"/><path class="cg-sign" d="M-3,0h6"/></g></g><g><a class="cg-node cg-input" id="n-a0" href="#L1"><title>input a0</title><rect class="cg-shape" x="18.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="38.0" y="30.0">a0</text></a><a class="cg-node cg-input" id="n-a1" href="#L1"><title>input a1</title><rect class="cg-shape" x="78.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="98.0" y="30.0">a1</text></a><a class="cg-node cg-input" id="n-a2" href="#L1"><title>input a2</title><rect class="cg-shape" x="138.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="158.0" y="30.0">a2</text></a><a class="cg-node cg-input" id="n-b0" href="#L2"><title>input b0</title><rect class="cg-shape" x="232.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="252.0" y="30.0">b0</text></a><a class="cg-node cg-input" id="n-b1" href="#L2"><title>input b1</title><rect class="cg-shape" x="292.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="312.0" y="30.0">b1</text></a><a class="cg-node cg-input" id="n-b2" href="#L2"><title>input b2</title><rect class="cg-shape" x="352.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="372.0" y="30.0">b2</text></a><a class="cg-node cg-add" id="n4" href="#L4"><title>x = a0 + 2*a2</title><circle class="cg-shape" cx="92.0" cy="96.0" r="11.0"/><text class="cg-label cg-symbol" x="92.0" y="96.0">+</text></a><a class="cg-node cg-scale" id="n5" href="#L5"><title>b = 3*a1</title><polygon class="cg-shape" points="138.0,86.0 153.0,96.0 138.0,106.0 123.0,96.0"/><text class="cg-label cg-symbol" x="138.0" y="96.0">×3</text></a><a class="cg-node cg-add" id="n6" href="#L6"><title>u = x + b</title><circle class="cg-shape" cx="137.8" cy="162.0" r="11.0"/><text class="cg-label cg-symbol" x="137.8" y="162.0">+</text></a><a class="cg-node cg-add" id="n7" href="#L7"><title>z = b0 - b2</title><circle class="cg-shape" cx="252.0" cy="96.0" r="11.0"/><text class="cg-label cg-symbol" x="252.0" y="96.0">+</text></a><a class="cg-node cg-scale" id="n8" href="#L8"><title>e = 3*b1</title><polygon class="cg-shape" points="296.0,86.0 311.0,96.0 296.0,106.0 281.0,96.0"/><text class="cg-label cg-symbol" x="296.0" y="96.0">×3</text></a><a class="cg-node cg-add" id="n9" href="#L9"><title>v = z - b2 - e</title><circle class="cg-shape" cx="281.8" cy="162.0" r="14.0"/><text class="cg-label cg-symbol" x="281.8" y="162.0">+</text></a><a class="cg-node cg-add" id="n10" href="#L10"><title>w = z + 2*b1</title><circle class="cg-shape" cx="229.8" cy="162.0" r="11.0"/><text class="cg-label cg-symbol" x="229.8" y="162.0">+</text></a><a class="cg-node cg-product" id="n11" href="#L11"><title>p = a2 * b0</title><rect class="cg-shape" x="208.4" y="217.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="219.4" y="228.0">×</text></a><a class="cg-node cg-product" id="n12" href="#L12"><title>q = a0 * b2</title><rect class="cg-shape" x="292.4" y="217.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="303.4" y="228.0">×</text></a><a class="cg-node cg-product" id="n13" href="#L13"><title>r = x * w</title><rect class="cg-shape" x="124.4" y="217.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="135.4" y="228.0">×</text></a><a class="cg-node cg-product" id="n14" href="#L14"><title>s = u * b1</title><rect class="cg-shape" x="166.4" y="217.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="177.4" y="228.0">×</text></a><a class="cg-node cg-product" id="n15" href="#L15"><title>t = a1 * v</title><rect class="cg-shape" x="250.4" y="217.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="261.4" y="228.0">×</text></a><a class="cg-node cg-add" id="n16" href="#L16"><title>h = p + s</title><circle class="cg-shape" cx="179.4" cy="294.0" r="11.0"/><text class="cg-label cg-symbol" x="179.4" y="294.0">+</text></a><a class="cg-node cg-add" id="n17" href="#L17"><title>o0 = r + q - 2*h</title><circle class="cg-shape" cx="179.4" cy="360.0" r="14.0"/><text class="cg-label cg-symbol" x="179.4" y="360.0">+</text></a><a class="cg-node cg-add" id="n18" href="#L18"><title>o1 = s + t</title><circle class="cg-shape" cx="239.4" cy="294.0" r="11.0"/><text class="cg-label cg-symbol" x="239.4" y="294.0">+</text></a><a class="cg-node cg-add" id="n19" href="#L19"><title>o2 = p + q</title><circle class="cg-shape" cx="299.4" cy="294.0" r="11.0"/><text class="cg-label cg-symbol" x="299.4" y="294.0">+</text></a><a class="cg-node cg-output" id="n-out0" href="#L17"><title>output o0</title><rect class="cg-shape" x="159.4" y="415.0" width="40" height="22" rx="2"/><text class="cg-label" x="179.4" y="426.0">o0</text></a><a class="cg-node cg-output" id="n-out1" href="#L18"><title>output o1</title><rect class="cg-shape" x="219.4" y="415.0" width="40" height="22" rx="2"/><text class="cg-label" x="239.4" y="426.0">o1</text></a><a class="cg-node cg-output" id="n-out2" href="#L19"><title>output o2</title><rect class="cg-shape" x="279.4" y="415.0" width="40" height="22" rx="2"/><text class="cg-label" x="299.4" y="426.0">o2</text></a></g></svg></div><div class="cg-key" aria-label="Key to the drawing"><ul><li><svg class="cg-swatch cg-input" viewBox="0 0 22 20" width="18" height="16" aria-hidden="true"><rect class="cg-shape" x="1" y="4" width="20" height="12" rx="4"/></svg>Input</li><li><svg class="cg-swatch cg-add" viewBox="0 0 22 20" width="18" height="16" aria-hidden="true"><circle class="cg-shape" cx="11" cy="10" r="7"/></svg>Addition</li><li><svg class="cg-swatch cg-product" viewBox="0 0 22 20" width="18" height="16" aria-hidden="true"><rect class="cg-shape" x="4" y="3" width="14" height="14" rx="1.5"/></svg>Product</li><li><svg class="cg-swatch cg-scale" viewBox="0 0 22 20" width="18" height="16" aria-hidden="true"><polygon class="cg-shape" points="11,3 20,10 11,17 2,10"/></svg>Constant factor</li><li><svg class="cg-swatch cg-output" viewBox="0 0 22 20" width="18" height="16" aria-hidden="true"><rect class="cg-shape" x="1" y="4" width="20" height="12" rx="1"/></svg>Output</li><li><span class="cg-key-sign" aria-hidden="true">−</span>Subtracted</li></ul></div></div>
+<aside class="cg-program" id="program" aria-label="Program"><section class="ac-panel" id="performance" aria-label="Circuit details"><div class="ac-panel-title"><a href="../../../algorithms/?q=A002730" title="Algorithm A002730">Trionion multiplication with five products and two shifts by triples</a></div><dl><div><dt>Object</dt><dd><a href="../../objects/trionions/">Trionions</a></dd></div><div><dt>Map</dt><dd><a href="../../maps/trionion-multiplication/#circuits">Trionion multiplication</a></dd></div><div><dt>In</dt><dd><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi mathvariant="normal">𝕋</mi><mi>R</mi><mn>3</mn></msubsup><mo>×</mo><msubsup><mi mathvariant="normal">𝕋</mi><mi>R</mi><mn>3</mn></msubsup></mrow><annotation encoding="application/x-tex">\mathbb{T}^{3}_R \times \mathbb{T}^{3}_R</annotation></semantics></math></span><code>(…, 3) × 2</code></dd></div><div><dt>Out</dt><dd><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi mathvariant="normal">𝕋</mi><mi>R</mi><mn>3</mn></msubsup></mrow><annotation encoding="application/x-tex">\mathbb{T}^{3}_R</annotation></semantics></math></span><code>(…, 3)</code></dd></div></dl><div class="ac-primary"><span><small>Operations</small>21</span><span><small>Products</small>5</span><span><small>Depth</small>5</span></div><div class="ac-secondary"><span><b>11</b> adds / subs</span><span><b>5</b> scalings</span><span><b>0</b> divisions</span></div><div class="ac-use"><div class="ac-use-title">opentanuki <small>Proposed API</small></div><div class="ac-python" title="Proposed Python call with import opentanuki as ot"><code>z = <span>ot.algorithm.get</span>(<wbr><i>circuit</i>=<em>"C003058"</em>)(x, y)</code><button hidden type="button" aria-label="Copy Python for C003058" title="Copy proposed opentanuki call"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button></div><details><summary>Install and run with opentanuki-kernels</summary><p>Requires Git, Python 3.10+, CMake and a C compiler.</p><div class="ac-command"><code>python -m pip install &quot;git+https://github.com/opentanuki/kernels.git&quot;</code><button type="button" hidden aria-label="Copy install command" title="Copy install command"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button></div><div class="ac-command"><code>import opentanuki_kernels as otk
+z = otk.apply(&quot;trionion-multiplication&quot;, x, y, implementation=&quot;I001790&quot;)</code><button type="button" hidden aria-label="Copy kernel call" title="Copy kernel call"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button></div></details></div><span class="sr-only" role="status"></span></section><script defer src="../../../assets/copy-call.js"></script><div class="cg-program-head"><span>Program</span></div>
+<div class="cg-code" tabindex="0"><pre><code><span class="code-line" id="L1"><a class="ln" href="#L1">1</a><span class="kw">input</span> <a href="#n-a0">a0</a> <a href="#n-a1">a1</a> <a href="#n-a2">a2</a></span>
+<span class="code-line" id="L2"><a class="ln" href="#L2">2</a><span class="kw">input</span> <a href="#n-b0">b0</a> <a href="#n-b1">b1</a> <a href="#n-b2">b2</a></span>
+<span class="code-line" id="L3"><a class="ln" href="#L3">3</a><span class="kw">output</span> <a href="#n-out0">o0</a> <a href="#n-out1">o1</a> <a href="#n-out2">o2</a></span>
+<span class="code-line" id="L4"><a class="ln" href="#n4" title="Show in the drawing">4</a>x = a0 + 2*a2</span>
+<span class="code-line" id="L5"><a class="ln" href="#n5" title="Show in the drawing">5</a>b = 3*a1</span>
+<span class="code-line" id="L6"><a class="ln" href="#n6" title="Show in the drawing">6</a>u = x + b</span>
+<span class="code-line" id="L7"><a class="ln" href="#n7" title="Show in the drawing">7</a>z = b0 - b2</span>
+<span class="code-line" id="L8"><a class="ln" href="#n8" title="Show in the drawing">8</a>e = 3*b1</span>
+<span class="code-line" id="L9"><a class="ln" href="#n9" title="Show in the drawing">9</a>v = z - b2 - e</span>
+<span class="code-line" id="L10"><a class="ln" href="#n10" title="Show in the drawing">10</a>w = z + 2*b1</span>
+<span class="code-line" id="L11"><a class="ln" href="#n11" title="Show in the drawing">11</a>p = a2 * b0</span>
+<span class="code-line" id="L12"><a class="ln" href="#n12" title="Show in the drawing">12</a>q = a0 * b2</span>
+<span class="code-line" id="L13"><a class="ln" href="#n13" title="Show in the drawing">13</a>r = x * w</span>
+<span class="code-line" id="L14"><a class="ln" href="#n14" title="Show in the drawing">14</a>s = u * b1</span>
+<span class="code-line" id="L15"><a class="ln" href="#n15" title="Show in the drawing">15</a>t = a1 * v</span>
+<span class="code-line" id="L16"><a class="ln" href="#n16" title="Show in the drawing">16</a>h = p + s</span>
+<span class="code-line" id="L17"><a class="ln" href="#n17" title="Show in the drawing">17</a>o0 = r + q - 2*h</span>
+<span class="code-line" id="L18"><a class="ln" href="#n18" title="Show in the drawing">18</a>o1 = s + t</span>
+<span class="code-line" id="L19"><a class="ln" href="#n19" title="Show in the drawing">19</a>o2 = p + q</span></code></pre></div>
+</aside></div>
+<div class="cg-bottom"><a href="https://github.com/opentanuki/lean-proofs/blob/e6f0bd8d6a021744a032898dd330280772876b38/circuits/Circuits/C003058.lean">Lean proof ↗</a><a href="https://github.com/opentanuki/database/blob/main/circuits/trionion-multiplication-5-products/trionion-multiplication-5-products.txt">Source ↗</a><a href="trionion-multiplication-5-products.txt" download>trionion-multiplication-5-products.txt ↓</a></div>
+</section>
+</div>
+<script src="../../../assets/circuit.js"></script>
+</main>
+<footer class="site-footer">
+<div class="footer-brand"><span class="brand-wordmark">Open TANUKI</span>Open database for algebraic complexity theory and arithmetic algorithms</div>
+<nav aria-label="Footer"><a href="../../../catalogue/">Catalogue</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a><a href="https://github.com/orgs/opentanuki/repositories">GitHub</a></nav>
+<span class="footer-license">Content CC BY 4.0 · code MIT</span>
+</footer>
+</body>
+</html>

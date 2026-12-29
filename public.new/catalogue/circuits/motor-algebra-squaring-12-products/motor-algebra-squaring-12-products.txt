@@ -1,0 +1,37 @@
+input a0 a1 a2 a3 a4 a5 a6 a7
+output c0 c1 c2 c3 c4 c5 c6 c7
+d = 2*a0
+c3 = d * a3
+c5 = d * a5
+c6 = d * a6
+yp = a0 - a6
+ym = a0 + a6
+zp = a0 + a5
+zm = a0 - a5
+wp = a0 - a3
+wm = a0 + a3
+g = a1 + 2*a6
+h = 2*g - a6
+up = a7 + g
+um = a7 - g
+vp = a7 + a2
+vm = a7 - a2
+tp = a7 + a4
+tm = a7 - a4
+l = 2*a4 + a3
+m = a6 * h
+n = a3 * l
+e = zp * zm
+ap = yp * up
+am = ym * um
+bp = zp * vp
+bm = zm * vm
+cp = wp * tp
+cm = wm * tm
+c1 = ap - am - 2*c6
+c2 = bp - bm
+c4 = cp - cm
+f = ap + am + m
+j = f - cp - cm
+c0 = j + e - n
+c7 = j + 2*f + m - bp - bm

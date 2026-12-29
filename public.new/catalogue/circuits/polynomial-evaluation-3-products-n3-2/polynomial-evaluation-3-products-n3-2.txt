@@ -1,0 +1,13 @@
+input a0 a1 a2 a3
+input b0
+output y
+s = a2 + a3
+t = a1 + s
+p1 = a0 + t
+h = s + a3
+q1 = t + h
+r = fma(b0, a3, h)
+u = q1 - r
+q = fma(b0, r, u)
+v = p1 - q
+y = fma(b0, q, v)

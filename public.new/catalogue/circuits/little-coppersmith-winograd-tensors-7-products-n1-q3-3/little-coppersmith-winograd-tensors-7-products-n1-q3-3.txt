@@ -1,0 +1,23 @@
+input a0 a1 a2 a3
+input b0 b1 b2 b3
+output c0 c1 c2 c3
+u1 = a0 - a1
+v1 = b0 + b1
+d1 = u1 * b1
+c1p = a1 * v1
+c1 = c1p + d1
+u2 = a0 - a2
+v2 = b0 + b2
+d2 = u2 * b2
+c2p = a2 * v2
+c2 = c2p + d2
+u3 = a0 - a3
+v3 = b0 + b3
+d3 = u3 * b3
+c3p = a3 * v3
+c3 = c3p + d3
+Y = -b1 - b2 - b3
+Lp = a0 * Y
+L = Lp + d1
+R = d2 + d3
+c0 = -L - R

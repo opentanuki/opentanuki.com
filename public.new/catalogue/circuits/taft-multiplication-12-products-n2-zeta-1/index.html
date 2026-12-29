@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Direct multiplication in the four-dimensional Taft algebra | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/circuit.css">
+<style>
+body:not(.cg-live):has(#n4:target,#L4:target) #n4 .cg-shape,
+body:not(.cg-live):has(#n5:target,#L5:target) #n5 .cg-shape,
+body:not(.cg-live):has(#n6:target,#L6:target) #n6 .cg-shape,
+body:not(.cg-live):has(#n7:target,#L7:target) #n7 .cg-shape,
+body:not(.cg-live):has(#n8:target,#L8:target) #n8 .cg-shape,
+body:not(.cg-live):has(#n9:target,#L9:target) #n9 .cg-shape,
+body:not(.cg-live):has(#n10:target,#L10:target) #n10 .cg-shape,
+body:not(.cg-live):has(#n11:target,#L11:target) #n11 .cg-shape,
+body:not(.cg-live):has(#n12:target,#L12:target) #n12 .cg-shape,
+body:not(.cg-live):has(#n13:target,#L13:target) #n13 .cg-shape,
+body:not(.cg-live):has(#n14:target,#L14:target) #n14 .cg-shape,
+body:not(.cg-live):has(#n15:target,#L15:target) #n15 .cg-shape,
+body:not(.cg-live):has(#n16:target,#L16:target) #n16 .cg-shape,
+body:not(.cg-live):has(#n17:target,#L17:target) #n17 .cg-shape,
+body:not(.cg-live):has(#n18:target,#L18:target) #n18 .cg-shape,
+body:not(.cg-live):has(#n19:target,#L19:target) #n19 .cg-shape { fill: color-mix(in srgb, var(--c) 24%, var(--panel)); stroke: var(--c); stroke-width: 2; }
+body:not(.cg-live):has(#n4:target,#L4:target) #L4,
+body:not(.cg-live):has(#n5:target,#L5:target) #L5,
+body:not(.cg-live):has(#n6:target,#L6:target) #L6,
+body:not(.cg-live):has(#n7:target,#L7:target) #L7,
+body:not(.cg-live):has(#n8:target,#L8:target) #L8,
+body:not(.cg-live):has(#n9:target,#L9:target) #L9,
+body:not(.cg-live):has(#n10:target,#L10:target) #L10,
+body:not(.cg-live):has(#n11:target,#L11:target) #L11,
+body:not(.cg-live):has(#n12:target,#L12:target) #L12,
+body:not(.cg-live):has(#n13:target,#L13:target) #L13,
+body:not(.cg-live):has(#n14:target,#L14:target) #L14,
+body:not(.cg-live):has(#n15:target,#L15:target) #L15,
+body:not(.cg-live):has(#n16:target,#L16:target) #L16,
+body:not(.cg-live):has(#n17:target,#L17:target) #L17,
+body:not(.cg-live):has(#n18:target,#L18:target) #L18,
+body:not(.cg-live):has(#n19:target,#L19:target) #L19,
+body:not(.cg-live):has(#n-a:target,#n-b:target,#n-c:target,#n-d:target) #L1,
+body:not(.cg-live):has(#n-e:target,#n-f:target,#n-h:target,#n-k:target) #L2 { background: var(--accent-soft); box-shadow: inset 3px 0 var(--heading); }
+body:not(.cg-live):has(#n-a:target) .e-n-a,
+body:not(.cg-live):has(#n-b:target) .e-n-b,
+body:not(.cg-live):has(#n-c:target) .e-n-c,
+body:not(.cg-live):has(#n-d:target) .e-n-d,
+body:not(.cg-live):has(#n-e:target) .e-n-e,
+body:not(.cg-live):has(#n-f:target) .e-n-f,
+body:not(.cg-live):has(#n-h:target) .e-n-h,
+body:not(.cg-live):has(#n-k:target) .e-n-k,
+body:not(.cg-live):has(#n4:target,#L4:target) .e-n4,
+body:not(.cg-live):has(#n5:target,#L5:target) .e-n5,
+body:not(.cg-live):has(#n6:target,#L6:target) .e-n6,
+body:not(.cg-live):has(#n7:target,#L7:target) .e-n7,
+body:not(.cg-live):has(#n8:target,#L8:target) .e-n8,
+body:not(.cg-live):has(#n9:target,#L9:target) .e-n9,
+body:not(.cg-live):has(#n10:target,#L10:target) .e-n10,
+body:not(.cg-live):has(#n11:target,#L11:target) .e-n11,
+body:not(.cg-live):has(#n12:target,#L12:target) .e-n12,
+body:not(.cg-live):has(#n13:target,#L13:target) .e-n13,
+body:not(.cg-live):has(#n14:target,#L14:target) .e-n14,
+body:not(.cg-live):has(#n15:target,#L15:target) .e-n15,
+body:not(.cg-live):has(#n16:target,#L16:target) .e-n16,
+body:not(.cg-live):has(#n17:target,#L17:target) .e-n17,
+body:not(.cg-live):has(#n18:target,#L18:target) .e-n18,
+body:not(.cg-live):has(#n19:target,#L19:target) .e-n19,
+body:not(.cg-live):has(#n-out0:target) .e-n-out0,
+body:not(.cg-live):has(#n-out1:target) .e-n-out1,
+body:not(.cg-live):has(#n-out2:target) .e-n-out2,
+body:not(.cg-live):has(#n-out3:target) .e-n-out3 { stroke: var(--heading); stroke-width: 2; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<div class="cg-page">
+<div class="cg-heading"><div><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Catalogue</a> › <a href="../../objects/taft-algebras/">Taft algebras</a> › <a href="../../maps/taft-multiplication/">Taft multiplication</a> › Direct multiplication in the four-dimensional Taft algebra</nav>
+<h1>Direct multiplication in the four-dimensional Taft algebra</h1><p class="cg-summary">Collect the twelve nonzero products of basis coordinates.</p></div>
+<p class="cg-direction">Inputs at the top → outputs at the bottom</p></div>
+<section class="cg-viewer" id="drawing" aria-label="Drawing and program">
+<div class="cg-toolbar"><span class="cg-toolbar-count">C002612 · 16 lines · 12 products</span>
+<span class="cg-toolbar-help js-only">Drag to pan · scroll or pinch to zoom · select a node or a line</span>
+<span class="cg-toolbar-help nojs-only">Scroll the drawing to move around · select a node or a line</span>
+<div class="cg-zoom js-only" role="group" aria-label="Drawing view"><button type="button" id="cg-zoom-out" title="Zoom out" aria-label="Zoom out">−</button><button type="button" id="cg-zoom-in" title="Zoom in" aria-label="Zoom in">+</button><button type="button" id="cg-fit">Fit</button></div></div>
+<div class="cg-workspace"><div class="cg-stage"><div class="cg-viewport" id="cg-viewport"><svg class="cg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 536 258" width="536" height="258" aria-labelledby="cg-title"><title id="cg-title">Drawing of the circuit Direct multiplication in the four-dimensional Taft algebra</title><g><path class="cg-edge e-n-a e-n4" d="M27.5,41.0 C27.5,63.0 22.0,63.0 22.0,85.0"/><path class="cg-edge e-n-e e-n4" d="M301.5,41.0 C301.5,63.0 36.0,63.0 36.0,85.0"/><path class="cg-edge e-n-c e-n5" d="M147.5,41.0 C147.5,63.0 64.0,63.0 64.0,85.0"/><path class="cg-edge e-n-h e-n5" d="M421.5,41.0 C421.5,63.0 78.0,63.0 78.0,85.0"/><path class="cg-edge e-n-a e-n6" d="M38.2,41.0 C38.2,63.0 106.0,63.0 106.0,85.0"/><path class="cg-edge e-n-f e-n6" d="M361.5,41.0 C361.5,63.0 120.0,63.0 120.0,85.0"/><path class="cg-edge e-n-b e-n7" d="M87.5,41.0 C87.5,63.0 148.0,63.0 148.0,85.0"/><path class="cg-edge e-n-e e-n7" d="M312.2,41.0 C312.2,63.0 162.0,63.0 162.0,85.0"/><path class="cg-edge e-n-c e-n8" d="M158.2,41.0 C158.2,63.0 190.0,63.0 190.0,85.0"/><path class="cg-edge e-n-k e-n8" d="M481.5,41.0 C481.5,63.0 204.0,63.0 204.0,85.0"/><path class="cg-edge e-n-d e-n9" d="M207.5,41.0 C207.5,63.0 232.0,63.0 232.0,85.0"/><path class="cg-edge e-n-h e-n9" d="M432.2,41.0 C432.2,63.0 246.0,63.0 246.0,85.0"/><path class="cg-edge e-n-a e-n10" d="M48.8,41.0 C48.8,63.0 274.0,63.0 274.0,85.0"/><path class="cg-edge e-n-h e-n10" d="M442.8,41.0 C442.8,63.0 288.0,63.0 288.0,85.0"/><path class="cg-edge e-n-c e-n11" d="M168.8,41.0 C168.8,63.0 316.0,63.0 316.0,85.0"/><path class="cg-edge e-n-e e-n11" d="M322.8,41.0 C322.8,63.0 330.0,63.0 330.0,85.0"/><path class="cg-edge e-n-a e-n12" d="M59.5,41.0 C59.5,63.0 358.0,63.0 358.0,85.0"/><path class="cg-edge e-n-k e-n12" d="M513.5,41.0 C513.5,63.0 372.0,63.0 372.0,85.0"/><path class="cg-edge e-n-b e-n13" d="M119.5,41.0 C119.5,63.0 400.0,63.0 400.0,85.0"/><path class="cg-edge e-n-h e-n13" d="M453.5,41.0 C453.5,63.0 414.0,63.0 414.0,85.0"/><path class="cg-edge e-n-c e-n14" d="M179.5,41.0 C179.5,63.0 442.0,63.0 442.0,85.0"/><path class="cg-edge e-n-f e-n14" d="M393.5,41.0 C393.5,63.0 456.0,63.0 456.0,85.0"/><path class="cg-edge e-n-d e-n15" d="M239.5,41.0 C239.5,63.0 484.0,63.0 484.0,85.0"/><path class="cg-edge e-n-e e-n15" d="M333.5,41.0 C333.5,63.0 498.0,63.0 498.0,85.0"/><path class="cg-edge e-n4 e-n16" d="M29.0,107.0 C29.0,131.5 40.7,131.5 40.7,156.1"/><path class="cg-edge e-n5 e-n16" d="M71.0,107.0 C71.0,131.5 59.3,131.5 59.3,156.1"/><path class="cg-edge e-n6 e-n17" d="M113.0,107.0 C113.0,129.9 161.7,129.9 161.7,152.8"/><path class="cg-edge e-n7 e-n17" d="M155.0,107.0 C155.0,126.5 170.4,126.5 170.4,145.9"/><path class="cg-edge e-n8 e-n17" d="M197.0,107.0 C197.0,126.5 181.6,126.5 181.6,145.9"/><path class="cg-edge e-n9 e-n17" d="M239.0,107.0 C239.0,129.9 190.3,129.9 190.3,152.8"/><path class="cg-edge e-n10 e-n18" d="M281.0,107.0 C281.0,131.5 292.7,131.5 292.7,156.1"/><path class="cg-edge e-n11 e-n18" d="M323.0,107.0 C323.0,131.5 311.3,131.5 311.3,156.1"/><path class="cg-edge e-n12 e-n19" d="M365.0,107.0 C365.0,129.9 413.7,129.9 413.7,152.8"/><path class="cg-edge e-n13 e-n19" d="M407.0,107.0 C407.0,126.5 422.4,126.5 422.4,145.9"/><path class="cg-edge e-n14 e-n19" d="M449.0,107.0 C449.0,126.5 433.6,126.5 433.6,145.9"/><path class="cg-edge e-n15 e-n19" d="M491.0,107.0 C491.0,129.9 442.3,129.9 442.3,152.8"/><path class="cg-edge e-n16 e-n-out0" d="M50.0,173.0 C50.0,195.0 50.0,195.0 50.0,217.0"/><path class="cg-edge e-n17 e-n-out1" d="M176.0,179.0 C176.0,198.0 176.0,198.0 176.0,217.0"/><path class="cg-edge e-n18 e-n-out2" d="M302.0,173.0 C302.0,195.0 302.0,195.0 302.0,217.0"/><path class="cg-edge e-n19 e-n-out3" d="M428.0,179.0 C428.0,198.0 428.0,198.0 428.0,217.0"/></g><g><g class="cg-negative" transform="translate(200.8192 137.1364)"><circle class="cg-sign-ring e-n9 e-n17" r="5.5"/><path class="cg-sign" d="M-3,0h6"/></g><g class="cg-negative" transform="translate(420.7984 136.2768)"><circle class="cg-sign-ring e-n13 e-n19" r="5.5"/><path class="cg-sign" d="M-3,0h6"/></g></g><g><a class="cg-node cg-input" id="n-a" href="#L1"><title>input a</title><rect class="cg-shape" x="23.5" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="43.5" y="30.0">a</text></a><a class="cg-node cg-input" id="n-b" href="#L1"><title>input b</title><rect class="cg-shape" x="83.5" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="103.5" y="30.0">b</text></a><a class="cg-node cg-input" id="n-c" href="#L1"><title>input c</title><rect class="cg-shape" x="143.5" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="163.5" y="30.0">c</text></a><a class="cg-node cg-input" id="n-d" href="#L1"><title>input d</title><rect class="cg-shape" x="203.5" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="223.5" y="30.0">d</text></a><a class="cg-node cg-input" id="n-e" href="#L2"><title>input e</title><rect class="cg-shape" x="297.5" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="317.5" y="30.0">e</text></a><a class="cg-node cg-input" id="n-f" href="#L2"><title>input f</title><rect class="cg-shape" x="357.5" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="377.5" y="30.0">f</text></a><a class="cg-node cg-input" id="n-h" href="#L2"><title>input h</title><rect class="cg-shape" x="417.5" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="437.5" y="30.0">h</text></a><a class="cg-node cg-input" id="n-k" href="#L2"><title>input k</title><rect class="cg-shape" x="477.5" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="497.5" y="30.0">k</text></a><a class="cg-node cg-product" id="n4" href="#L4"><title>ae = a * e</title><rect class="cg-shape" x="18.0" y="85.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="29.0" y="96.0">×</text></a><a class="cg-node cg-product" id="n5" href="#L5"><title>ch = c * h</title><rect class="cg-shape" x="60.0" y="85.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="71.0" y="96.0">×</text></a><a class="cg-node cg-product" id="n6" href="#L6"><title>af = a * f</title><rect class="cg-shape" x="102.0" y="85.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="113.0" y="96.0">×</text></a><a class="cg-node cg-product" id="n7" href="#L7"><title>be = b * e</title><rect class="cg-shape" x="144.0" y="85.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="155.0" y="96.0">×</text></a><a class="cg-node cg-product" id="n8" href="#L8"><title>ck = c * k</title><rect class="cg-shape" x="186.0" y="85.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="197.0" y="96.0">×</text></a><a class="cg-node cg-product" id="n9" href="#L9"><title>dh = d * h</title><rect class="cg-shape" x="228.0" y="85.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="239.0" y="96.0">×</text></a><a class="cg-node cg-product" id="n10" href="#L10"><title>ah = a * h</title><rect class="cg-shape" x="270.0" y="85.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="281.0" y="96.0">×</text></a><a class="cg-node cg-product" id="n11" href="#L11"><title>ce = c * e</title><rect class="cg-shape" x="312.0" y="85.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="323.0" y="96.0">×</text></a><a class="cg-node cg-product" id="n12" href="#L12"><title>ak = a * k</title><rect class="cg-shape" x="354.0" y="85.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="365.0" y="96.0">×</text></a><a class="cg-node cg-product" id="n13" href="#L13"><title>bh = b * h</title><rect class="cg-shape" x="396.0" y="85.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="407.0" y="96.0">×</text></a><a class="cg-node cg-product" id="n14" href="#L14"><title>cf = c * f</title><rect class="cg-shape" x="438.0" y="85.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="449.0" y="96.0">×</text></a><a class="cg-node cg-product" id="n15" href="#L15"><title>de = d * e</title><rect class="cg-shape" x="480.0" y="85.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="491.0" y="96.0">×</text></a><a class="cg-node cg-add" id="n16" href="#L16"><title>C0 = ae + ch</title><circle class="cg-shape" cx="50.0" cy="162.0" r="11.0"/><text class="cg-label cg-symbol" x="50.0" y="162.0">+</text></a><a class="cg-node cg-add" id="n17" href="#L17"><title>C1 = af + be + ck - dh</title><circle class="cg-shape" cx="176.0" cy="162.0" r="17.0"/><text class="cg-label cg-symbol" x="176.0" y="162.0">+</text></a><a class="cg-node cg-add" id="n18" href="#L18"><title>C2 = ah + ce</title><circle class="cg-shape" cx="302.0" cy="162.0" r="11.0"/><text class="cg-label cg-symbol" x="302.0" y="162.0">+</text></a><a class="cg-node cg-add" id="n19" href="#L19"><title>C3 = ak - bh + cf + de</title><circle class="cg-shape" cx="428.0" cy="162.0" r="17.0"/><text class="cg-label cg-symbol" x="428.0" y="162.0">+</text></a><a class="cg-node cg-output" id="n-out0" href="#L16"><title>output C0</title><rect class="cg-shape" x="30.0" y="217.0" width="40" height="22" rx="2"/><text class="cg-label" x="50.0" y="228.0">C0</text></a><a class="cg-node cg-output" id="n-out1" href="#L17"><title>output C1</title><rect class="cg-shape" x="156.0" y="217.0" width="40" height="22" rx="2"/><text class="cg-label" x="176.0" y="228.0">C1</text></a><a class="cg-node cg-output" id="n-out2" href="#L18"><title>output C2</title><rect class="cg-shape" x="282.0" y="217.0" width="40" height="22" rx="2"/><text class="cg-label" x="302.0" y="228.0">C2</text></a><a class="cg-node cg-output" id="n-out3" href="#L19"><title>output C3</title><rect class="cg-shape" x="408.0" y="217.0" width="40" height="22" rx="2"/><text class="cg-label" x="428.0" y="228.0">C3</text></a></g></svg></div><div class="cg-key" aria-label="Key to the drawing"><ul><li><svg class="cg-swatch cg-input" viewBox="0 0 22 20" width="18" height="16" aria-hidden="true"><rect class="cg-shape" x="1" y="4" width="20" height="12" rx="4"/></svg>Input</li><li><svg class="cg-swatch cg-add" viewBox="0 0 22 20" width="18" height="16" aria-hidden="true"><circle class="cg-shape" cx="11" cy="10" r="7"/></svg>Addition</li><li><svg class="cg-swatch cg-product" viewBox="0 0 22 20" width="18" height="16" aria-hidden="true"><rect class="cg-shape" x="4" y="3" width="14" height="14" rx="1.5"/></svg>Product</li><li><svg class="cg-swatch cg-scale" viewBox="0 0 22 20" width="18" height="16" aria-hidden="true"><polygon class="cg-shape" points="11,3 20,10 11,17 2,10"/></svg>Constant factor</li><li><svg class="cg-swatch cg-output" viewBox="0 0 22 20" width="18" height="16" aria-hidden="true"><rect class="cg-shape" x="1" y="4" width="20" height="12" rx="1"/></svg>Output</li><li><span class="cg-key-sign" aria-hidden="true">−</span>Subtracted</li></ul></div></div>
+<aside class="cg-program" id="program" aria-label="Program"><section class="ac-panel" id="performance" aria-label="Circuit details"><div class="ac-panel-title"><a href="../../../algorithms/?q=A002343" title="Algorithm A002343">Direct Taft multiplication</a></div><dl><div><dt>Object</dt><dd><a href="../../objects/taft-algebras/">Taft algebras</a></dd></div><div><dt>Map</dt><dd><a href="../../maps/taft-multiplication-n2-zeta-1/#circuits">Taft multiplication, n = 2, zeta = -1</a></dd></div><div><dt>In</dt><dd><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>n</mi></msub><mo stretchy="false">(</mo><mi>ζ</mi><mo stretchy="false">)</mo><mo>×</mo><msub><mi>T</mi><mi>n</mi></msub><mo stretchy="false">(</mo><mi>ζ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">T_n(\zeta) \times T_n(\zeta)</annotation></semantics></math></span><code>(…, 4) × 2</code></dd></div><div><dt>Out</dt><dd><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>n</mi></msub><mo stretchy="false">(</mo><mi>ζ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">T_n(\zeta)</annotation></semantics></math></span><code>(…, 4)</code></dd></div></dl><div class="ac-primary"><span><small>Operations</small>20</span><span><small>Products</small>12</span><span><small>Depth</small>4</span></div><div class="ac-secondary"><span><b>8</b> adds / subs</span><span><b>0</b> scalings</span><span><b>0</b> divisions</span></div><div class="ac-use"><div class="ac-use-title">opentanuki <small>Proposed API</small></div><div class="ac-python" title="Proposed Python call with import opentanuki as ot"><code>z = <span>ot.algorithm.get</span>(<wbr><i>circuit</i>=<em>"C002612"</em>)(x, y)</code><button hidden type="button" aria-label="Copy Python for C002612" title="Copy proposed opentanuki call"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button></div><details><summary>Install and run with opentanuki-kernels</summary><p>Requires Git, Python 3.10+, CMake and a C compiler.</p><div class="ac-command"><code>python -m pip install &quot;git+https://github.com/opentanuki/kernels.git&quot;</code><button type="button" hidden aria-label="Copy install command" title="Copy install command"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button></div><div class="ac-command"><code>import opentanuki_kernels as otk
+z = otk.apply(&quot;taft-multiplication-n2-zeta-1&quot;, x, y, implementation=&quot;I002321&quot;)</code><button type="button" hidden aria-label="Copy kernel call" title="Copy kernel call"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button></div></details></div><span class="sr-only" role="status"></span></section><script defer src="../../../assets/copy-call.js"></script><div class="cg-program-head"><span>Program</span></div>
+<div class="cg-code" tabindex="0"><pre><code><span class="code-line" id="L1"><a class="ln" href="#L1">1</a><span class="kw">input</span> <a href="#n-a">a</a> <a href="#n-b">b</a> <a href="#n-c">c</a> <a href="#n-d">d</a></span>
+<span class="code-line" id="L2"><a class="ln" href="#L2">2</a><span class="kw">input</span> <a href="#n-e">e</a> <a href="#n-f">f</a> <a href="#n-h">h</a> <a href="#n-k">k</a></span>
+<span class="code-line" id="L3"><a class="ln" href="#L3">3</a><span class="kw">output</span> <a href="#n-out0">C0</a> <a href="#n-out1">C1</a> <a href="#n-out2">C2</a> <a href="#n-out3">C3</a></span>
+<span class="code-line" id="L4"><a class="ln" href="#n4" title="Show in the drawing">4</a>ae = a * e</span>
+<span class="code-line" id="L5"><a class="ln" href="#n5" title="Show in the drawing">5</a>ch = c * h</span>
+<span class="code-line" id="L6"><a class="ln" href="#n6" title="Show in the drawing">6</a>af = a * f</span>
+<span class="code-line" id="L7"><a class="ln" href="#n7" title="Show in the drawing">7</a>be = b * e</span>
+<span class="code-line" id="L8"><a class="ln" href="#n8" title="Show in the drawing">8</a>ck = c * k</span>
+<span class="code-line" id="L9"><a class="ln" href="#n9" title="Show in the drawing">9</a>dh = d * h</span>
+<span class="code-line" id="L10"><a class="ln" href="#n10" title="Show in the drawing">10</a>ah = a * h</span>
+<span class="code-line" id="L11"><a class="ln" href="#n11" title="Show in the drawing">11</a>ce = c * e</span>
+<span class="code-line" id="L12"><a class="ln" href="#n12" title="Show in the drawing">12</a>ak = a * k</span>
+<span class="code-line" id="L13"><a class="ln" href="#n13" title="Show in the drawing">13</a>bh = b * h</span>
+<span class="code-line" id="L14"><a class="ln" href="#n14" title="Show in the drawing">14</a>cf = c * f</span>
+<span class="code-line" id="L15"><a class="ln" href="#n15" title="Show in the drawing">15</a>de = d * e</span>
+<span class="code-line" id="L16"><a class="ln" href="#n16" title="Show in the drawing">16</a>C0 = ae + ch</span>
+<span class="code-line" id="L17"><a class="ln" href="#n17" title="Show in the drawing">17</a>C1 = af + be + ck - dh</span>
+<span class="code-line" id="L18"><a class="ln" href="#n18" title="Show in the drawing">18</a>C2 = ah + ce</span>
+<span class="code-line" id="L19"><a class="ln" href="#n19" title="Show in the drawing">19</a>C3 = ak - bh + cf + de</span></code></pre></div>
+</aside></div>
+<div class="cg-bottom"><a href="https://github.com/opentanuki/lean-proofs/blob/e6f0bd8d6a021744a032898dd330280772876b38/circuits/Circuits/C002612.lean">Lean proof ↗</a><a href="https://github.com/opentanuki/database/blob/main/circuits/taft-multiplication-12-products-n2-zeta-1/taft-multiplication-12-products-n2-zeta-1.txt">Source ↗</a><a href="taft-multiplication-12-products-n2-zeta-1.txt" download>taft-multiplication-12-products-n2-zeta-1.txt ↓</a></div>
+</section>
+</div>
+<script src="../../../assets/circuit.js"></script>
+</main>
+<footer class="site-footer">
+<div class="footer-brand"><span class="brand-wordmark">Open TANUKI</span>Open database for algebraic complexity theory and arithmetic algorithms</div>
+<nav aria-label="Footer"><a href="../../../catalogue/">Catalogue</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a><a href="https://github.com/orgs/opentanuki/repositories">GitHub</a></nav>
+<span class="footer-license">Content CC BY 4.0 · code MIT</span>
+</footer>
+</body>
+</html>

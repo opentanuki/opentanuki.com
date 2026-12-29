@@ -1,0 +1,17 @@
+input a0 a1 a2 a3 a4 a5
+input b0 b1 b2
+output c0 c1 c2
+s01 = b0 + b1
+p01 = a1 * s01
+p02 = a2 * b2
+p20 = a2 * b0
+p12 = a4 * b2
+p21 = a4 * b1
+d0 = a0 - a1
+p00 = d0 * b0
+c0 = p00 + p01 + p02
+d1 = a3 - a1
+p11 = d1 * b1
+c1 = p11 + p01 + p12
+p22 = a5 * b2
+c2 = p22 + p20 + p21

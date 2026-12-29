@@ -1,0 +1,27 @@
+# Direct circuit of Discrete cosine transform of type IV
+input a0 a1 a2 a3
+constant c1 = root(128*c1^8 - 256*c1^6 + 160*c1^4 - 32*c1^2 + 1, 0.98078528040323044913)
+constant c3 = root(c3 - 4*c1^3 + 3*c1, 0.83146961230254523708)
+constant c5 = root(c5 - 16*c1^5 + 20*c1^3 - 5*c1, 0.55557023301960222474)
+constant c7 = root(c7 - 64*c1^7 + 112*c1^5 - 56*c1^3 + 7*c1, 0.19509032201612826785)
+output o0 o1 o2 o3
+m_c1_a0 = c1 * a0
+m_c3_a1 = c3 * a1
+m_c5_a2 = c5 * a2
+m_c7_a3 = c7 * a3
+o0 = m_c1_a0 + m_c3_a1 + m_c5_a2 + m_c7_a3
+m_c3_a0 = c3 * a0
+m_c7_a1 = c7 * a1
+m_c1_a2 = c1 * a2
+m_c5_a3 = c5 * a3
+o1 = m_c3_a0 - m_c7_a1 - m_c1_a2 - m_c5_a3
+m_c5_a0 = c5 * a0
+m_c1_a1 = c1 * a1
+m_c7_a2 = c7 * a2
+m_c3_a3 = c3 * a3
+o2 = m_c5_a0 - m_c1_a1 + m_c7_a2 + m_c3_a3
+m_c7_a0 = c7 * a0
+m_c5_a1 = c5 * a1
+m_c3_a2 = c3 * a2
+m_c1_a3 = c1 * a3
+o3 = m_c7_a0 - m_c5_a1 + m_c3_a2 - m_c1_a3

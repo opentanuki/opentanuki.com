@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Symmetric times diagonal-plus-skew matrix multiplication with six products for n = 2 | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/circuit.css">
+<style>
+body:not(.cg-live):has(#n4:target,#L4:target) #n4 .cg-shape,
+body:not(.cg-live):has(#n6:target,#L6:target) #n6 .cg-shape,
+body:not(.cg-live):has(#n8:target,#L8:target) #n8 .cg-shape,
+body:not(.cg-live):has(#n9:target,#L9:target) #n9 .cg-shape,
+body:not(.cg-live):has(#n11:target,#L11:target) #n11 .cg-shape,
+body:not(.cg-live):has(#n12:target,#L12:target) #n12 .cg-shape,
+body:not(.cg-live):has(#n14:target,#L14:target) #n14 .cg-shape,
+body:not(.cg-live):has(#n15:target,#L15:target) #n15 .cg-shape,
+body:not(.cg-live):has(#n17:target,#L17:target) #n17 .cg-shape,
+body:not(.cg-live):has(#n18:target,#L18:target) #n18 .cg-shape,
+body:not(.cg-live):has(#n19:target,#L19:target) #n19 .cg-shape,
+body:not(.cg-live):has(#n21:target,#L21:target) #n21 .cg-shape,
+body:not(.cg-live):has(#n22:target,#L22:target) #n22 .cg-shape,
+body:not(.cg-live):has(#n23:target,#L23:target) #n23 .cg-shape,
+body:not(.cg-live):has(#n24:target,#L24:target) #n24 .cg-shape,
+body:not(.cg-live):has(#n25:target,#L25:target) #n25 .cg-shape { fill: color-mix(in srgb, var(--c) 24%, var(--panel)); stroke: var(--c); stroke-width: 2; }
+body:not(.cg-live):has(#n4:target,#L4:target) #L4,
+body:not(.cg-live):has(#n6:target,#L6:target) #L6,
+body:not(.cg-live):has(#n8:target,#L8:target) #L8,
+body:not(.cg-live):has(#n9:target,#L9:target) #L9,
+body:not(.cg-live):has(#n11:target,#L11:target) #L11,
+body:not(.cg-live):has(#n12:target,#L12:target) #L12,
+body:not(.cg-live):has(#n14:target,#L14:target) #L14,
+body:not(.cg-live):has(#n15:target,#L15:target) #L15,
+body:not(.cg-live):has(#n17:target,#L17:target) #L17,
+body:not(.cg-live):has(#n18:target,#L18:target) #L18,
+body:not(.cg-live):has(#n19:target,#L19:target) #L19,
+body:not(.cg-live):has(#n21:target,#L21:target) #L21,
+body:not(.cg-live):has(#n22:target,#L22:target) #L22,
+body:not(.cg-live):has(#n23:target,#L23:target) #L23,
+body:not(.cg-live):has(#n24:target,#L24:target) #L24,
+body:not(.cg-live):has(#n25:target,#L25:target) #L25,
+body:not(.cg-live):has(#n-x1:target,#n-x2:target,#n-x3:target) #L1,
+body:not(.cg-live):has(#n-y1:target,#n-y2:target,#n-y3:target) #L2 { background: var(--accent-soft); box-shadow: inset 3px 0 var(--heading); }
+body:not(.cg-live):has(#n-x1:target) .e-n-x1,
+body:not(.cg-live):has(#n-x2:target) .e-n-x2,
+body:not(.cg-live):has(#n-x3:target) .e-n-x3,
+body:not(.cg-live):has(#n-y1:target) .e-n-y1,
+body:not(.cg-live):has(#n-y2:target) .e-n-y2,
+body:not(.cg-live):has(#n-y3:target) .e-n-y3,
+body:not(.cg-live):has(#n4:target,#L4:target) .e-n4,
+body:not(.cg-live):has(#n6:target,#L6:target) .e-n6,
+body:not(.cg-live):has(#n8:target,#L8:target) .e-n8,
+body:not(.cg-live):has(#n9:target,#L9:target) .e-n9,
+body:not(.cg-live):has(#n11:target,#L11:target) .e-n11,
+body:not(.cg-live):has(#n12:target,#L12:target) .e-n12,
+body:not(.cg-live):has(#n14:target,#L14:target) .e-n14,
+body:not(.cg-live):has(#n15:target,#L15:target) .e-n15,
+body:not(.cg-live):has(#n17:target,#L17:target) .e-n17,
+body:not(.cg-live):has(#n18:target,#L18:target) .e-n18,
+body:not(.cg-live):has(#n19:target,#L19:target) .e-n19,
+body:not(.cg-live):has(#n21:target,#L21:target) .e-n21,
+body:not(.cg-live):has(#n22:target,#L22:target) .e-n22,
+body:not(.cg-live):has(#n23:target,#L23:target) .e-n23,
+body:not(.cg-live):has(#n24:target,#L24:target) .e-n24,
+body:not(.cg-live):has(#n25:target,#L25:target) .e-n25,
+body:not(.cg-live):has(#n-out0:target) .e-n-out0,
+body:not(.cg-live):has(#n-out1:target) .e-n-out1,
+body:not(.cg-live):has(#n-out2:target) .e-n-out2,
+body:not(.cg-live):has(#n-out3:target) .e-n-out3 { stroke: var(--heading); stroke-width: 2; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<div class="cg-page">
+<div class="cg-heading"><div><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Catalogue</a> › <a href="../../maps/symmetric-times-diagonal-plus-skew-matrix-multiplication/">Symmetric times diagonal-plus-skew matrix multiplication</a> › Symmetric times diagonal-plus-skew matrix multiplication with six products for n = 2</nav>
+<h1>Symmetric times diagonal-plus-skew matrix multiplication with six products for n = 2</h1><p class="cg-summary">Six products and thirteen gates.</p></div>
+<p class="cg-direction">Inputs at the top → outputs at the bottom</p></div>
+<section class="cg-viewer" id="drawing" aria-label="Drawing and program">
+<div class="cg-toolbar"><span class="cg-toolbar-count">C009925 · 22 lines · 6 products</span>
+<span class="cg-toolbar-help js-only">Drag to pan · scroll or pinch to zoom · select a node or a line</span>
+<span class="cg-toolbar-help nojs-only">Scroll the drawing to move around · select a node or a line</span>
+<div class="cg-zoom js-only" role="group" aria-label="Drawing view"><button type="button" id="cg-zoom-out" title="Zoom out" aria-label="Zoom out">−</button><button type="button" id="cg-zoom-in" title="Zoom in" aria-label="Zoom in">+</button><button type="button" id="cg-fit">Fit</button></div></div>
+<div class="cg-workspace"><div class="cg-stage"><div class="cg-viewport" id="cg-viewport"><svg class="cg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 324" width="410" height="324" aria-labelledby="cg-title"><title id="cg-title">Drawing of the circuit Symmetric times diagonal-plus-skew matrix multiplication with six products for n = 2</title><g><path class="cg-edge e-n-x2 e-n4" d="M114.0,41.0 C114.0,65.5 142.0,65.5 142.0,90.1"/><path class="cg-edge e-n-x3 e-n4" d="M174.0,41.0 C174.0,65.5 160.5,65.5 160.5,90.1"/><path class="cg-edge e-n4 e-n6" d="M151.2,107.0 C151.2,129.0 313.2,129.0 313.2,151.0"/><path class="cg-edge e-n-y3 e-n6" d="M388.0,41.0 C388.0,68.5 371.2,68.5 371.2,96.0 C371.2,123.5 327.2,123.5 327.2,151.0"/><path class="cg-edge e-n-y1 e-n8" d="M268.0,41.0 C268.0,65.5 300.0,65.5 300.0,90.1"/><path class="cg-edge e-n-y3 e-n8" d="M356.0,41.0 C356.0,65.5 318.5,65.5 318.5,90.1"/><path class="cg-edge e-n-x2 e-n9" d="M103.3,41.0 C103.3,68.5 122.2,68.5 122.2,96.0 C122.2,123.5 229.2,123.5 229.2,151.0"/><path class="cg-edge e-n8 e-n9" d="M309.2,107.0 C309.2,129.0 243.2,129.0 243.2,151.0"/><path class="cg-edge e-n-y1 e-n11" d="M257.3,41.0 C257.3,65.5 258.0,65.5 258.0,90.1"/><path class="cg-edge e-n-y2 e-n11" d="M312.0,41.0 C312.0,65.5 276.5,65.5 276.5,90.1"/><path class="cg-edge e-n-x2 e-n12" d="M92.7,41.0 C92.7,68.5 113.2,68.5 113.2,96.0 C113.2,123.5 187.2,123.5 187.2,151.0"/><path class="cg-edge e-n11 e-n12" d="M267.2,107.0 C267.2,129.0 201.2,129.0 201.2,151.0"/><path class="cg-edge e-n-y2 e-n14" d="M328.0,41.0 C328.0,65.5 342.0,65.5 342.0,90.1"/><path class="cg-edge e-n-y3 e-n14" d="M372.0,41.0 C372.0,65.5 360.5,65.5 360.5,90.1"/><path class="cg-edge e-n-x3 e-n15" d="M142.0,41.0 C142.0,68.5 131.2,68.5 131.2,96.0 C131.2,123.5 271.2,123.5 271.2,151.0"/><path class="cg-edge e-n14 e-n15" d="M351.2,107.0 C351.2,129.0 285.2,129.0 285.2,151.0"/><path class="cg-edge e-n-y1 e-n17" d="M246.7,41.0 C246.7,65.5 216.0,65.5 216.0,90.1"/><path class="cg-edge e-n-y2 e-n17" d="M296.0,41.0 C296.0,65.5 234.5,65.5 234.5,90.1"/><path class="cg-edge e-n-x1 e-n18" d="M54.0,41.0 C54.0,68.5 104.2,68.5 104.2,96.0 C104.2,123.5 145.2,123.5 145.2,151.0"/><path class="cg-edge e-n17 e-n18" d="M225.2,107.0 C225.2,129.0 159.2,129.0 159.2,151.0"/><path class="cg-edge e-n-x1 e-n19" d="M22.0,41.0 C22.0,65.5 75.0,65.5 75.0,90.1"/><path class="cg-edge e-n-x2 e-n19" d="M82.0,41.0 C82.0,65.5 93.5,65.5 93.5,90.1"/><path class="cg-edge e-n19 e-n21" d="M84.2,107.0 C84.2,129.0 103.2,129.0 103.2,151.0"/><path class="cg-edge e-n-y1 e-n21" d="M236.0,41.0 C236.0,68.5 205.2,68.5 205.2,96.0 C205.2,123.5 117.2,123.5 117.2,151.0"/><path class="cg-edge e-n12 e-n22" d="M187.2,173.0 C187.2,197.5 129.4,197.5 129.4,222.1"/><path class="cg-edge e-n21 e-n22" d="M103.2,173.0 C103.2,197.5 110.9,197.5 110.9,222.1"/><path class="cg-edge e-n9 e-n23" d="M229.2,173.0 C229.2,196.7 191.9,196.7 191.9,220.4"/><path class="cg-edge e-n18 e-n23" d="M152.2,173.0 C152.2,193.5 180.2,193.5 180.2,214.0"/><path class="cg-edge e-n21 e-n23" d="M117.2,173.0 C117.2,196.7 168.4,196.7 168.4,220.4"/><path class="cg-edge e-n6 e-n24" d="M313.2,173.0 C313.2,196.7 251.9,196.7 251.9,220.4"/><path class="cg-edge e-n9 e-n24" d="M236.2,173.0 C236.2,196.7 228.4,196.7 228.4,220.4"/><path class="cg-edge e-n15 e-n24" d="M278.2,173.0 C278.2,193.5 240.2,193.5 240.2,214.0"/><path class="cg-edge e-n6 e-n25" d="M327.2,173.0 C327.2,196.7 311.9,196.7 311.9,220.4"/><path class="cg-edge e-n9 e-n25" d="M243.2,173.0 C243.2,193.5 300.2,193.5 300.2,214.0"/><path class="cg-edge e-n12 e-n25" d="M201.2,173.0 C201.2,196.7 288.4,196.7 288.4,220.4"/><path class="cg-edge e-n22 e-n-out0" d="M120.2,239.0 C120.2,261.0 120.2,261.0 120.2,283.0"/><path class="cg-edge e-n23 e-n-out1" d="M180.2,242.0 C180.2,262.5 180.2,262.5 180.2,283.0"/><path class="cg-edge e-n24 e-n-out2" d="M240.2,242.0 C240.2,262.5 240.2,262.5 240.2,283.0"/><path class="cg-edge e-n25 e-n-out3" d="M300.2,242.0 C300.2,262.5 300.2,262.5 300.2,283.0"/></g><g><g class="cg-negative" transform="translate(161.9040 77.8992)"><circle class="cg-sign-ring e-n-x3 e-n4" r="5.5"/><path class="cg-sign" d="M-3,0h6"/></g><g class="cg-negative" transform="translate(280.1920 77.8992)"><circle class="cg-sign-ring e-n-y2 e-n11" r="5.5"/><path class="cg-sign" d="M-3,0h6"/></g><g class="cg-negative" transform="translate(240.8960 77.8992)"><circle class="cg-sign-ring e-n-y2 e-n17" r="5.5"/><path class="cg-sign" d="M-3,0h6"/></g><g class="cg-negative" transform="translate(86.8904 63.6655)"><circle class="cg-sign-ring e-n-x2 e-n19" r="5.5"/><path class="cg-sign" d="M-3,0h6"/></g><g class="cg-negative" transform="translate(178.4990 206.0204)"><circle class="cg-sign-ring e-n18 e-n23" r="5.5"/><path class="cg-sign" d="M-3,0h6"/></g><g class="cg-negative" transform="translate(291.6224 193.0976)"><circle class="cg-sign-ring e-n6 e-n24" r="5.5"/><path class="cg-sign" d="M-3,0h6"/></g><g class="cg-negative" transform="translate(242.5085 206.0204)"><circle class="cg-sign-ring e-n15 e-n24" r="5.5"/><path class="cg-sign" d="M-3,0h6"/></g><g class="cg-negative" transform="translate(314.2906 206.3281)"><circle class="cg-sign-ring e-n6 e-n25" r="5.5"/><path class="cg-sign" d="M-3,0h6"/></g><g class="cg-negative" transform="translate(210.2688 184.7552)"><circle class="cg-sign-ring e-n12 e-n25" r="5.5"/><path class="cg-sign" d="M-3,0h6"/></g></g><g><a class="cg-node cg-input" id="n-x1" href="#L1"><title>input x1</title><rect class="cg-shape" x="18.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="38.0" y="30.0">x1</text></a><a class="cg-node cg-input" id="n-x2" href="#L1"><title>input x2</title><rect class="cg-shape" x="78.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="98.0" y="30.0">x2</text></a><a class="cg-node cg-input" id="n-x3" href="#L1"><title>input x3</title><rect class="cg-shape" x="138.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="158.0" y="30.0">x3</text></a><a class="cg-node cg-input" id="n-y1" href="#L2"><title>input y1</title><rect class="cg-shape" x="232.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="252.0" y="30.0">y1</text></a><a class="cg-node cg-input" id="n-y2" href="#L2"><title>input y2</title><rect class="cg-shape" x="292.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="312.0" y="30.0">y2</text></a><a class="cg-node cg-input" id="n-y3" href="#L2"><title>input y3</title><rect class="cg-shape" x="352.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="372.0" y="30.0">y3</text></a><a class="cg-node cg-add" id="n4" href="#L4"><title>u1 = x2 - x3</title><circle class="cg-shape" cx="151.2" cy="96.0" r="11.0"/><text class="cg-label cg-symbol" x="151.2" y="96.0">+</text></a><a class="cg-node cg-product" id="n6" href="#L6"><title>m1 = u1 * v1</title><rect class="cg-shape" x="309.2" y="151.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="320.2" y="162.0">×</text></a><a class="cg-node cg-add" id="n8" href="#L8"><title>v2 = y1 + y3</title><circle class="cg-shape" cx="309.2" cy="96.0" r="11.0"/><text class="cg-label cg-symbol" x="309.2" y="96.0">+</text></a><a class="cg-node cg-product" id="n9" href="#L9"><title>m2 = u2 * v2</title><rect class="cg-shape" x="225.2" y="151.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="236.2" y="162.0">×</text></a><a class="cg-node cg-add" id="n11" href="#L11"><title>v3 = y1 - y2</title><circle class="cg-shape" cx="267.2" cy="96.0" r="11.0"/><text class="cg-label cg-symbol" x="267.2" y="96.0">+</text></a><a class="cg-node cg-product" id="n12" href="#L12"><title>m3 = u3 * v3</title><rect class="cg-shape" x="183.2" y="151.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="194.2" y="162.0">×</text></a><a class="cg-node cg-add" id="n14" href="#L14"><title>v4 = y2 + y3</title><circle class="cg-shape" cx="351.2" cy="96.0" r="11.0"/><text class="cg-label cg-symbol" x="351.2" y="96.0">+</text></a><a class="cg-node cg-product" id="n15" href="#L15"><title>m4 = u4 * v4</title><rect class="cg-shape" x="267.2" y="151.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="278.2" y="162.0">×</text></a><a class="cg-node cg-add" id="n17" href="#L17"><title>v5 = y1 - y2</title><circle class="cg-shape" cx="225.2" cy="96.0" r="11.0"/><text class="cg-label cg-symbol" x="225.2" y="96.0">+</text></a><a class="cg-node cg-product" id="n18" href="#L18"><title>m5 = u5 * v5</title><rect class="cg-shape" x="141.2" y="151.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="152.2" y="162.0">×</text></a><a class="cg-node cg-add" id="n19" href="#L19"><title>u6 = x1 - x2</title><circle class="cg-shape" cx="84.2" cy="96.0" r="11.0"/><text class="cg-label cg-symbol" x="84.2" y="96.0">+</text></a><a class="cg-node cg-product" id="n21" href="#L21"><title>m6 = u6 * v6</title><rect class="cg-shape" x="99.2" y="151.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="110.2" y="162.0">×</text></a><a class="cg-node cg-add" id="n22" href="#L22"><title>c1 = m3 + m6</title><circle class="cg-shape" cx="120.2" cy="228.0" r="11.0"/><text class="cg-label cg-symbol" x="120.2" y="228.0">+</text></a><a class="cg-node cg-add" id="n23" href="#L23"><title>c2 = m2 - m5 + m6</title><circle class="cg-shape" cx="180.2" cy="228.0" r="14.0"/><text class="cg-label cg-symbol" x="180.2" y="228.0">+</text></a><a class="cg-node cg-add" id="n24" href="#L24"><title>c3 = -m1 + m2 - m4</title><circle class="cg-shape" cx="240.2" cy="228.0" r="14.0"/><text class="cg-label cg-symbol" x="240.2" y="228.0">+</text></a><a class="cg-node cg-add" id="n25" href="#L25"><title>c4 = -m1 + m2 - m3</title><circle class="cg-shape" cx="300.2" cy="228.0" r="14.0"/><text class="cg-label cg-symbol" x="300.2" y="228.0">+</text></a><a class="cg-node cg-output" id="n-out0" href="#L22"><title>output c1</title><rect class="cg-shape" x="100.2" y="283.0" width="40" height="22" rx="2"/><text class="cg-label" x="120.2" y="294.0">c1</text></a><a class="cg-node cg-output" id="n-out1" href="#L23"><title>output c2</title><rect class="cg-shape" x="160.2" y="283.0" width="40" height="22" rx="2"/><text class="cg-label" x="180.2" y="294.0">c2</text></a><a class="cg-node cg-output" id="n-out2" href="#L24"><title>output c3</title><rect class="cg-shape" x="220.2" y="283.0" width="40" height="22" rx="2"/><text class="cg-label" x="240.2" y="294.0">c3</text></a><a class="cg-node cg-output" id="n-out3" href="#L25"><title>output c4</title><rect class="cg-shape" x="280.2" y="283.0" width="40" height="22" rx="2"/><text class="cg-label" x="300.2" y="294.0">c4</text></a></g></svg></div><div class="cg-key" aria-label="Key to the drawing"><ul><li><svg class="cg-swatch cg-input" viewBox="0 0 22 20" width="18" height="16" aria-hidden="true"><rect class="cg-shape" x="1" y="4" width="20" height="12" rx="4"/></svg>Input</li><li><svg class="cg-swatch cg-add" viewBox="0 0 22 20" width="18" height="16" aria-hidden="true"><circle class="cg-shape" cx="11" cy="10" r="7"/></svg>Addition</li><li><svg class="cg-swatch cg-product" viewBox="0 0 22 20" width="18" height="16" aria-hidden="true"><rect class="cg-shape" x="4" y="3" width="14" height="14" rx="1.5"/></svg>Product</li><li><svg class="cg-swatch cg-scale" viewBox="0 0 22 20" width="18" height="16" aria-hidden="true"><polygon class="cg-shape" points="11,3 20,10 11,17 2,10"/></svg>Constant factor</li><li><svg class="cg-swatch cg-output" viewBox="0 0 22 20" width="18" height="16" aria-hidden="true"><rect class="cg-shape" x="1" y="4" width="20" height="12" rx="1"/></svg>Output</li><li><span class="cg-key-sign" aria-hidden="true">−</span>Subtracted</li></ul></div></div>
+<aside class="cg-program" id="program" aria-label="Program"><section class="ac-panel" id="performance" aria-label="Circuit details"><div class="ac-panel-title"><a href="../../../algorithms/?q=A009108" title="Algorithm A009108">Symmetric times diagonal-plus-skew 2 by 2 multiplication with the second factor&#39;s trace</a></div><dl><div><dt>Object</dt><dd><a href="../../objects/matrix-algebras/">Matrix algebras</a></dd></div><div><dt>Map</dt><dd><a href="../../maps/symmetric-times-diagonal-plus-skew-matrix-multiplication-n2/#circuits">Symmetric times diagonal-plus-skew matrix multiplication, n = 2</a></dd></div><div><dt>In</dt><dd><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mfrac><mrow><mi>n</mi><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mn>2</mn></mfrac></msup><mo>×</mo><msup><mi>R</mi><mfrac><mrow><mi>n</mi><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mn>2</mn></mfrac></msup></mrow><annotation encoding="application/x-tex">R^{\tfrac{n(n+1)}{2}} \times R^{\tfrac{n(n+1)}{2}}</annotation></semantics></math></span><code>(…, 3) × 2</code></dd></div><div><dt>Out</dt><dd><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><msup><mi>n</mi><mn>2</mn></msup></msup></mrow><annotation encoding="application/x-tex">R^{n^2}</annotation></semantics></math></span><code>(…, 4)</code></dd></div></dl><div class="ac-primary"><span><small>Operations</small>19</span><span><small>Products</small>6</span><span><small>Depth</small>4</span></div><div class="ac-secondary"><span><b>13</b> adds / subs</span><span><b>0</b> scalings</span><span><b>0</b> divisions</span></div><div class="ac-use"><div class="ac-use-title">opentanuki <small>Proposed API</small></div><div class="ac-python" title="Proposed Python call with import opentanuki as ot"><code>z = <span>ot.algorithm.get</span>(<wbr><i>circuit</i>=<em>"C009925"</em>)(x, y)</code><button hidden type="button" aria-label="Copy Python for C009925" title="Copy proposed opentanuki call"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button></div><details><summary>Install and run with opentanuki-kernels</summary><p>Requires Git, Python 3.10+, CMake and a C compiler.</p><div class="ac-command"><code>python -m pip install &quot;git+https://github.com/opentanuki/kernels.git&quot;</code><button type="button" hidden aria-label="Copy install command" title="Copy install command"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button></div><div class="ac-command"><code>import opentanuki_kernels as otk
+z = otk.apply(&quot;symmetric-times-diagonal-plus-skew-matrix-multiplication-n2&quot;, x, y, implementation=&quot;I005397&quot;)</code><button type="button" hidden aria-label="Copy kernel call" title="Copy kernel call"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button></div></details></div><span class="sr-only" role="status"></span></section><script defer src="../../../assets/copy-call.js"></script><div class="cg-program-head"><span>Program</span></div>
+<div class="cg-code" tabindex="0"><pre><code><span class="code-line" id="L1"><a class="ln" href="#L1">1</a><span class="kw">input</span> <a href="#n-x1">x1</a> <a href="#n-x2">x2</a> <a href="#n-x3">x3</a></span>
+<span class="code-line" id="L2"><a class="ln" href="#L2">2</a><span class="kw">input</span> <a href="#n-y1">y1</a> <a href="#n-y2">y2</a> <a href="#n-y3">y3</a></span>
+<span class="code-line" id="L3"><a class="ln" href="#L3">3</a><span class="kw">output</span> <a href="#n-out0">c1</a> <a href="#n-out1">c2</a> <a href="#n-out2">c3</a> <a href="#n-out3">c4</a></span>
+<span class="code-line" id="L4"><a class="ln" href="#n4" title="Show in the drawing">4</a>u1 = x2 - x3</span>
+<span class="code-line" id="L5"><a class="ln" href="#n-y3" title="Show in the drawing">5</a>v1 = y3</span>
+<span class="code-line" id="L6"><a class="ln" href="#n6" title="Show in the drawing">6</a>m1 = u1 * v1</span>
+<span class="code-line" id="L7"><a class="ln" href="#n-x2" title="Show in the drawing">7</a>u2 = x2</span>
+<span class="code-line" id="L8"><a class="ln" href="#n8" title="Show in the drawing">8</a>v2 = y1 + y3</span>
+<span class="code-line" id="L9"><a class="ln" href="#n9" title="Show in the drawing">9</a>m2 = u2 * v2</span>
+<span class="code-line" id="L10"><a class="ln" href="#n-x2" title="Show in the drawing">10</a>u3 = x2</span>
+<span class="code-line" id="L11"><a class="ln" href="#n11" title="Show in the drawing">11</a>v3 = y1 - y2</span>
+<span class="code-line" id="L12"><a class="ln" href="#n12" title="Show in the drawing">12</a>m3 = u3 * v3</span>
+<span class="code-line" id="L13"><a class="ln" href="#n-x3" title="Show in the drawing">13</a>u4 = x3</span>
+<span class="code-line" id="L14"><a class="ln" href="#n14" title="Show in the drawing">14</a>v4 = y2 + y3</span>
+<span class="code-line" id="L15"><a class="ln" href="#n15" title="Show in the drawing">15</a>m4 = u4 * v4</span>
+<span class="code-line" id="L16"><a class="ln" href="#n-x1" title="Show in the drawing">16</a>u5 = x1</span>
+<span class="code-line" id="L17"><a class="ln" href="#n17" title="Show in the drawing">17</a>v5 = y1 - y2</span>
+<span class="code-line" id="L18"><a class="ln" href="#n18" title="Show in the drawing">18</a>m5 = u5 * v5</span>
+<span class="code-line" id="L19"><a class="ln" href="#n19" title="Show in the drawing">19</a>u6 = x1 - x2</span>
+<span class="code-line" id="L20"><a class="ln" href="#n-y1" title="Show in the drawing">20</a>v6 = y1</span>
+<span class="code-line" id="L21"><a class="ln" href="#n21" title="Show in the drawing">21</a>m6 = u6 * v6</span>
+<span class="code-line" id="L22"><a class="ln" href="#n22" title="Show in the drawing">22</a>c1 = m3 + m6</span>
+<span class="code-line" id="L23"><a class="ln" href="#n23" title="Show in the drawing">23</a>c2 = m2 - m5 + m6</span>
+<span class="code-line" id="L24"><a class="ln" href="#n24" title="Show in the drawing">24</a>c3 = -m1 + m2 - m4</span>
+<span class="code-line" id="L25"><a class="ln" href="#n25" title="Show in the drawing">25</a>c4 = -m1 + m2 - m3</span></code></pre></div>
+</aside></div>
+<div class="cg-bottom"><a href="https://github.com/opentanuki/database/blob/main/circuits/symmetric-times-diagonal-plus-skew-matrix-multiplication-6-products-n2/symmetric-times-diagonal-plus-skew-matrix-multiplication-6-products-n2.txt">Source ↗</a><a href="symmetric-times-diagonal-plus-skew-matrix-multiplication-6-products-n2.txt" download>symmetric-times-diagonal-plus-skew-matrix-multiplication-6-products-n2.txt ↓</a></div>
+</section>
+</div>
+<script src="../../../assets/circuit.js"></script>
+</main>
+<footer class="site-footer">
+<div class="footer-brand"><span class="brand-wordmark">Open TANUKI</span>Open database for algebraic complexity theory and arithmetic algorithms</div>
+<nav aria-label="Footer"><a href="../../../catalogue/">Catalogue</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a><a href="https://github.com/orgs/opentanuki/repositories">GitHub</a></nav>
+<span class="footer-license">Content CC BY 4.0 · code MIT</span>
+</footer>
+</body>
+</html>

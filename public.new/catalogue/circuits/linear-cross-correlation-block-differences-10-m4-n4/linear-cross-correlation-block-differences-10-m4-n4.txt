@@ -1,0 +1,29 @@
+input a0 a1 a2 a3
+input b0 b1 b2 b3
+output lL lM o2 o3 o4 hM hH
+lL = a3 * b0
+lH = a2 * b1
+lA = a3 - a2
+lB = b0 - b1
+lK = lA * lB
+lT = lL + lH
+lM = lT - lK
+hL = a1 * b2
+hH = a0 * b3
+hA = a1 - a0
+hB = b2 - b3
+hK = hA * hB
+hT = hL + hH
+hM = hT - hK
+w14 = a3 - a1
+w15 = a2 - a0
+w16 = b0 - b2
+w17 = b1 - b3
+rL = w14 * w16
+rH = w15 * w17
+rX = w14 * w17
+rY = w15 * w16
+rM = rX + rY
+o2 = lT + hL - rL
+o4 = hT + lH - rH
+o3 = lM + hM - rM

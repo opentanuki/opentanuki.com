@@ -1,0 +1,21 @@
+input a0 a1 a2 a3
+input b0 b1 b2 b3
+output c0 c1 c2 c3
+u0 = a1 + a3
+u1 = u0 + a2
+v0 = b1 + b2
+v1 = v0 + b3
+p0 = a3 * b2
+p1 = u1 * b1
+p2 = u0 * v0
+p3 = a2 * b3
+p4 = a1 * v1
+h = p2 - p0
+d1 = p3 - p0
+d2 = h - p4
+d3 = h - p1
+p0copy = p0
+c0 = p0 - p0copy
+c1 = 2*d1
+c2 = 2*d2
+c3 = 2*d3

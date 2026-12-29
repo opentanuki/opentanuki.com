@@ -1,0 +1,41 @@
+# Direct circuit of Quaternion sandwich product
+input a0 a1 a2 a3
+input b0 b1 b2
+output o0 o1 o2
+m_a0_a0 = a0 * a0
+m_a0_a0_b0 = m_a0_a0 * b0
+m_a0_a2 = a0 * a2
+m_a0_a2_b2 = m_a0_a2 * b2
+m_a0_a3 = a0 * a3
+m_a0_a3_b1 = m_a0_a3 * b1
+m_a1_a1 = a1 * a1
+m_a1_a1_b0 = m_a1_a1 * b0
+m_a1_a2 = a1 * a2
+m_a1_a2_b1 = m_a1_a2 * b1
+m_a1_a3 = a1 * a3
+m_a1_a3_b2 = m_a1_a3 * b2
+m_a2_a2 = a2 * a2
+m_a2_a2_b0 = m_a2_a2 * b0
+m_a3_a3 = a3 * a3
+m_a3_a3_b0 = m_a3_a3 * b0
+o0 = m_a0_a0_b0 + 2*m_a0_a2_b2 - 2*m_a0_a3_b1 + m_a1_a1_b0 + 2*m_a1_a2_b1 + 2*m_a1_a3_b2 - m_a2_a2_b0 - m_a3_a3_b0
+m_a0_a0_b1 = m_a0_a0 * b1
+m_a0_a1 = a0 * a1
+m_a0_a1_b2 = m_a0_a1 * b2
+m_a0_a3_b0 = m_a0_a3 * b0
+m_a1_a1_b1 = m_a1_a1 * b1
+m_a1_a2_b0 = m_a1_a2 * b0
+m_a2_a2_b1 = m_a2_a2 * b1
+m_a2_a3 = a2 * a3
+m_a2_a3_b2 = m_a2_a3 * b2
+m_a3_a3_b1 = m_a3_a3 * b1
+o1 = m_a0_a0_b1 - 2*m_a0_a1_b2 + 2*m_a0_a3_b0 - m_a1_a1_b1 + 2*m_a1_a2_b0 + m_a2_a2_b1 + 2*m_a2_a3_b2 - m_a3_a3_b1
+m_a0_a0_b2 = m_a0_a0 * b2
+m_a0_a1_b1 = m_a0_a1 * b1
+m_a0_a2_b0 = m_a0_a2 * b0
+m_a1_a1_b2 = m_a1_a1 * b2
+m_a1_a3_b0 = m_a1_a3 * b0
+m_a2_a2_b2 = m_a2_a2 * b2
+m_a2_a3_b1 = m_a2_a3 * b1
+m_a3_a3_b2 = m_a3_a3 * b2
+o2 = m_a0_a0_b2 + 2*m_a0_a1_b1 - 2*m_a0_a2_b0 - m_a1_a1_b2 + 2*m_a1_a3_b0 - m_a2_a2_b2 + 2*m_a2_a3_b1 + m_a3_a3_b2

@@ -1,0 +1,31 @@
+input a0 a1 a2 a3 a4
+input b0 b1 b2 b3 b4
+output c0 c1 c2 c3 c4
+p12 = a1 * b2
+p21 = a2 * b1
+t12 = p12 - p21
+p31 = a3 * b1
+p13 = a1 * b3
+t31 = p31 - p13
+p14 = a1 * b4
+p41 = a4 * b1
+t14 = p14 - p41
+p23 = a2 * b3
+p32 = a3 * b2
+t23 = p23 - p32
+p24 = a2 * b4
+p42 = a4 * b2
+t24 = p24 - p42
+p34 = a3 * b4
+p43 = a4 * b3
+t34 = p34 - p43
+copy = t12
+c0 = t12 - copy
+r1 = t23 - t24 - t34
+c1 = 2*r1
+r2 = t31 - t14 - t34
+c2 = 2*r2
+r3 = t12 - t14 - t24
+c3 = 2*r3
+r4 = t12 + t31 + t23
+c4 = 2*r4

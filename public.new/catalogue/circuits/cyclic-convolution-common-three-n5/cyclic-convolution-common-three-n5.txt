@@ -1,0 +1,45 @@
+input a0 a1 a2 a3 a4
+input b0 b1 b2 b3 b4
+output o0 o1 o2 o3 o4
+au0 = a0 - a1
+au1 = a1 - a2
+au2 = a2 - a3
+au3 = a0 - a4
+au4 = a3 - a4
+au5 = au2 + au0
+au6 = au3 - a2
+au7 = au4 + au0
+au8 = au6 - a1
+bu0 = b0 - b2
+bu1 = b1 - b2
+bu2 = b0 - b3
+bu3 = b1 - b3
+bu4 = b2 - b3
+bu5 = b4 + b0
+bu6 = b0 - b4
+bu7 = b1 - b4
+bu8 = b3 - b4
+bu9 = bu1 - b3
+p0 = au3 * bu8
+p1 = au3 * bu0
+p2 = au5 * bu6
+p3 = au4 * bu2
+p4 = a0 * bu5
+p5 = au7 * bu1
+p6 = au0 * bu0
+p7 = au0 * bu7
+p8 = au1 * bu4
+p9 = a3 * bu9
+p10 = au8 * b1
+p11 = au2 * bu3
+p12 = au1 * bu7
+h0 = p4 - p9 - p10
+h2 = h0 - p1 + p5
+h4 = p3 + h2
+h5 = p12 - p6
+h6 = p7 + h0
+o0 = h6 - p11
+o1 = p5 + h5 + h6
+o2 = p2 + h4 + h5
+o3 = p0 + h4
+o4 = h2 - p8 - p11

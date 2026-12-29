@@ -1,0 +1,37 @@
+input a0 a1 a2 a3 a4 a5 a6 a7
+input b0 b1 b2 b3 b4 b5 b6 b7
+output zero o1 o2 o3 o4 o5 o6 zero
+pa2 = a2 + a5
+pb3 = b3 - b4
+p0 = pa2 * pb3
+c0 = a2 * b3
+d0 = a5 * b4
+c1 = a3 * b2
+d1 = a4 * b5
+f1 = a3 * b5
+g1 = a4 * b2
+w1 = 2*c0 - 2*d0
+o1 = 2*d1 + w1 - 2*c1
+o6 = 2*f1 + w1 - 2*p0 - 2*g1
+c2 = a3 * b1
+d2 = a4 * b6
+f2 = a3 * b6
+g2 = a4 * b1
+c3 = a1 * b3
+d3 = a6 * b4
+f3 = a1 * b4
+g3 = a6 * b3
+o2 = 2*c2 + 2*d2 - 2*c3 - 2*d3
+o5 = 2*f3 + 2*g3 - 2*f2 - 2*g2
+c4 = a1 * b2
+d4 = a6 * b5
+f4 = a1 * b5
+g4 = a6 * b2
+c5 = a2 * b1
+d5 = a5 * b6
+f5 = a2 * b6
+g5 = a5 * b1
+o3 = 2*c4 + 2*d5 - 2*d4 - 2*c5
+o4 = 2*g4 + 2*g5 - 2*f4 - 2*f5
+copy = c5
+zero = c5 - copy

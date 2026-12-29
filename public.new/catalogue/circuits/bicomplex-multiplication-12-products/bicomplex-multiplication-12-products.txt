@@ -1,0 +1,28 @@
+# Bicomplex multiplication z = xy in the basis 1, i1, i2, j, with i1^2 = i2^2 = -1 and j = i1 i2,
+# where x = a0 + a1 i1 + a2 i2 + a3 j, y = b0 + b1 i1 + b2 i2 + b3 j,
+# and z = c0 + c1 i1 + c2 i2 + c3 j.
+input a0 a1 a2 a3
+input b0 b1 b2 b3
+output c0 c1 c2 c3
+at0 = a0 + a3
+at1 = a1 - a2
+bt0 = b0 - b3
+bt1 = b1 - b2
+m0 = a2 * b2
+m1 = at1 * b0
+m2 = at1 * bt1
+m3 = at0 * b0
+m4 = at1 * b3
+m5 = a0 * bt0
+m6 = a3 * b2
+m7 = a0 * b1
+m8 = a1 * bt0
+m9 = at0 * b3
+m10 = a1 * b1
+m11 = at0 * bt1
+ct1 = -m6 + m7 + m8
+ct0 = -m0 + m5 - m10
+c3 = -m2 + m3 - ct0
+c2 = -m1 - m11 + ct1
+c1 = m4 + ct1
+c0 = m9 + ct0

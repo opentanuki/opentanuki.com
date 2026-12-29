@@ -1,0 +1,30 @@
+input x0 x1 x2 x3
+input y0 y1 y2 y3
+output w6 w13 w20 w27
+w1 = x0 * y0
+w2 = x1 * y1
+w3 = x2 * y2
+w4 = x3 * y3
+w5 = w1 + w2 + w3 + w4
+w6 = 2*w1 - w5
+w7 = x0 + x1
+w8 = y0 + y1
+w9 = w7 * w8
+w10 = x2 + x3
+w11 = y3 - y2
+w12 = w10 * w11
+w13 = w9 + w12 - w5 + 2*w3
+w14 = x0 + x2
+w15 = y0 + y2
+w16 = w14 * w15
+w17 = x3 + x1
+w18 = y1 - y3
+w19 = w17 * w18
+w20 = w16 + w19 - w5 + 2*w4
+w21 = x0 + x3
+w22 = y0 + y3
+w23 = w21 * w22
+w24 = x1 + x2
+w25 = y2 - y1
+w26 = w24 * w25
+w27 = w23 + w26 - w5 + 2*w2

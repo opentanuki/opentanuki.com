@@ -1,0 +1,22 @@
+input a0 a1 a2 a3 a4 a5 a6 a7
+constant one = 1
+output scalar dual
+x = a0 - a5
+z = a0 + a5
+y = a4 + a1
+w = a4 - a1
+s = x + y
+t = z + w
+u = a2 + a6
+v = a2 - a6
+h = a3 + a7
+k = a3 - a7
+p = x * z
+q = y * w
+r = s * t
+m = u * v
+n = h * k
+f = a2 * a6
+g = a3 * a7
+scalar = one/2 + p/2 - q/2 + m/2 + n/2
+dual = r - p - q + 2*f + 2*g

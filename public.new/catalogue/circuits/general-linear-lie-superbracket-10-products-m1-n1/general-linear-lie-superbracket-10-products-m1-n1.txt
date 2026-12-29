@@ -1,0 +1,16 @@
+input x0 x1 x2 x3
+input y0 y1 y2 y3
+output z0 z1 z2 z0
+p12 = x1 * y2
+p21 = x2 * y1
+p01 = x0 * y1
+p13 = x1 * y3
+p10 = x1 * y0
+p31 = x3 * y1
+p20 = x2 * y0
+p32 = x3 * y2
+p02 = x0 * y2
+p23 = x2 * y3
+z0 = p12 + p21
+z1 = p01 + p13 - p10 - p31
+z2 = p20 + p32 - p02 - p23

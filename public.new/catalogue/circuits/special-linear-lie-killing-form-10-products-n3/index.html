@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Direct Killing form for the special linear Lie algebra in size three | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/circuit.css">
+<style>
+body:not(.cg-live):has(#n4:target,#L4:target) #n4 .cg-shape,
+body:not(.cg-live):has(#n5:target,#L5:target) #n5 .cg-shape,
+body:not(.cg-live):has(#n6:target,#L6:target) #n6 .cg-shape,
+body:not(.cg-live):has(#n7:target,#L7:target) #n7 .cg-shape,
+body:not(.cg-live):has(#n8:target,#L8:target) #n8 .cg-shape,
+body:not(.cg-live):has(#n9:target,#L9:target) #n9 .cg-shape,
+body:not(.cg-live):has(#n10:target,#L10:target) #n10 .cg-shape,
+body:not(.cg-live):has(#n11:target,#L11:target) #n11 .cg-shape,
+body:not(.cg-live):has(#n12:target,#L12:target) #n12 .cg-shape,
+body:not(.cg-live):has(#n13:target,#L13:target) #n13 .cg-shape,
+body:not(.cg-live):has(#n14:target,#L14:target) #n14 .cg-shape,
+body:not(.cg-live):has(#n15:target,#L15:target) #n15 .cg-shape,
+body:not(.cg-live):has(#n16:target,#L16:target) #n16 .cg-shape { fill: color-mix(in srgb, var(--c) 24%, var(--panel)); stroke: var(--c); stroke-width: 2; }
+body:not(.cg-live):has(#n4:target,#L4:target) #L4,
+body:not(.cg-live):has(#n5:target,#L5:target) #L5,
+body:not(.cg-live):has(#n6:target,#L6:target) #L6,
+body:not(.cg-live):has(#n7:target,#L7:target) #L7,
+body:not(.cg-live):has(#n8:target,#L8:target) #L8,
+body:not(.cg-live):has(#n9:target,#L9:target) #L9,
+body:not(.cg-live):has(#n10:target,#L10:target) #L10,
+body:not(.cg-live):has(#n11:target,#L11:target) #L11,
+body:not(.cg-live):has(#n12:target,#L12:target) #L12,
+body:not(.cg-live):has(#n13:target,#L13:target) #L13,
+body:not(.cg-live):has(#n14:target,#L14:target) #L14,
+body:not(.cg-live):has(#n15:target,#L15:target) #L15,
+body:not(.cg-live):has(#n16:target,#L16:target) #L16,
+body:not(.cg-live):has(#n-x0:target,#n-x1:target,#n-x2:target,#n-x3:target,#n-x4:target,#n-x5:target,#n-x6:target,#n-x7:target) #L1,
+body:not(.cg-live):has(#n-y0:target,#n-y1:target,#n-y2:target,#n-y3:target,#n-y4:target,#n-y5:target,#n-y6:target,#n-y7:target) #L2 { background: var(--accent-soft); box-shadow: inset 3px 0 var(--heading); }
+body:not(.cg-live):has(#n-x0:target) .e-n-x0,
+body:not(.cg-live):has(#n-x1:target) .e-n-x1,
+body:not(.cg-live):has(#n-x2:target) .e-n-x2,
+body:not(.cg-live):has(#n-x3:target) .e-n-x3,
+body:not(.cg-live):has(#n-x4:target) .e-n-x4,
+body:not(.cg-live):has(#n-x5:target) .e-n-x5,
+body:not(.cg-live):has(#n-x6:target) .e-n-x6,
+body:not(.cg-live):has(#n-x7:target) .e-n-x7,
+body:not(.cg-live):has(#n-y0:target) .e-n-y0,
+body:not(.cg-live):has(#n-y1:target) .e-n-y1,
+body:not(.cg-live):has(#n-y2:target) .e-n-y2,
+body:not(.cg-live):has(#n-y3:target) .e-n-y3,
+body:not(.cg-live):has(#n-y4:target) .e-n-y4,
+body:not(.cg-live):has(#n-y5:target) .e-n-y5,
+body:not(.cg-live):has(#n-y6:target) .e-n-y6,
+body:not(.cg-live):has(#n-y7:target) .e-n-y7,
+body:not(.cg-live):has(#n4:target,#L4:target) .e-n4,
+body:not(.cg-live):has(#n5:target,#L5:target) .e-n5,
+body:not(.cg-live):has(#n6:target,#L6:target) .e-n6,
+body:not(.cg-live):has(#n7:target,#L7:target) .e-n7,
+body:not(.cg-live):has(#n8:target,#L8:target) .e-n8,
+body:not(.cg-live):has(#n9:target,#L9:target) .e-n9,
+body:not(.cg-live):has(#n10:target,#L10:target) .e-n10,
+body:not(.cg-live):has(#n11:target,#L11:target) .e-n11,
+body:not(.cg-live):has(#n12:target,#L12:target) .e-n12,
+body:not(.cg-live):has(#n13:target,#L13:target) .e-n13,
+body:not(.cg-live):has(#n14:target,#L14:target) .e-n14,
+body:not(.cg-live):has(#n15:target,#L15:target) .e-n15,
+body:not(.cg-live):has(#n16:target,#L16:target) .e-n16,
+body:not(.cg-live):has(#n-out0:target) .e-n-out0 { stroke: var(--heading); stroke-width: 2; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<div class="cg-page">
+<div class="cg-heading"><div><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Catalogue</a> › <a href="../../objects/special-linear-lie-algebras/">Special linear Lie algebras</a> › <a href="../../maps/special-linear-lie-killing-form/">Special linear Lie algebra Killing form</a> › Direct Killing form for the special linear Lie algebra in size three</nav>
+<h1>Direct Killing form for the special linear Lie algebra in size three</h1><p class="cg-summary">Compute the trace of the matrix product and multiply by six.</p></div>
+<p class="cg-direction">Inputs at the top → outputs at the bottom</p></div>
+<section class="cg-viewer" id="drawing" aria-label="Drawing and program">
+<div class="cg-toolbar"><span class="cg-toolbar-count">C012236 · 13 lines · 10 products</span>
+<span class="cg-toolbar-help js-only">Drag to pan · scroll or pinch to zoom · select a node or a line</span>
+<span class="cg-toolbar-help nojs-only">Scroll the drawing to move around · select a node or a line</span>
+<div class="cg-zoom js-only" role="group" aria-label="Drawing view"><button type="button" id="cg-zoom-out" title="Zoom out" aria-label="Zoom out">−</button><button type="button" id="cg-zoom-in" title="Zoom in" aria-label="Zoom in">+</button><button type="button" id="cg-fit">Fit</button></div></div>
+<div class="cg-workspace"><div class="cg-stage"><div class="cg-viewport" id="cg-viewport"><svg class="cg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 390" width="1010" height="390" aria-labelledby="cg-title"><title id="cg-title">Drawing of the circuit Direct Killing form for the special linear Lie algebra in size three</title><g><path class="cg-edge e-n-x0 e-n4" d="M38.0,41.0 C38.0,63.0 340.5,63.0 340.5,85.0"/><path class="cg-edge e-n-y2 e-n4" d="M672.0,41.0 C672.0,63.0 354.5,63.0 354.5,85.0"/><path class="cg-edge e-n-x1 e-n5" d="M98.0,41.0 C98.0,63.0 424.5,63.0 424.5,85.0"/><path class="cg-edge e-n-y4 e-n5" d="M792.0,41.0 C792.0,63.0 438.5,63.0 438.5,85.0"/><path class="cg-edge e-n-x2 e-n6" d="M158.0,41.0 C158.0,63.0 382.5,63.0 382.5,85.0"/><path class="cg-edge e-n-y0 e-n6" d="M552.0,41.0 C552.0,63.0 396.5,63.0 396.5,85.0"/><path class="cg-edge e-n-x3 e-n7" d="M218.0,41.0 C218.0,63.0 508.5,63.0 508.5,85.0"/><path class="cg-edge e-n-y5 e-n7" d="M852.0,41.0 C852.0,63.0 522.5,63.0 522.5,85.0"/><path class="cg-edge e-n-x4 e-n8" d="M278.0,41.0 C278.0,63.0 466.5,63.0 466.5,85.0"/><path class="cg-edge e-n-y1 e-n8" d="M612.0,41.0 C612.0,63.0 480.5,63.0 480.5,85.0"/><path class="cg-edge e-n-x5 e-n9" d="M338.0,41.0 C338.0,63.0 550.5,63.0 550.5,85.0"/><path class="cg-edge e-n-y3 e-n9" d="M732.0,41.0 C732.0,63.0 564.5,63.0 564.5,85.0"/><path class="cg-edge e-n-x6 e-n10" d="M382.0,41.0 C382.0,63.0 592.5,63.0 592.5,85.0"/><path class="cg-edge e-n-y6 e-n10" d="M896.0,41.0 C896.0,63.0 606.5,63.0 606.5,85.0"/><path class="cg-edge e-n-x6 e-n11" d="M414.0,41.0 C414.0,63.0 634.5,63.0 634.5,85.0"/><path class="cg-edge e-n-y7 e-n11" d="M956.0,41.0 C956.0,63.0 648.5,63.0 648.5,85.0"/><path class="cg-edge e-n-x7 e-n12" d="M442.0,41.0 C442.0,63.0 676.5,63.0 676.5,85.0"/><path class="cg-edge e-n-y6 e-n12" d="M928.0,41.0 C928.0,63.0 690.5,63.0 690.5,85.0"/><path class="cg-edge e-n-x7 e-n13" d="M474.0,41.0 C474.0,63.0 718.5,63.0 718.5,85.0"/><path class="cg-edge e-n-y7 e-n13" d="M988.0,41.0 C988.0,63.0 732.5,63.0 732.5,85.0"/><path class="cg-edge e-n4 e-n14" d="M347.5,107.0 C347.5,125.0 507.0,125.0 507.0,143.1"/><path class="cg-edge e-n5 e-n14" d="M431.5,107.0 C431.5,119.6 518.0,119.6 518.0,132.3"/><path class="cg-edge e-n6 e-n14" d="M389.5,107.0 C389.5,122.0 511.9,122.0 511.9,137.1"/><path class="cg-edge e-n7 e-n14" d="M515.5,107.0 C515.5,117.1 532.6,117.1 532.6,127.2"/><path class="cg-edge e-n8 e-n14" d="M473.5,107.0 C473.5,118.0 525.0,118.0 525.0,128.9"/><path class="cg-edge e-n9 e-n14" d="M557.5,107.0 C557.5,117.1 540.4,117.1 540.4,127.2"/><path class="cg-edge e-n10 e-n14" d="M599.5,107.0 C599.5,118.0 548.0,118.0 548.0,128.9"/><path class="cg-edge e-n13 e-n14" d="M725.5,107.0 C725.5,125.0 566.0,125.0 566.0,143.1"/><path class="cg-edge e-n11 e-n14" d="M641.5,107.0 C641.5,119.6 555.0,119.6 555.0,132.3"/><path class="cg-edge e-n12 e-n14" d="M683.5,107.0 C683.5,122.0 561.1,122.0 561.1,137.1"/><path class="cg-edge e-n14 e-n15" d="M536.5,197.0 C536.5,207.5 536.5,207.5 536.5,218.0"/><path class="cg-edge e-n15 e-n16" d="M536.5,238.0 C536.5,261.0 536.5,261.0 536.5,284.0"/><path class="cg-edge e-n16 e-n-out0" d="M536.5,304.0 C536.5,326.5 536.5,326.5 536.5,349.0"/></g><g><g class="cg-coef"><polygon class="cg-shape" points="569.9,110.8 582.9,118.8 569.9,126.8 556.9,118.8"/><text class="cg-label cg-small" x="569.9" y="118.8">×2</text></g><g class="cg-coef"><polygon class="cg-shape" points="622.1,119.8 635.1,127.8 622.1,135.8 609.1,127.8"/><text class="cg-label cg-small" x="622.1" y="127.8">×2</text></g><g class="cg-negative" transform="translate(591.7841 120.5648)"><circle class="cg-sign-ring e-n11 e-n14" r="5.5"/><path class="cg-sign" d="M-3,0h6"/></g><g class="cg-negative" transform="translate(649.0138 118.5280)"><circle class="cg-sign-ring e-n12 e-n14" r="5.5"/><path class="cg-sign" d="M-3,0h6"/></g></g><g><a class="cg-node cg-input" id="n-x0" href="#L1"><title>input x0</title><rect class="cg-shape" x="18.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="38.0" y="30.0">x0</text></a><a class="cg-node cg-input" id="n-x1" href="#L1"><title>input x1</title><rect class="cg-shape" x="78.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="98.0" y="30.0">x1</text></a><a class="cg-node cg-input" id="n-x2" href="#L1"><title>input x2</title><rect class="cg-shape" x="138.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="158.0" y="30.0">x2</text></a><a class="cg-node cg-input" id="n-x3" href="#L1"><title>input x3</title><rect class="cg-shape" x="198.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="218.0" y="30.0">x3</text></a><a class="cg-node cg-input" id="n-x4" href="#L1"><title>input x4</title><rect class="cg-shape" x="258.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="278.0" y="30.0">x4</text></a><a class="cg-node cg-input" id="n-x5" href="#L1"><title>input x5</title><rect class="cg-shape" x="318.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="338.0" y="30.0">x5</text></a><a class="cg-node cg-input" id="n-x6" href="#L1"><title>input x6</title><rect class="cg-shape" x="378.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="398.0" y="30.0">x6</text></a><a class="cg-node cg-input" id="n-x7" href="#L1"><title>input x7</title><rect class="cg-shape" x="438.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="458.0" y="30.0">x7</text></a><a class="cg-node cg-input" id="n-y0" href="#L2"><title>input y0</title><rect class="cg-shape" x="532.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="552.0" y="30.0">y0</text></a><a class="cg-node cg-input" id="n-y1" href="#L2"><title>input y1</title><rect class="cg-shape" x="592.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="612.0" y="30.0">y1</text></a><a class="cg-node cg-input" id="n-y2" href="#L2"><title>input y2</title><rect class="cg-shape" x="652.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="672.0" y="30.0">y2</text></a><a class="cg-node cg-input" id="n-y3" href="#L2"><title>input y3</title><rect class="cg-shape" x="712.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="732.0" y="30.0">y3</text></a><a class="cg-node cg-input" id="n-y4" href="#L2"><title>input y4</title><rect class="cg-shape" x="772.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="792.0" y="30.0">y4</text></a><a class="cg-node cg-input" id="n-y5" href="#L2"><title>input y5</title><rect class="cg-shape" x="832.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="852.0" y="30.0">y5</text></a><a class="cg-node cg-input" id="n-y6" href="#L2"><title>input y6</title><rect class="cg-shape" x="892.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="912.0" y="30.0">y6</text></a><a class="cg-node cg-input" id="n-y7" href="#L2"><title>input y7</title><rect class="cg-shape" x="952.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="972.0" y="30.0">y7</text></a><a class="cg-node cg-product" id="n4" href="#L4"><title>v0 = x0 * y2</title><rect class="cg-shape" x="336.5" y="85.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="347.5" y="96.0">×</text></a><a class="cg-node cg-product" id="n5" href="#L5"><title>v1 = x1 * y4</title><rect class="cg-shape" x="420.5" y="85.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="431.5" y="96.0">×</text></a><a class="cg-node cg-product" id="n6" href="#L6"><title>v2 = x2 * y0</title><rect class="cg-shape" x="378.5" y="85.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="389.5" y="96.0">×</text></a><a class="cg-node cg-product" id="n7" href="#L7"><title>v3 = x3 * y5</title><rect class="cg-shape" x="504.5" y="85.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="515.5" y="96.0">×</text></a><a class="cg-node cg-product" id="n8" href="#L8"><title>v4 = x4 * y1</title><rect class="cg-shape" x="462.5" y="85.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="473.5" y="96.0">×</text></a><a class="cg-node cg-product" id="n9" href="#L9"><title>v5 = x5 * y3</title><rect class="cg-shape" x="546.5" y="85.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="557.5" y="96.0">×</text></a><a class="cg-node cg-product" id="n10" href="#L10"><title>v6 = x6 * y6</title><rect class="cg-shape" x="588.5" y="85.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="599.5" y="96.0">×</text></a><a class="cg-node cg-product" id="n11" href="#L11"><title>v7 = x6 * y7</title><rect class="cg-shape" x="630.5" y="85.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="641.5" y="96.0">×</text></a><a class="cg-node cg-product" id="n12" href="#L12"><title>v8 = x7 * y6</title><rect class="cg-shape" x="672.5" y="85.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="683.5" y="96.0">×</text></a><a class="cg-node cg-product" id="n13" href="#L13"><title>v9 = x7 * y7</title><rect class="cg-shape" x="714.5" y="85.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="725.5" y="96.0">×</text></a><a class="cg-node cg-add" id="n14" href="#L14"><title>v10 = v0 + v1 + v2 + v3 + v4 + v5 + 2*v6 + 2*v9 - v7 - v8</title><circle class="cg-shape" cx="536.5" cy="162.0" r="35.0"/><text class="cg-label cg-symbol" x="536.5" y="162.0">+</text></a><a class="cg-node cg-scale" id="n15" href="#L15"><title>v11 = 3*v10</title><polygon class="cg-shape" points="536.5,218.0 551.5,228.0 536.5,238.0 521.5,228.0"/><text class="cg-label cg-symbol" x="536.5" y="228.0">×3</text></a><a class="cg-node cg-scale" id="n16" href="#L16"><title>v12 = 2*v11</title><polygon class="cg-shape" points="536.5,284.0 551.5,294.0 536.5,304.0 521.5,294.0"/><text class="cg-label cg-symbol" x="536.5" y="294.0">×2</text></a><a class="cg-node cg-output" id="n-out0" href="#L16"><title>output v12</title><rect class="cg-shape" x="516.5" y="349.0" width="40" height="22" rx="2"/><text class="cg-label" x="536.5" y="360.0">v12</text></a></g></svg></div><div class="cg-key" aria-label="Key to the drawing"><ul><li><svg class="cg-swatch cg-input" viewBox="0 0 22 20" width="18" height="16" aria-hidden="true"><rect class="cg-shape" x="1" y="4" width="20" height="12" rx="4"/></svg>Input</li><li><svg class="cg-swatch cg-add" viewBox="0 0 22 20" width="18" height="16" aria-hidden="true"><circle class="cg-shape" cx="11" cy="10" r="7"/></svg>Addition</li><li><svg class="cg-swatch cg-product" viewBox="0 0 22 20" width="18" height="16" aria-hidden="true"><rect class="cg-shape" x="4" y="3" width="14" height="14" rx="1.5"/></svg>Product</li><li><svg class="cg-swatch cg-scale" viewBox="0 0 22 20" width="18" height="16" aria-hidden="true"><polygon class="cg-shape" points="11,3 20,10 11,17 2,10"/></svg>Constant factor</li><li><svg class="cg-swatch cg-output" viewBox="0 0 22 20" width="18" height="16" aria-hidden="true"><rect class="cg-shape" x="1" y="4" width="20" height="12" rx="1"/></svg>Output</li><li><span class="cg-key-sign" aria-hidden="true">−</span>Subtracted</li></ul></div></div>
+<aside class="cg-program" id="program" aria-label="Program"><section class="ac-panel" id="performance" aria-label="Circuit details"><div class="ac-panel-title"><a href="../../../algorithms/?q=A011357" title="Algorithm A011357">Direct special linear Lie algebra Killing form</a></div><dl><div><dt>Object</dt><dd><a href="../../objects/special-linear-lie-algebras/">Special linear Lie algebras</a></dd></div><div><dt>Map</dt><dd><a href="../../maps/special-linear-lie-killing-form-n3/#circuits">Special linear Lie algebra Killing form, n = 3</a></dd></div><div><dt>In</dt><dd><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="fraktur">s</mi><mi mathvariant="fraktur">l</mi></mrow><mi>n</mi></msub><mo stretchy="false">(</mo><mi>F</mi><mo stretchy="false">)</mo><mo>×</mo><msub><mrow><mi mathvariant="fraktur">s</mi><mi mathvariant="fraktur">l</mi></mrow><mi>n</mi></msub><mo stretchy="false">(</mo><mi>F</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathfrak{sl}_n(F) \times \mathfrak{sl}_n(F)</annotation></semantics></math></span><code>(…, 8) × 2</code></dd></div><div><dt>Out</dt><dd><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi></mrow><annotation encoding="application/x-tex">F</annotation></semantics></math></span><code>(…, 1)</code></dd></div></dl><div class="ac-primary"><span><small>Operations</small>23</span><span><small>Products</small>10</span><span><small>Depth</small>12</span></div><div class="ac-secondary"><span><b>9</b> adds / subs</span><span><b>4</b> scalings</span><span><b>0</b> divisions</span></div><span class="sr-only" role="status"></span></section><div class="cg-program-head"><span>Program</span></div>
+<div class="cg-code" tabindex="0"><pre><code><span class="code-line" id="L1"><a class="ln" href="#L1">1</a><span class="kw">input</span> <a href="#n-x0">x0</a> <a href="#n-x1">x1</a> <a href="#n-x2">x2</a> <a href="#n-x3">x3</a> <a href="#n-x4">x4</a> <a href="#n-x5">x5</a> <a href="#n-x6">x6</a> <a href="#n-x7">x7</a></span>
+<span class="code-line" id="L2"><a class="ln" href="#L2">2</a><span class="kw">input</span> <a href="#n-y0">y0</a> <a href="#n-y1">y1</a> <a href="#n-y2">y2</a> <a href="#n-y3">y3</a> <a href="#n-y4">y4</a> <a href="#n-y5">y5</a> <a href="#n-y6">y6</a> <a href="#n-y7">y7</a></span>
+<span class="code-line" id="L3"><a class="ln" href="#L3">3</a><span class="kw">output</span> <a href="#n-out0">v12</a></span>
+<span class="code-line" id="L4"><a class="ln" href="#n4" title="Show in the drawing">4</a>v0 = x0 * y2</span>
+<span class="code-line" id="L5"><a class="ln" href="#n5" title="Show in the drawing">5</a>v1 = x1 * y4</span>
+<span class="code-line" id="L6"><a class="ln" href="#n6" title="Show in the drawing">6</a>v2 = x2 * y0</span>
+<span class="code-line" id="L7"><a class="ln" href="#n7" title="Show in the drawing">7</a>v3 = x3 * y5</span>
+<span class="code-line" id="L8"><a class="ln" href="#n8" title="Show in the drawing">8</a>v4 = x4 * y1</span>
+<span class="code-line" id="L9"><a class="ln" href="#n9" title="Show in the drawing">9</a>v5 = x5 * y3</span>
+<span class="code-line" id="L10"><a class="ln" href="#n10" title="Show in the drawing">10</a>v6 = x6 * y6</span>
+<span class="code-line" id="L11"><a class="ln" href="#n11" title="Show in the drawing">11</a>v7 = x6 * y7</span>
+<span class="code-line" id="L12"><a class="ln" href="#n12" title="Show in the drawing">12</a>v8 = x7 * y6</span>
+<span class="code-line" id="L13"><a class="ln" href="#n13" title="Show in the drawing">13</a>v9 = x7 * y7</span>
+<span class="code-line" id="L14"><a class="ln" href="#n14" title="Show in the drawing">14</a>v10 = v0 + v1 + v2 + v3 + v4 + v5 + 2*v6 + 2*v9 - v7 - v8</span>
+<span class="code-line" id="L15"><a class="ln" href="#n15" title="Show in the drawing">15</a>v11 = 3*v10</span>
+<span class="code-line" id="L16"><a class="ln" href="#n16" title="Show in the drawing">16</a>v12 = 2*v11</span></code></pre></div>
+</aside></div>
+<div class="cg-bottom"><a href="https://github.com/opentanuki/database/blob/main/circuits/special-linear-lie-killing-form-10-products-n3/special-linear-lie-killing-form-10-products-n3.txt">Source ↗</a><a href="special-linear-lie-killing-form-10-products-n3.txt" download>special-linear-lie-killing-form-10-products-n3.txt ↓</a></div>
+</section>
+</div>
+<script src="../../../assets/circuit.js"></script>
+</main>
+<footer class="site-footer">
+<div class="footer-brand"><span class="brand-wordmark">Open TANUKI</span>Open database for algebraic complexity theory and arithmetic algorithms</div>
+<nav aria-label="Footer"><a href="../../../catalogue/">Catalogue</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a><a href="https://github.com/orgs/opentanuki/repositories">GitHub</a></nav>
+<span class="footer-license">Content CC BY 4.0 · code MIT</span>
+</footer>
+</body>
+</html>

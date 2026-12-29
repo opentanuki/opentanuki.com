@@ -1,0 +1,26 @@
+input a0 a1 a2 a3
+input b0 b1 b2 b3
+output c0 c1 c2 c3
+p = a0 + a3
+r = a1 - a2
+d = b0 - b3
+e = b1 + b2
+s = p + r
+t = b0 + b1
+g0 = p * b0
+g1 = r * b1
+g2 = s * t
+h0 = p * b3
+h1 = r * b2
+h2 = r * b3
+h3 = p * b2
+u0 = a0 * d
+u1 = a1 * e
+u2 = a0 * e
+u3 = a1 * d
+realpart = u0 - u1
+imagpart = u2 + u3
+c0 = h0 + h1 + realpart
+c1 = h2 - h3 + imagpart
+c2 = imagpart + g0 + g1 - g2
+c3 = g0 - g1 - realpart

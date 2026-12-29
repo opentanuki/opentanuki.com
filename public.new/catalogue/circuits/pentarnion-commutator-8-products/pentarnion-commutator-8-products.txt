@@ -1,0 +1,36 @@
+# Pentarnion commutator z = xy - yx in the basis 1, I, J, K, L,
+# where x = a0 + a1 I + a2 J + a3 K + a4 L, y = b0 + b1 I + b2 J + b3 K + b4 L,
+# and z = c0 + c1 I + c2 J + c3 K + c4 L.
+input a0 a1 a2 a3 a4
+input b0 b1 b2 b3 b4
+output c0 c1 c2 c3 c4
+af0 = a2 + a4
+af1 = a3 - a4
+bf2 = b2 + b4
+bf3 = b3 - b4
+m0 = af0 * bf3
+n0 = af1 * bf2
+c1 = 2*m0 - 2*n0
+af4 = a3 + a4
+af5 = a1 + a3
+bf6 = b3 + b4
+bf7 = b1 + b3
+m1 = af4 * bf7
+n1 = af5 * bf6
+c2 = 2*m1 - 2*n1
+af8 = a1 + a4
+af9 = a2 - a4
+bf10 = b1 + b4
+bf11 = b2 - b4
+m2 = af8 * bf11
+n2 = af9 * bf10
+c3 = 2*m2 - 2*n2
+af12 = a1 - a3
+af13 = a2 - a3
+bf14 = b1 - b3
+bf15 = b2 - b3
+m3 = af12 * bf15
+n3 = af13 * bf14
+c4 = 2*m3 - 2*n3
+copy = m0
+c0 = m0 - copy

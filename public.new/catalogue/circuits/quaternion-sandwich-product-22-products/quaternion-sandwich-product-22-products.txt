@@ -1,0 +1,41 @@
+# Sandwich product q v conj(q) = c1 i + c2 j + c3 k of the quaternion q = a0 + a1 i + a2 j + a3 k
+# and the pure quaternion v = b1 i + b2 j + b3 k.
+input a0 a1 a2 a3
+input b1 b2 b3
+output c1 c2 c3
+p11 = a1 * b1
+p22 = a2 * b2
+p33 = a3 * b3
+d1 = p11 + p22
+dd = d1 + p33
+q23 = a2 * b3
+q32 = a3 * b2
+q31 = a3 * b1
+q13 = a1 * b3
+q12 = a1 * b2
+q21 = a2 * b1
+c1x = q23 - q32
+c2x = q31 - q13
+c3x = q12 - q21
+S0 = a0 * a0
+S1 = a1 * a1
+S2 = a2 * a2
+S3 = a3 * a3
+e1 = S0 - S1
+e2 = e1 - S2
+e = e2 - S3
+k1 = dd * a1
+k2 = dd * a2
+k3 = dd * a3
+l1 = a0 * c1x
+l2 = a0 * c2x
+l3 = a0 * c3x
+j1 = k1 + l1
+j2 = k2 + l2
+j3 = k3 + l3
+m1 = e * b1
+m2 = e * b2
+m3 = e * b3
+c1 = m1 + 2*j1
+c2 = m2 + 2*j2
+c3 = m3 + 2*j3

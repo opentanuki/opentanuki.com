@@ -1,0 +1,23 @@
+input x0 x1 x2 x3
+constant theta = root(8*theta^4 - 8*theta^2 + 1, 0.92387953251128675613)
+constant k0 = root(k0 - 2*theta^2 + 1, 0.7071067811865475244008443621048490)
+constant k1 = root(k1 + 4*theta^3 - 4*theta, 0.5411961001461969843997232053663894)
+constant k2 = root(k2 - 4*theta^3 + 2*theta, 1.3065629648763765278566431734271872)
+output w22 w23 w24 w25
+w0 = x0 + x3
+w1 = x0 - x3
+w2 = x1 + x2
+w4 = w0 + w2
+w5 = w0 - w2
+w6 = x0 + x1
+w8 = x2 + x3
+w10 = w6 + w8
+w11 = w6 - w8
+w12 = k0 * w11
+w16 = w10 + w4
+w17 = w1 + w12
+w18 = w1 - w12
+w22 = w16/2
+w23 = k1 * w17
+w24 = k0 * w5
+w25 = k2 * w18

@@ -1,0 +1,28 @@
+input a0 a1 a2 a3
+input b0 b1 b2 b3
+output o0 o1 o2 o3
+a5 = a3 + a1
+b4 = b0 + b2
+pa = a0 * b0
+pb = a3 * b3
+ps = a0 + a3
+pt = b0 + b3
+pc = ps * pt
+p0 = pa + pb
+qa = a2 * b2
+qb = a1 * b1
+qs = a2 + a1
+qt = b2 + b1
+qc = qs * qt
+q0 = qa + qb
+rs = ps + qs
+rt = pt + qt
+d = rs - 2*a5
+ra = d * b4
+rb = a5 * rt
+rc = rs * rt
+r0 = ra + rb
+o0 = p0 + q0
+o2 = r0 - p0
+o3 = pc + qc - o0
+o1 = rc - pc - o2

@@ -1,0 +1,34 @@
+input q0 q1 q2 q3
+input x0 x1 x2 x3
+output y0 y1 y2 y3
+s0 = q3 - q2
+s1 = q0 + q1
+s2 = q0 - q1
+s3 = q3 + q2
+s4 = q3 - q1
+s5 = q3 + q1
+s6 = q0 + q2
+s7 = q0 - q2
+t0 = x0 + x1
+t1 = x0 - x1
+t2 = x2 + x3
+t3 = x2 - x3
+t4 = x0 + x3
+t5 = x0 - x3
+t6 = x1 + x2
+t7 = x1 - x2
+p0 = t0 * s1
+p1 = t1 * s3
+p2 = t2 * s2
+p3 = t3 * s0
+p4 = t4 * s7
+p5 = t5 * s6
+p6 = t6 * s5
+p7 = t7 * s4
+r = p4 + p5 + p6
+twice = p7 + r
+h = twice/2
+y0 = p3 + h - p6
+y1 = p0 + h - r
+y2 = p2 + h - p4
+y3 = p1 + h - p5

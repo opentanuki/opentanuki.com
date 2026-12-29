@@ -1,0 +1,19 @@
+input a0 a1 a2 a3 a4 a5 a6 a7
+output c0 c1 c2 c3 c4 c5 c6 c7
+c0 = 1 / a0
+d2 = a0 * a0
+inv2 = 1 / d2
+c1 = -a1 * inv2
+c2 = -a2 * inv2
+c3 = -a3 * inv2
+c4 = -a4 * inv2
+c5 = -a5 * inv2
+c6 = -a6 * inv2
+d3 = d2 * a0
+inv3 = 1 / d3
+p = a1 * a6
+q = a2 * a5
+r = a3 * a4
+s = a0 * a7
+v = 2*p - 2*q + 2*r - s
+c7 = v * inv3

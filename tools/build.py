@@ -22,6 +22,7 @@ import circuit_pages
 import measurements
 import results
 import figures
+import incremental
 import frontier
 import pages
 import resources
@@ -31,7 +32,7 @@ VERIFICATION = {"lean": "Lean-verified", "sat": "SAT-certified", "literature": "
 
 
 def read_yaml(path):
-    return yaml.safe_load(path.read_text(encoding="utf-8"))
+    return incremental.read_yaml(path)
 
 
 def versioned(database, kind):
@@ -98,7 +99,7 @@ def publish_census(family, path, out):
         data = folder / "census" / f"f{q}"
         data.mkdir(parents=True, exist_ok=True)
         for name in (census["table"], census["generator"]):
-            shutil.copyfile(path.parent / name, folder / name)
+            incremental.copy(path.parent / name, folder / name)
         with gzip.open(path.parent / census["table"], "rt", encoding="utf-8", newline="") as handle:
             reader = csv.reader(handle)
             header = next(reader)
@@ -120,11 +121,11 @@ def publish_census(family, path, out):
             rows, values = [rows[i] for i in order], [values[i] for i in order]
         chunks = [rows] if len(rows) <= CHUNK_ROWS * 20 else [rows[i:i + CHUNK_ROWS] for i in range(0, len(rows), CHUNK_ROWS)]
         for number, chunk in enumerate(chunks):
-            (data / f"{number}.csv").write_text("".join(",".join(row) + "\n" for row in chunk), encoding="utf-8")
+            incremental.write(data / f"{number}.csv", "".join(",".join(row) + "\n" for row in chunk))
         meta = {"field": q, "dimension": d, "key": census["key"], "header": header,
                 "columns": {name: census["columns"][name] for name in header},
                 "starts": [values[i * len(chunks[0])] for i in range(len(chunks))] if len(chunks) > 1 else [0]}
-        (data / "meta.json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
+        incremental.write(data / "meta.json", json.dumps(meta, ensure_ascii=False))
         stats.append({"census": census, "classes": len(rows), "laws": laws, "counts": counts})
     return stats
 
@@ -385,9 +386,8 @@ def page_additions(database, paths):
         if subprocess.check_output(["git", "rev-parse", "--is-shallow-repository"], cwd=database,
                                    text=True, stderr=subprocess.DEVNULL).strip() != "false":
             return {}
-        log = subprocess.check_output(
-            ["git", "log", "--format=@%ct", "--name-status", "--find-renames", "--diff-filter=AR",
-             "--", "objects", "maps"], cwd=database, text=True, stderr=subprocess.DEVNULL)
+        log = incremental.git_log(database, "--format=@%ct", "--name-status", "--find-renames", "--diff-filter=AR",
+                                  "--", "objects", "maps")
     except (OSError, subprocess.CalledProcessError):
         return {}
     pending = {path.relative_to(database).as_posix(): r["id"] for r, path in paths}
@@ -471,18 +471,20 @@ def catalogue_page(model, settings, preview):
         body = f'<ul class="entry-list">{rows}</ul>' if members else '<p class="empty">No entries yet.</p>'
         # a small icon drawn from the category's figure leads each card
         icon = figures.category_icon(category)
-        families.append(f'<details class="family{" with-icon" if icon else ""}"><summary>{icon}<span class="family-title">{escape(category["title"])}</span>'
-                        f'<span class="family-count">{len(members):,}</span>{status_bar([o["status"] for o in members])}</summary>{body}</details>')
+        # one name per grid lets a single card stay open, and the open card's list floats over the cards below it
+        families.append(f'<details class="family{" with-icon" if icon else ""}" name="objects"><summary>{icon}<span class="family-title">{escape(category["title"])}</span>'
+                        f'<span class="family-count">{len(members):,}</span>{status_bar([o["status"] for o in members])}</summary>'
+                        f'<div class="family-panel">{body}</div></details>')
 
     types = defaultdict(list)
     for m in maps:
         types[map_type_label(settings, m["type"])].append(m)
     type_boxes = "".join(
-        f'<details class="family"><summary><span class="family-title">{escape(label)}</span><span class="family-count">{len(group):,}</span>'
-        f'{status_bar([m["status"] for m in group])}</summary><ul class="entry-list">'
+        f'<details class="family" name="maps"><summary><span class="family-title">{escape(label)}</span><span class="family-count">{len(group):,}</span>'
+        f'{status_bar([m["status"] for m in group])}</summary><div class="family-panel"><ul class="entry-list">'
         + "".join(f'<li>{dot(m["status"])}<a href="{href("map", m)}">{escape(m["name"])}</a>{preview_mark(m)}'
                   f'<span class="entry-meta">{escape(m["format"])}</span></li>' for m in sorted(group, key=pages.map_order)[:CARD_ENTRIES])
-        + show_all(len(group), f"type={slug(label)}") + "</ul></details>" for label, group in sorted(types.items(), key=lambda item: (-len(item[1]), item[0].casefold())))
+        + show_all(len(group), f"type={slug(label)}") + "</ul></div></details>" for label, group in sorted(types.items(), key=lambda item: (-len(item[1]), item[0].casefold())))
 
     object_ids = {o["id"] for o in objects}
     recent_rows = []
@@ -802,8 +804,7 @@ def write_record_pages(database, settings, out, extra, graphs, objects, maps, re
         documents["results/periodic-table/index.html"] = pages.periodic_table_page(read_yaml(table_path), data, math)
     results.publish(out, database, data, references, settings, table_path.is_file(), release)
     for path, text in math.finish(documents).items():
-        (out / path).parent.mkdir(parents=True, exist_ok=True)
-        (out / path).write_text(text, encoding="utf-8")
+        incremental.write(out / path, text)
 
 
 def home_page():
@@ -832,8 +833,7 @@ def link_graphs(graphs, folder):
 
 def write_page(out, name, text):
     """A top-level page, written as the index of its own folder so that its address is name/ rather than a file."""
-    (out / name).mkdir(parents=True, exist_ok=True)
-    (out / name / "index.html").write_text(text, encoding="utf-8")
+    incremental.write(out / name / "index.html", text)
 
 
 def main():
@@ -891,21 +891,25 @@ def main():
         add_algebra_search(model, read_yaml(ROOT / "preview/algebra-search.yml"))
     out = args.output
     (out / "assets").mkdir(parents=True, exist_ok=True)
-    (out / "index.html").write_text(home_page(), encoding="utf-8")
+    # every file goes through one writer, which skips unchanged files and removes the ones no longer built
+    incremental.output = incremental.Output(out)
+    incremental.write(out / "index.html", home_page())
     write_page(out, "catalogue", catalogue_page(model, settings, preview))
     write_page(out, "catalogue/all", all_page(model, preview))
     write_page(out, "graphs", graphs_page(args.graphs.resolve(), preview))
     link_graphs(args.graphs.resolve(), out / "graphs")
     write_record_pages(database, settings, out, extra, args.graphs.resolve(), objects, maps, result_records,
                        verifications, verified_theorems, release, args.circuit_graph.resolve())
-    (out / "assets/search-index.js").write_text(search_index(model, settings), encoding="utf-8")
+    incremental.write(out / "assets/search-index.js", search_index(model, settings))
     write_page(out, "catalogue/search", search_page(preview, settings))
     write_page(out, "resources", resources.resources_page())
     write_page(out, "about", page("About", '<section class="hero"><h1>About</h1></section>', "about", False, root="../"))
     for name in ("results.js", "algorithms.js", "algorithm-cards.js", "copy-call.js", "site.css", "search.js", "census.js", "opentanuki.png", "open-tanuki-celestial-atlas.svg"):
-        shutil.copyfile(ROOT / "assets" / name, out / "assets" / name)
-    shutil.copytree(ROOT / "assets/fonts", out / "assets/fonts", dirs_exist_ok=True)
-    print(f"Built {out} with {len(model['objects'])} objects, {len(model['maps'])} maps, and {len(model['results'])} results")
+        incremental.copy(ROOT / "assets" / name, out / "assets" / name)
+    incremental.copytree(ROOT / "assets/fonts", out / "assets/fonts")
+    changes = incremental.output.finish()
+    print(f"Built {out} with {len(model['objects'])} objects, {len(model['maps'])} maps, and {len(model['results'])} results; "
+          f"{changes['written']} of {changes['files']} files changed, {changes['removed']} removed")
 
 
 if __name__ == "__main__":

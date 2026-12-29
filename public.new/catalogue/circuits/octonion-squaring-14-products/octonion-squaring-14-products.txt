@@ -1,0 +1,23 @@
+# Octonion squaring z = x^2 in the Cayley-Dickson basis e0, ..., e7,
+# where x = a0 e0 + a1 e1 + a2 e2 + a3 e3 + a4 e4 + a5 e5 + a6 e6 + a7 e7
+# and z = c0 e0 + c1 e1 + c2 e2 + c3 e3 + c4 e4 + c5 e5 + c6 e6 + c7 e7.
+input a0 a1 a2 a3 a4 a5 a6 a7
+output c0 c1 c2 c3 c4 c5 c6 c7
+p = a0 + a1
+q = a0 - a1
+u0 = p * q
+u2 = a2 * a2
+u3 = a3 * a3
+u4 = a4 * a4
+u5 = a5 * a5
+u6 = a6 * a6
+u7 = a7 * a7
+c0 = u0 - u2 - u3 - u4 - u5 - u6 - u7
+t = 2*a0
+c1 = t * a1
+c2 = t * a2
+c3 = t * a3
+c4 = t * a4
+c5 = t * a5
+c6 = t * a6
+c7 = t * a7

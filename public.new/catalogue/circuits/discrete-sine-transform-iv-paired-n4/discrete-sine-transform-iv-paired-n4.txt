@@ -1,0 +1,27 @@
+input a0 a1 a2 a3
+constant c1 = root(128*c1^8 - 256*c1^6 + 160*c1^4 - 32*c1^2 + 1, 0.98078528040323044913)
+constant c3 = root(c3 - 4*c1^3 + 3*c1, 0.83146961230254523708)
+constant c5 = root(c5 - 16*c1^5 + 20*c1^3 - 5*c1, 0.55557023301960222474)
+constant c7 = root(c7 - 64*c1^7 + 112*c1^5 - 56*c1^3 + 7*c1, 0.19509032201612826785)
+constant h = root(h - 8*c1^4 + 8*c1^2 - 1, 0.70710678118654752440)
+output o0 o1 o2 o3
+s = a2 + a1
+t = a2 - a1
+v = h * s
+w = h * t
+u0 = a3 + v
+u1 = a3 - v
+z0 = a0 + w
+z1 = a0 - w
+p0 = c1 * u0
+q0 = c7 * z0
+p3 = c7 * u0
+q3 = c1 * z0
+p1 = c3 * u1
+q1 = c5 * z1
+p2 = c5 * u1
+q2 = c3 * z1
+o0 = p0 + q0
+o3 = q3 - p3
+o1 = q1 - p1
+o2 = p2 + q2

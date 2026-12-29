@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Binary linear layer | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Catalogue</a> › Binary linear layer</nav>
+<div class="article-top">
+<header class="article-head"><h1>Binary linear layer</h1><p class="record-id">Map M001400</p></header>
+<ul class="tags" aria-label="Classification"><li><span class="tag-label">Domain</span>Field with 2 elements</li><li><span class="tag-label">Kind</span>Linear</li><li><span class="tag-label">Format</span>n×m</li></ul>
+<section class="lead"><p>The linear map of n bits to m bits given by a fixed binary matrix, the form of the linear layer of a block cipher or a hash function, computed with exclusive ors alone.</p></section>
+</div>
+<section id="further-reading"><h2>Further reading</h2><ul class="link-list"><li><a href="https://en.wikipedia.org/wiki/Rijndael_MixColumns">Rijndael MixColumns, Wikipedia</a></li></ul></section>
+<section id="definitions"><h2>Definitions and conventions</h2><h3>Inputs and output</h3><p>The map <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>↦</mo><mi>A</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">x \mapsto Ax</annotation></semantics></math></span> takes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>K</mi><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">K^{n}</annotation></semantics></math></span>, over a base ring <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math></span> that is one of the field with 2 elements, and its values lie in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>K</mi><mi>m</mi></msup></mrow><annotation encoding="application/x-tex">K^{m}</annotation></semantics></math></span>.</p><h3>Definition</h3><p>Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mo stretchy="false">(</mo><msub><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">A = (A_{ij})</annotation></semantics></math></span> with entries in the field <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math></span> with two elements, so that each output bit is the exclusive or of the input bits selected by a row of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span>:</p><p class="display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub><mo><mi mathvariant="normal">≔</mi></mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mtext> </mtext><msub><mi>x</mi><mi>j</mi></msub><mtext> </mtext><mo separator="true">,</mo><mspace width="2em"/><mn>1</mn><mo>≤</mo><mi>i</mi><mo>≤</mo><mi>m</mi><mtext> </mtext><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">y_i \coloneqq \sum_{j=1}^{n} A_{ij}\,x_j\,, \qquad 1 \le i \le m\,.</annotation></semantics></math></span></p><p class="sources">Sources: <a class="cite" href="#ref-1">[1]</a>.</p><h3>Lean definition</h3><p>The module <code>Catalogue.Maps.BinaryLinearLayer</code> of the Lean library defines the map as follows <a class="cite" href="#ref-2">[2]</a>.</p><pre class="lean"><code><span class="doc">/-- The binary linear layer of the fixed `m × n` matrix `A` over the field with two elements, the
+linear map `x ↦ y` with `y_i := ∑ j, A_{ij} x_j`. The record asks for `n, m ≥ 1`; the definition
+also accepts `0`. -/</span>
+<span class="kw">def</span> binaryLinearLayer (n m : ℕ) (A : Matrix (Fin m) (Fin n) (ZMod 2)) :
+    (Fin n → ZMod 2) →ₗ[ZMod 2] (Fin m → ZMod 2) :=
+  A.mulVecLin</code></pre><p class="lean-source"><a href="https://github.com/opentanuki/lean-proofs/blob/e6f0bd8d6a021744a032898dd330280772876b38/definitions/Catalogue/Maps/BinaryLinearLayer.lean#L8-L13"><code>Catalogue.binaryLinearLayer</code></a>, lines 8 to 13 of <code>definitions/Catalogue/Maps/BinaryLinearLayer.lean</code></p></section>
+<section id="related"><h2>Related maps</h2><h3>Specializations</h3><table class="data-table properties specializations"><tbody><tr><th scope="row"><a href="../../maps/keccak-theta/">Keccak theta</a></th><td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1600</mn></mrow><annotation encoding="application/x-tex">n = 1600</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>1600</mn></mrow><annotation encoding="application/x-tex">m = 1600</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span>: the matrix of Keccak theta on 1600 bits</td></tr><tr><th scope="row"><a href="../../maps/mds-matrix-multiplication/">MDS matrix multiplication</a></th><td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mi>k</mi><mi>e</mi></mrow><annotation encoding="application/x-tex">n = k e</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mi>k</mi><mi>e</mi></mrow><annotation encoding="application/x-tex">m = k e</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span>: the binary matrix of multiplication by M in the basis 1, y, ..., y^(e-1) of each entry</td></tr></tbody></table></section>
+<section id="complexity"><h2>Computational complexity</h2><h3>Arithmetic complexity</h3><p class="note">No arithmetic complexity results are recorded yet.</p></section>
+
+<section id="references"><h2>References</h2><ol class="references"><li id="ref-1">Daemen, J., &amp; Rijmen, V. (2020). <i>The Design of Rijndael: The Advanced Encryption Standard (AES) (2nd ed.)</i>. Springer. <a href="https://doi.org/10.1007/978-3-662-60769-5">https://doi.org/10.1007/978-3-662-60769-5</a></li><li id="ref-2">Open TANUKI. (2026). <i>lean-proofs</i> [Lean formalization]. <a href="https://github.com/opentanuki/lean-proofs">https://github.com/opentanuki/lean-proofs</a></li></ol></section>
+</article>
+</main>
+<footer class="site-footer">
+<div class="footer-brand"><span class="brand-wordmark">Open TANUKI</span>Open database for algebraic complexity theory and arithmetic algorithms</div>
+<nav aria-label="Footer"><a href="../../../catalogue/">Catalogue</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a><a href="https://github.com/orgs/opentanuki/repositories">GitHub</a></nav>
+<span class="footer-license">Content CC BY 4.0 · code MIT</span>
+</footer>
+</body>
+</html>

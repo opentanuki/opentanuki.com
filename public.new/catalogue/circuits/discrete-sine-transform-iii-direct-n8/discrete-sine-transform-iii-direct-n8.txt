@@ -1,0 +1,39 @@
+# Direct circuit of Discrete sine transform of type III
+input a0 a1 a2 a3 a4 a5 a6 a7
+constant c1 = root(128*c1^8 - 256*c1^6 + 160*c1^4 - 32*c1^2 + 1, 0.98078528040323044913)
+constant c2 = root(c2 - 2*c1^2 + 1, 0.92387953251128675613)
+constant c3 = root(c3 - 4*c1^3 + 3*c1, 0.83146961230254523708)
+constant c4 = root(c4 - 8*c1^4 + 8*c1^2 - 1, 0.70710678118654752440)
+constant c5 = root(c5 - 16*c1^5 + 20*c1^3 - 5*c1, 0.55557023301960222474)
+constant c6 = root(c6 - 32*c1^6 + 48*c1^4 - 18*c1^2 + 1, 0.38268343236508977173)
+constant c7 = root(c7 - 64*c1^7 + 112*c1^5 - 56*c1^3 + 7*c1, 0.19509032201612826785)
+output o0 o1 o2 o3 o4 o5 o6 o7
+m_c7_a0 = c7 * a0
+m_c6_a1 = c6 * a1
+m_c5_a2 = c5 * a2
+m_c4_a3 = c4 * a3
+m_c3_a4 = c3 * a4
+m_c2_a5 = c2 * a5
+m_c1_a6 = c1 * a6
+o0 = m_c7_a0 + m_c6_a1 + m_c5_a2 + m_c4_a3 + m_c3_a4 + m_c2_a5 + m_c1_a6 + a7/2
+m_c5_a0 = c5 * a0
+m_c2_a1 = c2 * a1
+m_c1_a2 = c1 * a2
+m_c7_a4 = c7 * a4
+m_c6_a5 = c6 * a5
+m_c3_a6 = c3 * a6
+o1 = m_c5_a0 + m_c2_a1 + m_c1_a2 + m_c4_a3 + m_c7_a4 - m_c6_a5 - m_c3_a6 - a7/2
+m_c3_a0 = c3 * a0
+m_c7_a2 = c7 * a2
+m_c1_a4 = c1 * a4
+m_c5_a6 = c5 * a6
+o2 = m_c3_a0 + m_c2_a1 + m_c7_a2 - m_c4_a3 - m_c1_a4 - m_c6_a5 + m_c5_a6 + a7/2
+m_c1_a0 = c1 * a0
+m_c3_a2 = c3 * a2
+m_c5_a4 = c5 * a4
+m_c7_a6 = c7 * a6
+o3 = m_c1_a0 + m_c6_a1 - m_c3_a2 - m_c4_a3 + m_c5_a4 + m_c2_a5 - m_c7_a6 - a7/2
+o4 = m_c1_a0 - m_c6_a1 - m_c3_a2 + m_c4_a3 + m_c5_a4 - m_c2_a5 - m_c7_a6 + a7/2
+o5 = m_c3_a0 - m_c2_a1 + m_c7_a2 + m_c4_a3 - m_c1_a4 + m_c6_a5 + m_c5_a6 - a7/2
+o6 = m_c5_a0 - m_c2_a1 + m_c1_a2 - m_c4_a3 + m_c7_a4 + m_c6_a5 - m_c3_a6 + a7/2
+o7 = m_c7_a0 - m_c6_a1 + m_c5_a2 - m_c4_a3 + m_c3_a4 - m_c2_a5 + m_c1_a6 - a7/2

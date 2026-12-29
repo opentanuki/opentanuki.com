@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Discrete cosine transform of type II with zero products for n = 4 | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/circuit.css">
+<style>
+body:not(.cg-live):has(#n-theta:target,#L2:target) #n-theta .cg-shape,
+body:not(.cg-live):has(#n-k0:target,#L3:target) #n-k0 .cg-shape,
+body:not(.cg-live):has(#n-k1:target,#L4:target) #n-k1 .cg-shape,
+body:not(.cg-live):has(#n-k2:target,#L5:target) #n-k2 .cg-shape,
+body:not(.cg-live):has(#n7:target,#L7:target) #n7 .cg-shape,
+body:not(.cg-live):has(#n8:target,#L8:target) #n8 .cg-shape,
+body:not(.cg-live):has(#n9:target,#L9:target) #n9 .cg-shape,
+body:not(.cg-live):has(#n10:target,#L10:target) #n10 .cg-shape,
+body:not(.cg-live):has(#n11:target,#L11:target) #n11 .cg-shape,
+body:not(.cg-live):has(#n12:target,#L12:target) #n12 .cg-shape,
+body:not(.cg-live):has(#n13:target,#L13:target) #n13 .cg-shape,
+body:not(.cg-live):has(#n14:target,#L14:target) #n14 .cg-shape,
+body:not(.cg-live):has(#n15:target,#L15:target) #n15 .cg-shape,
+body:not(.cg-live):has(#n16:target,#L16:target) #n16 .cg-shape,
+body:not(.cg-live):has(#n17:target,#L17:target) #n17 .cg-shape,
+body:not(.cg-live):has(#n18:target,#L18:target) #n18 .cg-shape,
+body:not(.cg-live):has(#n19:target,#L19:target) #n19 .cg-shape,
+body:not(.cg-live):has(#n20:target,#L20:target) #n20 .cg-shape,
+body:not(.cg-live):has(#n21:target,#L21:target) #n21 .cg-shape,
+body:not(.cg-live):has(#n22:target,#L22:target) #n22 .cg-shape,
+body:not(.cg-live):has(#n23:target,#L23:target) #n23 .cg-shape { fill: color-mix(in srgb, var(--c) 24%, var(--panel)); stroke: var(--c); stroke-width: 2; }
+body:not(.cg-live):has(#n-theta:target,#L2:target) #L2,
+body:not(.cg-live):has(#n-theta:target,#L2:target) #cg-const-theta,
+body:not(.cg-live):has(#n-k0:target,#L3:target) #L3,
+body:not(.cg-live):has(#n-k0:target,#L3:target) #cg-const-k0,
+body:not(.cg-live):has(#n-k1:target,#L4:target) #L4,
+body:not(.cg-live):has(#n-k1:target,#L4:target) #cg-const-k1,
+body:not(.cg-live):has(#n-k2:target,#L5:target) #L5,
+body:not(.cg-live):has(#n-k2:target,#L5:target) #cg-const-k2,
+body:not(.cg-live):has(#n7:target,#L7:target) #L7,
+body:not(.cg-live):has(#n8:target,#L8:target) #L8,
+body:not(.cg-live):has(#n9:target,#L9:target) #L9,
+body:not(.cg-live):has(#n10:target,#L10:target) #L10,
+body:not(.cg-live):has(#n11:target,#L11:target) #L11,
+body:not(.cg-live):has(#n12:target,#L12:target) #L12,
+body:not(.cg-live):has(#n13:target,#L13:target) #L13,
+body:not(.cg-live):has(#n14:target,#L14:target) #L14,
+body:not(.cg-live):has(#n15:target,#L15:target) #L15,
+body:not(.cg-live):has(#n16:target,#L16:target) #L16,
+body:not(.cg-live):has(#n17:target,#L17:target) #L17,
+body:not(.cg-live):has(#n18:target,#L18:target) #L18,
+body:not(.cg-live):has(#n19:target,#L19:target) #L19,
+body:not(.cg-live):has(#n20:target,#L20:target) #L20,
+body:not(.cg-live):has(#n21:target,#L21:target) #L21,
+body:not(.cg-live):has(#n22:target,#L22:target) #L22,
+body:not(.cg-live):has(#n23:target,#L23:target) #L23,
+body:not(.cg-live):has(#n-x0:target,#n-x1:target,#n-x2:target,#n-x3:target) #L1 { background: var(--accent-soft); box-shadow: inset 3px 0 var(--heading); }
+body:not(.cg-live):has(#n-x0:target) .e-n-x0,
+body:not(.cg-live):has(#n-x1:target) .e-n-x1,
+body:not(.cg-live):has(#n-x2:target) .e-n-x2,
+body:not(.cg-live):has(#n-x3:target) .e-n-x3,
+body:not(.cg-live):has(#n-theta:target,#L2:target) .e-n-theta,
+body:not(.cg-live):has(#n-k0:target,#L3:target) .e-n-k0,
+body:not(.cg-live):has(#n-k1:target,#L4:target) .e-n-k1,
+body:not(.cg-live):has(#n-k2:target,#L5:target) .e-n-k2,
+body:not(.cg-live):has(#n7:target,#L7:target) .e-n7,
+body:not(.cg-live):has(#n8:target,#L8:target) .e-n8,
+body:not(.cg-live):has(#n9:target,#L9:target) .e-n9,
+body:not(.cg-live):has(#n10:target,#L10:target) .e-n10,
+body:not(.cg-live):has(#n11:target,#L11:target) .e-n11,
+body:not(.cg-live):has(#n12:target,#L12:target) .e-n12,
+body:not(.cg-live):has(#n13:target,#L13:target) .e-n13,
+body:not(.cg-live):has(#n14:target,#L14:target) .e-n14,
+body:not(.cg-live):has(#n15:target,#L15:target) .e-n15,
+body:not(.cg-live):has(#n16:target,#L16:target) .e-n16,
+body:not(.cg-live):has(#n17:target,#L17:target) .e-n17,
+body:not(.cg-live):has(#n18:target,#L18:target) .e-n18,
+body:not(.cg-live):has(#n19:target,#L19:target) .e-n19,
+body:not(.cg-live):has(#n20:target,#L20:target) .e-n20,
+body:not(.cg-live):has(#n21:target,#L21:target) .e-n21,
+body:not(.cg-live):has(#n22:target,#L22:target) .e-n22,
+body:not(.cg-live):has(#n23:target,#L23:target) .e-n23,
+body:not(.cg-live):has(#n-out0:target) .e-n-out0,
+body:not(.cg-live):has(#n-out1:target) .e-n-out1,
+body:not(.cg-live):has(#n-out2:target) .e-n-out2,
+body:not(.cg-live):has(#n-out3:target) .e-n-out3 { stroke: var(--heading); stroke-width: 2; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<div class="cg-page">
+<div class="cg-heading"><div><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Catalogue</a> › <a href="../../maps/discrete-cosine-transform-ii/">Discrete cosine transform of type II</a> › Discrete cosine transform of type II with zero products for n = 4</nav>
+<h1>Discrete cosine transform of type II with zero products for n = 4</h1><p class="cg-summary">Zero products and seventeen operations in all.</p></div>
+<p class="cg-direction">Inputs at the top → outputs at the bottom</p></div>
+<section class="cg-viewer" id="drawing" aria-label="Drawing and program">
+<div class="cg-toolbar"><span class="cg-toolbar-count">C010105 · 17 lines · 0 products</span>
+<span class="cg-toolbar-help js-only">Drag to pan · scroll or pinch to zoom · select a node or a line</span>
+<span class="cg-toolbar-help nojs-only">Scroll the drawing to move around · select a node or a line</span>
+<div class="cg-zoom js-only" role="group" aria-label="Drawing view"><button type="button" id="cg-zoom-out" title="Zoom out" aria-label="Zoom out">−</button><button type="button" id="cg-zoom-in" title="Zoom in" aria-label="Zoom in">+</button><button type="button" id="cg-fit">Fit</button></div></div>
+<div class="cg-workspace"><div class="cg-stage"><div class="cg-viewport" id="cg-viewport"><svg class="cg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 495 456" width="495" height="456" aria-labelledby="cg-title"><title id="cg-title">Drawing of the circuit Discrete cosine transform of type II with zero products for n = 4</title><g><path class="cg-edge e-n-x0 e-n7" d="M22.0,41.0 C22.0,65.5 38.9,65.5 38.9,90.1"/><path class="cg-edge e-n-x3 e-n7" d="M202.0,41.0 C202.0,65.5 57.4,65.5 57.4,90.1"/><path class="cg-edge e-n-x0 e-n8" d="M54.0,41.0 C54.0,65.5 206.9,65.5 206.9,90.1"/><path class="cg-edge e-n-x3 e-n8" d="M234.0,41.0 C234.0,65.5 225.4,65.5 225.4,90.1"/><path class="cg-edge e-n-x1 e-n9" d="M82.0,41.0 C82.0,65.5 80.9,65.5 80.9,90.1"/><path class="cg-edge e-n-x2 e-n9" d="M142.0,41.0 C142.0,65.5 99.4,65.5 99.4,90.1"/><path class="cg-edge e-n7 e-n10" d="M40.3,103.7 C40.3,129.9 29.9,129.9 29.9,156.1"/><path class="cg-edge e-n9 e-n10" d="M82.3,103.7 C82.3,129.9 48.4,129.9 48.4,156.1"/><path class="cg-edge e-n7 e-n11" d="M56.1,103.7 C56.1,129.9 144.4,129.9 144.4,156.1"/><path class="cg-edge e-n9 e-n11" d="M98.1,103.7 C98.1,129.9 162.9,129.9 162.9,156.1"/><path class="cg-edge e-n-x0 e-n12" d="M38.0,41.0 C38.0,65.5 122.9,65.5 122.9,90.1"/><path class="cg-edge e-n-x1 e-n12" d="M114.0,41.0 C114.0,65.5 141.4,65.5 141.4,90.1"/><path class="cg-edge e-n-x2 e-n13" d="M174.0,41.0 C174.0,65.5 164.9,65.5 164.9,90.1"/><path class="cg-edge e-n-x3 e-n13" d="M218.0,41.0 C218.0,65.5 183.4,65.5 183.4,90.1"/><path class="cg-edge e-n12 e-n14" d="M124.3,103.7 C124.3,129.9 71.9,129.9 71.9,156.1"/><path class="cg-edge e-n13 e-n14" d="M166.3,103.7 C166.3,129.9 90.4,129.9 90.4,156.1"/><path class="cg-edge e-n12 e-n15" d="M140.1,103.7 C140.1,129.9 197.4,129.9 197.4,156.1"/><path class="cg-edge e-n13 e-n15" d="M182.1,103.7 C182.1,129.9 215.9,129.9 215.9,156.1"/><path class="cg-edge e-n15 e-n16 e-n-k0" d="M206.7,173.0 C206.7,195.5 206.7,195.5 206.7,218.0"/><path class="cg-edge e-n14 e-n17" d="M81.2,173.0 C81.2,197.5 69.4,197.5 69.4,222.1"/><path class="cg-edge e-n10 e-n17" d="M39.2,173.0 C39.2,197.5 50.9,197.5 50.9,222.1"/><path class="cg-edge e-n8 e-n18" d="M208.3,103.7 C208.3,132.8 120.2,132.8 120.2,162.0 C120.2,195.0 120.2,195.0 120.2,228.0 C120.2,258.0 110.9,258.0 110.9,288.1"/><path class="cg-edge e-n16 e-n18" d="M206.7,238.0 C206.7,263.0 129.4,263.0 129.4,288.1"/><path class="cg-edge e-n8 e-n19" d="M224.1,103.7 C224.1,132.8 240.2,132.8 240.2,162.0 C240.2,195.0 240.2,195.0 240.2,228.0 C240.2,258.0 249.4,258.0 249.4,288.1"/><path class="cg-edge e-n16 e-n19" d="M206.7,238.0 C206.7,263.0 230.9,263.0 230.9,288.1"/><path class="cg-edge e-n17 e-n20" d="M60.2,239.0 C60.2,261.5 60.2,261.5 60.2,284.0"/><path class="cg-edge e-n18 e-n21 e-n-k1" d="M120.2,305.0 C120.2,327.5 120.2,327.5 120.2,350.0"/><path class="cg-edge e-n11 e-n22 e-n-k0" d="M153.7,173.0 C153.7,195.5 153.7,195.5 153.7,218.0"/><path class="cg-edge e-n19 e-n23 e-n-k2" d="M240.2,305.0 C240.2,327.5 240.2,327.5 240.2,350.0"/><path class="cg-edge e-n20 e-n-out0" d="M60.2,304.0 C60.2,332.0 60.2,332.0 60.2,360.0 C60.2,387.5 60.2,387.5 60.2,415.0"/><path class="cg-edge e-n21 e-n-out1" d="M120.2,370.0 C120.2,392.5 120.2,392.5 120.2,415.0"/><path class="cg-edge e-n22 e-n-out2" d="M153.7,238.0 C153.7,266.0 180.2,266.0 180.2,294.0 C180.2,327.0 180.2,327.0 180.2,360.0 C180.2,387.5 180.2,387.5 180.2,415.0"/><path class="cg-edge e-n23 e-n-out3" d="M240.2,370.0 C240.2,392.5 240.2,392.5 240.2,415.0"/></g><g><g class="cg-negative" transform="translate(226.2944 77.8992)"><circle class="cg-sign-ring e-n-x3 e-n8" r="5.5"/><path class="cg-sign" d="M-3,0h6"/></g><g class="cg-negative" transform="translate(104.8392 116.6952)"><circle class="cg-sign-ring e-n9 e-n11" r="5.5"/><path class="cg-sign" d="M-3,0h6"/></g><g class="cg-negative" transform="translate(212.3848 143.1048)"><circle class="cg-sign-ring e-n13 e-n15" r="5.5"/><path class="cg-sign" d="M-3,0h6"/></g><g class="cg-negative" transform="translate(228.3832 275.6512)"><circle class="cg-sign-ring e-n16 e-n19" r="5.5"/><path class="cg-sign" d="M-3,0h6"/></g></g><g><a class="cg-node cg-input" id="n-x0" href="#L1"><title>input x0</title><rect class="cg-shape" x="18.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="38.0" y="30.0">x0</text></a><a class="cg-node cg-input" id="n-x1" href="#L1"><title>input x1</title><rect class="cg-shape" x="78.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="98.0" y="30.0">x1</text></a><a class="cg-node cg-input" id="n-x2" href="#L1"><title>input x2</title><rect class="cg-shape" x="138.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="158.0" y="30.0">x2</text></a><a class="cg-node cg-input" id="n-x3" href="#L1"><title>input x3</title><rect class="cg-shape" x="198.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="218.0" y="30.0">x3</text></a><a class="cg-node cg-constant" id="n-theta" href="#L2"><title>constant theta = root(8*theta^4 - 8*theta^2 + 1, 0.92387953251128675613)</title><rect class="cg-shape" x="292.0" y="22.0" width="41" height="16" rx="8.0"/><text class="cg-label cg-small" x="312.5" y="30.0">theta</text></a><a class="cg-node cg-constant" id="n-k0" href="#L3"><title>constant k0 = root(k0 - 2*theta^2 + 1, 0.7071067811865475244008443621048490)</title><rect class="cg-shape" x="353.0" y="22.0" width="28" height="16" rx="8.0"/><text class="cg-label cg-small" x="367.0" y="30.0">k0</text></a><a class="cg-node cg-constant" id="n-k1" href="#L4"><title>constant k1 = root(k1 + 4*theta^3 - 4*theta, 0.5411961001461969843997232053663894)</title><rect class="cg-shape" x="401.0" y="22.0" width="28" height="16" rx="8.0"/><text class="cg-label cg-small" x="415.0" y="30.0">k1</text></a><a class="cg-node cg-constant" id="n-k2" href="#L5"><title>constant k2 = root(k2 - 4*theta^3 + 2*theta, 1.3065629648763765278566431734271872)</title><rect class="cg-shape" x="449.0" y="22.0" width="28" height="16" rx="8.0"/><text class="cg-label cg-small" x="463.0" y="30.0">k2</text></a><a class="cg-node cg-add" id="n7" href="#L7"><title>w0 = x0 + x3</title><circle class="cg-shape" cx="48.2" cy="96.0" r="11.0"/><text class="cg-label cg-symbol" x="48.2" y="96.0">+</text></a><a class="cg-node cg-add" id="n8" href="#L8"><title>w1 = x0 - x3</title><circle class="cg-shape" cx="216.2" cy="96.0" r="11.0"/><text class="cg-label cg-symbol" x="216.2" y="96.0">+</text></a><a class="cg-node cg-add" id="n9" href="#L9"><title>w2 = x1 + x2</title><circle class="cg-shape" cx="90.2" cy="96.0" r="11.0"/><text class="cg-label cg-symbol" x="90.2" y="96.0">+</text></a><a class="cg-node cg-add" id="n10" href="#L10"><title>w4 = w0 + w2</title><circle class="cg-shape" cx="39.2" cy="162.0" r="11.0"/><text class="cg-label cg-symbol" x="39.2" y="162.0">+</text></a><a class="cg-node cg-add" id="n11" href="#L11"><title>w5 = w0 - w2</title><circle class="cg-shape" cx="153.7" cy="162.0" r="11.0"/><text class="cg-label cg-symbol" x="153.7" y="162.0">+</text></a><a class="cg-node cg-add" id="n12" href="#L12"><title>w6 = x0 + x1</title><circle class="cg-shape" cx="132.2" cy="96.0" r="11.0"/><text class="cg-label cg-symbol" x="132.2" y="96.0">+</text></a><a class="cg-node cg-add" id="n13" href="#L13"><title>w8 = x2 + x3</title><circle class="cg-shape" cx="174.2" cy="96.0" r="11.0"/><text class="cg-label cg-symbol" x="174.2" y="96.0">+</text></a><a class="cg-node cg-add" id="n14" href="#L14"><title>w10 = w6 + w8</title><circle class="cg-shape" cx="81.2" cy="162.0" r="11.0"/><text class="cg-label cg-symbol" x="81.2" y="162.0">+</text></a><a class="cg-node cg-add" id="n15" href="#L15"><title>w11 = w6 - w8</title><circle class="cg-shape" cx="206.7" cy="162.0" r="11.0"/><text class="cg-label cg-symbol" x="206.7" y="162.0">+</text></a><a class="cg-node cg-scale" id="n16" href="#L16"><title>w12 = k0 * w11</title><polygon class="cg-shape" points="206.7,218.0 223.2,228.0 206.7,238.0 190.2,228.0"/><text class="cg-label cg-small" x="206.7" y="228.0">×k0</text></a><a class="cg-node cg-add" id="n17" href="#L17"><title>w16 = w10 + w4</title><circle class="cg-shape" cx="60.2" cy="228.0" r="11.0"/><text class="cg-label cg-symbol" x="60.2" y="228.0">+</text></a><a class="cg-node cg-add" id="n18" href="#L18"><title>w17 = w1 + w12</title><circle class="cg-shape" cx="120.2" cy="294.0" r="11.0"/><text class="cg-label cg-symbol" x="120.2" y="294.0">+</text></a><a class="cg-node cg-add" id="n19" href="#L19"><title>w18 = w1 - w12</title><circle class="cg-shape" cx="240.2" cy="294.0" r="11.0"/><text class="cg-label cg-symbol" x="240.2" y="294.0">+</text></a><a class="cg-node cg-scale" id="n20" href="#L20"><title>w22 = w16/2</title><polygon class="cg-shape" points="60.2,284.0 75.2,294.0 60.2,304.0 45.2,294.0"/><text class="cg-label cg-symbol" x="60.2" y="294.0">½</text></a><a class="cg-node cg-scale" id="n21" href="#L21"><title>w23 = k1 * w17</title><polygon class="cg-shape" points="120.2,350.0 136.7,360.0 120.2,370.0 103.7,360.0"/><text class="cg-label cg-small" x="120.2" y="360.0">×k1</text></a><a class="cg-node cg-scale" id="n22" href="#L22"><title>w24 = k0 * w5</title><polygon class="cg-shape" points="153.7,218.0 170.2,228.0 153.7,238.0 137.2,228.0"/><text class="cg-label cg-small" x="153.7" y="228.0">×k0</text></a><a class="cg-node cg-scale" id="n23" href="#L23"><title>w25 = k2 * w18</title><polygon class="cg-shape" points="240.2,350.0 256.7,360.0 240.2,370.0 223.7,360.0"/><text class="cg-label cg-small" x="240.2" y="360.0">×k2</text></a><a class="cg-node cg-output" id="n-out0" href="#L20"><title>output w22</title><rect class="cg-shape" x="40.2" y="415.0" width="40" height="22" rx="2"/><text class="cg-label" x="60.2" y="426.0">w22</text></a><a class="cg-node cg-output" id="n-out1" href="#L21"><title>output w23</title><rect class="cg-shape" x="100.2" y="415.0" width="40" height="22" rx="2"/><text class="cg-label" x="120.2" y="426.0">w23</text></a><a class="cg-node cg-output" id="n-out2" href="#L22"><title>output w24</title><rect class="cg-shape" x="160.2" y="415.0" width="40" height="22" rx="2"/><text class="cg-label" x="180.2" y="426.0">w24</text></a><a class="cg-node cg-output" id="n-out3" href="#L23"><title>output w25</title><rect class="cg-shape" x="220.2" y="415.0" width="40" height="22" rx="2"/><text class="cg-label" x="240.2" y="426.0">w25</text></a></g></svg></div><div class="cg-key" aria-label="Key to the drawing"><ul><li><svg class="cg-swatch cg-input" viewBox="0 0 22 20" width="18" height="16" aria-hidden="true"><rect class="cg-shape" x="1" y="4" width="20" height="12" rx="4"/></svg>Input</li><li><svg class="cg-swatch cg-constant" viewBox="0 0 22 20" width="18" height="16" aria-hidden="true"><rect class="cg-shape" x="3" y="5" width="16" height="10" rx="5"/></svg>Constant</li><li><svg class="cg-swatch cg-add" viewBox="0 0 22 20" width="18" height="16" aria-hidden="true"><circle class="cg-shape" cx="11" cy="10" r="7"/></svg>Addition</li><li><svg class="cg-swatch cg-product" viewBox="0 0 22 20" width="18" height="16" aria-hidden="true"><rect class="cg-shape" x="4" y="3" width="14" height="14" rx="1.5"/></svg>Product</li><li><svg class="cg-swatch cg-scale" viewBox="0 0 22 20" width="18" height="16" aria-hidden="true"><polygon class="cg-shape" points="11,3 20,10 11,17 2,10"/></svg>Constant factor</li><li><svg class="cg-swatch cg-output" viewBox="0 0 22 20" width="18" height="16" aria-hidden="true"><rect class="cg-shape" x="1" y="4" width="20" height="12" rx="1"/></svg>Output</li><li><span class="cg-key-sign" aria-hidden="true">−</span>Subtracted</li></ul></div></div>
+<aside class="cg-program" id="program" aria-label="Program"><section class="ac-panel" id="performance" aria-label="Circuit details"><div class="ac-panel-title"><a href="../../../algorithms/?q=A009287" title="Algorithm A009287">Four-point type-II cosine transform by a mirrored real Fourier transform at n = 4</a></div><dl><div><dt>Map</dt><dd><a href="../../maps/discrete-cosine-transform-ii-n4/#circuits">Discrete cosine transform of type II, n = 4</a></dd></div><div><dt>In</dt><dd><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>K</mi><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">K^{n}</annotation></semantics></math></span><code>(…, 4)</code></dd></div><div><dt>Out</dt><dd><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>K</mi><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">K^{n}</annotation></semantics></math></span><code>(…, 4)</code></dd></div></dl><div class="ac-primary"><span><small>Operations</small>17</span><span><small>Products</small>0</span><span><small>Depth</small>5</span></div><div class="ac-secondary"><span><b>12</b> adds / subs</span><span><b>5</b> scalings</span><span><b>0</b> divisions</span></div><div class="ac-use"><div class="ac-use-title">opentanuki <small>Proposed API</small></div><div class="ac-python" title="Proposed Python call with import opentanuki as ot"><code>z = <span>ot.algorithm.get</span>(<wbr><i>circuit</i>=<em>"C010105"</em>)(x)</code><button hidden type="button" aria-label="Copy Python for C010105" title="Copy proposed opentanuki call"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button></div><details><summary>Install and run with opentanuki-kernels</summary><p>Requires Git, Python 3.10+, CMake and a C compiler.</p><div class="ac-command"><code>python -m pip install &quot;git+https://github.com/opentanuki/kernels.git&quot;</code><button type="button" hidden aria-label="Copy install command" title="Copy install command"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button></div><div class="ac-command"><code>import opentanuki_kernels as otk
+z = otk.apply(&quot;discrete-cosine-transform-ii-n4&quot;, x, implementation=&quot;I005473&quot;)</code><button type="button" hidden aria-label="Copy kernel call" title="Copy kernel call"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button></div></details></div><span class="sr-only" role="status"></span></section><script defer src="../../../assets/copy-call.js"></script><div class="cg-program-head"><span>Program</span></div>
+<div class="cg-code" tabindex="0"><pre><code><span class="code-line" id="L1"><a class="ln" href="#L1">1</a><span class="kw">input</span> <a href="#n-x0">x0</a> <a href="#n-x1">x1</a> <a href="#n-x2">x2</a> <a href="#n-x3">x3</a></span>
+<span class="code-line" id="L2"><a class="ln" href="#n-theta" title="Show in the drawing">2</a><span class="kw">constant</span> <a href="#n-theta">theta</a> = root(8*theta^4 - 8*theta^2 + 1, 0.92387953251128675613)</span>
+<span class="code-line" id="L3"><a class="ln" href="#n-k0" title="Show in the drawing">3</a><span class="kw">constant</span> <a href="#n-k0">k0</a> = root(k0 - 2*theta^2 + 1, 0.7071067811865475244008443621048490)</span>
+<span class="code-line" id="L4"><a class="ln" href="#n-k1" title="Show in the drawing">4</a><span class="kw">constant</span> <a href="#n-k1">k1</a> = root(k1 + 4*theta^3 - 4*theta, 0.5411961001461969843997232053663894)</span>
+<span class="code-line" id="L5"><a class="ln" href="#n-k2" title="Show in the drawing">5</a><span class="kw">constant</span> <a href="#n-k2">k2</a> = root(k2 - 4*theta^3 + 2*theta, 1.3065629648763765278566431734271872)</span>
+<span class="code-line" id="L6"><a class="ln" href="#L6">6</a><span class="kw">output</span> <a href="#n-out0">w22</a> <a href="#n-out1">w23</a> <a href="#n-out2">w24</a> <a href="#n-out3">w25</a></span>
+<span class="code-line" id="L7"><a class="ln" href="#n7" title="Show in the drawing">7</a>w0 = x0 + x3</span>
+<span class="code-line" id="L8"><a class="ln" href="#n8" title="Show in the drawing">8</a>w1 = x0 - x3</span>
+<span class="code-line" id="L9"><a class="ln" href="#n9" title="Show in the drawing">9</a>w2 = x1 + x2</span>
+<span class="code-line" id="L10"><a class="ln" href="#n10" title="Show in the drawing">10</a>w4 = w0 + w2</span>
+<span class="code-line" id="L11"><a class="ln" href="#n11" title="Show in the drawing">11</a>w5 = w0 - w2</span>
+<span class="code-line" id="L12"><a class="ln" href="#n12" title="Show in the drawing">12</a>w6 = x0 + x1</span>
+<span class="code-line" id="L13"><a class="ln" href="#n13" title="Show in the drawing">13</a>w8 = x2 + x3</span>
+<span class="code-line" id="L14"><a class="ln" href="#n14" title="Show in the drawing">14</a>w10 = w6 + w8</span>
+<span class="code-line" id="L15"><a class="ln" href="#n15" title="Show in the drawing">15</a>w11 = w6 - w8</span>
+<span class="code-line" id="L16"><a class="ln" href="#n16" title="Show in the drawing">16</a>w12 = k0 * w11</span>
+<span class="code-line" id="L17"><a class="ln" href="#n17" title="Show in the drawing">17</a>w16 = w10 + w4</span>
+<span class="code-line" id="L18"><a class="ln" href="#n18" title="Show in the drawing">18</a>w17 = w1 + w12</span>
+<span class="code-line" id="L19"><a class="ln" href="#n19" title="Show in the drawing">19</a>w18 = w1 - w12</span>
+<span class="code-line" id="L20"><a class="ln" href="#n20" title="Show in the drawing">20</a>w22 = w16/2</span>
+<span class="code-line" id="L21"><a class="ln" href="#n21" title="Show in the drawing">21</a>w23 = k1 * w17</span>
+<span class="code-line" id="L22"><a class="ln" href="#n22" title="Show in the drawing">22</a>w24 = k0 * w5</span>
+<span class="code-line" id="L23"><a class="ln" href="#n23" title="Show in the drawing">23</a>w25 = k2 * w18</span></code></pre></div>
+<section class="cg-constants" id="cg-constants" aria-label="Algebraic constants"><div class="cg-program-head"><span>Algebraic constants</span></div><dl><div class="cg-constant" id="cg-const-theta"><dt><a href="#n-theta">theta</a></dt><dd>root of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><msup><mrow><mi>t</mi><mi>h</mi><mi>e</mi><mi>t</mi><mi>a</mi></mrow><mn>4</mn></msup><mo>−</mo><mn>8</mn><msup><mrow><mi>t</mi><mi>h</mi><mi>e</mi><mi>t</mi><mi>a</mi></mrow><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">8\mathit{theta}^4 - 8\mathit{theta}^2 + 1</annotation></semantics></math></span></dd><dd class="cg-approx">≈ 0.92387953251128675613</dd></div><div class="cg-constant" id="cg-const-k0"><dt><a href="#n-k0">k0</a></dt><dd><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mn>0</mn></msub><mo><mi mathvariant="normal">≔</mi></mo><mn>2</mn><msup><mrow><mi>t</mi><mi>h</mi><mi>e</mi><mi>t</mi><mi>a</mi></mrow><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k_0 \coloneqq 2\mathit{theta}^2 - 1</annotation></semantics></math></span></dd><dd class="cg-approx">≈ 0.7071067811865475244008443621048490</dd></div><div class="cg-constant" id="cg-const-k1"><dt><a href="#n-k1">k1</a></dt><dd><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mn>1</mn></msub><mo><mi mathvariant="normal">≔</mi></mo><mo>−</mo><mn>4</mn><msup><mrow><mi>t</mi><mi>h</mi><mi>e</mi><mi>t</mi><mi>a</mi></mrow><mn>3</mn></msup><mo>+</mo><mn>4</mn><mrow><mi>t</mi><mi>h</mi><mi>e</mi><mi>t</mi><mi>a</mi></mrow></mrow><annotation encoding="application/x-tex">k_1 \coloneqq -4\mathit{theta}^3 + 4\mathit{theta}</annotation></semantics></math></span></dd><dd class="cg-approx">≈ 0.5411961001461969843997232053663894</dd></div><div class="cg-constant" id="cg-const-k2"><dt><a href="#n-k2">k2</a></dt><dd><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mn>2</mn></msub><mo><mi mathvariant="normal">≔</mi></mo><mn>4</mn><msup><mrow><mi>t</mi><mi>h</mi><mi>e</mi><mi>t</mi><mi>a</mi></mrow><mn>3</mn></msup><mo>−</mo><mn>2</mn><mrow><mi>t</mi><mi>h</mi><mi>e</mi><mi>t</mi><mi>a</mi></mrow></mrow><annotation encoding="application/x-tex">k_2 \coloneqq 4\mathit{theta}^3 - 2\mathit{theta}</annotation></semantics></math></span></dd><dd class="cg-approx">≈ 1.3065629648763765278566431734271872</dd></div></dl></section></aside></div>
+<div class="cg-bottom"><a href="https://github.com/opentanuki/database/blob/main/circuits/discrete-cosine-transform-ii-0-products-n4-3/discrete-cosine-transform-ii-0-products-n4-3.txt">Source ↗</a><a href="discrete-cosine-transform-ii-0-products-n4-3.txt" download>discrete-cosine-transform-ii-0-products-n4-3.txt ↓</a></div>
+</section>
+</div>
+<script src="../../../assets/circuit.js"></script>
+</main>
+<footer class="site-footer">
+<div class="footer-brand"><span class="brand-wordmark">Open TANUKI</span>Open database for algebraic complexity theory and arithmetic algorithms</div>
+<nav aria-label="Footer"><a href="../../../catalogue/">Catalogue</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a><a href="https://github.com/orgs/opentanuki/repositories">GitHub</a></nav>
+<span class="footer-license">Content CC BY 4.0 · code MIT</span>
+</footer>
+</body>
+</html>

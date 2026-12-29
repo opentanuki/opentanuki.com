@@ -1,0 +1,19 @@
+input x0 x1 x2 x3
+output h0 h1 h2 h3
+xs = x0 + x1 + x2
+xg = xs/30 + 16/45*x3
+xa0 = x0 + xg
+xa1 = x1 + xg
+xa2 = x2 + xg
+q0 = xa0 * xa0
+q1 = xa1 * xa1
+q2 = xa2 * xa2
+q3 = xs * xs
+q4 = x3 * x3
+q5 = xg * xg
+rs = q0 + q1 + q2
+offset = 16/15*q4 + 41/960*q3 - rs/32 - 297/32*q5
+h3 = 135/2048*rs - 339/4096*q3 - 5/12*q4 + 22545/2048*q5
+h0 = 15/16*q0 + offset
+h1 = 15/16*q1 + offset
+h2 = 15/16*q2 + offset

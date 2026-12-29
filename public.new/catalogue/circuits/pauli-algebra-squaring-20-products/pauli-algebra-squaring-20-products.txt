@@ -1,0 +1,31 @@
+input a0 a1 a2 a3 a4 a5 a6 a7
+constant one = 1
+output c0 c1 c2 c3 c4 c5 c6 c7
+q0 = a0 * a0
+q5 = a4 * a4
+q6 = a2 * a2
+q7 = a1 * a1
+c0 = 2*q0 + 2*q5 + 2*q6 + 2*q7 - one
+r0 = a0 * a7
+r1 = a3 * a4
+r2 = a5 * a2
+r3 = a6 * a1
+c7 = 2*r0 + 2*r1 + 2*r3 - 2*r2
+x1 = a0 * a3
+y1 = a7 * a4
+z1 = a7 * a3
+w1 = a0 * a4
+c3 = 2*x1 + 2*y1
+c4 = 2*w1 - 2*z1
+x2 = a0 * a5
+y2 = a7 * a2
+z2 = a7 * a5
+w2 = a0 * a2
+c5 = 2*x2 - 2*y2
+c2 = 2*z2 + 2*w2
+x3 = a0 * a6
+y3 = a7 * a1
+z3 = a7 * a6
+w3 = a0 * a1
+c6 = 2*x3 + 2*y3
+c1 = 2*w3 - 2*z3

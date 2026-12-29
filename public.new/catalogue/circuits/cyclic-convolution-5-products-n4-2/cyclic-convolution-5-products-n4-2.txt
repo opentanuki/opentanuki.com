@@ -1,0 +1,32 @@
+# Cyclic convolution of length 4 with five products, from Zohar's left-circulant tableau of order 4
+input a0 a1 a2 a3
+input b0 b1 b2 b3
+output t0 t1 t2 t3
+p1 = a0 + a2
+p2 = a1 + a3
+p3 = a1 - a3
+p4 = a0 - a2
+q1 = p1 + p2
+q2 = p1 - p2
+q5 = p3 + p4
+q6 = p4 - p3
+c1 = b0 + b2
+c2 = b1 + b3
+c3 = b1 - b3
+c4 = b0 - b2
+r1 = c1 + c2
+r2 = c1 - c2
+r5 = c3 + c4
+d1 = 1/4*q1*r1
+d2 = 1/4*q2*r2
+d3 = 1/2*q5*c3
+d4 = 1/2*q6*c4
+d5 = -1/2*p4*r5
+e1 = d1 - d2
+e2 = d1 + d2
+e3 = d3 + d5
+e4 = d4 + d5
+t3 = e1 + e4
+t2 = e2 + e3
+t1 = e1 - e4
+t0 = e2 - e3

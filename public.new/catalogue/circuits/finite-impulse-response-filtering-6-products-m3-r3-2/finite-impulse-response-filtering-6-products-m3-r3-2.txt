@@ -1,0 +1,21 @@
+input a0 a1 a2
+input b0 b1 b2 b3 b4
+output y0 y1 y2
+left = a0 + a1
+right = a1 + a2
+allTaps = left + a2
+t0 = b0 - b1
+t4 = b4 - b3
+t1 = b1 - b2
+t3 = b3 - b2
+t2 = t1 + t3
+p0 = a0 * t0
+p1 = a1 * t2
+p2 = a2 * t4
+l = left * t1
+r = right * t3
+z = allTaps * b2
+v = z + l
+y0 = v + p0
+y1 = v + r - p1
+y2 = z + r + p2

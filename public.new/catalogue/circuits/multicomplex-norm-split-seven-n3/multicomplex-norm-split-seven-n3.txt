@@ -1,0 +1,35 @@
+input x0 x1 x2 x3 x4 x5 x6 x7
+output c0 c1 c2 c3
+a0 = x0 - x5
+a1 = x1 + x4
+a2 = x2 - x7
+a3 = x3 + x6
+b0 = x0 + x5
+b1 = x1 - x4
+b2 = x2 + x7
+b3 = x3 - x6
+ap = a0 + a3
+ar = a1 - a2
+aq = a0 - a3
+asum = a1 + a2
+bp = b0 + b3
+br = b1 - b2
+bq = b0 - b3
+bs = b1 + b2
+ux = ap * bp
+uy = ar * br
+ul = ap + ar
+ur = bp + br
+uz = ul * ur
+ui = uz - ux - uy
+uh = ux - uy
+vx = aq * bq
+vy = asum * bs
+vz = aq * bs
+vw = asum * bq
+vi = vz + vw
+vh = vx - vy
+c0 = uh/2 + vh/2
+c3 = uh/2 - vh/2
+c1 = ui/2 + vi/2
+c2 = -ui/2 + vi/2

@@ -1,0 +1,18 @@
+# Cross product Im(uv) = c1 i + c2 j + c3 k of the pure quaternions u = a1 i + a2 j + a3 k
+# and v = b1 i + b2 j + b3 k.
+input a1 a2 a3
+input b1 b2 b3
+output c1 c2 c3
+s1 = a1 - a2
+s2 = s1 + a3
+t1 = b2 - b3
+t2 = t1 - b1
+m1 = a1 * b3
+m2 = a3 * b1
+m3 = a2 * t2
+m4 = s2 * b2
+m5 = s1 * t1
+s = m1 + m5
+c1 = s - m4
+c2 = m2 - m1
+c3 = s + m3

@@ -1,0 +1,18 @@
+# Bicomplex squaring z = x^2 in the basis 1, i1, i2, j, with i1^2 = i2^2 = -1 and j = i1 i2,
+# where x = a0 + a1 i1 + a2 i2 + a3 j and z = c0 + c1 i1 + c2 i2 + c3 j.
+input a0 a1 a2 a3
+output c0 c1 c2 c3
+m00 = a0 * a0
+m11 = a1 * a1
+m22 = a2 * a2
+m33 = a3 * a3
+m01 = a0 * a1
+m23 = a2 * a3
+c0 = m00 - m11 - m22 + m33
+c1 = 2*m01 - 2*m23
+m02 = a0 * a2
+m13 = a1 * a3
+m03 = a0 * a3
+m12 = a1 * a2
+c2 = 2*m02 - 2*m13
+c3 = 2*m03 + 2*m12

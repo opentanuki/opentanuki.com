@@ -1,0 +1,20 @@
+input a0 a1 a2
+input b0 b1 b2
+output left lo mid hi right
+left = a2 * b0
+right = a0 * b2
+s = a0 + a2
+t = b0 + b2
+u = s + a1
+v = t + b1
+w = s - a1
+z = t - b1
+p = u * v
+q = w * z
+x = a2 * b1
+y = a1 * b0
+lo = x + y
+even = p/2 + q/2
+odd = p/2 - q/2
+mid = even - left - right
+hi = odd - lo

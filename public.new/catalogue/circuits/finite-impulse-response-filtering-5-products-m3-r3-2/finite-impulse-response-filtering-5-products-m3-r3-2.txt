@@ -1,0 +1,28 @@
+input a0 a1 a2
+input b0 b1 b2 b3 b4
+output y0 y1 y2
+s = a0 + a1 + a2
+u = s/3 - a1
+v = u + a2
+w = u + a0
+d = b1 - b2
+e = b3 - b2
+t = d + e
+z = t/3
+xp = b2 + 2/3*z
+xq = z - e
+xr = z - d
+q = xq/2
+r = xr/2
+x0 = b0 - b3 + 3/2*d
+x4 = b4 - b1 + 3/2*e
+p0 = a0 * x0
+p4 = a2 * x4
+p = s * xp
+m = v * q
+n = w * r
+f = m + n
+g = p + f
+y0 = p0 + g + 3*n
+y1 = p - 2*f
+y2 = p4 + g + 3*m

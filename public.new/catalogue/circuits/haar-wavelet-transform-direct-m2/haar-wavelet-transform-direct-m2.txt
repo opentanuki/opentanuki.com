@@ -1,0 +1,12 @@
+# Direct circuit of Haar wavelet transform
+input a0 a1 a2 a3
+constant r = root(2*r^2 - 1, 0.70710678118654752440)
+output o0 o1 o2 o3
+o0 = a0/2 + a1/2 + a2/2 + a3/2
+o1 = a0/2 + a1/2 - a2/2 - a3/2
+m_r_a0 = r * a0
+m_r_a1 = r * a1
+o2 = m_r_a0 - m_r_a1
+m_r_a2 = r * a2
+m_r_a3 = r * a3
+o3 = m_r_a2 - m_r_a3

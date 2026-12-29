@@ -1,6 +1,7 @@
 """Build the results feed from the same database selection as the map pages."""
 
 from datetime import datetime, timezone
+from html import escape
 import json
 from pathlib import Path
 import re
@@ -10,12 +11,48 @@ from urllib.parse import quote
 import cayley_dickson
 import exponent
 import frontier
+import incremental
 from layout import page
+import matmul3x3
 import pages
+
+GRAPHS = Path(__file__).resolve().parents[2] / "proof-graphs" / "graphs"
+
 
 # the research pages drawn from question records: each question's folder under results/ and the title of its page
 PROJECTS = {frontier.QUESTION: ("tensor-nonadditivity", "Tensor nonadditivity frontier"),
             exponent.QUESTION: ("matrix-multiplication-exponent", "Exponent of matrix multiplication")}
+
+
+def graph_index():
+    """Each proof graph's slug, title, and the set of catalogue records that its nodes name."""
+    index = {}
+    for manifest in sorted(GRAPHS.glob("*/manifest.json")):
+        # only graphs whose pages are built can be linked
+        if not (GRAPHS.parent / "build" / manifest.parent.name / "index.html").is_file():
+            continue
+        data = json.loads(manifest.read_text(encoding="utf-8"))
+        index[manifest.parent.name] = (data["title"], {k for n in data["nodes"] for k in n.get("catalogue", [])})
+    return index
+
+
+# Graphs that a research page shows although no node names its records: the nodes of the nonadditivity graph cannot
+# yet name theorem and question records, which the proof graph tool's identifier pattern does not accept.
+NAMED_GRAPHS = {frontier.QUESTION: ("tensor-rank-nonadditivity",)}
+
+
+def with_graphs(body, graphs, reference=None, named=()):
+    """The page body with links, before the end of its article, to every proof graph with a node that names a result
+    on the page, or names the formalization the page presents, and to the graphs it names; unchanged when none."""
+    keys = set(re.findall(r"\bR\d{6}\b", body)) | ({reference} if reference else set())
+    found = sorted((title, slug) for slug, (title, named_keys) in graphs.items()
+                   if named_keys & keys or slug in named)
+    if not found:
+        return body
+    items = "".join(f'<li><a href="../../graphs/{quote(slug)}/">{escape(title)}</a></li>' for title, slug in found)
+    section = ('<section id="proof-graphs"><h2>Proof graphs</h2><p>The proof graphs below show the Lean proofs of '
+               f'these results, with every statement and definition they rest on.</p><ul>{items}</ul></section>')
+    return body.replace("</article>", section + "\n</article>", 1)
 
 
 def additions(database):
@@ -26,9 +63,8 @@ def additions(database):
         if subprocess.check_output(["git", "rev-parse", "--is-shallow-repository"],
                                    cwd=database, text=True).strip() == "true":
             return {}
-        log = subprocess.check_output(
-            ["git", "log", "--no-renames", "--diff-filter=A", "--format=@%ct", "--name-only", "--", "results"],
-            cwd=database, text=True, stderr=subprocess.DEVNULL)
+        log = incremental.git_log(database, "--no-renames", "--diff-filter=A", "--format=@%ct", "--name-only",
+                                  "--", "results")
     except (OSError, subprocess.CalledProcessError):
         return {}
     times = {}
@@ -108,23 +144,28 @@ def publish(out, database, data, references, settings, has_table, release=False)
         item["fallback"] = True
     rendered = math.finish(tokens)
     index = dict(rows=rows, tex=list(formula), math=list(rendered.values()))
-    (out / "assets/results-index.js").write_text("window.RESULTS_INDEX=" + json.dumps(
-        index, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
+    incremental.write(out / "assets/results-index.js", "window.RESULTS_INDEX=" + json.dumps(
+        index, ensure_ascii=False, separators=(",", ":")) + ";\n")
     # the research pages are drawn from the question and theorem records, and each typesets its own formulas
     documents = [("results", page("Results", feed(has_table), "results", False, root="../"))]
+    graphs = graph_index()
     for module in (frontier, exponent):
         slug, title = PROJECTS[module.QUESTION]
         body, math_ = module.page_body(database, data, references, release)
+        # the exponent page collects results proved elsewhere, so only the pages of results proved here link graphs
+        if module is frontier:
+            body = with_graphs(body, graphs, named=NAMED_GRAPHS.get(module.QUESTION, ()))
         documents.append((f"results/{slug}", math_.finish({"page": page(title, body, "results", False,
                                                                          root="../../")})["page"]))
-    # the featured page of the Cayley-Dickson results is drawn from the result records of its three maps
-    body, math_ = cayley_dickson.page_body(database, data, references, release)
-    documents.append((f"results/{cayley_dickson.SLUG}", math_.finish({"page": page(
-        cayley_dickson.TITLE, body, "results", False, root="../../")})["page"]))
+    # the featured pages of the Cayley-Dickson results and of the 3x3 tensor rank are drawn from result records
+    for module in (cayley_dickson, matmul3x3):
+        body, math_ = module.page_body(database, data, references, release)
+        body = with_graphs(body, graphs, getattr(module, "REFERENCE", None))
+        documents.append((f"results/{module.SLUG}", math_.finish({"page": page(
+            module.TITLE, body, "results", False, root="../../")})["page"]))
     # each page is the index of its own folder, so that its address is results/ rather than a file
     for name, text in documents:
-        (out / name).mkdir(parents=True, exist_ok=True)
-        (out / name / "index.html").write_text(text, encoding="utf-8")
+        incremental.write(out / name / "index.html", text)
 
 
 def feed(has_table):
@@ -146,15 +187,16 @@ def feed(has_table):
 <g stroke="var(--heading)" fill="#e3ca911a"><path d="M45 37 61 26 93 26 93 53 77 64 45 64Z"/>
 <path d="M45 37H77V64M77 37 93 26"/></g></svg>
 <span>Tensor nonadditivity frontier<small>When can two maps share products?</small></span></a>
-<a class="project-card" href="matrix-multiplication-exponent/">
+<a class="project-card" href="matrix-multiplication-3x3-tensor-rank/">
 <svg viewBox="0 0 106 68" aria-hidden="true" fill="none" stroke-width="1.6" stroke-linejoin="round">
-<path d="M6 8V62H100" stroke="var(--line-strong)"/>
-<path d="M12 14H30V24H48V36H62V40H80V42H88" stroke="var(--heading)"/>
-<path d="M88 42V54H98" stroke="var(--orange)" stroke-dasharray="3 2"/>
-<g fill="var(--heading)" stroke="none"><circle cx="12" cy="14" r="2.4"/><circle cx="30" cy="24" r="2.4"/>
-<circle cx="48" cy="36" r="2.4"/><circle cx="62" cy="40" r="2.4"/><circle cx="80" cy="42" r="2.4"/></g>
-<circle cx="88" cy="54" r="2.4" fill="var(--panel)" stroke="var(--orange)"/></svg>
-<span>Exponent of matrix multiplication<small>How fast can two matrices be multiplied?</small></span></a>
+<g stroke="var(--heading)" fill="#e3ca911a"><rect x="8" y="12" width="12" height="12"/><rect x="20" y="12" width="12" height="12"/>
+<rect x="32" y="12" width="12" height="12"/><rect x="8" y="24" width="12" height="12"/><rect x="20" y="24" width="12" height="12"/>
+<rect x="32" y="24" width="12" height="12"/><rect x="8" y="36" width="12" height="12"/><rect x="20" y="36" width="12" height="12"/>
+<rect x="32" y="36" width="12" height="12"/></g>
+<path d="M55 25 65 35M65 25 55 35" stroke="var(--line-strong)"/>
+<g stroke="var(--accent)" fill="var(--accent-soft)"><rect x="74" y="12" width="24" height="36"/></g>
+<path d="M74 24H98M74 36H98" stroke="var(--accent)"/></svg>
+<span>Tensor rank of 3×3 matrix multiplication<small>How many products do two 3×3 matrices need?</small></span></a>
 <a class="project-card" href="cayley-dickson-multiplication/">
 <svg viewBox="0 0 106 68" aria-hidden="true" fill="none" stroke-width="1.6" stroke-linecap="round">
 <path d="M53 10 29 32M53 10 77 32M29 32 17 56M29 32 41 56M77 32 65 56M77 32 89 56" stroke="var(--line-strong)"/>

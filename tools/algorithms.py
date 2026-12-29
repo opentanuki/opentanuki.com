@@ -8,6 +8,7 @@ import subprocess
 
 import circuit_pages
 import frontier
+import incremental
 from layout import ROOT, page
 import measurements
 import pages
@@ -56,9 +57,102 @@ def map_info(mapping, objects, formula):
                                                        *obj.get("aliases", []), *mapping.get("tags", [])]))
 
 
+PROGRAMS = incremental.Store("programs")
+
+
+def program_counts(checker, version, text):
+    """The shape and operation counts of a circuit program, computed once per program text and checker version."""
+    key = incremental.digest(version, text)
+    counts = PROGRAMS.get(key)
+    if counts is None:
+        program = checker.parse(text)
+        a = checker.analyze(program)
+        counts = dict(inputs=[len(group) for group in program.inputs], output=len(program.outputs),
+                      ops=a.products + a.additions_and_subtractions + a.scalar_multiplications + a.divisions,
+                      products=a.products, additions=a.additions_and_subtractions,
+                      scalings=a.scalar_multiplications, divisions=a.divisions, depth=a.depth, bilinear=a.bilinear)
+        PROGRAMS.put(key, counts)
+    return dict(counts, inputs=list(counts["inputs"]))
+
+
+RING_TYPES = ("commutative-ring", "commutative-unital-ring", "field", "ring", "unital-ring")
+
+
+def family_parameters(mapping):
+    """The parameters that choose a member of a family map: every parameter except its scalars."""
+    base = mapping.get("base_ring")
+    return [k for k, v in (mapping.get("parameters") or {}).items()
+            if k != base and not (isinstance(v, dict) and v.get("type") in RING_TYPES)]
+
+
+def fixed_values(record):
+    """The parameter values a record fixes: its parameters, and each assumption that a parameter equals a value."""
+    values = {a["parameter"]: a["value"] for a in record.get("assumptions") or []
+              if a.get("predicate") == "equal" and "parameter" in a and "value" in a}
+    return {**values, **(record.get("parameters") or {})}
+
+
+def plain(value):
+    return value.get("literal") if isinstance(value, dict) and "literal" in value else value
+
+
+def instance_words(values):
+    return ", ".join(f"{k} = {plain(v)}" for k, v in sorted(values.items()))
+
+
+def instance_slug(values):
+    text = "-".join(f"{k}{plain(v)}" for k, v in sorted(values.items()))
+    return re.sub(r"-+", "-", re.sub(r"[^a-z0-9]+", "-", str(text).lower())).strip("-")
+
+
+def regroup(rows, info, maps, params, describe):
+    """Show on a family map's page only its general algorithms, whose parameters stay free. A circuit or algorithm
+    for one member, with family parameters fixed, goes to that member's own map when a relationship names it with
+    exactly these values, and otherwise to a generated page for the instance. Returns the instance pages and the
+    member maps that each family lists."""
+    members = {}
+    for mid, m in maps.items():
+        for rel in m.get("relationships") or []:
+            family = maps.get(rel.get("map"))
+            if not family:
+                continue
+            free = family_parameters(family)
+            values = {k: v for k, v in (rel.get("bindings") or {}).items() if k in free}
+            if values and all(isinstance(v, (int, str)) for v in values.values()):
+                members[(family["id"], json.dumps(values, sort_keys=True))] = mid
+    slugs = {m["slug"] for m in maps.values()}
+    instances, listed = {}, defaultdict(dict)
+    for row in rows:
+        family = maps.get(row["mapId"])
+        free = family_parameters(family) if family else []
+        values = {k: v for k, v in params.get(row["id"], {}).items() if k in free and v is not None}
+        if not values:
+            continue
+        member = members.get((family["id"], json.dumps({k: plain(v) for k, v in values.items()}, sort_keys=True)))
+        if member:
+            if member not in info:
+                info[member] = describe(maps[member])
+            listed[family["id"]][member] = (maps[member]["name"], maps[member]["slug"])
+            row["mapId"] = member
+            continue
+        key = f'{family["id"]}~{instance_slug(values)}'
+        if key not in instances:
+            slug = f'{family["slug"]}-{instance_slug(values)}'
+            if slug in slugs:
+                slug += "-instance"
+            name = f'{family["name"]}, {instance_words(values)}'
+            instances[key] = dict(family=family["id"], familyName=family["name"], familySlug=family["slug"],
+                                  slug=slug, name=name, words=instance_words(values))
+            info[key] = dict(info[family["id"]], name=name, slug=slug)
+            listed[family["id"]][key] = (name, slug)
+        row["mapId"] = key
+    return {"pages": instances, "listed": {k: sorted(v.values()) for k, v in listed.items()}}
+
+
 def index(database, documents, maps, objects, algorithms, circuits, implementations, snapshots):
     """Join by permanent IDs once, retaining every realization of an algorithm with multiple circuits."""
     checker = frontier.database_module(database, "circuits") if circuits else None
+    checker_version = incremental.code_version(database / "tools" / "circuits.py") if circuits else None
     maps = {r["id"]: r for r in maps}
     objects = {r["id"]: r for r in objects}
     algorithms = {r["id"]: r for r in algorithms}
@@ -67,6 +161,7 @@ def index(database, documents, maps, objects, algorithms, circuits, implementati
         if impl.get("lifecycle", {}).get("status", "active") == "active":
             bindings[impl.get("circuit") or impl["algorithm"]].append(impl)
     rows, info, covered = [], {}, set()
+    params = {}
     math, details = pages.MathML(), {}
     symbols, forms = pages.MathML(), {}
 
@@ -87,6 +182,7 @@ def index(database, documents, maps, objects, algorithms, circuits, implementati
         if program is not None:
             fields["algorithmName"] = algorithm["name"]
         impls = bindings[record["id"]]
+        params[record["id"]] = {**fixed_values(algorithm), **fixed_values(record)}
         row = dict(id=record["id"], name=record["name"], algorithm=algorithm["id"], mapId=map_id, path=path,
                    direct=bool(re.search(r"\bdirect\b", record["slug"])),
                    terms=" ".join([algorithm["name"], record["slug"], *algorithm.get("aliases", []),
@@ -105,22 +201,23 @@ def index(database, documents, maps, objects, algorithms, circuits, implementati
         algorithm = algorithms[record["algorithm"]]
         covered.add(algorithm["id"])
         text = (path.parent / record["file"]).read_text(encoding="utf-8")
-        program = checker.parse(text)
-        a = checker.analyze(program)
-        total = a.products + a.additions_and_subtractions + a.scalar_multiplications + a.divisions
-        add(record, algorithm, text, inputs=[len(group) for group in program.inputs], output=len(program.outputs),
-            ops=total, products=a.products, additions=a.additions_and_subtractions, scalings=a.scalar_multiplications,
-            divisions=a.divisions, depth=a.depth, bilinear=a.bilinear)
+        add(record, algorithm, text, **program_counts(checker, checker_version, text))
 
     for key, algorithm in algorithms.items():
-        if key not in covered:
+        # an algorithm without circuits gets its own card; so does a general algorithm of a family map (no family
+        # parameter fixed), whose circuits are all for single members and are shown on those members' pages
+        family = maps.get(algorithm["map"])
+        free = family_parameters(family) if family else []
+        general = bool(free) and not any(k in free for k in fixed_values(algorithm))
+        if key not in covered or general:
             add(algorithm, algorithm, method=algorithm["definition"]["type"].replace("-", " "))
 
     measurements.attach(rows, info, snapshots)
+    instances = regroup(rows, info, maps, params, lambda m: map_info(m, objects, formula))
     for formula_item in math.formulas + symbols.formulas:
         formula_item["fallback"] = True
     documents.update(math.finish(details))
-    return dict(rows=rows, maps=info, forms=symbols.finish(forms))
+    return dict(rows=rows, maps=info, forms=symbols.finish(forms), instances=instances)
 
 
 def feed(data):
@@ -173,7 +270,24 @@ def sections(payload, documents=None):
 
 def publish(out, database, documents, maps, objects, algorithms, circuits, implementations, snapshots):
     data = index(database, documents, maps, objects, algorithms, circuits, implementations, snapshots)
+    instances = data.pop("instances")
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
-    (out / "assets/algorithms-index.js").write_text("window.ALGORITHMS_INDEX=" + payload + ";\n", encoding="utf-8")
+    incremental.write(out / "assets/algorithms-index.js", "window.ALGORITHMS_INDEX=" + payload + ";\n")
     documents["algorithms/index.html"] = page("Algorithms and circuits", feed(data), "algorithms", False, root="../")
-    return sections(payload, documents)
+    found = sections(payload, documents)
+    for key, inst in instances["pages"].items():
+        body = (f'<section class="hero"><p class="breadcrumb"><a href="../{escape(inst["familySlug"])}/">'
+                f'{escape(inst["familyName"])}</a></p><h1>{escape(inst["name"])}</h1>'
+                f'<p>The circuits and algorithms of {escape(inst["familyName"].lower())} for '
+                f'{escape(inst["words"])}. General algorithms for every member are on the '
+                f'<a href="../{escape(inst["familySlug"])}/#circuits">family page</a>.</p></section>'
+                + found.get(key, ""))
+        documents[f'catalogue/maps/{inst["slug"]}/index.html'] = page(inst["name"], body, "catalogue", False,
+                                                                       root="../../../")
+    for family, entries in instances["listed"].items():
+        items = "".join(f'<li><a href="../{escape(slug)}/#circuits">{escape(name)}</a></li>' for name, slug in entries)
+        found[family] = found.get(family, "") + (
+            '<section id="members"><h2>Members with their own circuits</h2>'
+            '<p>Circuits and algorithms for one member of the family, with its parameters fixed, are on that '
+            f'member\'s page.</p><ul class="member-list">{items}</ul></section>')
+    return found

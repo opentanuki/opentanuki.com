@@ -1,0 +1,36 @@
+input a0 a1 a2 a3 a4 a5 a6 a7
+output c0 c1 c2 c3 c4 c5 c6 c7
+u = a0 + a1
+v = a7 + a6
+r = u * v
+d = u + v
+e = u - v
+m = d * e
+s = a0 * a7
+t = a1 * a6
+B = 2*s + 2*t
+c6 = 2*r - B
+f = a0 * a1
+g = a7 * a6
+c1 = 2*f - 2*g
+q = a0 - a7
+h1 = a2 - a5
+h2 = a2 + a5
+h3 = a4 - a3
+h4 = a4 + a3
+r1 = q * a5
+s1 = a0 * h2
+t1 = a7 * h1
+c2 = 2*s1 - 2*r1
+c5 = 2*r1 - 2*t1
+r2 = q * a3
+s2 = a0 * h3
+t2 = a7 * h4
+c4 = 2*s2 + 2*r2
+c3 = 2*t2 + 2*r2
+p1 = h1 * h2
+p2 = h3 * h4
+f1 = a2 * a5
+f2 = a3 * a4
+c0 = m + p1 + p2 - c1
+c7 = B + 2*f2 - 2*f1

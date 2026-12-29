@@ -1,0 +1,36 @@
+# Octonion inverse z = conj(x)/(a0^2 + a1^2 + ... + a7^2) in the Cayley-Dickson basis e0, ..., e7,
+# where x = a0 e0 + a1 e1 + a2 e2 + a3 e3 + a4 e4 + a5 e5 + a6 e6 + a7 e7
+# and z = c0 e0 + c1 e1 + c2 e2 + c3 e3 + c4 e4 + c5 e5 + c6 e6 + c7 e7.
+input a0 a1 a2 a3 a4 a5 a6 a7
+output c0 c1 c2 c3 c4 c5 c6 c7
+u0 = a0 * a0
+u1 = a1 * a1
+u2 = a2 * a2
+u3 = a3 * a3
+u4 = a4 * a4
+u5 = a5 * a5
+u6 = a6 * a6
+u7 = a7 * a7
+v0 = u0 + u1
+v1 = u2 + u3
+v2 = u4 + u5
+v3 = u6 + u7
+p = v0 + v1
+q = v2 + v3
+n = p + q
+inv = 1 / n
+c0 = a0 * inv
+r1 = a1 * inv
+c1 = -r1
+r2 = a2 * inv
+c2 = -r2
+r3 = a3 * inv
+c3 = -r3
+r4 = a4 * inv
+c4 = -r4
+r5 = a5 * inv
+c5 = -r5
+r6 = a6 * inv
+c6 = -r6
+r7 = a7 * inv
+c7 = -r7

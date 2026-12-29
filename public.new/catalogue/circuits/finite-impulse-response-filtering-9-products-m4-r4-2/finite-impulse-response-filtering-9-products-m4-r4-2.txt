@@ -1,0 +1,38 @@
+input a0 a1 a2 a3
+input b0 b1 b2 b3 b4 b5 b6
+output y0 y1 y2 y3
+s = a0 + a2
+t = a1 + a3
+u = a0 - a2
+v = a1 - a3
+st = s + t
+ts = s - t
+uv = u - v
+alpha = b4 + b2
+beta = b5 + b3
+gamma = b4 - b2
+delta = b5 - b3
+w0 = alpha/2 + beta/2
+w1 = alpha/2 - beta/2
+w2 = gamma + delta
+w3 = delta - gamma
+w4 = b0 - b4
+w5 = b1 - b5
+w6 = b6 - b2
+p = st * w0
+q = ts * w1
+r = u * w2
+h = v * w3
+k = uv * delta
+z0 = a0 * w4
+z1 = a1 * w5
+z2 = a0 * w5
+z3 = a3 * w6
+e = r/2 - k/2
+o = h/2 + k/2
+l = p/2 + q/2
+m = p/2 - q/2
+y0 = l + e + z0 + z1
+y1 = m + o + z2
+y2 = l - e
+y3 = m - o + z3

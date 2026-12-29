@@ -1,0 +1,12 @@
+# Cyclic convolution of length 2 through the residues modulo x - 1 and x + 1
+input a0 a1
+input b0 b1
+output c0 c1
+sa = a0 + a1
+da = a0 - a1
+sb = b0/2 + b1/2
+db = b0/2 - b1/2
+p = sa * sb
+q = da * db
+c0 = p + q
+c1 = p - q

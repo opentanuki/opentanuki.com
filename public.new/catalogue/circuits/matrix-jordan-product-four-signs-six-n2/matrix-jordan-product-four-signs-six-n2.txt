@@ -1,0 +1,29 @@
+input a b c d
+input e f g h
+output z0 z1 z2 z3
+p = a * e
+q = d * h
+t = a + d
+s = e + h
+xu = t + b + c
+yu = s + f + g
+x0 = xu/2
+y0 = yu/2
+x1 = x0 - c
+y1 = y0 - g
+x2 = x0 - b
+y2 = y0 - f
+x3 = x1 - b
+y3 = y1 - f
+u = x0 * y0
+v = x1 * y1
+w = x2 * y2
+r = x3 * y3
+l = u - v
+m = w - r
+n = l - m
+k = n/2
+z1 = u - w - k
+z2 = l - k
+z0 = p + k
+z3 = q + k

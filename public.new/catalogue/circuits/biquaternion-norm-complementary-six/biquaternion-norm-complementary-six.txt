@@ -1,0 +1,26 @@
+input a0 a1 a2 a3 a4 a5 a6 a7
+output real imag
+x0 = a0 - a5
+y0 = a4 + a1
+z0 = a0 + a5
+w0 = a4 - a1
+x1 = a2 - a7
+y1 = a6 + a3
+z1 = a2 + a7
+w1 = a6 - a3
+g = x0 + y0
+h = z0 + w0
+j = x1 + y1
+k = z1 - w1
+p = x0 * z0
+q = y0 * w0
+r = g * h
+s = x1 * w1
+t = y1 * z1
+u = j * k
+d = p - t
+e = q - s
+sum = d + e
+diff = d - e
+real = u + diff
+imag = r - sum

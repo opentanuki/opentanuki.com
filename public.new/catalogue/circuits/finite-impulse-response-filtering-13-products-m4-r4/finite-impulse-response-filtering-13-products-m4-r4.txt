@@ -1,0 +1,27 @@
+input a0 a1 a2 a3
+input b0 b1 b2 b3 b4 b5 b6
+output y1 y2 y3 y4
+u0 = a0 + a1
+u1 = a2 + a3
+v0 = b0 - b1
+v1 = b2 - b3
+v2 = b1 - b2
+v3 = b3 - b4
+p0 = u0 * b1
+p1 = u1 * b3
+p2 = u0 * b3
+p3 = a0 * v0
+p4 = a2 * v1
+p5 = a1 * v2
+p6 = a3 * v3
+p7 = a0 * v1
+p8 = a2 * b4
+p9 = a3 * b5
+p10 = a1 * v3
+p11 = a2 * b5
+p12 = a3 * b6
+y0 = p0 + p1
+y1 = p3 + p4 + y0
+y2 = -p5 - p6 + y0
+y3 = p2 + p7 + p8 + p9
+y4 = p2 - p10 + p11 + p12

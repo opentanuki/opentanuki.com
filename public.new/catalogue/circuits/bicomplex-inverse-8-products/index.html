@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101824">
+<title>Bicomplex inverse through the idempotent split with two divisions | Open TANUKI</title>
+<link rel="icon" href="../../../assets/opentanuki.png" type="image/png">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/circuit.css">
+<style>
+body:not(.cg-live):has(#n5:target,#L5:target) #n5 .cg-shape,
+body:not(.cg-live):has(#n6:target,#L6:target) #n6 .cg-shape,
+body:not(.cg-live):has(#n7:target,#L7:target) #n7 .cg-shape,
+body:not(.cg-live):has(#n8:target,#L8:target) #n8 .cg-shape,
+body:not(.cg-live):has(#n9:target,#L9:target) #n9 .cg-shape,
+body:not(.cg-live):has(#n10:target,#L10:target) #n10 .cg-shape,
+body:not(.cg-live):has(#n11:target,#L11:target) #n11 .cg-shape,
+body:not(.cg-live):has(#n12:target,#L12:target) #n12 .cg-shape,
+body:not(.cg-live):has(#n13:target,#L13:target) #n13 .cg-shape,
+body:not(.cg-live):has(#n14:target,#L14:target) #n14 .cg-shape,
+body:not(.cg-live):has(#n15:target,#L15:target) #n15 .cg-shape,
+body:not(.cg-live):has(#n16:target,#L16:target) #n16 .cg-shape,
+body:not(.cg-live):has(#n17:target,#L17:target) #n17 .cg-shape,
+body:not(.cg-live):has(#n18:target,#L18:target) #n18 .cg-shape,
+body:not(.cg-live):has(#n19:target,#L19:target) #n19 .cg-shape,
+body:not(.cg-live):has(#n20:target,#L20:target) #n20 .cg-shape,
+body:not(.cg-live):has(#n21:target,#L21:target) #n21 .cg-shape,
+body:not(.cg-live):has(#n22:target,#L22:target) #n22 .cg-shape,
+body:not(.cg-live):has(#n23:target,#L23:target) #n23 .cg-shape,
+body:not(.cg-live):has(#n24:target,#L24:target) #n24 .cg-shape,
+body:not(.cg-live):has(#n25:target,#L25:target) #n25 .cg-shape { fill: color-mix(in srgb, var(--c) 24%, var(--panel)); stroke: var(--c); stroke-width: 2; }
+body:not(.cg-live):has(#n5:target,#L5:target) #L5,
+body:not(.cg-live):has(#n6:target,#L6:target) #L6,
+body:not(.cg-live):has(#n7:target,#L7:target) #L7,
+body:not(.cg-live):has(#n8:target,#L8:target) #L8,
+body:not(.cg-live):has(#n9:target,#L9:target) #L9,
+body:not(.cg-live):has(#n10:target,#L10:target) #L10,
+body:not(.cg-live):has(#n11:target,#L11:target) #L11,
+body:not(.cg-live):has(#n12:target,#L12:target) #L12,
+body:not(.cg-live):has(#n13:target,#L13:target) #L13,
+body:not(.cg-live):has(#n14:target,#L14:target) #L14,
+body:not(.cg-live):has(#n15:target,#L15:target) #L15,
+body:not(.cg-live):has(#n16:target,#L16:target) #L16,
+body:not(.cg-live):has(#n17:target,#L17:target) #L17,
+body:not(.cg-live):has(#n18:target,#L18:target) #L18,
+body:not(.cg-live):has(#n19:target,#L19:target) #L19,
+body:not(.cg-live):has(#n20:target,#L20:target) #L20,
+body:not(.cg-live):has(#n21:target,#L21:target) #L21,
+body:not(.cg-live):has(#n22:target,#L22:target) #L22,
+body:not(.cg-live):has(#n23:target,#L23:target) #L23,
+body:not(.cg-live):has(#n24:target,#L24:target) #L24,
+body:not(.cg-live):has(#n25:target,#L25:target) #L25,
+body:not(.cg-live):has(#n-a0:target,#n-a1:target,#n-a2:target,#n-a3:target) #L3 { background: var(--accent-soft); box-shadow: inset 3px 0 var(--heading); }
+body:not(.cg-live):has(#n-a0:target) .e-n-a0,
+body:not(.cg-live):has(#n-a1:target) .e-n-a1,
+body:not(.cg-live):has(#n-a2:target) .e-n-a2,
+body:not(.cg-live):has(#n-a3:target) .e-n-a3,
+body:not(.cg-live):has(#n5:target,#L5:target) .e-n5,
+body:not(.cg-live):has(#n6:target,#L6:target) .e-n6,
+body:not(.cg-live):has(#n7:target,#L7:target) .e-n7,
+body:not(.cg-live):has(#n8:target,#L8:target) .e-n8,
+body:not(.cg-live):has(#n9:target,#L9:target) .e-n9,
+body:not(.cg-live):has(#n10:target,#L10:target) .e-n10,
+body:not(.cg-live):has(#n11:target,#L11:target) .e-n11,
+body:not(.cg-live):has(#n12:target,#L12:target) .e-n12,
+body:not(.cg-live):has(#n13:target,#L13:target) .e-n13,
+body:not(.cg-live):has(#n14:target,#L14:target) .e-n14,
+body:not(.cg-live):has(#n15:target,#L15:target) .e-n15,
+body:not(.cg-live):has(#n16:target,#L16:target) .e-n16,
+body:not(.cg-live):has(#n17:target,#L17:target) .e-n17,
+body:not(.cg-live):has(#n18:target,#L18:target) .e-n18,
+body:not(.cg-live):has(#n19:target,#L19:target) .e-n19,
+body:not(.cg-live):has(#n20:target,#L20:target) .e-n20,
+body:not(.cg-live):has(#n21:target,#L21:target) .e-n21,
+body:not(.cg-live):has(#n22:target,#L22:target) .e-n22,
+body:not(.cg-live):has(#n23:target,#L23:target) .e-n23,
+body:not(.cg-live):has(#n24:target,#L24:target) .e-n24,
+body:not(.cg-live):has(#n25:target,#L25:target) .e-n25,
+body:not(.cg-live):has(#n-out0:target) .e-n-out0,
+body:not(.cg-live):has(#n-out1:target) .e-n-out1,
+body:not(.cg-live):has(#n-out2:target) .e-n-out2,
+body:not(.cg-live):has(#n-out3:target) .e-n-out3 { stroke: var(--heading); stroke-width: 2; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../../../"><img src="../../../assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main"><a href="../../../catalogue/">Catalogue</a><a href="../../../results/">Results</a><a href="../../../algorithms/" aria-current="page">Algorithms</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a></nav></header>
+
+<main id="main">
+<div class="cg-page">
+<div class="cg-heading"><div><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Catalogue</a> › <a href="../../objects/bicomplex-numbers/">Bicomplex numbers</a> › <a href="../../maps/bicomplex-inverse/">Bicomplex inverse</a> › Bicomplex inverse through the idempotent split with two divisions</nav>
+<h1>Bicomplex inverse through the idempotent split with two divisions</h1><p class="cg-summary">Eight products, ten gates, and two divisions, which share one reciprocal in each complex component.</p></div>
+<p class="cg-direction">Inputs at the top → outputs at the bottom</p></div>
+<section class="cg-viewer" id="drawing" aria-label="Drawing and program">
+<div class="cg-toolbar"><span class="cg-toolbar-count">C000105 · 21 lines · 8 products</span>
+<span class="cg-toolbar-help js-only">Drag to pan · scroll or pinch to zoom · select a node or a line</span>
+<span class="cg-toolbar-help nojs-only">Scroll the drawing to move around · select a node or a line</span>
+<div class="cg-zoom js-only" role="group" aria-label="Drawing view"><button type="button" id="cg-zoom-out" title="Zoom out" aria-label="Zoom out">−</button><button type="button" id="cg-zoom-in" title="Zoom in" aria-label="Zoom in">+</button><button type="button" id="cg-fit">Fit</button></div></div>
+<div class="cg-workspace"><div class="cg-stage"><div class="cg-viewport" id="cg-viewport"><svg class="cg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 588" width="256" height="588" aria-labelledby="cg-title"><title id="cg-title">Drawing of the circuit Bicomplex inverse through the idempotent split with two divisions</title><g><path class="cg-edge e-n-a0 e-n5" d="M22.0,41.0 C22.0,65.5 97.7,65.5 97.7,90.1"/><path class="cg-edge e-n-a3 e-n5" d="M202.0,41.0 C202.0,65.5 116.3,65.5 116.3,90.1"/><path class="cg-edge e-n5 e-n6" d="M99.1,103.7 C99.1,127.3 96.5,127.3 96.5,151.0"/><path class="cg-edge e-n5 e-n6" d="M107.0,107.0 C107.0,129.0 110.5,129.0 110.5,151.0"/><path class="cg-edge e-n-a1 e-n7" d="M82.0,41.0 C82.0,65.5 45.6,65.5 45.6,90.1"/><path class="cg-edge e-n-a2 e-n7" d="M142.0,41.0 C142.0,65.5 64.1,65.5 64.1,90.1"/><path class="cg-edge e-n7 e-n8" d="M54.8,107.0 C54.8,129.0 54.5,129.0 54.5,151.0"/><path class="cg-edge e-n7 e-n8" d="M62.7,103.7 C62.7,127.3 68.5,127.3 68.5,151.0"/><path class="cg-edge e-n-a0 e-n9" d="M54.0,41.0 C54.0,65.5 191.9,65.5 191.9,90.1"/><path class="cg-edge e-n-a3 e-n9" d="M234.0,41.0 C234.0,65.5 210.4,65.5 210.4,90.1"/><path class="cg-edge e-n9 e-n10" d="M193.3,103.7 C193.3,127.3 187.5,127.3 187.5,151.0"/><path class="cg-edge e-n9 e-n10" d="M201.2,107.0 C201.2,129.0 201.5,129.0 201.5,151.0"/><path class="cg-edge e-n-a1 e-n11" d="M114.0,41.0 C114.0,65.5 139.7,65.5 139.7,90.1"/><path class="cg-edge e-n-a2 e-n11" d="M174.0,41.0 C174.0,65.5 158.3,65.5 158.3,90.1"/><path class="cg-edge e-n11 e-n12" d="M149.0,107.0 C149.0,129.0 145.5,129.0 145.5,151.0"/><path class="cg-edge e-n11 e-n12" d="M156.9,103.7 C156.9,127.3 159.5,127.3 159.5,151.0"/><path class="cg-edge e-n6 e-n13" d="M103.5,173.0 C103.5,197.5 108.8,197.5 108.8,222.1"/><path class="cg-edge e-n8 e-n13" d="M61.5,173.0 C61.5,197.5 90.2,197.5 90.2,222.1"/><path class="cg-edge e-n10 e-n14" d="M194.5,173.0 C194.5,197.5 165.8,197.5 165.8,222.1"/><path class="cg-edge e-n12 e-n14" d="M152.5,173.0 C152.5,197.5 147.2,197.5 147.2,222.1"/><path class="cg-edge cg-divisor e-n13 e-n15" d="M99.5,239.0 C99.5,260.5 99.5,260.5 99.5,282.0"/><path class="cg-edge cg-divisor e-n14 e-n16" d="M156.5,239.0 C156.5,260.5 156.5,260.5 156.5,282.0"/><path class="cg-edge e-n5 e-n17" d="M114.9,103.7 C114.9,132.8 132.5,132.8 132.5,162.0 C132.5,195.0 132.5,195.0 132.5,228.0 C132.5,261.0 132.5,261.0 132.5,294.0 C132.5,321.5 156.0,321.5 156.0,349.0"/><path class="cg-edge e-n15 e-n17" d="M110.5,306.0 C110.5,327.5 142.0,327.5 142.0,349.0"/><path class="cg-edge e-n9 e-n18" d="M209.1,103.7 C209.1,132.8 214.5,132.8 214.5,162.0 C214.5,195.0 191.0,195.0 191.0,228.0 C191.0,261.0 191.0,261.0 191.0,294.0 C191.0,321.5 198.0,321.5 198.0,349.0"/><path class="cg-edge e-n16 e-n18" d="M167.5,306.0 C167.5,327.5 184.0,327.5 184.0,349.0"/><path class="cg-edge e-n7 e-n19" d="M46.9,103.7 C46.9,132.8 41.5,132.8 41.5,162.0 C41.5,195.0 65.0,195.0 65.0,228.0 C65.0,261.0 65.0,261.0 65.0,294.0 C65.0,321.5 58.0,321.5 58.0,349.0"/><path class="cg-edge e-n15 e-n19" d="M88.5,306.0 C88.5,327.5 72.0,327.5 72.0,349.0"/><path class="cg-edge e-n11 e-n20" d="M141.1,103.7 C141.1,132.8 123.5,132.8 123.5,162.0 C123.5,195.0 123.5,195.0 123.5,228.0 C123.5,261.0 123.5,261.0 123.5,294.0 C123.5,321.5 100.0,321.5 100.0,349.0"/><path class="cg-edge e-n16 e-n20" d="M145.5,306.0 C145.5,327.5 114.0,327.5 114.0,349.0"/><path class="cg-edge e-n17 e-n21" d="M142.0,371.0 C142.0,395.5 28.7,395.5 28.7,420.1"/><path class="cg-edge e-n18 e-n21" d="M184.0,371.0 C184.0,395.5 47.3,395.5 47.3,420.1"/><path class="cg-edge e-n19 e-n22" d="M58.0,371.0 C58.0,395.5 88.7,395.5 88.7,420.1"/><path class="cg-edge e-n20 e-n22" d="M100.0,371.0 C100.0,395.5 107.3,395.5 107.3,420.1"/><path class="cg-edge e-n22 e-n23" d="M98.0,437.0 C98.0,459.0 98.0,459.0 98.0,481.0"/><path class="cg-edge e-n19 e-n24" d="M72.0,371.0 C72.0,395.5 148.7,395.5 148.7,420.1"/><path class="cg-edge e-n20 e-n24" d="M114.0,371.0 C114.0,395.5 167.3,395.5 167.3,420.1"/><path class="cg-edge e-n17 e-n25" d="M156.0,371.0 C156.0,395.5 208.7,395.5 208.7,420.1"/><path class="cg-edge e-n18 e-n25" d="M198.0,371.0 C198.0,395.5 227.3,395.5 227.3,420.1"/><path class="cg-edge e-n21 e-n-out0" d="M38.0,437.0 C38.0,464.5 38.0,464.5 38.0,492.0 C38.0,519.5 38.0,519.5 38.0,547.0"/><path class="cg-edge e-n23 e-n-out1" d="M98.0,503.0 C98.0,525.0 98.0,525.0 98.0,547.0"/><path class="cg-edge e-n24 e-n-out2" d="M158.0,437.0 C158.0,464.5 158.0,464.5 158.0,492.0 C158.0,519.5 158.0,519.5 158.0,547.0"/><path class="cg-edge e-n25 e-n-out3" d="M218.0,437.0 C218.0,464.5 218.0,464.5 218.0,492.0 C218.0,519.5 218.0,519.5 218.0,547.0"/></g><g><g class="cg-coef"><polygon class="cg-shape" points="106.9,193.2 119.9,201.2 106.9,209.2 93.9,201.2"/><text class="cg-label cg-small" x="106.9" y="201.2">×2</text></g><g class="cg-coef"><polygon class="cg-shape" points="80.1,193.2 93.1,201.2 80.1,209.2 67.1,201.2"/><text class="cg-label cg-small" x="80.1" y="201.2">×2</text></g><g class="cg-coef"><polygon class="cg-shape" points="175.9,193.2 188.9,201.2 175.9,209.2 162.9,201.2"/><text class="cg-label cg-small" x="175.9" y="201.2">×2</text></g><g class="cg-coef"><polygon class="cg-shape" points="149.1,193.2 162.1,201.2 149.1,209.2 136.1,201.2"/><text class="cg-label cg-small" x="149.1" y="201.2">×2</text></g><g class="cg-negative" transform="translate(91.5208 69.2456)"><circle class="cg-sign-ring e-n-a2 e-n7" r="5.5"/><path class="cg-sign" d="M-3,0h6"/></g><g class="cg-negative" transform="translate(212.8544 77.8992)"><circle class="cg-sign-ring e-n-a3 e-n9" r="5.5"/><path class="cg-sign" d="M-3,0h6"/></g><g class="cg-negative" transform="translate(161.7568 407.8992)"><circle class="cg-sign-ring e-n20 e-n24" r="5.5"/><path class="cg-sign" d="M-3,0h6"/></g><g class="cg-negative" transform="translate(224.2528 407.8992)"><circle class="cg-sign-ring e-n18 e-n25" r="5.5"/><path class="cg-sign" d="M-3,0h6"/></g></g><g><a class="cg-node cg-input" id="n-a0" href="#L3"><title>input a0</title><rect class="cg-shape" x="18.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="38.0" y="30.0">a0</text></a><a class="cg-node cg-input" id="n-a1" href="#L3"><title>input a1</title><rect class="cg-shape" x="78.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="98.0" y="30.0">a1</text></a><a class="cg-node cg-input" id="n-a2" href="#L3"><title>input a2</title><rect class="cg-shape" x="138.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="158.0" y="30.0">a2</text></a><a class="cg-node cg-input" id="n-a3" href="#L3"><title>input a3</title><rect class="cg-shape" x="198.0" y="19.0" width="40" height="22" rx="7"/><text class="cg-label" x="218.0" y="30.0">a3</text></a><a class="cg-node cg-add" id="n5" href="#L5"><title>p = a0 + a3</title><circle class="cg-shape" cx="107.0" cy="96.0" r="11.0"/><text class="cg-label cg-symbol" x="107.0" y="96.0">+</text></a><a class="cg-node cg-product" id="n6" href="#L6"><title>p2 = p * p</title><rect class="cg-shape" x="92.5" y="151.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="103.5" y="162.0">×</text></a><a class="cg-node cg-add" id="n7" href="#L7"><title>r = a1 - a2</title><circle class="cg-shape" cx="54.8" cy="96.0" r="11.0"/><text class="cg-label cg-symbol" x="54.8" y="96.0">+</text></a><a class="cg-node cg-product" id="n8" href="#L8"><title>r2 = r * r</title><rect class="cg-shape" x="50.5" y="151.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="61.5" y="162.0">×</text></a><a class="cg-node cg-add" id="n9" href="#L9"><title>q = a0 - a3</title><circle class="cg-shape" cx="201.2" cy="96.0" r="11.0"/><text class="cg-label cg-symbol" x="201.2" y="96.0">+</text></a><a class="cg-node cg-product" id="n10" href="#L10"><title>q2 = q * q</title><rect class="cg-shape" x="183.5" y="151.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="194.5" y="162.0">×</text></a><a class="cg-node cg-add" id="n11" href="#L11"><title>s = a1 + a2</title><circle class="cg-shape" cx="149.0" cy="96.0" r="11.0"/><text class="cg-label cg-symbol" x="149.0" y="96.0">+</text></a><a class="cg-node cg-product" id="n12" href="#L12"><title>s2 = s * s</title><rect class="cg-shape" x="141.5" y="151.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="152.5" y="162.0">×</text></a><a class="cg-node cg-add" id="n13" href="#L13"><title>A = 2*p2 + 2*r2</title><circle class="cg-shape" cx="99.5" cy="228.0" r="11.0"/><text class="cg-label cg-symbol" x="99.5" y="228.0">+</text></a><a class="cg-node cg-add" id="n14" href="#L14"><title>B = 2*q2 + 2*s2</title><circle class="cg-shape" cx="156.5" cy="228.0" r="11.0"/><text class="cg-label cg-symbol" x="156.5" y="228.0">+</text></a><a class="cg-node cg-divide" id="n15" href="#L15"><title>iA = 1 / A</title><polygon class="cg-shape" points="84.5,294.0 92.0,282.0 107.0,282.0 114.5,294.0 107.0,306.0 92.0,306.0"/><text class="cg-label cg-small" x="99.5" y="294.0">1/x</text></a><a class="cg-node cg-divide" id="n16" href="#L16"><title>iB = 1 / B</title><polygon class="cg-shape" points="141.5,294.0 149.0,282.0 164.0,282.0 171.5,294.0 164.0,306.0 149.0,306.0"/><text class="cg-label cg-small" x="156.5" y="294.0">1/x</text></a><a class="cg-node cg-product" id="n17" href="#L17"><title>pn = p * iA</title><rect class="cg-shape" x="138.0" y="349.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="149.0" y="360.0">×</text></a><a class="cg-node cg-product" id="n18" href="#L18"><title>qn = q * iB</title><rect class="cg-shape" x="180.0" y="349.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="191.0" y="360.0">×</text></a><a class="cg-node cg-product" id="n19" href="#L19"><title>rn = r * iA</title><rect class="cg-shape" x="54.0" y="349.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="65.0" y="360.0">×</text></a><a class="cg-node cg-product" id="n20" href="#L20"><title>sn = s * iB</title><rect class="cg-shape" x="96.0" y="349.0" width="22" height="22" rx="2"/><text class="cg-label cg-symbol" x="107.0" y="360.0">×</text></a><a class="cg-node cg-add" id="n21" href="#L21"><title>c0 = pn + qn</title><circle class="cg-shape" cx="38.0" cy="426.0" r="11.0"/><text class="cg-label cg-symbol" x="38.0" y="426.0">+</text></a><a class="cg-node cg-add" id="n22" href="#L22"><title>h = rn + sn</title><circle class="cg-shape" cx="98.0" cy="426.0" r="11.0"/><text class="cg-label cg-symbol" x="98.0" y="426.0">+</text></a><a class="cg-node cg-add" id="n23" href="#L23"><title>c1 = -h</title><circle class="cg-shape" cx="98.0" cy="492.0" r="11.0"/><text class="cg-label cg-symbol" x="98.0" y="492.0">−</text></a><a class="cg-node cg-add" id="n24" href="#L24"><title>c2 = rn - sn</title><circle class="cg-shape" cx="158.0" cy="426.0" r="11.0"/><text class="cg-label cg-symbol" x="158.0" y="426.0">+</text></a><a class="cg-node cg-add" id="n25" href="#L25"><title>c3 = pn - qn</title><circle class="cg-shape" cx="218.0" cy="426.0" r="11.0"/><text class="cg-label cg-symbol" x="218.0" y="426.0">+</text></a><a class="cg-node cg-output" id="n-out0" href="#L21"><title>output c0</title><rect class="cg-shape" x="18.0" y="547.0" width="40" height="22" rx="2"/><text class="cg-label" x="38.0" y="558.0">c0</text></a><a class="cg-node cg-output" id="n-out1" href="#L23"><title>output c1</title><rect class="cg-shape" x="78.0" y="547.0" width="40" height="22" rx="2"/><text class="cg-label" x="98.0" y="558.0">c1</text></a><a class="cg-node cg-output" id="n-out2" href="#L24"><title>output c2</title><rect class="cg-shape" x="138.0" y="547.0" width="40" height="22" rx="2"/><text class="cg-label" x="158.0" y="558.0">c2</text></a><a class="cg-node cg-output" id="n-out3" href="#L25"><title>output c3</title><rect class="cg-shape" x="198.0" y="547.0" width="40" height="22" rx="2"/><text class="cg-label" x="218.0" y="558.0">c3</text></a></g></svg></div><div class="cg-key" aria-label="Key to the drawing"><ul><li><svg class="cg-swatch cg-input" viewBox="0 0 22 20" width="18" height="16" aria-hidden="true"><rect class="cg-shape" x="1" y="4" width="20" height="12" rx="4"/></svg>Input</li><li><svg class="cg-swatch cg-add" viewBox="0 0 22 20" width="18" height="16" aria-hidden="true"><circle class="cg-shape" cx="11" cy="10" r="7"/></svg>Addition</li><li><svg class="cg-swatch cg-product" viewBox="0 0 22 20" width="18" height="16" aria-hidden="true"><rect class="cg-shape" x="4" y="3" width="14" height="14" rx="1.5"/></svg>Product</li><li><svg class="cg-swatch cg-divide" viewBox="0 0 22 20" width="18" height="16" aria-hidden="true"><polygon class="cg-shape" points="2,10 6.5,3 15.5,3 20,10 15.5,17 6.5,17"/></svg>Division</li><li><svg class="cg-swatch cg-scale" viewBox="0 0 22 20" width="18" height="16" aria-hidden="true"><polygon class="cg-shape" points="11,3 20,10 11,17 2,10"/></svg>Constant factor</li><li><svg class="cg-swatch cg-output" viewBox="0 0 22 20" width="18" height="16" aria-hidden="true"><rect class="cg-shape" x="1" y="4" width="20" height="12" rx="1"/></svg>Output</li><li><span class="cg-key-sign" aria-hidden="true">−</span>Subtracted</li><li><svg class="cg-swatch" viewBox="0 0 22 20" width="18" height="16" aria-hidden="true"><path class="cg-edge cg-divisor" d="M1,10h20"/></svg>Divisor</li></ul></div></div>
+<aside class="cg-program" id="program" aria-label="Program"><section class="ac-panel" id="performance" aria-label="Circuit details"><div class="ac-panel-title"><a href="../../../algorithms/?q=A000089" title="Algorithm A000089">Bicomplex inverse through the idempotent split</a></div><dl><div><dt>Object</dt><dd><a href="../../objects/bicomplex-numbers/">Bicomplex numbers</a></dd></div><div><dt>Map</dt><dd><a href="../../maps/bicomplex-inverse/#circuits">Bicomplex inverse</a></dd></div><div><dt>In</dt><dd><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">𝔹</mi><mi mathvariant="normal">ℂ</mi></mrow><mi>R</mi></msub></mrow><annotation encoding="application/x-tex">\mathbb{BC}_R</annotation></semantics></math></span><code>(…, 4)</code></dd></div><div><dt>Out</dt><dd><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">𝔹</mi><mi mathvariant="normal">ℂ</mi></mrow><mi>R</mi></msub></mrow><annotation encoding="application/x-tex">\mathbb{BC}_R</annotation></semantics></math></span><code>(…, 4)</code></dd></div></dl><div class="ac-primary"><span><small>Operations</small>24</span><span><small>Products</small>8</span><span><small>Depth</small>7</span></div><div class="ac-secondary"><span><b>10</b> adds / subs</span><span><b>4</b> scalings</span><span><b>2</b> divisions</span></div><div class="ac-use"><div class="ac-use-title">opentanuki <small>Proposed API</small></div><div class="ac-python" title="Proposed Python call with import opentanuki as ot"><code>z = <span>ot.algorithm.get</span>(<wbr><i>circuit</i>=<em>"C000105"</em>)(x)</code><button hidden type="button" aria-label="Copy Python for C000105" title="Copy proposed opentanuki call"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button></div><details><summary>Install and run with opentanuki-kernels</summary><p>Requires Git, Python 3.10+, CMake and a C compiler.</p><div class="ac-command"><code>python -m pip install &quot;git+https://github.com/opentanuki/kernels.git&quot;</code><button type="button" hidden aria-label="Copy install command" title="Copy install command"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button></div><div class="ac-command"><code>import opentanuki_kernels as otk
+z = otk.apply(&quot;bicomplex-inverse&quot;, x, implementation=&quot;I000105&quot;)</code><button type="button" hidden aria-label="Copy kernel call" title="Copy kernel call"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button></div></details></div><span class="sr-only" role="status"></span></section><script defer src="../../../assets/copy-call.js"></script><div class="cg-program-head"><span>Program</span></div>
+<div class="cg-code" tabindex="0"><pre><code><span class="code-line" id="L1"><a class="ln" href="#L1">1</a><span class="cm"># Bicomplex inverse z = x^(-1) in the basis 1, i1, i2, j, with i1^2 = i2^2 = -1 and j = i1 i2,</span></span>
+<span class="code-line" id="L2"><a class="ln" href="#L2">2</a><span class="cm"># where x = a0 + a1 i1 + a2 i2 + a3 j and z = c0 + c1 i1 + c2 i2 + c3 j.</span></span>
+<span class="code-line" id="L3"><a class="ln" href="#L3">3</a><span class="kw">input</span> <a href="#n-a0">a0</a> <a href="#n-a1">a1</a> <a href="#n-a2">a2</a> <a href="#n-a3">a3</a></span>
+<span class="code-line" id="L4"><a class="ln" href="#L4">4</a><span class="kw">output</span> <a href="#n-out0">c0</a> <a href="#n-out1">c1</a> <a href="#n-out2">c2</a> <a href="#n-out3">c3</a></span>
+<span class="code-line" id="L5"><a class="ln" href="#n5" title="Show in the drawing">5</a>p = a0 + a3</span>
+<span class="code-line" id="L6"><a class="ln" href="#n6" title="Show in the drawing">6</a>p2 = p * p</span>
+<span class="code-line" id="L7"><a class="ln" href="#n7" title="Show in the drawing">7</a>r = a1 - a2</span>
+<span class="code-line" id="L8"><a class="ln" href="#n8" title="Show in the drawing">8</a>r2 = r * r</span>
+<span class="code-line" id="L9"><a class="ln" href="#n9" title="Show in the drawing">9</a>q = a0 - a3</span>
+<span class="code-line" id="L10"><a class="ln" href="#n10" title="Show in the drawing">10</a>q2 = q * q</span>
+<span class="code-line" id="L11"><a class="ln" href="#n11" title="Show in the drawing">11</a>s = a1 + a2</span>
+<span class="code-line" id="L12"><a class="ln" href="#n12" title="Show in the drawing">12</a>s2 = s * s</span>
+<span class="code-line" id="L13"><a class="ln" href="#n13" title="Show in the drawing">13</a>A = 2*p2 + 2*r2</span>
+<span class="code-line" id="L14"><a class="ln" href="#n14" title="Show in the drawing">14</a>B = 2*q2 + 2*s2</span>
+<span class="code-line" id="L15"><a class="ln" href="#n15" title="Show in the drawing">15</a>iA = 1 / A</span>
+<span class="code-line" id="L16"><a class="ln" href="#n16" title="Show in the drawing">16</a>iB = 1 / B</span>
+<span class="code-line" id="L17"><a class="ln" href="#n17" title="Show in the drawing">17</a>pn = p * iA</span>
+<span class="code-line" id="L18"><a class="ln" href="#n18" title="Show in the drawing">18</a>qn = q * iB</span>
+<span class="code-line" id="L19"><a class="ln" href="#n19" title="Show in the drawing">19</a>rn = r * iA</span>
+<span class="code-line" id="L20"><a class="ln" href="#n20" title="Show in the drawing">20</a>sn = s * iB</span>
+<span class="code-line" id="L21"><a class="ln" href="#n21" title="Show in the drawing">21</a>c0 = pn + qn</span>
+<span class="code-line" id="L22"><a class="ln" href="#n22" title="Show in the drawing">22</a>h = rn + sn</span>
+<span class="code-line" id="L23"><a class="ln" href="#n23" title="Show in the drawing">23</a>c1 = -h</span>
+<span class="code-line" id="L24"><a class="ln" href="#n24" title="Show in the drawing">24</a>c2 = rn - sn</span>
+<span class="code-line" id="L25"><a class="ln" href="#n25" title="Show in the drawing">25</a>c3 = pn - qn</span></code></pre></div>
+</aside></div>
+<div class="cg-bottom"><a href="https://github.com/opentanuki/lean-proofs/blob/e6f0bd8d6a021744a032898dd330280772876b38/circuits/Circuits/C000105.lean">Lean proof ↗</a><a href="https://github.com/opentanuki/database/blob/main/circuits/bicomplex-inverse-8-products/bicomplex-inverse-8-products.txt">Source ↗</a><a href="bicomplex-inverse-8-products.txt" download>bicomplex-inverse-8-products.txt ↓</a></div>
+</section>
+</div>
+<script src="../../../assets/circuit.js"></script>
+</main>
+<footer class="site-footer">
+<div class="footer-brand"><span class="brand-wordmark">Open TANUKI</span>Open database for algebraic complexity theory and arithmetic algorithms</div>
+<nav aria-label="Footer"><a href="../../../catalogue/">Catalogue</a><a href="../../../resources/">Resources</a><a href="../../../about/">About</a><a href="https://github.com/orgs/opentanuki/repositories">GitHub</a></nav>
+<span class="footer-license">Content CC BY 4.0 · code MIT</span>
+</footer>
+</body>
+</html>
