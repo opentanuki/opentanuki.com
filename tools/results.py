@@ -7,6 +7,7 @@ import re
 import subprocess
 from urllib.parse import quote
 
+import cayley_dickson
 import exponent
 import frontier
 from layout import page
@@ -116,6 +117,10 @@ def publish(out, database, data, references, settings, has_table, release=False)
         body, math_ = module.page_body(database, data, references, release)
         documents.append((f"results/{slug}", math_.finish({"page": page(title, body, "results", False,
                                                                          root="../../")})["page"]))
+    # the featured page of the Cayley-Dickson results is drawn from the result records of its three maps
+    body, math_ = cayley_dickson.page_body(database, data, references, release)
+    documents.append((f"results/{cayley_dickson.SLUG}", math_.finish({"page": page(
+        cayley_dickson.TITLE, body, "results", False, root="../../")})["page"]))
     # each page is the index of its own folder, so that its address is results/ rather than a file
     for name, text in documents:
         (out / name).mkdir(parents=True, exist_ok=True)
@@ -150,6 +155,14 @@ def feed(has_table):
 <circle cx="48" cy="36" r="2.4"/><circle cx="62" cy="40" r="2.4"/><circle cx="80" cy="42" r="2.4"/></g>
 <circle cx="88" cy="54" r="2.4" fill="var(--panel)" stroke="var(--orange)"/></svg>
 <span>Exponent of matrix multiplication<small>How fast can two matrices be multiplied?</small></span></a>
+<a class="project-card" href="cayley-dickson-multiplication/">
+<svg viewBox="0 0 106 68" aria-hidden="true" fill="none" stroke-width="1.6" stroke-linecap="round">
+<path d="M53 10 29 32M53 10 77 32M29 32 17 56M29 32 41 56M77 32 65 56M77 32 89 56" stroke="var(--line-strong)"/>
+<g stroke="none"><circle cx="53" cy="10" r="4" fill="var(--heading)"/><circle cx="29" cy="32" r="3.4" fill="var(--accent)"/>
+<circle cx="77" cy="32" r="3.4" fill="var(--accent)"/></g>
+<g stroke="none" fill="var(--teal)"><circle cx="17" cy="56" r="2.8"/><circle cx="41" cy="56" r="2.8"/>
+<circle cx="65" cy="56" r="2.8"/><circle cx="89" cy="56" r="2.8"/></g></svg>
+<span>Cayley-Dickson multiplication<small>How fast can hypercomplex numbers be multiplied?</small></span></a>
 </div>
 <div class="result-search">
 <form class="search" action="./" method="get" role="search">
