@@ -677,7 +677,7 @@ def content_for(kind):
 
 
 def write_record_pages(database, settings, out, extra, graphs, objects, maps, result_records,
-                       verifications, verified_theorems, release=False, circuit_tool=None):
+                       verifications, verified_theorems, release=False, circuit_tool=None, api=None):
     """An article for every object and map in the catalogue, with formulas typeset by KaTeX.
 
     extra holds previewed maps, complexity entries, notes, and references, which are empty without the preview. The
@@ -713,7 +713,7 @@ def write_record_pages(database, settings, out, extra, graphs, objects, maps, re
         documents.update(circuit_pages.build(circuit_tool, database, out, math, keys if release else None))
     data["circuit_sections"] = algorithms.publish(
         out, database, documents, maps, objects, records(database, "algorithm"),
-        records(database, "circuit", with_paths=True), records(database, "implementation"), snapshots)
+        records(database, "circuit", with_paths=True), records(database, "implementation"), snapshots, api)
     for o in data["objects"]:
         documents[f"catalogue/objects/{o['slug']}/index.html"] = pages.object_page(o, object_content.get(o["id"], {}), data, settings, math)
     for m in data["maps"]:
@@ -765,6 +765,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--database", type=Path, default=ROOT.parent / "database", help="checkout of the database repository")
     parser.add_argument("--output", type=Path, default=ROOT / "public", help="directory for the built site")
+    parser.add_argument("--api", type=Path, default=ROOT.parent / "api/public/v1",
+                        help="local v1 publication for Python calls on algorithm and circuit cards")
     parser.add_argument("--graphs", type=Path, default=ROOT.parent / "proof-graphs", help="checkout of the proof-graphs repository")
     parser.add_argument("--circuit-graph", type=Path, default=ROOT.parent / "circuit-graph",
                         help="checkout of the circuit-graph tool, which draws the circuit pages of the preview")
@@ -822,7 +824,7 @@ def main():
     write_page(out, "graphs", graphs_page(args.graphs.resolve(), preview))
     link_graphs(args.graphs.resolve(), out / "graphs")
     write_record_pages(database, settings, out, extra, args.graphs.resolve(), objects, maps, result_records,
-                       verifications, verified_theorems, release, args.circuit_graph.resolve())
+                       verifications, verified_theorems, release, args.circuit_graph.resolve(), args.api.resolve())
     incremental.write(out / "assets/search-index.js", search_index(model, settings))
     write_page(out, "catalogue/search", search_page(preview, settings))
     write_page(out, "resources", resources.resources_page())

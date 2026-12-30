@@ -21,10 +21,10 @@ const AlgorithmCards = (() => {
   function python(row, arity) {
     const args = argumentsFor(arity);
     const selector = row.ops === undefined ? "algorithm" : "circuit";
-    return '<div class="ac-python" title="Proposed Python call with import opentanuki as ot">' +
+    return '<div class="ac-python" title="Python call with import opentanuki as ot">' +
       '<code>z = <span>ot.algorithm.get</span>(<wbr><i>' + selector + '</i>=<em>"' + esc(row.id) +
       '"</em>)(' + args.join(", ") + ')</code>' +
-      '<button hidden type="button" aria-label="Copy Python for ' + esc(row.id) + '" title="Copy proposed opentanuki call">' +
+      '<button hidden type="button" aria-label="Copy Python for ' + esc(row.id) + '" title="Copy opentanuki call">' +
       '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">' +
       '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button></div>';
   }
@@ -97,13 +97,13 @@ const AlgorithmCards = (() => {
 
     function usage(r, m) {
       if (!r.python) return "";
-      const native = r.implementation || r.native;
+      const native = r.native;
       const args = argumentsFor(r.inputs.length).join(", ");
-      const rev = r.revision ? "@" + r.revision : "";
+      const rev = r.revision && native === r.implementation ? "@" + r.revision : "";
       const install = 'python -m pip install "git+https://github.com/opentanuki/kernels.git' + rev + '"';
       const call = 'import opentanuki_kernels as otk\nz = otk.apply(' + JSON.stringify(m.slug) + ', ' +
         args + ', implementation=' + JSON.stringify(native) + ')';
-      return '<div class="ac-use"><div class="ac-use-title">opentanuki <small>Proposed API</small></div>' +
+      return '<div class="ac-use"><div class="ac-use-title">opentanuki</div>' +
         python(r, r.inputs.length) + (native ? '<details><summary>Install and run with opentanuki-kernels</summary>' +
         '<p>Requires Git, Python 3.10+, CMake and a C compiler.</p>' + command("install command", install) +
         command("kernel call", call) + '</details>' : '') + '</div>';

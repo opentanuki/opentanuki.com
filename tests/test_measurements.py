@@ -56,7 +56,7 @@ class Measurements(unittest.TestCase):
         cards = directory_cards(self.data)
         for key, card in zip(["C2", "C1", "C0"], cards, strict=True):
             self.assertIn(f'data-record="{key}"', card)
-            self.assertIn(")(x)", card)
+            self.assertNotIn("ot.algorithm.get", card)
         self.assertIn("1.45×", cards[1])
         self.assertIn("3.00×", directory_cards(self.data, "1")[1])
         self.assertNotIn("vs. direct", directory_cards(self.data, "32")[0])
@@ -119,8 +119,14 @@ class Measurements(unittest.TestCase):
             self.assertEqual(html.count(">Fastest<"), 1)
             self.assertEqual(html.count(">Most accurate<"), 1)
         self.assertLess(panel.index("Fastest"), panel.index("<h2>Program"))
-        self.assertIn("otk.apply", panel)
-        self.assertIn("kernels.git@" + "a" * 40, panel)
+        self.assertNotIn("ot.algorithm.get", panel)
+        self.assertNotIn("otk.apply", panel)
+        self.data["rows"][0].update(python=True, native="I0")
+        docs = {row["path"] + "index.html": markup for row in self.data["rows"]}
+        algorithms.sections(json.dumps(self.data), docs)
+        enabled = docs["catalogue/circuits/first/index.html"]
+        self.assertIn("otk.apply", enabled)
+        self.assertIn("kernels.git@" + "a" * 40, enabled)
         self.assertNotIn("undefined", panel)
         self.assertNotIn("Fastest", docs["catalogue/circuits/direct/index.html"])
 

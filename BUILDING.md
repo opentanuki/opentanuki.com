@@ -47,6 +47,7 @@ The build takes these options:
 | Option | Effect |
 | --- | --- |
 | `--database`, `--graphs`, `--circuit-graph` | The checkouts to read, by default `../database`, `../proof-graphs`, and `../circuit-graph`. |
+| `--api` | The local API publication used to check Python calls, by default `../api/public/v1`. |
 | `--output` | The folder of the built site, `public/` by default. |
 | `--release`, `--no-preview` | The public site, which is the default. |
 | `--preview` | The public site together with the preview catalogue in `preview/`. |
@@ -141,10 +142,10 @@ Each circuit has a page with its algorithm and its program. With the circuit
 graph tool present, the preview build draws the graph of every circuit beside
 its program, and the public build draws the graphs of measured circuits, while
 every other circuit keeps a page with its program alone. A circuit's panel shows
-its metrics and badges, a call through the proposed Python interface
-`ot.algorithm.get`, and for a registered native implementation an install
-command and an `opentanuki_kernels.apply` call, pinned to the kernels revision
-that was measured.
+its metrics and badges. Cards and panels show `ot.algorithm.get(algorithm=...)`
+or `ot.algorithm.get(circuit=...)` only when the API lists an eligible kernel
+for the default call. For a registered native implementation the panel also
+shows an install command and an `opentanuki_kernels.apply` call.
 
 ## Kernel measurements
 

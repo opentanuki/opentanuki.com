@@ -142,7 +142,7 @@ def attach(rows, maps, snapshots):
                 if not protocol["inputs"] or not protocol["output"]:
                     raise ValueError(f"Missing benchmark dimensions for {key}")
                 row.update(inputs=protocol["inputs"], output=protocol["output"])
-            row.update(times=times, implementation=measurement["implementation"], python=True, revision=revision)
+            row.update(times=times, implementation=measurement["implementation"], revision=revision)
             if baseline:
                 row["direct"] = key == baseline
             if error is not None:

@@ -12,6 +12,7 @@ import incremental
 from layout import ROOT, page
 import measurements
 import pages
+import python_calls
 
 
 def detail(record, mapping, algorithm, program, math):
@@ -177,7 +178,7 @@ def regroup(rows, info, maps, params, describe):
     return {"pages": instances, "listed": {k: sorted(v.values()) for k, v in listed.items()}}
 
 
-def index(database, documents, maps, objects, algorithms, circuits, implementations, snapshots):
+def index(database, documents, maps, objects, algorithms, circuits, implementations, snapshots, api=None):
     """Join by permanent IDs once, retaining every realization of an algorithm with multiple circuits."""
     checker = frontier.database_module(database, "circuits") if circuits else None
     checker_version = incremental.code_version(database / "tools" / "circuits.py") if circuits else None
@@ -188,6 +189,7 @@ def index(database, documents, maps, objects, algorithms, circuits, implementati
     for impl in implementations:
         if impl.get("lifecycle", {}).get("status", "active") == "active":
             bindings[impl.get("circuit") or impl["algorithm"]].append(impl)
+    eligible = python_calls.eligible(api, maps, bindings)
     rows, info, covered = [], {}, set()
     params = {}
     math, details = pages.MathML(), {}
@@ -215,10 +217,10 @@ def index(database, documents, maps, objects, algorithms, circuits, implementati
                    direct=bool(re.search(r"\bdirect\b", record["slug"])),
                    terms=" ".join([algorithm["name"], record["slug"], *algorithm.get("aliases", []),
                                    *algorithm.get("tags", []), *(i["id"] for i in impls)]), **fields)
-        if any("Python" in i.get("bindings", []) or i["language"] == "Python" or
-               any(e.get("language") == "Python" for e in i.get("entry_points", [])) for i in impls):
+        matches = eligible.get((map_id, algorithm["id"], record["id"]), set())
+        if matches:
             row["python"] = True
-        native = sorted(i["id"] for i in impls if any(
+        native = sorted(i["id"] for i in impls if i["id"] in matches and any(
             e.get("module") == "opentanuki_kernels" and e.get("function") == "apply"
             for e in i.get("entry_points", [])))
         if native:
@@ -298,8 +300,8 @@ def sections(payload, documents=None):
     return rendered["sections"]
 
 
-def publish(out, database, documents, maps, objects, algorithms, circuits, implementations, snapshots):
-    data = index(database, documents, maps, objects, algorithms, circuits, implementations, snapshots)
+def publish(out, database, documents, maps, objects, algorithms, circuits, implementations, snapshots, api=None):
+    data = index(database, documents, maps, objects, algorithms, circuits, implementations, snapshots, api)
     instances = data.pop("instances")
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     incremental.write(out / "assets/algorithms-index.js", "window.ALGORITHMS_INDEX=" + payload + ";\n")
