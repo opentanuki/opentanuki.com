@@ -29,10 +29,18 @@ const AlgorithmCards = (() => {
       '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button></div>';
   }
 
-  function stats(row, ns, ratio) {
-    if (row.ops === undefined && ns === undefined) return '<div class="algorithm-method"><small>Method</small>' + esc(row.method) + '</div>';
+  function stats(row, ns, ratio, forms) {
     const metric = (name, value) => '<span><small>' + name + '</small>' + value + '</span>';
     const minor = (name, value) => '<span><b>' + value + '</b> ' + name + '</span>';
+    // an algorithm without a circuit shows its recorded costs, which may be formulas in the map's parameters
+    if (row.ops === undefined && ns === undefined && row.formulas) {
+      const f = row.formulas, shown = key => forms[f[key]];
+      return '<div class="ac-primary">' + (f.ops ? metric("Operations", shown("ops")) : metric("Method", esc(row.method))) +
+        (f.products ? metric("Products", shown("products")) : "") + (f.rank ? metric("Tensor rank", shown("rank")) : "") +
+        '</div><div class="ac-secondary">' + (f.additions ? minor("adds / subs", shown("additions")) : "") +
+        (f.ops ? '<span>' + esc(row.method) + '</span>' : "") + '</div>';
+    }
+    if (row.ops === undefined && ns === undefined) return '<div class="algorithm-method"><small>Method</small>' + esc(row.method) + '</div>';
     const primary = row.ops === undefined ? metric("Method", esc(row.method)) : metric("Operations", row.ops);
     if (ns === undefined) {
       return '<div class="ac-primary">' + primary + metric("Products", row.products) + metric("Depth", row.depth) +
@@ -117,8 +125,8 @@ const AlgorithmCards = (() => {
       const link = '<a href="../../maps/' + esc(m.slug) + '/#circuits">' + esc(m.name) + '</a>';
       const details = [r.additions + " adds / subs", r.scalings + " scalings", r.divisions + " divisions"];
       if (ns !== undefined) details.push("depth " + r.depth);
-      const counts = ns === undefined ? stats(r, ns, ratio) :
-        stats(r, ns, ratio) + '<div class="ac-breakdown">' + details.join(" · ") + '</div>';
+      const counts = ns === undefined ? stats(r, ns, ratio, forms) :
+        stats(r, ns, ratio, forms) + '<div class="ac-breakdown">' + details.join(" · ") + '</div>';
       return '<section class="ac-panel" id="performance" aria-label="Circuit details"><div class="ac-panel-title">' +
         '<a href="../../../algorithms/?q=' + encodeURIComponent(r.algorithm) + '" title="Algorithm ' + esc(r.algorithm) +
         '">' + esc(r.algorithmName || r.name) + '</a>' + badges(r) + '</div><dl>' + (object ? field("Object", object) : '') + field("Map", link) +
@@ -142,7 +150,7 @@ const AlgorithmCards = (() => {
         tag(map, "Map", esc(m.label)) + '</div><div class="ac-tags">' +
         tag(map + "#definitions", "In", forms[m.inputForm] + shape(inputs)) +
         tag(map + "#definitions", "Out", forms[m.outputForm] + shape([output])) + '</div></div>' +
-        '<div class="ac-stats">' + stats(r, ns, ratio) + '</div></div><div class="ac-foot">' +
+        '<div class="ac-stats">' + stats(r, ns, ratio, forms) + '</div></div><div class="ac-foot">' +
         '<a href="' + esc(root + r.path) + '" aria-label="View ' + esc(r.name + ", " + kind + " " + r.id) + '">' +
         kind + ' ' + esc(r.id) + ' <span aria-hidden="true">→</span></a>' +
         (r.python ? python(r, inputs.length) : '<a class="algorithm-map" href="' +

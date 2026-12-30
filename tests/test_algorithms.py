@@ -59,8 +59,42 @@ class Directory(unittest.TestCase):
         docs = {}
         data = algorithms.index(DATABASE, docs, maps, records("object"), methods, circuits,
                                 records("implementation"), snapshots)
-        expected = {c["id"] for c, _ in circuits} | ({a["id"] for a in methods} - {c["algorithm"] for c, _ in circuits})
+        by_map, by_algorithm = {m["id"]: m for m in maps}, {a["id"]: a for a in methods}
+        # a member map is one whose relationship binds the free parameters of a family map to fixed values
+        members = {}
+        for mapping in maps:
+            for rel in mapping.get("relationships") or []:
+                family = by_map.get(rel.get("map"))
+                if family:
+                    free = algorithms.family_parameters(family)
+                    values = {k: v for k, v in (rel.get("bindings") or {}).items() if k in free}
+                    if values and all(isinstance(v, (int, str)) for v in values.values()):
+                        members[family["id"], json.dumps(values, sort_keys=True)] = mapping["id"]
+
+        def member(record, algorithm):
+            """The member map whose own page shows this circuit or algorithm, or None."""
+            family = by_map[algorithm["map"]]
+            free = algorithms.family_parameters(family)
+            fixed = {**algorithms.fixed_values(algorithm), **algorithms.fixed_values(record)}
+            values = {k: algorithms.plain(v) for k, v in fixed.items() if k in free and v is not None}
+            return members.get((family["id"], json.dumps(values, sort_keys=True))) if values else None
+
+        # every circuit gets a card, and so does every algorithm without a circuit and every general algorithm
+        # of a family map, which fixes none of the family's parameters
+        covered = {c["algorithm"] for c, _ in circuits}
+        candidates = [(c, by_algorithm[c["algorithm"]]) for c, _ in circuits]
+        for method in methods:
+            free = algorithms.family_parameters(by_map[method["map"]])
+            general = bool(free) and not any(k in free for k in algorithms.fixed_values(method))
+            if method["id"] not in covered or general:
+                candidates.append((method, method))
+        # a card for a member with a map of its own is dropped, and the family links to that member's page instead
+        hidden = {r["id"]: (a["map"], member(r, a)) for r, a in candidates if member(r, a)}
+        expected = [r["id"] for r, _ in candidates if r["id"] not in hidden]
         self.assertCountEqual([r["id"] for r in data["rows"]], expected)
+        listed = {k: {slug for _, slug in entries} for k, entries in data["instances"]["listed"].items()}
+        for family, member_id in hidden.values():
+            self.assertIn(by_map[member_id]["slug"], listed.get(family, set()))
         articles = algorithms.sections(json.dumps(data))
         rendered = directory_cards(data)
         by_id = {re.search('data-record="([^"]+)"', card)[1]: card for card in rendered}

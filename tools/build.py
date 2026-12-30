@@ -71,7 +71,15 @@ def records(database, kind, with_paths=False):
     if not directory.is_dir():
         return []
     paths = sorted(directory.glob("*.yml")) + sorted(directory.rglob(f"*/{kind}.yml"))
-    return [(read_yaml(path), path) for path in paths] if with_paths else [read_yaml(path) for path in paths]
+    found = [(read_yaml(path), path) for path in paths]
+    if kind in RETIRABLE:
+        # a deprecated or merged record keeps its identifier in the database but is not listed on the site
+        found = [(r, path) for r, path in found if r.get("lifecycle", {}).get("status", "active") == "active"]
+    return found if with_paths else [r for r, _ in found]
+
+
+# the kinds of record that the site lists only while they are active
+RETIRABLE = ("algorithm", "circuit", "implementation", "result")
 
 
 # a census with more rows than this is split into chunks for the lookup on its family page
@@ -258,89 +266,6 @@ def add_preview_records(model, extra):
             o["status"] = "significant-progress" if "significant-progress" in own else "well-understood"
     for r in extra["results"]:
         model["results"].append({"date": None, "proof": None, "reference": None, **r, "preview": True})
-
-
-def add_algebra_search(model, settings):
-    """Every row of the algebra survey as a preview algebra, filed under a family by its type."""
-    path = (ROOT / settings["csv"]).resolve()
-    if not path.is_file():
-        return 0
-    family = {kind: tag for tag, kinds in settings["families"].items() for kind in kinds}
-    with path.open(newline="", encoding="utf-8") as handle:
-        rows = list(csv.DictReader(handle))
-    renames = settings.get("renames", {})
-    # rows that a database record now describes, which appear through that record instead
-    promoted = set()
-    for path in sorted((ROOT / "preview" / "promoted").glob("*.yml")):
-        entries = read_yaml(path) or []
-        for entry in entries.get("rows", []) if isinstance(entries, dict) else entries:
-            if entry.get("record") or entry.get("object"):
-                promoted.add(entry["csv"])
-                if entry.get("source"):
-                    promoted.add(entry["source"])
-    merged = {}
-    for number, row in enumerate(rows, 1):
-        properties = json.loads(row["properties"] or "[]")
-        if "Scope: enumerated family member" in properties or row["algebra_name"] in settings.get("censused", []):
-            continue
-        name = renames.get(row["algebra_name"], row["algebra_name"])
-        if name in promoted or row["algebra_name"] in promoted:
-            continue
-        if name in merged:
-            # another result for a map or algebra that an earlier row already describes
-            merged[name]["results"] += 1
-            merged[name]["summary"] = (merged[name]["summary"].split(" The survey records")[0]
-                                       + f' The survey records {merged[name]["results"]} results for it.')
-            continue
-        row = {**row, "algebra_name": name}
-        kind = properties[1] if len(properties) > 1 else ""
-        field = next((p.removeprefix("Base field ") for p in properties if p.startswith("Base field ")), "")
-        lower, upper = row["tr_lower"], row["tr_upper"]
-        if row["tr_known"] == "true":
-            status, rank = "well-understood", f"tensor rank {lower}"
-        elif lower or upper:
-            status, rank = "significant-progress", f"tensor rank between {lower} and {upper}"
-        else:
-            status, rank = "little-known", "tensor rank unknown"
-        summary = f"{kind} over {field}, {rank}." if field else f"{kind}, {rank}."
-        if kind in settings.get("maps", {}):
-            # a survey row that describes a map rather than an algebra
-            entry = {"id": f"S{number:06d}", "slug": None, "name": row["algebra_name"], "object": None,
-                     "type": settings["maps"][kind], "format": row["dimension"], "summary": summary,
-                     "aliases": [], "tags": [], "status": status, "preview": True, "results": 1}
-            model["maps"].append(entry)
-        else:
-            entry = {"id": f"S{number:06d}", "name": row["algebra_name"], "symbol": "", "dimension": row["dimension"],
-                     "summary": summary, "aliases": [], "tags": [family.get(kind, "other")], "status": status,
-                     "preview": True, "results": 1}
-            model["objects"].append(entry)
-        merged[row["algebra_name"]] = entry
-    # named examples that the survey's notes list inside family rows
-    examples = read_yaml((ROOT / "preview" / settings["examples"])) if settings.get("examples") else {}
-    by_name = {row["algebra_name"]: row for row in rows}
-    for number, law in enumerate(examples.get("laws", []), 1):
-        if law["name"] in promoted:
-            continue
-        model["objects"].append({
-            "id": f"X{number:06d}", "name": law["name"], "symbol": "", "dimension": str(law["dimension"]),
-            "summary": f'{law["type"]} over ℂ, tensor rank {law["tensor_rank"]} and border rank {law["border_rank"]}.',
-            "aliases": [], "tags": [law.get("category") or family.get(law["type"], "other")],
-            "status": "well-understood", "preview": True})
-    for number, member in enumerate(examples.get("members", []), len(examples.get("laws", [])) + 1):
-        if member["name"] in promoted:
-            continue
-        parent = by_name[member["family"]]
-        properties = json.loads(parent["properties"] or "[]")
-        kind = properties[1] if len(properties) > 1 else ""
-        lower, upper = parent["tr_lower"], parent["tr_upper"]
-        exact = lower == upper and lower.isdigit()
-        model["objects"].append({
-            "id": f"X{number:06d}", "name": member["name"], "symbol": "", "dimension": "",
-            "summary": (f'{kind}, tensor rank {lower}, as for every member of {member["family"]}.' if exact
-                        else f'{kind}, with the bounds of {member["family"]}.'),
-            "aliases": [], "tags": [member.get("category") or family.get(kind, "other")],
-            "status": "well-understood" if exact else "unassessed", "preview": True})
-    return len(rows)
 
 
 def href(kind, record):
@@ -878,9 +803,8 @@ def main():
                     edge for edge in obj["relationships"] if "proof" not in edge
                     or publication.property_verified(edge["proof"], key, references, graph_nodes, attestations)
                 ]
-        for record in objects + maps:
-            if any(key not in selected for key in record.get("complexity_assessment", {}).get("based_on", [])):
-                del record["complexity_assessment"]
+        # a complexity assessment is an editorial judgment shown with its written justification and its
+        # literature citations, so it stays in the release even when some results it rests on lack a Lean proof
     model = load_database(database, objects, maps, result_records, verifications)
     model["added"] = page_additions(database, object_files + map_files)
     extra = {}
@@ -888,7 +812,6 @@ def main():
         add_preview(model, read_yaml(ROOT / "preview/sample.yml"))
         extra = read_yaml(ROOT / "preview/quaternions.yml")
         add_preview_records(model, extra)
-        add_algebra_search(model, read_yaml(ROOT / "preview/algebra-search.yml"))
     out = args.output
     (out / "assets").mkdir(parents=True, exist_ok=True)
     # every file goes through one writer, which skips unchanged files and removes the ones no longer built

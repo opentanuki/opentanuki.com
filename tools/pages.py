@@ -856,9 +856,36 @@ def results_of(data, map_id):
     return index[2].get(map_id, ())
 
 
+# the color and words for each recorded status; nothing-known and unassessed are not recorded judgments
+STATUS_TEXT = {"well-understood": ("green", "Well understood"),
+               "significant-progress": ("yellow", "Significant progress"),
+               "little-known": ("red", "Little known")}
+
+
+def assessment_block(record):
+    """The recorded judgment of how well a map or object is understood, shown as its color and name alone."""
+    a = record.get("complexity_assessment")
+    if not a or a.get("status") not in STATUS_TEXT:
+        return ""
+    color, label = STATUS_TEXT[a["status"]]
+    return (f'<p class="assessment {color}" aria-label="Status of knowledge">'
+            f'<span class="assessment-dot" aria-hidden="true"></span>{label}</p>')
+
+
 def recorded_rows(m, slug, data, models=None):
     """Accepted, established bounds on one measure of a map, one row for each scalar domain, set of extra
-    assumptions, and choice of fixed parameters, under any of the given models."""
+    assumptions, and choice of fixed parameters, under any of the given models. Each map's rows are computed once
+    per build, since the object pages and the map pages ask for them many times; callers only read them."""
+    memo = data.get("_recorded_rows")
+    if memo is None or memo[0] is not data["results"] or memo[1] != len(data["results"]):
+        memo = data["_recorded_rows"] = (data["results"], len(data["results"]), {})
+    key = (m["id"], slug, frozenset(models) if models is not None else None)
+    if key not in memo[2]:
+        memo[2][key] = _recorded_rows(m, slug, data, models)
+    return list(memo[2][key])
+
+
+def _recorded_rows(m, slug, data, models=None):
     rows = {}
     for r in results_of(data, m["id"]):
         measure = data["measures"].get((r["measure"]["id"], r["measure"]["version"]), {})
@@ -952,8 +979,10 @@ def satisfies(r, a, base, domains):
     field = base in ("field", "finite-field") or dom.get("type") in ("field", "finite-field") or bool(preds & {"field", "algebraically-closed"})
     nonzero = field or bool(dom) or bool(preds & {"nonzero-ring", "integral-domain"})
     char = dom.get("characteristic", next((x["value"] for x in own if x["predicate"] == "characteristic-equal"), None))
-    not_char = {x["value"] for x in own if x["predicate"] == "characteristic-not-equal"} | ({2} if r.get("domain") in ODD_CHARACTERISTIC else set())
-    units = {x["value"] for x in own if x["predicate"] == "invertible"}
+    # a symbolic value, such as an invertible 2N, cannot be compared, so only integer values count here
+    not_char = ({x["value"] for x in own if x["predicate"] == "characteristic-not-equal" and type(x.get("value")) is int}
+                | ({2} if r.get("domain") in ODD_CHARACTERISTIC else set()))
+    units = {x["value"] for x in own if x["predicate"] == "invertible" and type(x.get("value")) is int}
     closed = "algebraically-closed" in preds or dom.get("slug") == "complex-numbers"
     p, v = a["predicate"], a.get("value")
     if p == "field":
@@ -1233,7 +1262,7 @@ def interval(row):
         return f"{lower} to {upper}"
     if lower is None and upper is None:
         return UNKNOWN
-    return f"at least {lower}" if lower is not None else f"at most {upper}"
+    return f"≥&nbsp;{lower}" if lower is not None else f"≤&nbsp;{upper}"
 
 
 def overview_table(m, measures, data, math, root):
@@ -2065,6 +2094,7 @@ def object_page(o, content, data, settings, math):
 <div class="article-top">{figure}
 {article_head(o["name"], title_symbol, f"Object {escape(o['id'])}")}
 {tag_list(tags)}
+{assessment_block(o)}
 <section class="lead">{lead}</section>
 </div>
 {reading}
@@ -2216,6 +2246,7 @@ def map_page(m, content, object_content, data, settings, math):
 <div class="article-top">{figure}
 {article_head(m["name"], title_symbol, record)}
 {tag_list(tags)}
+{assessment_block(m)}
 {f'<section class="lead">{lead}</section>' if lead else ""}
 </div>
 {further_reading(m, content)}

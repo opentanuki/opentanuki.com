@@ -92,6 +92,32 @@ def fixed_values(record):
     return {**values, **(record.get("parameters") or {})}
 
 
+# the exact costs a card shows for an algorithm without a circuit, by measure: total operations, products, additions,
+# and tensor rank, each given by a number or by a formula in the map's parameters
+CARD_COSTS = {"MEAS000006": "ops", "MEAS000003": "products", "MEAS000004": "additions", "MEAS000001": "rank"}
+
+
+def cost_formulas(algorithm):
+    """The TeX of each exact cost on the algorithm's card, from the first exact cost recorded under each measure."""
+    out = {}
+    for cost in algorithm.get("costs") or []:
+        key = CARD_COSTS.get(cost["measure"]["id"])
+        if key is None or key in out or cost["relation"] != "exact":
+            continue
+        value = cost["value"]
+        if isinstance(value, int):
+            tex = str(value)
+        elif isinstance(value, dict) and "expression" in value:
+            tex = value.get("latex") or value["expression"].replace("*", r" \cdot ")
+        else:
+            continue
+        # a cost that holds only from some size on says so, as in (n >= 2)
+        limits = [rf"{a['parameter']} \ge {a['value']}" for a in cost.get("assumptions") or []
+                  if a.get("predicate") == "at-least" and "parameter" in a]
+        out[key] = tex + (rf"\;\;({', '.join(limits)})" if limits else "")
+    return out
+
+
 def plain(value):
     return value.get("literal") if isinstance(value, dict) and "literal" in value else value
 
@@ -107,9 +133,10 @@ def instance_slug(values):
 
 def regroup(rows, info, maps, params, describe):
     """Show on a family map's page only its general algorithms, whose parameters stay free. A circuit or algorithm
-    for one member, with family parameters fixed, goes to that member's own map when a relationship names it with
-    exactly these values, and otherwise to a generated page for the instance. Returns the instance pages and the
-    member maps that each family lists."""
+    that fixes the family's parameters to a member with a map of its own repeats what that member's page shows, so
+    it is listed nowhere, while one for an instance without a map goes to a generated page for the instance. Rows are
+    removed from or moved within the list in place. Returns the instance pages and, for each family, the member maps
+    and instance pages it links to."""
     members = {}
     for mid, m in maps.items():
         for rel in m.get("relationships") or []:
@@ -130,10 +157,7 @@ def regroup(rows, info, maps, params, describe):
             continue
         member = members.get((family["id"], json.dumps({k: plain(v) for k, v in values.items()}, sort_keys=True)))
         if member:
-            if member not in info:
-                info[member] = describe(maps[member])
-            listed[family["id"]][member] = (maps[member]["name"], maps[member]["slug"])
-            row["mapId"] = member
+            row["hidden"] = True
             continue
         key = f'{family["id"]}~{instance_slug(values)}'
         if key not in instances:
@@ -146,6 +170,10 @@ def regroup(rows, info, maps, params, describe):
             info[key] = dict(info[family["id"]], name=name, slug=slug)
             listed[family["id"]][key] = (name, slug)
         row["mapId"] = key
+    rows[:] = [row for row in rows if not row.get("hidden")]
+    # every family links to its members' pages, whether or not a circuit named them
+    for (family, _), member in members.items():
+        listed[family][member] = (maps[member]["name"], maps[member]["slug"])
     return {"pages": instances, "listed": {k: sorted(v.values()) for k, v in listed.items()}}
 
 
@@ -210,7 +238,9 @@ def index(database, documents, maps, objects, algorithms, circuits, implementati
         free = family_parameters(family) if family else []
         general = bool(free) and not any(k in free for k in fixed_values(algorithm))
         if key not in covered or general:
-            add(algorithm, algorithm, method=algorithm["definition"]["type"].replace("-", " "))
+            costs = cost_formulas(algorithm)
+            add(algorithm, algorithm, method=algorithm["definition"]["type"].replace("-", " "),
+                **({"formulas": {k: formula(tex) for k, tex in costs.items()}} if costs else {}))
 
     measurements.attach(rows, info, snapshots)
     instances = regroup(rows, info, maps, params, lambda m: map_info(m, objects, formula))
@@ -287,7 +317,7 @@ def publish(out, database, documents, maps, objects, algorithms, circuits, imple
     for family, entries in instances["listed"].items():
         items = "".join(f'<li><a href="../{escape(slug)}/#circuits">{escape(name)}</a></li>' for name, slug in entries)
         found[family] = found.get(family, "") + (
-            '<section id="members"><h2>Members with their own circuits</h2>'
-            '<p>Circuits and algorithms for one member of the family, with its parameters fixed, are on that '
-            f'member\'s page.</p><ul class="member-list">{items}</ul></section>')
+            '<section id="members"><h2>Members</h2>'
+            '<p>Each member below has a page of its own with its circuits and algorithms.</p>'
+            f'<ul class="member-list">{items}</ul></section>')
     return found
