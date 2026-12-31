@@ -1,0 +1,57 @@
+name: Site tests
+
+# The unit tests of the site generator. Some read the database's records and circuit reader, so a checkout of the
+# database sits beside this one. They run only when a file they read changes; the hourly import of kernel
+# measurements, which changes only content/measurements, starts no run.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/**"
+      - "tests/**"
+      - "content/**"
+      - "!content/measurements/**"
+      - "assets/**"
+      - ".github/workflows/tests.yml"
+  pull_request:
+    paths:
+      - "tools/**"
+      - "tests/**"
+      - "content/**"
+      - "!content/measurements/**"
+      - "assets/**"
+      - ".github/workflows/tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  tests:
+    name: Unit tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: opentanuki.com
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: opentanuki/database
+          path: database
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - run: python -m pip install -r database/requirements.txt
+      - name: Run the tests
+        working-directory: opentanuki.com
+        run: python -B -m unittest discover -s tests -v
