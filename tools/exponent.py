@@ -3,10 +3,7 @@ bound it, and a step plot of the best upper bound over time.
 
 Every theorem bounds the constant from above, from below, or both at once when it gives the exact value. The plot
 follows the least upper bound among the theorems that hold over the complex numbers, dated by the first work that
-states or proves each of them, and it draws the steps that rest on preprints alone in their own style. Under the
-release build only the theorems with a finished Lean proof take part, whether the proof belongs to the catalogue's
-own Lean library or to an external formalization, as the periodic table also counts the external formalization of
-the classification of finite simple groups.
+states or proves each of them, and it draws the steps that rest on preprints alone in their own style.
 """
 
 from html import escape
@@ -75,8 +72,6 @@ def page_body(database, data, references, release):
     expressions = frontier.database_module(database, "expressions")
     question = next(q for q in frontier.load(database, "question") if q["id"] == QUESTION)
     theorems = [t for t in frontier.load(database, "theorem") if t["question"] == QUESTION]
-    if release:
-        theorems = [t for t in theorems if t["id"] in data["verified_theorems"]]
     refs = {p["id"]: p for p in references}
     domains, scalars = data["domains"], question["scalars"]
     symbol = question["constant"]["symbol"]
@@ -140,8 +135,7 @@ def page_body(database, data, references, release):
     if steps:
         start = min(1969, int(steps[0]["x"]))
         lowest = min(2.0, min(s["y"] for s in steps))
-        caption = ("Upper bounds on $\\omega(\\mathbb{C})$ proved in Lean, by year." if release else
-                   "Best known upper bound on $\\omega(\\mathbb{C})$, by year.")
+        caption = "Best known upper bound on $\\omega(\\mathbb{C})$, by year."
         svg = figures.exponent.bound_steps(steps, start - 1, 2028, lowest, 3.0, re.sub(r"\$", "", caption))
         chart = (f'<figure class="ex-figure svg-figure"><div class="ex-scroll">{svg}</div>'
                  f"<figcaption>{pages.prose(caption, math, cites)}</figcaption></figure>")

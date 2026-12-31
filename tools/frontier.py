@@ -5,7 +5,7 @@ Each tile of the grid is a range of ranks in each coordinate. A tile is additive
 holds contains the whole range, a counterexample when a theorem whose verdict is fails meets it, and possibly a
 counterexample when a padded copy of a witness may lie in it without either. The ranges come from the theorems:
 single ranks up to the edge of the additive region, then decades, then the edges of each counterexample and of its
-witness. Under the release build only the theorems with a finished Lean proof take part.
+witness.
 """
 
 from html import escape
@@ -201,8 +201,6 @@ def page_body(database, data, references, release):
     regions = database_module(database, "regions")
     question = next(q for q in load(database, "question") if q["id"] == QUESTION)
     theorems = [t for t in load(database, "theorem") if t["question"] == QUESTION]
-    if release:
-        theorems = [t for t in theorems if t["id"] in data["verified_theorems"]]
     refs = {p["id"]: p for p in references}
     domains, scalars = data["domains"], question["scalars"]
     symbols = {name: v["symbol"] for name, v in question["variables"].items()}
@@ -305,7 +303,7 @@ def page_body(database, data, references, release):
                         f"{number(b[x]['at_least'])} and {number(b[x]['at_most'])}, so a padded copy may have ranks "
                         "in this range.")
             else:
-                text = "Not decided by a theorem with a Lean proof." if release else "Unknown."
+                text = "Unknown."
             classes = f"af-cell af-{status}{' af-lean' if lean else ''}"
             cells.append(f'<div class="{classes}" title="{escape(text)}"><span class="af-tag">{escape(label)}</span>'
                          f'<span class="af-symbol">{VERDICTS[status][0]}</span></div>')

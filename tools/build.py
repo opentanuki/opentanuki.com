@@ -787,14 +787,16 @@ def main():
     verified_theorems = set()
     if release:
         publication = frontier.database_module(database, "publication")
-        selected = publication.release_results(result_records, verifications.values())
+        references = {r["id"]: r for r in records(database, "reference")}
+        # outside formalizations that the maintainers accept as verified at their pinned revisions
+        accepted = publication.accepted_formalizations(references)
+        selected = publication.release_results(result_records, verifications.values(), accepted=accepted)
         result_records = list(selected.values())
         receipts = json.loads(args.attestations.read_text()) if args.attestations else []
         attestations = publication.checked_attestations(receipts)
         verified_theorems = {t["id"] for t in records(database, "theorem")
-                             if publication.theorem_verified(t, attestations)}
+                             if publication.theorem_verified(t, attestations, accepted)}
         graph_nodes = publication.proof_graph_nodes(args.graphs.resolve(), require_built=True)
-        references = {r["id"]: r for r in records(database, "reference")}
         for obj in objects:
             key = obj["id"]
             obj["properties"] = [prop for prop in obj.get("properties", [])
