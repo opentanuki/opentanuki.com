@@ -5,7 +5,9 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 DATABASE = ROOT.parent / "database"
@@ -26,6 +28,32 @@ def directory_cards(data, batch=None):
 
 
 class Directory(unittest.TestCase):
+    def test_release_draws_active_circuits_without_measurements(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "circuit_graph.py").touch()
+            (root / "circuits").mkdir()
+            (root / "circuits/active.yml").write_text("id: C1\n")
+            (root / "circuits/old.yml").write_text("id: C2\nlifecycle: {status: deprecated}\n")
+            with patch.object(build, "ROOT", root), patch.object(measurements, "load", return_value={}), \
+                    patch.object(build.circuit_pages, "build", return_value={}) as draw, \
+                    patch.object(algorithms, "publish"), patch.object(build.results, "publish"):
+                build.write_record_pages(root, {}, root, {}, root, [], [], [], {}, set(),
+                                         release=True, circuit_tool=root)
+            draw.assert_called_once()
+            self.assertEqual(draw.call_args.args[-1], ["C1"])
+
+    def test_display_equations_with_intervening_prose(self):
+        math = algorithms.pages.MathML()
+        text = "Set $$X=AD.$$ For quaternions $a,b,c$ use the lists $$L=(a_3,a_2).$$ $$M=(b_1,b_0).$$"
+        record = dict(nonvanishing=dict(description="The denominator must be nonzero."))
+        html = algorithms.definition_html(dict(id="A1", definition=dict(description=text)), record, math)
+        self.assertEqual([(f["tex"], f["display"]) for f in math.formulas],
+                         [("X=AD.", True), ("a,b,c", False), ("L=(a_3,a_2).", True), ("M=(b_1,b_0).", True)])
+        self.assertIn("<p>For quaternions ", html)
+        self.assertIn("The denominator must be nonzero.", html)
+        self.assertEqual(html.count('class="display"'), 3)
+
     def test_standalone(self):
         mapping = dict(id="M1", name="Product", slug="product", definition={},
                        inputs=[dict(dimension=2), dict(dimension=3)], output=dict(dimension=5))
@@ -45,6 +73,12 @@ class Directory(unittest.TestCase):
         self.assertIn('href="../catalogue/maps/product/"', card)
         self.assertEqual(card.count('href="../catalogue/maps/product/#definitions"'), 2)
         self.assertIn(card.replace("../catalogue/", "../../../catalogue/"), algorithms.sections(json.dumps(data))["M1"])
+
+        # An instance has its own circuit cards, while its definitions live on the family page.
+        data["maps"]["M1"]["definitionSlug"] = "general-product"
+        card, = directory_cards(data)
+        self.assertEqual(card.count('href="../catalogue/maps/general-product/#definitions"'), 2)
+        self.assertIn('href="../catalogue/maps/product/"', card)
 
     def test_no_empty_sections(self):
         self.assertEqual(algorithms.sections(json.dumps(dict(maps={}, rows=[], forms={}))), {})
@@ -95,7 +129,10 @@ class Directory(unittest.TestCase):
         listed = {k: {slug for _, slug in entries} for k, entries in data["instances"]["listed"].items()}
         for family, member_id in hidden.values():
             self.assertIn(by_map[member_id]["slug"], listed.get(family, set()))
-        articles = algorithms.sections(json.dumps(data))
+        articles = algorithms.sections(json.dumps(data), docs)
+        for circuit, _ in circuits:
+            path = f"catalogue/circuits/{circuit['slug']}/index.html"
+            self.assertEqual(docs[path].count('id="performance"'), 1, path)
         rendered = directory_cards(data)
         by_id = {re.search('data-record="([^"]+)"', card)[1]: card for card in rendered}
         for row in data["rows"]:

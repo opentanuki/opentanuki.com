@@ -15,27 +15,31 @@ import pages
 import python_calls
 
 
+def definition_html(algorithm, record, math):
+    """Render the same explanation on program pages and below interactive drawings."""
+    definition = algorithm.get("definition", {})
+    body = pages.paragraphs(definition.get("description", ""), math, None)
+    expression = definition.get("expression")
+    if isinstance(expression, str):
+        body += f'<div class="display">{math(expression, display=True)}</div>'
+    condition = record.get("nonvanishing", {}).get("description")
+    if condition:
+        body += "<h3>Nonvanishing condition</h3>" + pages.paragraphs(condition, math, None)
+    return f'<section class="algorithm-definition"><h2>Algorithm {algorithm["id"]}</h2>{body}</section>'
+
+
 def detail(record, mapping, algorithm, program, math):
     """A local detail page for records without a circuit viewer."""
     kind = "Circuit" if program is not None else "Algorithm"
     name = pages.title_html(record["name"], math)
     summary = pages.title_html(record.get("summary", ""), math)
-    definition = algorithm.get("definition", {})
-    description = pages.title_html(definition.get("description", ""), math)
-    expression = definition.get("expression")
     body = f"""<article class="article">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
 <a href="../../maps/{mapping['slug']}/">{escape(mapping['name'])}</a> › {record['id']}</nav>
 <h1>{name}</h1><p class="record-id">{kind} {record['id']}</p><p>{summary}</p>
-<section><h2>Algorithm {algorithm['id']}</h2><p>{description}</p>"""
-    if isinstance(expression, str):
-        body += f'<div class="table-scroll">{math(expression, display=True)}</div>'
-    body += "</section>"
+{definition_html(algorithm, record, math)}"""
     if program is not None:
-        condition = record.get("nonvanishing", {}).get("description", "")
         body += circuit_pages.PANEL + '<section><h2>Circuit program</h2>'
-        if condition:
-            body += f'<p>{pages.title_html(condition, math)}</p>'
         body += f'<pre class="table-scroll"><code>{escape(program)}</code></pre></section>'
     return page(record["name"], body + "</article>", "algorithms", False, root="../../../")
 
@@ -136,7 +140,7 @@ def regroup(rows, info, maps, params, describe):
     """Show on a family map's page only its general algorithms, whose parameters stay free. A circuit or algorithm
     that fixes the family's parameters to a member with a map of its own repeats what that member's page shows, so
     it is listed nowhere, while one for an instance without a map goes to a generated page for the instance. Rows are
-    removed from or moved within the list in place. Returns the instance pages and, for each family, the member maps
+    marked hidden or moved within the list in place. Returns the instance pages and, for each family, the member maps
     and instance pages it links to."""
     members = {}
     for mid, m in maps.items():
@@ -159,6 +163,7 @@ def regroup(rows, info, maps, params, describe):
         member = members.get((family["id"], json.dumps({k: plain(v) for k, v in values.items()}, sort_keys=True)))
         if member:
             row["hidden"] = True
+            row["memberSlug"] = maps[member]["slug"]
             continue
         key = f'{family["id"]}~{instance_slug(values)}'
         if key not in instances:
@@ -168,10 +173,9 @@ def regroup(rows, info, maps, params, describe):
             name = f'{family["name"]}, {instance_words(values)}'
             instances[key] = dict(family=family["id"], familyName=family["name"], familySlug=family["slug"],
                                   slug=slug, name=name, words=instance_words(values))
-            info[key] = dict(info[family["id"]], name=name, slug=slug)
+            info[key] = dict(info[family["id"]], name=name, slug=slug, definitionSlug=family["slug"])
             listed[family["id"]][key] = (name, slug)
         row["mapId"] = key
-    rows[:] = [row for row in rows if not row.get("hidden")]
     # every family links to its members' pages, whether or not a circuit named them
     for (family, _), member in members.items():
         listed[family][member] = (maps[member]["name"], maps[member]["slug"])
@@ -207,8 +211,11 @@ def index(database, documents, maps, objects, algorithms, circuits, implementati
             info[map_id] = map_info(mapping, objects, formula)
         kind = "circuits" if program is not None else "algorithms"
         path = f'catalogue/{kind}/{record["slug"]}/'
-        if path + "index.html" not in documents:
-            details[path + "index.html"] = detail(record, mapping, algorithm, program, math)
+        key = path + "index.html"
+        if key in documents:
+            details[key] = f'<article class="article">{definition_html(algorithm, record, math)}</article>'
+        else:
+            details[key] = detail(record, mapping, algorithm, program, math)
         if program is not None:
             fields["algorithmName"] = algorithm["name"]
         impls = bindings[record["id"]]
@@ -249,11 +256,24 @@ def index(database, documents, maps, objects, algorithms, circuits, implementati
     sources = {i["id"]: (i.get("source") or {}).get("path", "") for i in implementations}
     measurements.attach(rows, info, snapshots, sources)
     instances = regroup(rows, info, maps, params, lambda m: map_info(m, objects, formula))
-    measurements.keep_used_benchmarks(rows, info)
     for formula_item in math.formulas + symbols.formulas:
         formula_item["fallback"] = True
-    documents.update(math.finish(details))
-    return dict(rows=rows, maps=info, forms=symbols.finish(forms), instances=instances)
+    # The viewer has its own math collector. Finish the explanation before inserting it.
+    for key, html in math.finish(details).items():
+        if key in documents:
+            documents[key] = documents[key].replace(circuit_pages.DEFINITION, html)
+        else:
+            documents[key] = html
+    forms = symbols.finish(forms)
+    # Family specializations have permanent circuit URLs even when a named member
+    # replaces their directory cards. Give those URLs the same panel before pruning profiles.
+    hidden = [r for r in rows if r.get("hidden") and "ops" in r]
+    if hidden:
+        maps_used = {r["mapId"]: info[r["mapId"]] for r in hidden}
+        sections(json.dumps(dict(rows=hidden, maps=maps_used, forms=forms)), documents)
+    rows = [r for r in rows if not r.get("hidden")]
+    measurements.keep_used_benchmarks(rows, info)
+    return dict(rows=rows, maps=info, forms=forms, instances=instances)
 
 
 def feed(data):
@@ -313,19 +333,24 @@ def publish(out, database, documents, maps, objects, algorithms, circuits, imple
     incremental.write(out / "assets/algorithms-index.js", "window.ALGORITHMS_INDEX=" + payload + ";\n")
     documents["algorithms/index.html"] = page("Algorithms and circuits", feed(data), "algorithms", False, root="../")
     found = sections(payload, documents)
+    with_cards = {data["maps"][key]["slug"] for key in found}
+
+    def link(slug):
+        return f'../{escape(slug)}/' + ("#circuits" if slug in with_cards else "")
+
     for key, inst in instances["pages"].items():
         body = (f'<section class="hero"><p class="breadcrumb"><a href="../{escape(inst["familySlug"])}/">'
                 f'{escape(inst["familyName"])}</a></p><h1>{escape(inst["name"])}</h1>'
                 f'<p>The circuits and algorithms of {escape(inst["familyName"].lower())} for '
                 f'{escape(inst["words"])}. General algorithms for every member are on the '
-                f'<a href="../{escape(inst["familySlug"])}/#circuits">family page</a>.</p></section>'
+                f'<a href="{link(inst["familySlug"])}">family page</a>.</p></section>'
                 + found.get(key, ""))
         documents[f'catalogue/maps/{inst["slug"]}/index.html'] = page(inst["name"], body, "catalogue", False,
                                                                        root="../../../")
     for family, entries in instances["listed"].items():
-        items = "".join(f'<li><a href="../{escape(slug)}/#circuits">{escape(name)}</a></li>' for name, slug in entries)
+        items = "".join(f'<li><a href="{link(slug)}">{escape(name)}</a></li>' for name, slug in entries)
         found[family] = found.get(family, "") + (
             '<section id="members"><h2>Members</h2>'
-            '<p>Each member below has a page of its own with its circuits and algorithms.</p>'
+            '<p>Each member has a page listing any known circuits and algorithms.</p>'
             f'<ul class="member-list">{items}</ul></section>')
     return found

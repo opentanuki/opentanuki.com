@@ -125,13 +125,14 @@ const AlgorithmCards = (() => {
       const m = maps[r.mapId], {ns, ratio} = performance(r);
       const object = m.objectSlug ? '<a href="../../objects/' + esc(m.objectSlug) + '/">' + esc(m.object) + '</a>' : esc(m.object || "");
       const field = (label, value) => '<div><dt>' + label + '</dt><dd>' + value + '</dd></div>';
-      const link = '<a href="../../maps/' + esc(m.slug) + '/#circuits">' + esc(m.name) + '</a>';
+      const link = '<a href="../../maps/' + esc(m.slug) + '/' + (r.hidden ? '' : '#circuits') + '">' + esc(m.name) + '</a>';
+      const target = r.hidden ? "../../maps/" + esc(r.memberSlug) + "/" : "../../../algorithms/?q=" + encodeURIComponent(r.algorithm);
       const details = [r.additions + " adds / subs", r.scalings + " scalings", r.divisions + " divisions"];
       if (ns !== undefined) details.push("depth " + r.depth);
       const counts = ns === undefined ? stats(r, ns, ratio, forms) :
         stats(r, ns, ratio, forms) + '<div class="ac-breakdown">' + details.join(" · ") + '</div>';
       return '<section class="ac-panel" id="performance" aria-label="Circuit details"><div class="ac-panel-title">' +
-        '<a href="../../../algorithms/?q=' + encodeURIComponent(r.algorithm) + '" title="Algorithm ' + esc(r.algorithm) +
+        '<a href="' + target + '" title="Algorithm ' + esc(r.algorithm) +
         '">' + esc(r.algorithmName || r.name) + '</a>' + badges(r) + '</div><dl>' + (object ? field("Object", object) : '') + field("Map", link) +
         field("In", forms[m.inputForm] + shape(r.inputs)) + field("Out", forms[m.outputForm] + shape([r.output])) +
         '</dl>' + counts + usage(r, m) + '<span class="sr-only" role="status"></span></section>' +
@@ -145,14 +146,15 @@ const AlgorithmCards = (() => {
       const output = r.output ?? m.dimensions[m.dimensions.length - 1];
       const kind = r.ops === undefined ? "Algorithm" : "Circuit";
       const map = root + "catalogue/maps/" + m.slug + "/";
+      const definitions = root + "catalogue/maps/" + (m.definitionSlug || m.slug) + "/#definitions";
       const tag = (path, label, content) => '<a href="' + esc(path) + '"><small>' + label + '</small> ' + content + '</a>';
       // The only markup from the index is build-time KaTeX output for the two spaces.
       return '<article class="ac-card ac-' + tone + '" data-record="' + esc(r.id) + '">' +
         '<div class="ac-body"><div><h3>' + glyph + '<span>' + esc(r.name) + badges(r, root) + '</span></h3><div class="ac-tags">' +
         (m.object && m.objectSlug ? tag(root + "catalogue/objects/" + m.objectSlug + "/", "Object", esc(m.object)) : '') +
         tag(map, "Map", esc(m.label)) + '</div><div class="ac-tags">' +
-        tag(map + "#definitions", "In", forms[m.inputForm] + shape(inputs)) +
-        tag(map + "#definitions", "Out", forms[m.outputForm] + shape([output])) + '</div></div>' +
+        tag(definitions, "In", forms[m.inputForm] + shape(inputs)) +
+        tag(definitions, "Out", forms[m.outputForm] + shape([output])) + '</div></div>' +
         '<div class="ac-stats">' + stats(r, ns, ratio, forms) + '</div></div><div class="ac-foot">' +
         '<a href="' + esc(root + r.path) + '" aria-label="View ' + esc(r.name + ", " + kind + " " + r.id) + '">' +
         kind + ' ' + esc(r.id) + ' <span aria-hidden="true">→</span></a>' +

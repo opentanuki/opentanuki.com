@@ -330,7 +330,7 @@ def prose(text, math, cites):
     for part in re.split(r"(\$[^$]+\$|\[@[\w-]+\])", text):
         if part.startswith("$") and part.endswith("$") and len(part) > 1:
             out.append(math(part[1:-1]))
-        elif part.startswith("[@"):
+        elif part.startswith("[@") and cites is not None:
             out.append(cites.cite(part[2:-1]))
         else:
             out.append(escape(part))

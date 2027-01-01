@@ -17,6 +17,7 @@ import subprocess
 import yaml
 
 from layout import SLOGAN, STATUSES, dot, page, preview_mark, status_bar
+from home import home_page, landing_pages
 import algorithms
 import circuit_pages
 import measurements
@@ -510,7 +511,7 @@ def all_page(model, preview):
     return math.finish({"page": page("All entries", body, "all", preview, root="../../")})["page"]
 
 
-def graphs_page(graphs, preview):
+def graphs_page(graphs, preview, summaries=False):
     """Every proof graph: the overview of the lean-proofs framework with its chapters, then the graphs of each paper
     or repository, then the graphs of catalogue results proved in the lean-proofs library."""
     entries = []
@@ -552,6 +553,10 @@ def graphs_page(graphs, preview):
             'above its Lean form, a solid arrow means that one proof uses another statement, and a dotted arrow leads from '
             'a definition to the statements that are about it. Selecting a statement shows what it uses and what uses it.'
             f'</p></section>{"".join(sections)}')
+    if summaries:
+        body = ('<section class="hero"><h1>Proof graphs</h1><p class="lede">Browse the statements and Lean '
+                'declarations in each proof graph. This edition links to the source manifests. Interactive '
+                'dependency diagrams require a local Lean build.</p></section>' + "".join(sections))
     return page("Proof graphs", body, "graphs", preview, root="../")
 
 
@@ -706,14 +711,14 @@ def write_record_pages(database, settings, out, extra, graphs, objects, maps, re
     data["maps"].sort(key=pages.map_order_among(data["maps"]))
     documents = {}
     snapshots = measurements.load(maps)
-    # In release, draw measured circuits when the optional viewer is available.
-    # Every remaining circuit gets a program page from the same records as the cards.
-    keys = [key for snapshot in snapshots.values() for key in snapshot["circuits"] if key.startswith("C")]
-    if (keys or not release) and circuit_tool and (circuit_tool / "circuit_graph.py").is_file():
-        documents.update(circuit_pages.build(circuit_tool, database, out, math, keys if release else None))
+    # The program determines the graph. Measurements only affect the benchmark panel.
+    circuits = records(database, "circuit", with_paths=True)
+    if circuits and circuit_tool and (circuit_tool / "circuit_graph.py").is_file():
+        keys = [record["id"] for record, _ in circuits]
+        documents.update(circuit_pages.build(circuit_tool, database, out, math, keys))
     data["circuit_sections"] = algorithms.publish(
         out, database, documents, maps, objects, records(database, "algorithm"),
-        records(database, "circuit", with_paths=True), records(database, "implementation"), snapshots, api)
+        circuits, records(database, "implementation"), snapshots, api)
     for o in data["objects"]:
         documents[f"catalogue/objects/{o['slug']}/index.html"] = pages.object_page(o, object_content.get(o["id"], {}), data, settings, math)
     for m in data["maps"]:
@@ -730,18 +735,6 @@ def write_record_pages(database, settings, out, extra, graphs, objects, maps, re
     results.publish(out, database, data, references, settings, table_path.is_file(), release)
     for path, text in math.finish(documents).items():
         incremental.write(out / path, text)
-
-
-def home_page():
-    """A placeholder for the home page, which the logo and name in the header lead to."""
-    sections = [("catalogue/", "Catalogue", "Algebras, the maps they define, and the bounds on their complexity."),
-                ("results/", "Results", "Every result by date, with its proof."),
-                ("graphs/", "Proof graphs", "The statements of the Lean proofs and how they depend on each other."),
-                ("algorithms/", "Algorithms", "Search algorithms and circuits by map, object, or operation count."),
-                ("resources/", "Resources", ""), ("about/", "About", "")]
-    items = "".join(f'<li><a href="{href}">{label}</a>{f"<p>{text}</p>" if text else ""}</li>' for href, label, text in sections)
-    body = (f'<section class="hero"><h1>Open TANUKI</h1><p class="lede">{SLOGAN}</p></section><ul class="all-list">{items}</ul>')
-    return page("Home", body, None, False)
 
 
 def link_graphs(graphs, folder):
@@ -774,6 +767,7 @@ def main():
     mode.add_argument("--preview", action="store_true", help="include the preview catalogue")
     mode.add_argument("--no-preview", action="store_true", help="build the public catalogue")
     mode.add_argument("--release", action="store_true", help="build the public catalogue (the default)")
+    parser.add_argument("--graph-summaries", action="store_true", help="publish static statement indexes from graph manifests")
     parser.add_argument("--attestations", type=Path, help="JSON verification receipts for research theorems")
     args = parser.parse_args()
     settings = read_yaml(ROOT / "site.yml")
@@ -820,20 +814,24 @@ def main():
     (out / "assets").mkdir(parents=True, exist_ok=True)
     # every file goes through one writer, which skips unchanged files and removes the ones no longer built
     incremental.output = incremental.Output(out)
-    incremental.write(out / "index.html", home_page())
+    for path, html in landing_pages().items():
+        incremental.write(out / path, html)
     write_page(out, "catalogue", catalogue_page(model, settings, preview))
     write_page(out, "catalogue/all", all_page(model, preview))
-    write_page(out, "graphs", graphs_page(args.graphs.resolve(), preview))
-    link_graphs(args.graphs.resolve(), out / "graphs")
+    write_page(out, "graphs", graphs_page(args.graphs.resolve(), preview, args.graph_summaries))
+    if args.graph_summaries:
+        from graph_summaries import publish
+        publish(args.graphs.resolve(), out)
+    else:
+        link_graphs(args.graphs.resolve(), out / "graphs")
     write_record_pages(database, settings, out, extra, args.graphs.resolve(), objects, maps, result_records,
                        verifications, verified_theorems, release, args.circuit_graph.resolve(), args.api.resolve())
     incremental.write(out / "assets/search-index.js", search_index(model, settings))
     write_page(out, "catalogue/search", search_page(preview, settings))
     write_page(out, "resources", resources.resources_page())
-    write_page(out, "about", page("About", '<section class="hero"><h1>About</h1></section>', "about", False, root="../"))
-    for name in ("results.js", "algorithms.js", "algorithm-cards.js", "copy-call.js", "site.css", "search.js", "census.js", "opentanuki.png", "open-tanuki-celestial-atlas.svg"):
-        incremental.copy(ROOT / "assets" / name, out / "assets" / name)
-    incremental.copytree(ROOT / "assets/fonts", out / "assets/fonts")
+    essay = subprocess.check_output(["node", str(ROOT / "tools/manifesto.cjs")], encoding="utf-8")
+    write_page(out, "manifesto", page("The Open TANUKI manifesto", pages.double_struck(essay), "about", False, root="../"))
+    incremental.copytree(ROOT / "assets", out / "assets")
     changes = incremental.output.finish()
     print(f"Built {out} with {len(model['objects'])} objects, {len(model['maps'])} maps, and {len(model['results'])} results; "
           f"{changes['written']} of {changes['files']} files changed, {changes['removed']} removed")
