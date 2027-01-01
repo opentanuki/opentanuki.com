@@ -63,20 +63,20 @@ class Measurements(unittest.TestCase):
 
     def test_incomparable_dimensions(self):
         self.data["rows"][1]["output"] = 1
-        measurements.attach(self.data["rows"], self.data["maps"], {"M1": self.collect()})
+        measurements.attach(self.data["rows"], self.data["maps"], {"M1/transform": self.collect()})
         self.assertNotIn("vs. direct", directory_cards(self.data)[1])
 
     def test_no_direct(self):
         report = self.collect()
         report["direct"] = None
-        measurements.attach(self.data["rows"], self.data["maps"], {"M1": report})
+        measurements.attach(self.data["rows"], self.data["maps"], {"M1/transform": report})
         self.assertNotIn("vs. direct", "".join(directory_cards(self.data)))
 
     def test_mismatched_map_and_missing_batch(self):
         report = self.collect()
         self.data["rows"][0]["mapId"] = "M2"
         with self.assertRaises(ValueError):
-            measurements.attach(self.data["rows"], self.data["maps"], {"M1": report})
+            measurements.attach(self.data["rows"], self.data["maps"], {"M1/transform": report})
         self.timing["results"].pop()
         self.assertEqual(self.collect()["other_batches_ns"], {})
 
@@ -103,13 +103,13 @@ class Measurements(unittest.TestCase):
         self.timing["results"] = [r for r in self.timing["results"] if r["batch"] == 64]
         self.assertEqual(submit("second", ["profile.json", "C0.json", "C2.json"]),
                          dict(fastest="C1", most_accurate="C2"))
-        data = leaders.load(self.root / "M1")
-        measurements.attach(self.data["rows"], self.data["maps"], {"M1": data})
+        data = leaders.load(self.root / "M1" / "transform")
+        measurements.attach(self.data["rows"], self.data["maps"], {"M1/transform": data})
         self.assertEqual(self.data["rows"][1]["times"], {"64": 2.751})
 
     def test_both_badges_and_panel(self):
         report = self.collect(candidate="first")
-        measurements.attach(self.data["rows"], self.data["maps"], {"M1": report})
+        measurements.attach(self.data["rows"], self.data["maps"], {"M1/transform": report})
         cards = directory_cards(self.data)
         markup = circuit_pages.reserve_panel('<aside id="program"><h2>Program</h2></aside>')
         docs = {row["path"] + "index.html": markup for row in self.data["rows"]}
@@ -141,7 +141,7 @@ class Measurements(unittest.TestCase):
 
     def test_incompatible_submission(self):
         leaders.save(self.root, self.collect(candidate="first"))
-        folder = self.root / "M1"
+        folder = self.root / "M1" / "transform"
         original = (folder / "profile.json").read_bytes()
         self.stability["seed"] += 1
         with self.assertRaisesRegex(ValueError, "Incompatible"):
@@ -159,7 +159,7 @@ class Measurements(unittest.TestCase):
         row.pop("products")
         row.update(id="A1", method="formula")
         report = self.collect(candidate="first")
-        measurements.attach([row], self.data["maps"], {"M1": report})
+        measurements.attach([row], self.data["maps"], {"M1/transform": report})
         card = next(c for c in directory_cards(self.data) if 'data-record="A1"' in c)
         self.assertIn("Fastest", card)
         self.assertIn("Most accurate", card)
@@ -172,7 +172,7 @@ class Measurements(unittest.TestCase):
         self.timing["results"][2]["median_ns"] = 4.33
         with patch.object(Path, "glob", autospec=True, side_effect=Path.glob) as scan:
             winners = leaders.save(self.root, self.collect(candidate="second"))
-            scan.assert_called_once_with(self.root / "M1", "[CA]*.json")
+            scan.assert_called_once_with(self.root / "M1" / "transform", "[CA]*.json")
         self.assertEqual(winners, dict(fastest="C0", most_accurate="C0"))
         self.stability["groups"][0]["methods"]["first"]["relative"]["count"] = 0
         self.timing["results"][0]["median_ns"] = 6.0
@@ -186,7 +186,64 @@ class Measurements(unittest.TestCase):
         for k, name in enumerate(("direct", "first", "second")):
             changed = sync.apply(self.root, self.collect(candidate=name), 3, [21, 1, k])
             self.assertEqual(changed, k == 2)
-            state = leaders.load(self.root / "M1")
+            state = leaders.load(self.root / "M1" / "transform")
             self.assertEqual(state["processor"], "test" if k < 2 else "another machine")
             self.assertEqual(len(state["circuits"]), 3)
         self.assertFalse(sync.apply(self.root, self.collect(candidate="first"), 3, [19, 2, 0]))
+
+    def unit_folder(self):
+        """A second kernel folder of the same map: one circuit that assumes a restricted input domain."""
+        folder = self.root / "kernels" / "unit-transform" / "short"
+        folder.mkdir(parents=True)
+        manifest = dict(map="M1", algorithm="A1", circuit="C3", id="I3", variants={"scalar": dict(kernel="K3")})
+        (folder / "implementation.yml").write_text(json.dumps(manifest))
+        timing = dict(self.timing, map="unit-transform", results=[
+            dict(implementation="short", implementation_id="I3", kernel="K3", dtype="float32", backend="scalar",
+                 layout="rows", batch=batch, median_ns=time) for batch, time in [(64, 1.9), (1, 3.0)]])
+        group = dict(dtype="float32", cases=4, methods={"short": dict(relative={"count": 4, "max": 0.0})})
+        stability = dict(self.stability, map="unit-transform", groups=[group], implementations={"short": dict(
+            id="I3", backends=["scalar"], kernels={"scalar": "K3"}, fused_multiply_add={"scalar": False})})
+        self.data["rows"].append(dict(id="C3", name="short", mapId="M1", algorithm="A1", path="catalogue/circuits/short/",
+                                      inputs=[3], output=2, ops=7, products=3, depth=4, additions=4, scalings=0,
+                                      divisions=0, domain="The input has norm one."))
+        return measurements.collect(self.root, "a" * 40, timing, stability, dtype="float32", backend="scalar")
+
+    def test_folders_of_one_map_keep_separate_leaders(self):
+        leaders.save(self.root, self.collect())
+        leaders.save(self.root, self.unit_folder())
+        found = measurements.load([dict(id="M1", slug="transform")], self.root)
+        self.assertEqual(sorted(found), ["M1/transform", "M1/unit-transform"])
+        sources = {f"I{i}": f"kernels/transform/{name}" for i, name in enumerate(["first", "second", "direct"])}
+        measurements.attach(self.data["rows"], self.data["maps"], found, dict(sources, I3="kernels/unit-transform/short"))
+        benchmarks = self.data["maps"]["M1"]["benchmarks"]
+        self.assertEqual(benchmarks["M1/unit-transform"]["leaders"], dict(fastest="C3", most_accurate="C3"))
+        self.assertEqual(benchmarks["M1/unit-transform"]["domain"], "The input has norm one.")
+        self.assertNotIn("domain", benchmarks["M1/transform"])
+        cards = "".join(directory_cards(self.data))
+        self.assertEqual(cards.count(">Fastest<"), 2)
+        self.assertIn("restricted domain", cards)
+        # a restricted folder without a direct circuit shows no speedup, even beside the map's direct circuit
+        short = next(c for c in directory_cards(self.data) if 'data-record="C3"' in c)
+        self.assertNotIn("vs. direct", short)
+
+    def test_instances_keep_only_their_profiles(self):
+        leaders.save(self.root, self.collect())
+        leaders.save(self.root, self.unit_folder())
+        measurements.attach(self.data["rows"], self.data["maps"], measurements.load([dict(id="M1")], self.root))
+        self.data["maps"]["M1~unit"] = dict(self.data["maps"]["M1"], name="Transform, unit", slug="transform-unit")
+        self.data["rows"][-1]["mapId"] = "M1~unit"
+        measurements.keep_used_benchmarks(self.data["rows"], self.data["maps"])
+        self.assertEqual(list(self.data["maps"]["M1"]["benchmarks"]), ["M1/transform"])
+        self.assertEqual(list(self.data["maps"]["M1~unit"]["benchmarks"]), ["M1/unit-transform"])
+
+    def test_profile_from_another_folder(self):
+        report = self.collect()
+        with self.assertRaisesRegex(ValueError, "catalogue mismatch"):
+            measurements.attach(self.data["rows"], self.data["maps"], {"M1/transform": report},
+                                {f"I{i}": "kernels/unit-transform/short" for i in range(3)})
+
+    def test_whole_map_layout_is_rejected(self):
+        (self.root / "M1").mkdir()
+        (self.root / "M1" / "profile.json").write_text("{}")
+        with self.assertRaisesRegex(ValueError, "kernel folder"):
+            measurements.load([dict(id="M1")], self.root)

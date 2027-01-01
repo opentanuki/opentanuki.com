@@ -1,0 +1,80 @@
+{
+  "protocol": {
+    "inputs": [
+      4,
+      8
+    ],
+    "output": 8,
+    "timing": {
+      "schema": "opentanuki-timing-6",
+      "compiler": "GNU 13.3.0",
+      "build_type": "Release",
+      "machine": "x86_64",
+      "warmup": 2,
+      "seed": 44
+    },
+    "stability": "opentanuki-stability-6",
+    "groups": [
+      [
+        "basis",
+        32,
+        16
+      ],
+      [
+        "zero-input",
+        2,
+        2
+      ],
+      [
+        "gaussian",
+        512,
+        0
+      ],
+      [
+        "uniform",
+        512,
+        0
+      ],
+      [
+        "random-sign",
+        512,
+        7
+      ],
+      [
+        "sparse",
+        512,
+        116
+      ],
+      [
+        "wide-exponents",
+        512,
+        0
+      ]
+    ]
+  },
+  "map": "M000100",
+  "slug": "matrix-multiplication-m2-n2-p4",
+  "profile": {
+    "dtype": "float64",
+    "backend": "avx2",
+    "layout": "rows",
+    "batch": 4096
+  },
+  "processor": "AMD EPYC 9V45 96-Core Processor",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "blocks": 12,
+  "min_ms": 10.0,
+  "seed": 44,
+  "samples": 512,
+  "cases": 2594,
+  "direct": "C001066",
+  "leaders": {
+    "fastest": "C001066",
+    "most_accurate": "C001066"
+  },
+  "source": [
+    23,
+    2,
+    7
+  ]
+}

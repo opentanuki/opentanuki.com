@@ -12,7 +12,7 @@
     const sizes = new Set(), presets = new Set();
     for (const r of rows) if (r.times) {
       for (const n of Object.keys(r.times)) sizes.add(Number(n));
-      presets.add(maps[r.mapId].benchmark.profile.batch);
+      presets.add(maps[r.mapId].benchmarks[r.profile].profile.batch);
     }
     if (presets.size > 1) batch.add(new Option("Map default", ""));
     for (const n of [...sizes].sort((a, b) => a - b)) {
@@ -75,18 +75,23 @@
   const visible = filtered.slice(start, end);
   if (batch) {
     const profiles = byId("profiles");
+    // one line for each measured profile on the page: an instance of a map or a restricted input domain
     const sources = new Map();
     for (const r of visible) {
-      if (!sources.has(r.mapId)) sources.set(r.mapId, new Set());
-      if (r.revision) sources.get(r.mapId).add(r.revision);
+      if (!r.profile) continue;
+      const key = r.mapId + " " + r.profile;
+      if (!sources.has(key)) sources.set(key, {id: r.mapId, profile: r.profile, revisions: new Set()});
+      if (r.revision) sources.get(key).revisions.add(r.revision);
     }
-    for (const [id, revisions] of sources) {
-      const m = maps[id], report = m.benchmark;
+    for (const {id, profile, revisions} of sources.values()) {
+      const m = maps[id], report = m.benchmarks?.[profile];
       if (!report) continue;
       const p = report.profile;
       const line = document.createElement("p");
-      line.textContent = [m.name, report.processor, p.backend.toUpperCase(), p.dtype, p.layout,
-        "batch " + (batch.value || p.batch), report.cases.toLocaleString("en") + " stability cases"].join(" · ");
+      const domain = report.domain ? "Restricted domain: " + report.domain.replace(/\.$/, "") : null;
+      line.textContent = [m.name, domain, report.processor, p.backend.toUpperCase(), p.dtype, p.layout,
+        "batch " + (batch.value || p.batch), report.cases.toLocaleString("en") + " stability cases"]
+        .filter(Boolean).join(" · ");
       if (batch.value && Number(batch.value) !== p.batch) line.append(" · Fastest at batch " + p.batch);
       for (const revision of revisions) {
         const link = document.createElement("a");

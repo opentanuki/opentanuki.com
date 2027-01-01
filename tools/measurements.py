@@ -102,52 +102,80 @@ def collect(kernels, revision, timing, stability, *, dtype="float64", backend="a
 
 
 def load(maps, directory=DIRECTORY):
-    """Discover snapshots by map ID. Data for maps outside a partial build is ignored."""
-    slugs = {m["id"]: m["slug"] for m in maps}
+    """Discover one snapshot per measured kernel folder, keyed "<map ID>/<kernel folder>". Data for maps outside a
+    partial build is ignored."""
     snapshots = {}
-    for key in slugs:
+    for key in sorted(m["id"] for m in maps):
         folder = directory / key
         if (folder / "profile.json").is_file():
-            data = leaders.load(folder)
-            if data["map"] != key or data["slug"] != slugs[key]:
-                raise ValueError(f"Map ID or slug mismatch in {folder}")
-            snapshots[key] = data
+            raise ValueError(f"{folder} holds one profile for the whole map; profiles belong in <map ID>/<kernel folder>/")
+        if not folder.is_dir():
+            continue
+        for sub in sorted(folder.iterdir()):
+            if (sub / "profile.json").is_file():
+                data = leaders.load(sub)
+                if data["map"] != key or data["slug"] != sub.name:
+                    raise ValueError(f"Map ID or kernel folder mismatch in {sub}")
+                snapshots[f"{key}/{sub.name}"] = data
     return snapshots
 
 
-def attach(rows, maps, snapshots):
-    """Bind a timing only to its map, circuit and algorithm. Missing coverage leaves an unmeasured card."""
+def attach(rows, maps, snapshots, sources=None):
+    """Bind a timing only to its map, circuit and algorithm, and each profile's leaders only to the cards it
+    measured. Missing coverage leaves an unmeasured card. Given the source path of each implementation, a timing
+    must also come from the kernel folder named by its profile."""
     indexed = {r["id"]: r for r in rows}
-    for map_id, data in snapshots.items():
-        records = data["circuits"]
+    for key, data in snapshots.items():
+        map_id, records = data["map"], data["circuits"]
         baseline = data["direct"]
         default = str(data["profile"]["batch"])
         batches = data.get("other_batches_ns", {})
         if (not records or (baseline is not None and baseline not in records) or default in batches
                 or any(not values.keys() <= records.keys() for values in batches.values())
                 or not re.fullmatch("[a-f0-9]{40}", data["kernels_revision"])):
-            raise ValueError(f"Invalid measurement profile for {map_id}")
-        for key, measurement in records.items():
-            row = indexed.get(key)
-            times = {default: measurement["median_ns"], **{n: v[key] for n, v in batches.items() if key in v}}
+            raise ValueError(f"Invalid measurement profile for {key}")
+        domains = set()
+        for record, measurement in records.items():
+            row = indexed.get(record)
+            times = {default: measurement["median_ns"], **{n: v[record] for n, v in batches.items() if record in v}}
             error = measurement["max_relative"]
             revision = measurement.get("kernels_revision", data["kernels_revision"])
+            source = f'kernels/{data["slug"]}/'
             if (not row or row["mapId"] != map_id or not re.fullmatch("[a-f0-9]{40}", revision)
-                    or row["algorithm"] != measurement["algorithm"]
+                    or row["algorithm"] != measurement["algorithm"] or "profile" in row
+                    or (sources is not None and not sources.get(measurement["implementation"], "").startswith(source))
                     or not all(n.isdecimal() and int(n) > 0 and valid(t, positive=True) for n, t in times.items())
                     or (error is not None and not valid(error))):
-                raise ValueError(f"Invalid measurement or catalogue mismatch for {map_id}/{key}")
+                raise ValueError(f"Invalid measurement or catalogue mismatch for {key}/{record}")
             if "ops" not in row:
                 protocol = data["protocol"]
                 if not protocol["inputs"] or not protocol["output"]:
-                    raise ValueError(f"Missing benchmark dimensions for {key}")
+                    raise ValueError(f"Missing benchmark dimensions for {record}")
                 row.update(inputs=protocol["inputs"], output=protocol["output"])
-            row.update(times=times, implementation=measurement["implementation"], revision=revision)
+            row.update(times=times, implementation=measurement["implementation"], revision=revision, profile=key)
             if baseline:
-                row["direct"] = key == baseline
+                row["direct"] = record == baseline
             if error is not None:
                 row["error"] = error
-        maps[map_id]["benchmark"] = {k: data[k] for k in ("profile", "processor", "cases", "kernels_revision", "direct", "leaders")}
+            domains.add(row.get("domain"))
+        report = {k: data[k] for k in ("profile", "processor", "cases", "kernels_revision", "direct", "leaders")}
+        # a profile whose circuits all assume the same restricted input domain says so beside its leaders
+        if len(domains) == 1 and None not in domains:
+            report["domain"] = domains.pop()
+        maps[map_id].setdefault("benchmarks", {})[key] = report
+
+
+def keep_used_benchmarks(rows, maps):
+    """After rows move to the pages of their instances, give each page only the profiles of its own rows."""
+    used = defaultdict(set)
+    for row in rows:
+        if row.get("profile"):
+            used[row["mapId"]].add(row["profile"])
+    for key, m in maps.items():
+        reports = m.pop("benchmarks", {})
+        kept = {p: reports[p] for p in sorted(used[key]) if p in reports}
+        if kept:
+            m["benchmarks"] = kept
 
 
 if __name__ == "__main__":
@@ -164,7 +192,8 @@ if __name__ == "__main__":
     parser.add_argument("--output-dir", type=Path, default=DIRECTORY)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--candidate", help="Import only this new implementation and compare it with the incumbents")
-    mode.add_argument("--replace-map", action="store_true", help="Explicitly remeasure and replace one complete map")
+    mode.add_argument("--replace-map", action="store_true",
+                      help="Explicitly remeasure and replace the complete profile of one kernel folder")
     args = parser.parse_args()
     timing = json.loads(args.timing.read_text(encoding="utf-8"))
     if not args.replace_map and not args.candidate:

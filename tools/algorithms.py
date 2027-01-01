@@ -231,7 +231,9 @@ def index(database, documents, maps, objects, algorithms, circuits, implementati
         algorithm = algorithms[record["algorithm"]]
         covered.add(algorithm["id"])
         text = (path.parent / record["file"]).read_text(encoding="utf-8")
-        add(record, algorithm, text, **program_counts(checker, checker_version, text))
+        # a circuit that computes its map only on a restricted input domain carries that domain to its benchmark
+        domain = (record.get("input_domain") or {}).get("description")
+        add(record, algorithm, text, **program_counts(checker, checker_version, text), **({"domain": domain} if domain else {}))
 
     for key, algorithm in algorithms.items():
         # an algorithm without circuits gets its own card; so does a general algorithm of a family map (no family
@@ -244,8 +246,10 @@ def index(database, documents, maps, objects, algorithms, circuits, implementati
             add(algorithm, algorithm, method=algorithm["definition"]["type"].replace("-", " "),
                 **({"formulas": {k: formula(tex) for k, tex in costs.items()}} if costs else {}))
 
-    measurements.attach(rows, info, snapshots)
+    sources = {i["id"]: (i.get("source") or {}).get("path", "") for i in implementations}
+    measurements.attach(rows, info, snapshots, sources)
     instances = regroup(rows, info, maps, params, lambda m: map_info(m, objects, formula))
+    measurements.keep_used_benchmarks(rows, info)
     for formula_item in math.formulas + symbols.formulas:
         formula_item["fallback"] = True
     documents.update(math.finish(details))
@@ -254,12 +258,14 @@ def index(database, documents, maps, objects, algorithms, circuits, implementati
 
 def feed(data):
     notes = ""
-    if any(m.get("benchmark") for m in data["maps"].values()):
+    if any(m.get("benchmarks") for m in data["maps"].values()):
         notes = """<details class="bench"><summary>Benchmark details</summary>
-<p>Times are medians per evaluation. Speedup compares each method with its map’s direct circuit
-at the same input and output sizes and batch size. Maximum relative error excludes zero reference outputs.
+<p>Times are medians per evaluation. Each instance of a map and each restricted input domain is measured
+on its own, and badges compare a method only with the methods measured with it.
+Speedup compares each method with the direct circuit measured with it at the same input and output sizes and batch size.
+Maximum relative error excludes zero reference outputs.
 For maps without data at the selected batch size, cards show operation counts.
-Badges use each map’s reference batch, even when viewing another batch.
+Badges use the reference batch of each measurement, even when viewing another batch.
 Python calls use the proposed <code>import opentanuki as ot</code> interface.</p>
 <label>Batch size <select id="batch"></select></label>
 <div id="profiles"></div></details>"""

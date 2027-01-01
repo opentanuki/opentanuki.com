@@ -63,20 +63,23 @@ const AlgorithmCards = (() => {
 
   function create({rows, maps, forms}, batch) {
     const byId = new Map(rows.map(r => [r.id, r]));
-    const time = r => r.times?.[batch || maps[r.mapId].benchmark.profile.batch];
+    // each measured row names the profile of its kernel folder; a map holds one profile per instance or domain
+    const report = r => r.profile ? maps[r.mapId].benchmarks?.[r.profile] : undefined;
+    const time = r => r.times?.[batch || report(r)?.profile.batch];
     const compare = (a, b) => (a ?? Infinity) - (b ?? Infinity);
     function byMap(a, b) {
       const x = maps[a.mapId], y = maps[b.mapId];
-      return Number(!!y.benchmark) - Number(!!x.benchmark) || x.name.localeCompare(y.name, "en") ||
+      return Number(!!y.benchmarks) - Number(!!x.benchmarks) || x.name.localeCompare(y.name, "en") ||
         a.mapId.localeCompare(b.mapId) || Number(b.direct) - Number(a.direct) ||
         compare(time(a), time(b)) || compare(a.ops, b.ops) || a.id.localeCompare(b.id);
     }
     function badges(r, root) {
-      const report = maps[r.mapId].benchmark;
-      if (!report?.leaders) return "";
-      const {fastest, most_accurate} = report.leaders;
-      const profile = report.profile;
-      const context = esc(profile.dtype + " · " + profile.backend.toUpperCase() + " · " + profile.layout);
+      const measured = report(r);
+      if (!measured?.leaders) return "";
+      const {fastest, most_accurate} = measured.leaders;
+      const profile = measured.profile;
+      const context = esc(profile.dtype + " · " + profile.backend.toUpperCase() + " · " + profile.layout +
+        (measured.domain ? " · restricted domain" : ""));
       const target = root ? esc(root + (r.ops === undefined ? "catalogue/maps/" + maps[r.mapId].slug + "/#circuits" : r.path + "#performance")) : "";
       const pill = (style, title, name) => {
         const tag = target ? "a" : "span";
@@ -110,7 +113,7 @@ const AlgorithmCards = (() => {
     }
 
     function performance(r) {
-      const ns = time(r), base = byId.get(maps[r.mapId].benchmark?.direct);
+      const ns = time(r), base = byId.get(report(r)?.direct);
       let ratio;
       if (ns !== undefined && base && base.mapId === r.mapId && base.output === r.output &&
           base.inputs.length === r.inputs.length && base.inputs.every((n, i) => n === r.inputs[i]) &&

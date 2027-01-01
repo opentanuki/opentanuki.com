@@ -106,6 +106,16 @@ class Directory(unittest.TestCase):
             html = articles[row["mapId"]]
             self.assertNotIn("<select", html)
             self.assertIn(by_id[row["id"]].replace("../catalogue/", "../../../catalogue/"), html)
+        # a profile's direct circuit leads the page its row moved to, the map's own or an instance's, unless the
+        # circuit belongs to a member with a page of its own; a page can hold profiles of several kernel folders
+        rows = {r["id"]: r for r in data["rows"]}
         for key, report in snapshots.items():
-            if report["direct"]:
-                self.assertIn('data-record="' + report["direct"] + '"', articles[key].split("</article>")[0])
+            if not report["direct"]:
+                continue
+            row = rows.get(report["direct"])
+            if row is None:
+                self.assertIn(report["direct"], hidden)
+                continue
+            self.assertIn(key, data["maps"][row["mapId"]]["benchmarks"])
+            directs = {snapshots[p]["direct"] for p in data["maps"][row["mapId"]]["benchmarks"]}
+            self.assertIn(re.search('data-record="([^"]+)"', articles[row["mapId"]])[1], directs)

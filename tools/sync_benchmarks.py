@@ -64,7 +64,9 @@ def reports(archive, head, shard):
 
 
 def apply(directory, data, population, source):
-    folder = directory / data["map"]
+    """Apply one kernel folder's report to its own profile. Folders of the same map never share one."""
+    folder = leaders.folder_of(directory, data)
+    pending = leaders.folder_of(directory / "pending", data)
     path = folder / "profile.json"
     if path.exists():
         state = leaders.read_json(path)
@@ -77,15 +79,15 @@ def apply(directory, data, population, source):
                 leaders.write_json(path, dict(leaders.read_json(path), source=source))
             else:
                 encoded = json.dumps(leaders.profile(data), sort_keys=True).encode()
-                root = directory / "pending" / folder.name / sha256(encoded).hexdigest()
-                staged = root / folder.name
+                root = pending / sha256(encoded).hexdigest()
+                staged = leaders.folder_of(root, data)
                 counter = root / "count.json"
                 n = leaders.read_json(counter) if counter.exists() else 0
                 n += sum(not (staged / (key + ".json")).exists() for key in data["circuits"])
                 leaders.update(root, data, source=source)
                 leaders.write_json(counter, n)
                 if n != population:
-                    print(f"::warning::Staged {n}/{population} results for {folder.name} on another profile")
+                    print(f"::warning::Staged {n}/{population} results for {data['map']}/{data['slug']} on another profile")
                     return False
                 backup = root / "previous"
                 folder.rename(backup)
@@ -94,12 +96,12 @@ def apply(directory, data, population, source):
                 except OSError:
                     backup.rename(folder)
                     raise
-            shutil.rmtree(directory / "pending" / folder.name, ignore_errors=True)
+            shutil.rmtree(pending, ignore_errors=True)
             return True
     changed = leaders.update(directory, data, source=source)
     if changed:
         # An older, incomplete replacement must not supersede a fresh live result.
-        shutil.rmtree(directory / "pending" / folder.name, ignore_errors=True)
+        shutil.rmtree(pending, ignore_errors=True)
     return changed
 
 
@@ -123,7 +125,7 @@ def consume(run, directory, request):
         archive = request(f"artifacts/{artifact}/zip")
         for data, population in reports(archive, head, shard):
             if apply(directory, data, population, [run["run_number"], run["run_attempt"], shard]):
-                changed.add(data["map"])
+                changed.add(f'{data["map"]}/{data["slug"]}')
     return changed
 
 
@@ -158,4 +160,4 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=measurements.DIRECTORY)
     args = parser.parse_args()
-    print("Updated maps", sync(args.output_dir))
+    print("Updated profiles", sync(args.output_dir))

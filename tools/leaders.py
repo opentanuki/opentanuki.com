@@ -1,4 +1,7 @@
-"""Persist two record IDs per map. A submission touches only that map and its two incumbents."""
+"""Persist two record IDs per measured kernel folder. A submission touches only that folder and its two incumbents.
+
+A map can have several kernel folders, one for each instance whose parameters are fixed and one for each restricted
+input domain, so measurements live in <map ID>/<kernel folder>/ and each folder has its own leaders."""
 
 from contextlib import contextmanager
 import json
@@ -66,9 +69,16 @@ def profile(data):
     return {k: v for k, v in data.items() if k not in ("circuits", "other_batches_ns", "leaders", "direct", "source", *PROVENANCE)}
 
 
+def folder_of(directory, data):
+    """The folder of one profile: its map ID, then the kernel folder that was measured."""
+    if not re.fullmatch(r"M\d+", data["map"]) or not re.fullmatch("[a-z0-9-]+", data["slug"]):
+        raise ValueError("Invalid map ID or kernel folder")
+    return directory / data["map"] / data["slug"]
+
+
 @contextmanager
 def locked(folder):
-    """Serialize local writers to one map, including two candidates racing the same incumbent."""
+    """Serialize local writers to one profile, including two candidates racing the same incumbent."""
     lock = folder.with_suffix(".lock")
     try:
         lock.mkdir(parents=True)
@@ -81,17 +91,15 @@ def locked(folder):
 
 
 def save(directory, data, *, replace=False):
-    """Initialize a map or append one result. Replacing existing measurements must be explicit."""
-    if not re.fullmatch(r"M\d+", data["map"]):
-        raise ValueError("Invalid map ID")
-    folder = directory / data["map"]
+    """Initialize a profile or append one result. Replacing existing measurements must be explicit."""
+    folder = folder_of(directory, data)
     with locked(folder):
         if folder.exists() and not replace:
             if len(data["circuits"]) != 1:
                 raise ValueError("Use --candidate for a submission or --replace-map for a full remeasurement")
             return _update(folder, data)[0]
         winners = data["leaders"]
-        with TemporaryDirectory(dir=directory) as tmp:
+        with TemporaryDirectory(dir=folder.parent) as tmp:
             staged, backup = Path(tmp) / "new", Path(tmp) / "old"
             staged.mkdir()
             for key in data["circuits"]:
@@ -128,10 +136,10 @@ def load(folder):
 
 
 def update(directory, data, *, source=None):
-    """Apply a measured batch to one map. Repair at most once when a winning score regresses."""
-    if not re.fullmatch(r"M\d+", data["map"]) or not data["circuits"]:
-        raise ValueError("Invalid map or empty update")
-    folder = directory / data["map"]
+    """Apply a measured batch to one profile. Repair at most once when a winning score regresses."""
+    if not data["circuits"]:
+        raise ValueError("Empty update")
+    folder = folder_of(directory, data)
     with locked(folder):
         return _update(folder, data, source)[1]
 
@@ -170,7 +178,7 @@ def _update(folder, data, source=None):
         cache[key] = changed[key] = candidate
         winners = challenge({k: v for k, v in winners.items() if k not in repair}, key, candidate, read)
     if repair:
-        # Only a displaced incumbent requires examining other candidates for this map.
+        # Only a displaced incumbent requires examining other candidates for this profile.
         keys = {p.stem for p in folder.glob("[CA]*.json")} | changed.keys()
         for badge in repair:
             field = METRICS[badge]
@@ -185,7 +193,7 @@ def _update(folder, data, source=None):
     updated = dict(state, leaders=winners, direct=state["direct"] or data["direct"])
     if source:
         updated["source"] = source
-    folder.mkdir(exist_ok=True)
+    folder.mkdir(parents=True, exist_ok=True)
     for key, row in changed.items():
         write_json(folder / (key + ".json"), row)
     if updated != state or not path.exists():
