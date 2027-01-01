@@ -5,7 +5,9 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 DATABASE = ROOT.parent / "database"
@@ -26,13 +28,30 @@ def directory_cards(data, batch=None):
 
 
 class Directory(unittest.TestCase):
+    def test_release_draws_active_circuits_without_measurements(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "circuit_graph.py").touch()
+            (root / "circuits").mkdir()
+            (root / "circuits/active.yml").write_text("id: C1\n")
+            (root / "circuits/old.yml").write_text("id: C2\nlifecycle: {status: deprecated}\n")
+            with patch.object(build, "ROOT", root), patch.object(measurements, "load", return_value={}), \
+                    patch.object(build.circuit_pages, "build", return_value={}) as draw, \
+                    patch.object(algorithms, "publish"), patch.object(build.results, "publish"):
+                build.write_record_pages(root, {}, root, {}, root, [], [], [], {}, set(),
+                                         release=True, circuit_tool=root)
+            draw.assert_called_once()
+            self.assertEqual(draw.call_args.args[-1], ["C1"])
+
     def test_display_equations_with_intervening_prose(self):
         math = algorithms.pages.MathML()
         text = "Set $$X=AD.$$ For quaternions $a,b,c$ use the lists $$L=(a_3,a_2).$$ $$M=(b_1,b_0).$$"
-        html = algorithms.definition_html(dict(id="A1", definition=dict(description=text)), math)
+        record = dict(nonvanishing=dict(description="The denominator must be nonzero."))
+        html = algorithms.definition_html(dict(id="A1", definition=dict(description=text)), record, math)
         self.assertEqual([(f["tex"], f["display"]) for f in math.formulas],
                          [("X=AD.", True), ("a,b,c", False), ("L=(a_3,a_2).", True), ("M=(b_1,b_0).", True)])
         self.assertIn("<p>For quaternions ", html)
+        self.assertIn("The denominator must be nonzero.", html)
         self.assertEqual(html.count('class="display"'), 3)
 
     def test_standalone(self):

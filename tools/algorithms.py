@@ -15,13 +15,16 @@ import pages
 import python_calls
 
 
-def definition_html(algorithm, math):
+def definition_html(algorithm, record, math):
     """Render the same explanation on program pages and below interactive drawings."""
     definition = algorithm.get("definition", {})
     body = pages.paragraphs(definition.get("description", ""), math, None)
     expression = definition.get("expression")
     if isinstance(expression, str):
         body += f'<div class="display">{math(expression, display=True)}</div>'
+    condition = record.get("nonvanishing", {}).get("description")
+    if condition:
+        body += "<h3>Nonvanishing condition</h3>" + pages.paragraphs(condition, math, None)
     return f'<section class="algorithm-definition"><h2>Algorithm {algorithm["id"]}</h2>{body}</section>'
 
 
@@ -34,12 +37,9 @@ def detail(record, mapping, algorithm, program, math):
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
 <a href="../../maps/{mapping['slug']}/">{escape(mapping['name'])}</a> › {record['id']}</nav>
 <h1>{name}</h1><p class="record-id">{kind} {record['id']}</p><p>{summary}</p>
-{definition_html(algorithm, math)}"""
+{definition_html(algorithm, record, math)}"""
     if program is not None:
-        condition = record.get("nonvanishing", {}).get("description", "")
         body += circuit_pages.PANEL + '<section><h2>Circuit program</h2>'
-        if condition:
-            body += f'<p>{pages.title_html(condition, math)}</p>'
         body += f'<pre class="table-scroll"><code>{escape(program)}</code></pre></section>'
     return page(record["name"], body + "</article>", "algorithms", False, root="../../../")
 
@@ -213,7 +213,7 @@ def index(database, documents, maps, objects, algorithms, circuits, implementati
         path = f'catalogue/{kind}/{record["slug"]}/'
         key = path + "index.html"
         if key in documents:
-            details[key] = f'<article class="article">{definition_html(algorithm, math)}</article>'
+            details[key] = f'<article class="article">{definition_html(algorithm, record, math)}</article>'
         else:
             details[key] = detail(record, mapping, algorithm, program, math)
         if program is not None:

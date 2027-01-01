@@ -9,10 +9,12 @@ process.stdin.on("data", chunk => { input += chunk; });
 process.stdin.on("end", () => {
   const formulas = JSON.parse(input);
   const output = formulas.map(({tex, display, fallback}) => {
+    // A single aligned circuit decomposition can contain hundreds of assignment rows.
+    const options = {output: "mathml", displayMode: display, maxExpand: display ? 2048 : 1000};
     try {
-      return katex.renderToString(tex, {output: "mathml", displayMode: display, throwOnError: true, strict: "error"});
+      return katex.renderToString(tex, {...options, throwOnError: true, strict: "error"});
     } catch (error) {
-      if (fallback) return katex.renderToString(tex, {output: "mathml", throwOnError: false, strict: "ignore"});
+      if (fallback) return katex.renderToString(tex, {...options, throwOnError: false, strict: "ignore"});
       process.stderr.write(`Cannot typeset ${JSON.stringify(tex)}: ${error.message}\n`);
       process.exit(1);
     }
