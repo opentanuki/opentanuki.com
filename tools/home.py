@@ -16,7 +16,9 @@ def home_page():
                 ("resources/", "Resources", ""), ("about/", "About", "")]
     items = "".join(f'<li><a href="{href}">{label}</a>{f"<p>{text}</p>" if text else ""}</li>' for href, label, text in sections)
     body = (f'<section class="hero"><h1>Open TANUKI</h1><p class="lede">{SLOGAN}</p></section><ul class="all-list">{items}</ul>')
-    return page("Home", body, None, False)
+    description = ("Browse algebraic complexity bounds, Lean proofs, arithmetic circuits, "
+                   "and measured implementations in the Open TANUKI catalogue.")
+    return page("Home", body, None, False, head=f'<meta name="description" content="{description}">\n')
 
 
 def update(out, assets=ROOT / "assets"):

@@ -69,13 +69,45 @@ did not. A change to the database therefore touches only the pages that show the
 changed records, while a change to a page template rewrites every page that the
 template builds.
 
-Proof graphs enter the site from the `build/` folder of the proof-graphs
+In a local build, proof graphs enter the site from the `build/` folder of the proof-graphs
 checkout, where each graph's pages are built (see [Building Open TANUKI proof
 graphs](https://github.com/opentanuki/proof-graphs/blob/main/BUILDING.md)). The
 build links each built graph into `public/graphs/<slug>/` as a symbolic link,
 lists every graph on the page `graphs/`, and links results and properties only
 to graphs whose pages exist, so the graphs need building first and whatever
 copies `public/` to the host must follow symbolic links.
+
+## GitHub Pages
+
+The [Publish Pages workflow](.github/workflows/pages.yml) deploys the public
+release to <https://opentanuki.github.io/opentanuki.com/>. Keep links relative
+to the current page so the same files work under this project path and at a
+domain root. The release is public. The local `--preview` option includes
+unverified material and is never used for Pages.
+
+Edit [tools/home.py](tools/home.py) for the homepage and put its images
+under `assets/home/`. To try the change on an existing build, run
+`python tools/home.py public`. The command updates the homepage and source
+assets while preserving generated search indexes, circuit viewers and
+catalogue pages. It needs only Python's standard library.
+
+A push to main with unchanged catalogue inputs downloads the last successful
+Pages archive, applies that same update and publishes the complete site.
+The job skips the database checkout, npm, KaTeX and catalogue generation.
+The source key includes the shared layout, generator, algorithm card renderer,
+content, configuration and package files. A changed key or an unavailable archive starts a release
+build with the incremental caches. Generated files stay out of Git.
+
+A scheduled check every six hours picks up new revisions of the database,
+proof graphs and circuit viewer, including measurement imports committed
+by the website workflow. The check skips unchanged deployments and renews
+the 30-day archive after 14 days. To request a release build sooner, run
+**Publish Pages** on main from the Actions tab.
+
+The hosted build passes `--graph-summaries` to render statement indexes
+from the pinned proof-graph checkout, preserving links to individual nodes.
+These indexes do not count as built Lean proofs. Local builds retain the
+interactive diagrams when their separate build outputs are present.
 
 ## What the Catalogue and Results pages show
 
