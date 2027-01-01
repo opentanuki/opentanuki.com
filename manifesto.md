@@ -94,7 +94,7 @@ $$
 \mathrm{AC}_R(T_n)=\Theta\!\bigl(N\sqrt{\log\,N}\bigr)
 $$
 
-when $R$ is a $\mathbb{Q}$-algebra. In particular, $\mathrm{AC}_R(T_n)=N(\log\,N)^{1/2+o(1)}$ as $n\to\infty$ [\[18\]](#ref-18) [\[22\]](#ref-22). This is the second example of a XOR convolution with this arithmetic complexity, and the first example of a tensor with a rank range like this. Can we bridge the gap and make algebraic complexity theory history together?
+when $R$ is a $\mathbb{Q}$-algebra, and $\mathrm{AC}_R(T_n)=N(\log\,N)^{1/2+o(1)}$ as $n\to\infty$ when $R$ is arbitrary [\[18\]](#ref-18) [\[22\]](#ref-22). This is the second example of a XOR convolution with this arithmetic complexity, and the first example of a tensor with a rank range like this. Can we bridge the gap and make algebraic complexity theory history together?
 
 **4. The tensor rank of $3\times 3$ matrix multiplication.** Let $M_{\langle 3,3,3\rangle}$ denote the multiplication tensor of two $3\times 3$ matrices. It is known that
 
