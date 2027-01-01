@@ -12,6 +12,8 @@ on:
       - "content/**"
       - "!content/measurements/**"
       - "assets/**"
+      - "package.json"
+      - "package-lock.json"
       - ".github/workflows/tests.yml"
   pull_request:
     paths:
@@ -20,6 +22,8 @@ on:
       - "content/**"
       - "!content/measurements/**"
       - "assets/**"
+      - "package.json"
+      - "package-lock.json"
       - ".github/workflows/tests.yml"
   workflow_dispatch:
 
@@ -52,6 +56,9 @@ jobs:
         with:
           node-version: "22"
       - run: python -m pip install -r database/requirements.txt
+      # KaTeX, which the page builder runs under Node to turn formulas into MathML, at the version of the lockfile
+      - run: npm ci
+        working-directory: opentanuki.com
       - name: Run the tests
         working-directory: opentanuki.com
         run: python -B -m unittest discover -s tests -v
