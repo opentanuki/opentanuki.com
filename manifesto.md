@@ -82,23 +82,19 @@ $$
 
 can hold [\[19\]](#ref-19) [\[20\]](#ref-20). Open TANUKI presents the first explicit constructive counterexamples, which are tensors with integral values with collective rank around $5000$ [\[21\]](#ref-21). Not much is known between this moderately-sized pair and the best bounds known on the lower side: help answer the question of exactly when tensor rank is and is not additive!
 
-**3. The tensor rank and arithmetic complexity of Cayley–Dickson multiplication.** Let $A_n$ be the standard Cayley–Dickson algebra of rank $N:=2^n$ over a nonzero unital commutative ring $R$ with $2\in R^\times$, and let $T_n$ be its multiplication tensor. Open TANUKI includes a proof that the tensor rank satisfies
+**3. The tensor rank and arithmetic complexity of Cayley–Dickson multiplication.** Let $A_n$ be the standard Cayley–Dickson algebra of rank $N\coloneqq 2^n$ over a nonzero unital commutative ring $R$ with $2\in R^\times$, and let $T_n$ be its multiplication tensor. Open TANUKI includes a proof that the tensor rank satisfies
 
 $$
 N\leq\mathrm{R}_R(T_n)=O\!\bigl(N(1+\log^* n)\bigr)\,,
 $$
 
-where $\log^*$ represents the base-2 logarithm applied enough times to reach a value at most $1$. It is also shown that the arithmetic complexity of the Cayley–Dickson product, counting additions, subtractions, and multiplications (including scalar multiplications) with arbitrary constants in $R$ and requiring polynomial identities satisfies
+where $\log^*$ represents the base-2 logarithm applied enough times to reach a value at most $1$. It is also shown that the arithmetic complexity of the Cayley–Dickson product, counting additions, subtractions, and multiplications (including scalar multiplications) with arbitrary constants in $R$ and requiring polynomial identities, satisfies
 
 $$
-\begin{aligned}
-\mathrm{AC}_R(T_n)&=\Omega\!\bigl(N\sqrt{\log N}\bigr),\\
-\mathrm{AC}_R(T_n)&=O_{\varepsilon}\!\bigl(N(1+\log N)^{1/2+\varepsilon}\bigr)
-\quad\text{for every }\varepsilon>0
-\end{aligned}
+\mathrm{AC}_R(T_n)=\Theta\!\bigl(N\sqrt{\log\,N}\bigr)
 $$
 
-when $R$ is a $\mathbb{Q}$-algebra. Equivalently, $\mathrm{AC}_R(T_n)=N(\log N)^{1/2+o(1)}$ as $n\to\infty$ [\[18\]](#ref-18) [\[22\]](#ref-22). This is the second example of a XOR convolution with this arithmetic complexity, and the first example of a tensor with a rank range like this. Can we bridge the gap and make algebraic complexity theory history together?
+when $R$ is a $\mathbb{Q}$-algebra. In particular, $\mathrm{AC}_R(T_n)=N(\log\,N)^{1/2+o(1)}$ as $n\to\infty$ [\[18\]](#ref-18) [\[22\]](#ref-22). This is the second example of a XOR convolution with this arithmetic complexity, and the first example of a tensor with a rank range like this. Can we bridge the gap and make algebraic complexity theory history together?
 
 **4. The tensor rank of $3\times 3$ matrix multiplication.** Let $M_{\langle 3,3,3\rangle}$ denote the multiplication tensor of two $3\times 3$ matrices. It is known that
 

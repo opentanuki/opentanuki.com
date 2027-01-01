@@ -830,7 +830,7 @@ def main():
     write_page(out, "catalogue/search", search_page(preview, settings))
     write_page(out, "resources", resources.resources_page())
     essay = subprocess.check_output(["node", str(ROOT / "tools/manifesto.cjs")], encoding="utf-8")
-    write_page(out, "manifesto", page("The Open TANUKI manifesto", essay, "about", False, root="../"))
+    write_page(out, "manifesto", page("The Open TANUKI manifesto", pages.double_struck(essay), "about", False, root="../"))
     incremental.copytree(ROOT / "assets", out / "assets")
     changes = incremental.output.finish()
     print(f"Built {out} with {len(model['objects'])} objects, {len(model['maps'])} maps, and {len(model['results'])} results; "
