@@ -129,7 +129,10 @@ class Directory(unittest.TestCase):
         listed = {k: {slug for _, slug in entries} for k, entries in data["instances"]["listed"].items()}
         for family, member_id in hidden.values():
             self.assertIn(by_map[member_id]["slug"], listed.get(family, set()))
-        articles = algorithms.sections(json.dumps(data))
+        articles = algorithms.sections(json.dumps(data), docs)
+        for circuit, _ in circuits:
+            path = f"catalogue/circuits/{circuit['slug']}/index.html"
+            self.assertEqual(docs[path].count('id="performance"'), 1, path)
         rendered = directory_cards(data)
         by_id = {re.search('data-record="([^"]+)"', card)[1]: card for card in rendered}
         for row in data["rows"]:

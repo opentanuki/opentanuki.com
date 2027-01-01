@@ -140,7 +140,7 @@ def regroup(rows, info, maps, params, describe):
     """Show on a family map's page only its general algorithms, whose parameters stay free. A circuit or algorithm
     that fixes the family's parameters to a member with a map of its own repeats what that member's page shows, so
     it is listed nowhere, while one for an instance without a map goes to a generated page for the instance. Rows are
-    removed from or moved within the list in place. Returns the instance pages and, for each family, the member maps
+    marked hidden or moved within the list in place. Returns the instance pages and, for each family, the member maps
     and instance pages it links to."""
     members = {}
     for mid, m in maps.items():
@@ -163,6 +163,7 @@ def regroup(rows, info, maps, params, describe):
         member = members.get((family["id"], json.dumps({k: plain(v) for k, v in values.items()}, sort_keys=True)))
         if member:
             row["hidden"] = True
+            row["memberSlug"] = maps[member]["slug"]
             continue
         key = f'{family["id"]}~{instance_slug(values)}'
         if key not in instances:
@@ -175,7 +176,6 @@ def regroup(rows, info, maps, params, describe):
             info[key] = dict(info[family["id"]], name=name, slug=slug, definitionSlug=family["slug"])
             listed[family["id"]][key] = (name, slug)
         row["mapId"] = key
-    rows[:] = [row for row in rows if not row.get("hidden")]
     # every family links to its members' pages, whether or not a circuit named them
     for (family, _), member in members.items():
         listed[family][member] = (maps[member]["name"], maps[member]["slug"])
@@ -256,7 +256,6 @@ def index(database, documents, maps, objects, algorithms, circuits, implementati
     sources = {i["id"]: (i.get("source") or {}).get("path", "") for i in implementations}
     measurements.attach(rows, info, snapshots, sources)
     instances = regroup(rows, info, maps, params, lambda m: map_info(m, objects, formula))
-    measurements.keep_used_benchmarks(rows, info)
     for formula_item in math.formulas + symbols.formulas:
         formula_item["fallback"] = True
     # The viewer has its own math collector. Finish the explanation before inserting it.
@@ -265,7 +264,16 @@ def index(database, documents, maps, objects, algorithms, circuits, implementati
             documents[key] = documents[key].replace(circuit_pages.DEFINITION, html)
         else:
             documents[key] = html
-    return dict(rows=rows, maps=info, forms=symbols.finish(forms), instances=instances)
+    forms = symbols.finish(forms)
+    # Family specializations have permanent circuit URLs even when a named member
+    # replaces their directory cards. Give those URLs the same panel before pruning profiles.
+    hidden = [r for r in rows if r.get("hidden") and "ops" in r]
+    if hidden:
+        maps_used = {r["mapId"]: info[r["mapId"]] for r in hidden}
+        sections(json.dumps(dict(rows=hidden, maps=maps_used, forms=forms)), documents)
+    rows = [r for r in rows if not r.get("hidden")]
+    measurements.keep_used_benchmarks(rows, info)
+    return dict(rows=rows, maps=info, forms=forms, instances=instances)
 
 
 def feed(data):

@@ -5,9 +5,10 @@ const data = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
 const {card, byMap, panel} = create(data);
 const groups = new Map(), panels = {};
 for (const row of data.rows) {
+  if (row.ops !== undefined) panels[row.path + "index.html"] = panel(row);
+  if (row.hidden) continue;
   if (!groups.has(row.mapId)) groups.set(row.mapId, []);
   groups.get(row.mapId).push(row);
-  if (row.ops !== undefined) panels[row.path + "index.html"] = panel(row);
 }
 const sections = {};
 for (const [id, rows] of groups) {

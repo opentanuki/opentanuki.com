@@ -125,13 +125,14 @@ const AlgorithmCards = (() => {
       const m = maps[r.mapId], {ns, ratio} = performance(r);
       const object = m.objectSlug ? '<a href="../../objects/' + esc(m.objectSlug) + '/">' + esc(m.object) + '</a>' : esc(m.object || "");
       const field = (label, value) => '<div><dt>' + label + '</dt><dd>' + value + '</dd></div>';
-      const link = '<a href="../../maps/' + esc(m.slug) + '/#circuits">' + esc(m.name) + '</a>';
+      const link = '<a href="../../maps/' + esc(m.slug) + '/' + (r.hidden ? '' : '#circuits') + '">' + esc(m.name) + '</a>';
+      const target = r.hidden ? "../../maps/" + esc(r.memberSlug) + "/" : "../../../algorithms/?q=" + encodeURIComponent(r.algorithm);
       const details = [r.additions + " adds / subs", r.scalings + " scalings", r.divisions + " divisions"];
       if (ns !== undefined) details.push("depth " + r.depth);
       const counts = ns === undefined ? stats(r, ns, ratio, forms) :
         stats(r, ns, ratio, forms) + '<div class="ac-breakdown">' + details.join(" · ") + '</div>';
       return '<section class="ac-panel" id="performance" aria-label="Circuit details"><div class="ac-panel-title">' +
-        '<a href="../../../algorithms/?q=' + encodeURIComponent(r.algorithm) + '" title="Algorithm ' + esc(r.algorithm) +
+        '<a href="' + target + '" title="Algorithm ' + esc(r.algorithm) +
         '">' + esc(r.algorithmName || r.name) + '</a>' + badges(r) + '</div><dl>' + (object ? field("Object", object) : '') + field("Map", link) +
         field("In", forms[m.inputForm] + shape(r.inputs)) + field("Out", forms[m.outputForm] + shape([r.output])) +
         '</dl>' + counts + usage(r, m) + '<span class="sr-only" role="status"></span></section>' +
