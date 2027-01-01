@@ -1,0 +1,131 @@
+name: Publish Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Pick up sibling repositories and measurement commits made with GITHUB_TOKEN.
+    - cron: '27 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    outputs:
+      artifact: ${{ steps.plan.outputs.artifact }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: site
+          persist-credentials: false
+      - id: plan
+        name: Select catalogue build or homepage update
+        working-directory: site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/pages_plan.py
+
+      - name: Restore published catalogue
+        if: steps.plan.outputs.mode == 'home'
+        uses: actions/download-artifact@v7
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.plan.outputs.run }}
+          name: ${{ steps.plan.outputs.artifact }}
+          path: archive
+      - name: Update homepage and assets only
+        if: steps.plan.outputs.mode == 'home'
+        run: |
+          mkdir site/public
+          tar -xf archive/artifact.tar -C site/public
+          python3 site/tools/home.py site/public
+
+      - uses: actions/checkout@v6
+        if: steps.plan.outputs.mode == 'build'
+        with:
+          repository: opentanuki/database
+          ref: ${{ steps.plan.outputs.database }}
+          fetch-depth: 0
+          path: database
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        if: steps.plan.outputs.mode == 'build'
+        with:
+          repository: opentanuki/proof-graphs
+          ref: ${{ steps.plan.outputs.proof_graphs }}
+          path: proof-graphs
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        if: steps.plan.outputs.mode == 'build'
+        with:
+          repository: opentanuki/circuit-graph
+          ref: ${{ steps.plan.outputs.circuit_graph }}
+          path: circuit-graph
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        if: steps.plan.outputs.mode == 'build'
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        if: steps.plan.outputs.mode == 'build'
+        with:
+          node-version: '22'
+      - uses: actions/cache@v5
+        if: steps.plan.outputs.mode == 'build'
+        with:
+          path: |
+            site/.cache
+            site/public
+          key: pages-build-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: pages-build-v1-
+      - name: Build the release with incremental caches
+        if: steps.plan.outputs.mode == 'build'
+        working-directory: site
+        run: |
+          python -m pip install -r ../database/requirements.txt
+          npm ci
+          python tools/build.py --release --graph-summaries
+      - name: Check publication size and links
+        if: steps.plan.outputs.mode != 'skip'
+        working-directory: site
+        env:
+          MODE: ${{ steps.plan.outputs.mode }}
+        run: |
+          test -s public/index.html && test -s public/catalogue/index.html
+          test ! -e public/CNAME
+          test -z "$(find public -type l -print -quit)"
+          du -sh public
+          test "$(du -sb public | cut -f1)" -lt 1000000000
+          if [ "$MODE" = build ]; then python tools/check_links.py public; fi
+      - uses: actions/upload-pages-artifact@v4
+        if: steps.plan.outputs.mode != 'skip'
+        with:
+          name: ${{ steps.plan.outputs.artifact }}
+          path: site/public
+          retention-days: 30
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.artifact != ''
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ needs.build.outputs.artifact }}
