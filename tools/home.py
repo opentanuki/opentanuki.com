@@ -42,21 +42,20 @@ and what broader change in mathematical infrastructure it represents, read
 </section>
 <section class="questions" aria-labelledby="questions">
 <h2 id="questions">Q&amp;A</h2>
-<details><summary>What does TANUKI stand for?</summary>
-<p>Theoretical and Algorithmic Nexus for Understanding, Knowledge, and Information.</p></details>
-<details><summary>How can I find what is known about a particular map?</summary>
-<p>Search the <a href="../catalogue/">Catalogue</a> for an operation such as quaternion multiplication.
-Open the map to see its definition and the best known bounds under each set of assumptions.
-A lower bound tells you how much work any algorithm must do. An upper bound tells you what an algorithm can achieve.
-When the bounds agree, the exact cost is known for that model.</p></details>
+<details><summary>What does Open TANUKI stand for?</summary>
+<p>Open Theoretical and Algorithmic Nexus for Understanding, Knowledge, and Information.</p></details>
+<details><summary>How can I find what is known about a specific object or map?</summary>
+<p>Search the <a href="../catalogue/">Catalogue</a> for an object or map to view its definition and all the results
+recorded about it. You can also search the <a href="../results/">Results</a> page for specific theorems and statements.</p></details>
 <details><summary>How can I check a result?</summary>
-<p>Open a result and follow its proof link. A proof graph shows the statements that the proof depends on.
-Lean is a proof assistant that checks the formal argument. The
-<a href="https://github.com/opentanuki/lean-proofs">Lean source files</a> are available on GitHub.</p></details>
+<p>Open a result and follow its proof link. From there, you can use the interactive proof graph to trace the
+Lean proof that establishes the result and see which statements and proofs it depends on. You can also view the
+<a href="https://github.com/opentanuki/lean-proofs">Lean source files</a> on GitHub.</p></details>
 <details><summary>What is the difference between a circuit and a kernel?</summary>
 <p>A circuit lists the arithmetic steps used to compute a map. A kernel is an implementation that runs those steps
 on a computer. The <a href="../algorithms/">Algorithms directory</a> lets you explore circuits and compare
-measurements where available. A circuit can use fewer operations and still take longer to run on a given processor.</p></details>
+measurements where available. The difference is important to understand because a circuit with fewer operations
+can sometimes take longer to run on a CPU, so the database differentiates benchmarked code from theoretical circuits.</p></details>
 <details><summary>How can I contribute a result or implementation?</summary>
 <p>Start with the <a href="https://github.com/opentanuki/database/blob/main/docs/catalogue.md">contribution guide</a>.
 Find the relevant map and use its identifier to connect your contribution to the existing records.
