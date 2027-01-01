@@ -168,7 +168,7 @@ def regroup(rows, info, maps, params, describe):
             name = f'{family["name"]}, {instance_words(values)}'
             instances[key] = dict(family=family["id"], familyName=family["name"], familySlug=family["slug"],
                                   slug=slug, name=name, words=instance_words(values))
-            info[key] = dict(info[family["id"]], name=name, slug=slug)
+            info[key] = dict(info[family["id"]], name=name, slug=slug, definitionSlug=family["slug"])
             listed[family["id"]][key] = (name, slug)
         row["mapId"] = key
     rows[:] = [row for row in rows if not row.get("hidden")]
@@ -313,19 +313,24 @@ def publish(out, database, documents, maps, objects, algorithms, circuits, imple
     incremental.write(out / "assets/algorithms-index.js", "window.ALGORITHMS_INDEX=" + payload + ";\n")
     documents["algorithms/index.html"] = page("Algorithms and circuits", feed(data), "algorithms", False, root="../")
     found = sections(payload, documents)
+    with_cards = {data["maps"][key]["slug"] for key in found}
+
+    def link(slug):
+        return f'../{escape(slug)}/' + ("#circuits" if slug in with_cards else "")
+
     for key, inst in instances["pages"].items():
         body = (f'<section class="hero"><p class="breadcrumb"><a href="../{escape(inst["familySlug"])}/">'
                 f'{escape(inst["familyName"])}</a></p><h1>{escape(inst["name"])}</h1>'
                 f'<p>The circuits and algorithms of {escape(inst["familyName"].lower())} for '
                 f'{escape(inst["words"])}. General algorithms for every member are on the '
-                f'<a href="../{escape(inst["familySlug"])}/#circuits">family page</a>.</p></section>'
+                f'<a href="{link(inst["familySlug"])}">family page</a>.</p></section>'
                 + found.get(key, ""))
         documents[f'catalogue/maps/{inst["slug"]}/index.html'] = page(inst["name"], body, "catalogue", False,
                                                                        root="../../../")
     for family, entries in instances["listed"].items():
-        items = "".join(f'<li><a href="../{escape(slug)}/#circuits">{escape(name)}</a></li>' for name, slug in entries)
+        items = "".join(f'<li><a href="{link(slug)}">{escape(name)}</a></li>' for name, slug in entries)
         found[family] = found.get(family, "") + (
             '<section id="members"><h2>Members</h2>'
-            '<p>Each member below has a page of its own with its circuits and algorithms.</p>'
+            '<p>Each member has a page listing any known circuits and algorithms.</p>'
             f'<ul class="member-list">{items}</ul></section>')
     return found

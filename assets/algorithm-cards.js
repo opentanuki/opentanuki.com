@@ -145,14 +145,15 @@ const AlgorithmCards = (() => {
       const output = r.output ?? m.dimensions[m.dimensions.length - 1];
       const kind = r.ops === undefined ? "Algorithm" : "Circuit";
       const map = root + "catalogue/maps/" + m.slug + "/";
+      const definitions = root + "catalogue/maps/" + (m.definitionSlug || m.slug) + "/#definitions";
       const tag = (path, label, content) => '<a href="' + esc(path) + '"><small>' + label + '</small> ' + content + '</a>';
       // The only markup from the index is build-time KaTeX output for the two spaces.
       return '<article class="ac-card ac-' + tone + '" data-record="' + esc(r.id) + '">' +
         '<div class="ac-body"><div><h3>' + glyph + '<span>' + esc(r.name) + badges(r, root) + '</span></h3><div class="ac-tags">' +
         (m.object && m.objectSlug ? tag(root + "catalogue/objects/" + m.objectSlug + "/", "Object", esc(m.object)) : '') +
         tag(map, "Map", esc(m.label)) + '</div><div class="ac-tags">' +
-        tag(map + "#definitions", "In", forms[m.inputForm] + shape(inputs)) +
-        tag(map + "#definitions", "Out", forms[m.outputForm] + shape([output])) + '</div></div>' +
+        tag(definitions, "In", forms[m.inputForm] + shape(inputs)) +
+        tag(definitions, "Out", forms[m.outputForm] + shape([output])) + '</div></div>' +
         '<div class="ac-stats">' + stats(r, ns, ratio, forms) + '</div></div><div class="ac-foot">' +
         '<a href="' + esc(root + r.path) + '" aria-label="View ' + esc(r.name + ", " + kind + " " + r.id) + '">' +
         kind + ' ' + esc(r.id) + ' <span aria-hidden="true">→</span></a>' +

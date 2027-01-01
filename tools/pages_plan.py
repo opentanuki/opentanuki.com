@@ -11,7 +11,7 @@ from pathlib import Path
 def catalogue_key():
     # The homepage and source assets are overlaid independently. Shared layouts affect every page.
     tree = subprocess.check_output(["git", "ls-files", "--stage", "--", "content", "tools",
-                                    "site.yml", "package.json", "package-lock.json", ":(exclude)tools/home.py"])
+                                    "assets/algorithm-cards.js", "site.yml", "package.json", "package-lock.json", ":(exclude)tools/home.py"])
     return hashlib.sha256(tree).hexdigest()
 
 

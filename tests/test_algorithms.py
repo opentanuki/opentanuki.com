@@ -46,6 +46,12 @@ class Directory(unittest.TestCase):
         self.assertEqual(card.count('href="../catalogue/maps/product/#definitions"'), 2)
         self.assertIn(card.replace("../catalogue/", "../../../catalogue/"), algorithms.sections(json.dumps(data))["M1"])
 
+        # An instance has its own circuit cards, while its definitions live on the family page.
+        data["maps"]["M1"]["definitionSlug"] = "general-product"
+        card, = directory_cards(data)
+        self.assertEqual(card.count('href="../catalogue/maps/general-product/#definitions"'), 2)
+        self.assertIn('href="../catalogue/maps/product/"', card)
+
     def test_no_empty_sections(self):
         self.assertEqual(algorithms.sections(json.dumps(dict(maps={}, rows=[], forms={}))), {})
 
