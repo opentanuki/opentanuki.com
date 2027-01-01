@@ -783,6 +783,7 @@ def expression_latex(expression):
     """LaTeX for a formula of the catalogue expression language, for formulas recorded without their own LaTeX."""
     tex = re.sub(r"\s+", "", expression)
     tex = re.sub(r"log2\(([^()]*)\)", r"\\log_2 \1", tex)
+    tex = re.sub(r"logstar\(([^()]*)\)", r"\\log^{\\ast} \1", tex)
     tex = re.sub(r"log\(([^(),]*),([^()]*)\)", r"\\log_{\2} \1", tex)
     tex = re.sub(r"sqrt\(([^()]*)\)", r"\\sqrt{\1}", tex)
     tex = re.sub(r"floor\(([^()]*)\)", r"\\lfloor \1 \\rfloor", tex)
