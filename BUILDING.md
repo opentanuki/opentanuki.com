@@ -85,11 +85,17 @@ to the current page so the same files work under this project path and at a
 domain root. The release is public. The local `--preview` option includes
 unverified material and is never used for Pages.
 
-Edit [tools/home.py](tools/home.py) for the homepage and put its images
+Edit [tools/home.py](tools/home.py) for the homepage, About and 404 pages. Put homepage images
 under `assets/home/`. To try the change on an existing build, run
-`python tools/home.py public`. The command updates the homepage and source
+`python tools/home.py public`. The command updates these three pages and source
 assets while preserving generated search indexes, circuit viewers and
 catalogue pages. It needs only Python's standard library.
+
+The 404 page uses absolute links because it can appear at any URL depth.
+It defaults to the project URL on GitHub Actions and `/` locally. Set
+`PAGES_BASE_URL` to override this for another deployment root.
+Edit [manifesto.md](manifesto.md) to update the article at `manifesto/`.
+The full build renders the Markdown and typesets the math with KaTeX.
 
 A push to main with unchanged catalogue inputs downloads the last successful
 Pages archive, applies that same update and publishes the complete site.

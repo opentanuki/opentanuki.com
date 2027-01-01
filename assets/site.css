@@ -701,3 +701,68 @@ a.pt-cell:hover, a.pt-cell:focus-visible { border-color: var(--c); background: c
 .assessment.yellow .assessment-dot { background: var(--yellow); }
 .assessment.red .assessment-dot { background: var(--red); }
 
+
+/* About and its question list */
+.about-page { max-width: 850px; margin: auto; }
+.about-page .hero p { margin: 16px 0 0; font-size: 16px; line-height: 1.75; }
+.about-page a, .manifesto p a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+.about-page a:hover, .manifesto p a:hover { text-decoration-color: currentColor; }
+.questions { margin-top: 24px; }
+.questions h2 { margin-bottom: 15px; font-size: 29px; }
+.questions details { margin-bottom: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.questions summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 15px 20px;
+  font: 20px/1.4 var(--serif); cursor: pointer; border-radius: inherit; list-style: none;
+}
+.questions summary::-webkit-details-marker { display: none; }
+.questions summary::after {
+  content: ""; width: 9px; height: 9px; flex: none; margin-right: 4px;
+  border: solid var(--heading); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg);
+}
+.questions details[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.questions details[open] summary, .questions summary:hover { color: var(--heading); }
+.questions details[open] { border-color: var(--line-strong); }
+.questions details p { margin: 0; padding: 0 20px 18px; line-height: 1.75; }
+
+/* The manifesto */
+.manifesto { font-size: 16px; overflow-wrap: anywhere; }
+.manifesto .byline { color: var(--muted); font-size: 14px; margin-top: 16px; }
+.essay-contents {
+  display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 22px 0 26px; padding: 12px 0;
+  border-block: 1px solid var(--line); font: 15px/1.5 var(--sans);
+}
+.manifesto p { margin-bottom: 18px; }
+.manifesto p > strong:first-child { color: var(--heading); font-weight: 600; }
+.manifesto p[id], .manifesto h2 { scroll-margin-top: 22px; }
+.manifesto p[id^="ref-"] { font-size: 14px; padding-left: 42px; margin-bottom: 14px; }
+.manifesto p[id^="ref-"] strong:first-child { float: left; margin-left: -42px; }
+.manifesto p:target, .manifesto h2:target {
+  background: var(--accent-soft); box-shadow: 0 0 0 6px var(--accent-soft); border-radius: 3px;
+}
+.manifesto .display .katex { min-width: max-content; }
+.manifesto p .katex { display: inline-block; vertical-align: middle; max-width: 100%; overflow-x: auto; }
+.essay-top { display: inline-block; margin-top: 12px; font-size: 14px; }
+
+/* Missing addresses */
+.not-found { text-align: center; padding: clamp(44px, 9vh, 96px) 0 40px; }
+.error-number {
+  display: flex; align-items: center; justify-content: center; gap: .07em; position: relative;
+  font: clamp(104px, 19vw, 172px)/1 var(--serif); color: var(--heading); isolation: isolate; margin-bottom: 22px;
+}
+.error-number::before {
+  content: ""; position: absolute; z-index: -1; width: min(100%, 620px); height: 150%;
+  background: url("open-tanuki-celestial-atlas.svg") center / 100% auto no-repeat;
+  opacity: .48; mask-image: radial-gradient(ellipse, #000, transparent 71%);
+}
+.error-number img { width: .76em; height: .76em; border-radius: 50%; box-shadow: 0 0 0 1px var(--line-strong), 0 0 0 6px var(--accent-soft); }
+.not-found h1 { font-size: clamp(32px, 5vw, 42px); }
+.not-found p { margin: 10px 0 24px; color: var(--muted); }
+.not-found .search { margin: auto; max-width: 470px; }
+.not-found .error-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 24px; margin-top: 22px; }
+@media (max-width: 600px) {
+  .questions summary { padding: 14px 15px; font-size: 18px; }
+  .questions details p { padding-inline: 15px; }
+  .manifesto .article-head h1 { font-size: 34px; }
+  .manifesto, .about-page .hero p { font-size: 15px; }
+  .essay-contents { font-size: 14px; gap: 6px 15px; }
+}

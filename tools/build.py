@@ -17,7 +17,7 @@ import subprocess
 import yaml
 
 from layout import SLOGAN, STATUSES, dot, page, preview_mark, status_bar
-from home import home_page
+from home import home_page, landing_pages
 import algorithms
 import circuit_pages
 import measurements
@@ -814,7 +814,8 @@ def main():
     (out / "assets").mkdir(parents=True, exist_ok=True)
     # every file goes through one writer, which skips unchanged files and removes the ones no longer built
     incremental.output = incremental.Output(out)
-    incremental.write(out / "index.html", home_page())
+    for path, html in landing_pages().items():
+        incremental.write(out / path, html)
     write_page(out, "catalogue", catalogue_page(model, settings, preview))
     write_page(out, "catalogue/all", all_page(model, preview))
     write_page(out, "graphs", graphs_page(args.graphs.resolve(), preview, args.graph_summaries))
@@ -828,7 +829,8 @@ def main():
     incremental.write(out / "assets/search-index.js", search_index(model, settings))
     write_page(out, "catalogue/search", search_page(preview, settings))
     write_page(out, "resources", resources.resources_page())
-    write_page(out, "about", page("About", '<section class="hero"><h1>About</h1></section>', "about", False, root="../"))
+    essay = subprocess.check_output(["node", str(ROOT / "tools/manifesto.cjs")], encoding="utf-8")
+    write_page(out, "manifesto", page("The Open TANUKI manifesto", essay, "about", False, root="../"))
     incremental.copytree(ROOT / "assets", out / "assets")
     changes = incremental.output.finish()
     print(f"Built {out} with {len(model['objects'])} objects, {len(model['maps'])} maps, and {len(model['results'])} results; "

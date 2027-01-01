@@ -1,5 +1,6 @@
-"""Render the landing page with only the standard library and the shared layout."""
+"""Render the landing pages with only the standard library and the shared layout."""
 
+import os
 from pathlib import Path
 import shutil
 import sys
@@ -21,8 +22,79 @@ def home_page():
     return page("Home", body, None, False, head=f'<meta name="description" content="{description}">\n')
 
 
+def about_page():
+    """Project introduction and short answers, independent of the catalogue build."""
+    body = """<div class="about-page">
+<section class="hero">
+<h1>About</h1>
+<p>Open TANUKI is a database dedicated to storing results in algebraic and arithmetic complexity theory,
+making them verifiable and accessible to humans through Lean proofs and attractive, interactive graphs,
+and making them immediately applicable through efficient low-level kernels for most of the maps included here.
+The entire site, the database, and the tools used to create them are open source and available in the
+<a href="https://github.com/orgs/opentanuki/repositories">GitHub repositories</a>,
+where anyone can contribute new results or implementations to the database.</p>
+<p>For answers to specific questions about Open TANUKI, check the Q&amp;A drop-down boxes below.
+To better understand what Open TANUKI is, why you should use it and consider contributing to it,
+and what broader change in mathematical infrastructure it represents, read
+<a href="../manifesto/">the Open TANUKI manifesto</a>.</p>
+<p>For direct inquiries, contact the project’s creator and maintainer,
+<a href="https://algebraity.com">Algebraity (Harrison Lemley)</a>.</p>
+</section>
+<section class="questions" aria-labelledby="questions">
+<h2 id="questions">Q&amp;A</h2>
+<details><summary>What does TANUKI stand for?</summary>
+<p>Theoretical and Algorithmic Nexus for Understanding, Knowledge, and Information.</p></details>
+<details><summary>How can I find what is known about a particular map?</summary>
+<p>Search the <a href="../catalogue/">Catalogue</a> for an operation such as quaternion multiplication.
+Open the map to see its definition and the best known bounds under each set of assumptions.
+A lower bound tells you how much work any algorithm must do. An upper bound tells you what an algorithm can achieve.
+When the bounds agree, the exact cost is known for that model.</p></details>
+<details><summary>How can I check a result?</summary>
+<p>Open a result and follow its proof link. A proof graph shows the statements that the proof depends on.
+Lean is a proof assistant that checks the formal argument. The
+<a href="https://github.com/opentanuki/lean-proofs">Lean source files</a> are available on GitHub.</p></details>
+<details><summary>What is the difference between a circuit and a kernel?</summary>
+<p>A circuit lists the arithmetic steps used to compute a map. A kernel is an implementation that runs those steps
+on a computer. The <a href="../algorithms/">Algorithms directory</a> lets you explore circuits and compare
+measurements where available. A circuit can use fewer operations and still take longer to run on a given processor.</p></details>
+<details><summary>How can I contribute a result or implementation?</summary>
+<p>Start with the <a href="https://github.com/opentanuki/database/blob/main/docs/catalogue.md">contribution guide</a>.
+Find the relevant map and use its identifier to connect your contribution to the existing records.
+Submit a pull request with the result and its Lean proof, or with the implementation of a circuit.</p></details>
+<details><summary>Can I reuse the data and code?</summary>
+<p>Yes. Open TANUKI publishes its content under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+and its code under the <a href="https://opensource.org/license/mit">MIT license</a>.
+See <a href="../resources/">Resources</a> for licensing and attribution details.</p></details>
+</section></div>"""
+    return page("About", body, "about", False, root="../")
+
+
+def not_found_page(root):
+    """A missing URL can have any depth, so all links start at the deployment root."""
+    body = f"""<section class="not-found">
+<div class="error-number" aria-hidden="true">4<img src="{root}assets/opentanuki.png" alt="" width="128" height="128">4</div>
+<h1><span class="sr-only">404 · </span>Page not found</h1>
+<p>This address doesn’t point to a page in Open TANUKI.</p>
+<form class="search" action="{root}catalogue/search/" method="get" role="search">
+<label class="sr-only" for="q">Search the catalogue</label>
+<input id="q" type="search" name="q" placeholder="Search the catalogue by name or ID">
+<button type="submit">Search</button>
+</form>
+<p class="error-links"><a href="{root}">Home</a><a href="{root}catalogue/">Catalogue</a>
+<a href="{root}algorithms/">Algorithms</a></p>
+</section>"""
+    return page("404 · Page not found", body, None, False, root=root, head='<meta name="robots" content="noindex">\n')
+
+
+def landing_pages():
+    # GitHub Pages serves 404.html at the requested URL. Local previews are served from /.
+    base = "https://opentanuki.github.io/opentanuki.com/" if os.getenv("GITHUB_ACTIONS") else "/"
+    return {"index.html": home_page(), "about/index.html": about_page(),
+            "404.html": not_found_page(os.getenv("PAGES_BASE_URL", base).rstrip("/") + "/")}
+
+
 def update(out, assets=ROOT / "assets"):
-    """Overlay the homepage and source assets, leaving generated indexes and viewers alone."""
+    """Overlay the landing pages and source assets, leaving generated indexes and viewers alone."""
     if not (out / "catalogue/index.html").is_file():
         raise SystemExit("A previously built catalogue is required")
     for directory in ("home", "fonts"):
@@ -30,7 +102,9 @@ def update(out, assets=ROOT / "assets"):
         if dest.is_dir():
             shutil.rmtree(dest)
     shutil.copytree(assets, out / "assets", dirs_exist_ok=True)
-    (out / "index.html").write_text(home_page(), encoding="utf-8")
+    for path, html in landing_pages().items():
+        (out / path).parent.mkdir(parents=True, exist_ok=True)
+        (out / path).write_text(html, encoding="utf-8")
 
 
 if __name__ == "__main__":

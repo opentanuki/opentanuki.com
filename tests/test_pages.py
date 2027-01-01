@@ -29,6 +29,8 @@ class Pages(unittest.TestCase):
             self.assertIn('href="catalogue/"', (out / "index.html").read_text())
             self.assertIn('name="description"', (out / "index.html").read_text())
             self.assertTrue((out / "assets/site.css").is_file())
+            self.assertIn('href="../manifesto/"', (out / "about/index.html").read_text())
+            self.assertIn("Page not found", (out / "404.html").read_text())
             self.assertEqual([p.stat().st_mtime_ns for p in files], stamps)
             for path in files:
                 self.assertEqual(path.read_bytes(), b"previous release")
@@ -51,6 +53,7 @@ class Pages(unittest.TestCase):
             self.assertEqual(stage("tools/home.py", "v2"), key)
             self.assertEqual(stage("assets/home/image.svg", "image"), key)
             self.assertEqual(stage("assets/site.css", "styles"), key)
+            self.assertNotEqual(stage("manifesto.md", "essay"), key)
             shared = stage("tools/layout.py", "shared")
             self.assertNotEqual(shared, key)
             self.assertNotEqual(stage("content/maps/test.yml", "record"), shared)
