@@ -3,7 +3,8 @@ bound it, and a step plot of the best upper bound over time.
 
 Every theorem bounds the constant from above, from below, or both at once when it gives the exact value. The plot
 follows the least upper bound among the theorems that hold over the complex numbers, dated by the first work that
-states or proves each of them, and it draws the steps that rest on preprints alone in their own style.
+states or proves each of them, and it draws the steps whose theorems have a complete machine proof in their own
+style.
 """
 
 from html import escape
@@ -17,8 +18,6 @@ QUESTION = "QM000002"
 RELATIONS = {"at-most": r"\le", "at-least": r"\ge", "exactly": "="}
 UPPER, LOWER = ("at-most", "exactly"), ("at-least", "exactly")
 COMPLEX = "D000013"
-# works that have not been refereed, among the kinds of reference
-UNREFEREED = ("preprint", "unpublished", "formalization", "repository", "software")
 OWN_LIBRARY = "https://github.com/opentanuki/"
 
 
@@ -86,10 +85,6 @@ def page_body(database, data, references, release):
         cited = works(t)
         return min(dated(refs[c["reference"]]) for c in cited) if cited else 10 ** 4
 
-    def preprint(t):
-        """Whether every work that states or proves a theorem is unrefereed, such as a preprint."""
-        cited = works(t)
-        return bool(cited) and all(refs[c["reference"]]["type"] in UNREFEREED for c in cited)
 
     def bound_plain(t, symbol_tex):
         """A bound as plain text for a hover title, such as ω(ℂ) ≤ log2(7) ≈ 2.8074."""
@@ -129,7 +124,7 @@ def page_body(database, data, references, release):
             # a proof in the catalogue's own Lean library is named as such, as the frontier labels its tiles
             who = "Lean proof" if own_library(work, refs) and refs[work["reference"]]["type"] == "formalization" \
                 else frontier.credit(refs[work["reference"]])
-            steps.append({"x": first(t), "y": best, "preprint": preprint(t),
+            steps.append({"x": first(t), "y": best, "machine": formalization(t) is not None,
                           "title": f"{who}: {bound_plain(t, complex_symbol)}"})
     chart, key = "", ""
     if steps:
@@ -139,10 +134,10 @@ def page_body(database, data, references, release):
         svg = figures.exponent.bound_steps(steps, start - 1, 2028, lowest, 3.0, re.sub(r"\$", "", caption))
         chart = (f'<figure class="ex-figure svg-figure"><div class="ex-scroll">{svg}</div>'
                  f"<figcaption>{pages.prose(caption, math, cites)}</figcaption></figure>")
-        kinds = {s["preprint"] for s in steps}
+        kinds = {s["machine"] for s in steps}
         key = "".join(f'<li><span class="ex-swatch ex-{kind}"></span>{label}</li>' for kind, label, present in (
-            ("published", "Bound from a refereed publication", False in kinds),
-            ("preprint", "Bound from a preprint or a formalization, not refereed", True in kinds)) if present)
+            ("paper", "Bound from a paper", False in kinds),
+            ("machine", "Bound accompanied by a complete machine proof", True in kinds)) if present)
         key = f'<div class="af-key ex-key"><ul>{key}</ul></div>'
     lede = (f"<p>Every theorem below that holds over the complex numbers bounds {math(complex_symbol)}, and the step "
             "plot follows the least of these upper bounds over time, dated by the first work that states or proves "
@@ -155,8 +150,7 @@ def page_body(database, data, references, release):
         for c in (e["citation"] for e in t["evidence"] if e["role"] in ("original-source", "proof") and "citation" in e):
             reference = refs[c["reference"]]
             where = f", {escape(c['locator'])}" if c.get("locator") else ""
-            kind = ", preprint" if reference["type"] == "preprint" else ""
-            cited.append(f"{escape(frontier.credit(reference))} {cites.cite(c['reference'])}{where}{kind}")
+            cited.append(f"{escape(frontier.credit(reference))} {cites.cite(c['reference'])}{where}")
         for e in t["evidence"]:
             if "derivation" in e:
                 notes.append(f'<li id="note-{len(notes) + 1}">On {escape(t["id"])}: '
@@ -203,10 +197,10 @@ def page_body(database, data, references, release):
     if outside:
         named = pages.series([f"{escape(frontier.credit(refs[r]))} {cites.cite(r)} for {pages.series(ids)}"
                               for r, ids in outside.items()])
-        credit_html = (f'<p class="proof-link">The Lean proofs marked external come from formalizations outside the '
-                       f"catalogue's own Lean library, namely {named}. Each proves its theorem for its own Lean "
-                       "definition of the exponent, which the notes compare with the definition above, and these "
-                       "proofs have not been rebuilt for this catalogue.</p>")
+        credit_html = (f'<p class="proof-link">The Lean proofs marked external come from other formalizations, '
+                       f"namely {named}. Each proves its theorem for its own Lean definition of the exponent, which "
+                       "the notes compare with the definition above, and these proofs are not rebuilt with the Lean "
+                       "library of this site.</p>")
     empty = "" if theorems else '<p class="note">No theorem with a Lean proof bounds the exponent yet.</p>'
 
     body = f"""<article class="article af-article ex-article">

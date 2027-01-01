@@ -42,12 +42,19 @@ def page_body(database, data, references, release):
     math = pages.MathML()
     cites = pages.Citations(data["catalogue_references"], math)
     rows = selected(data["results"])
-    intro = (f"<p>For a field {math('K')}, the tensor rank of {math(r'3 \times 3')} matrix multiplication over "
-             f"{math('K')} is the least number {math('r')} of products, each of a linear form in the entries of the "
-             f"first matrix and a linear form in the entries of the second, whose linear combinations give every "
-             f"entry of the product. The border rank is the least such {math('r')} for products that "
-             "approximate the matrix product arbitrarily closely. Both depend on the field, so each bound below "
-             "is listed with the scalars over which it holds.</p>")
+    # the rank is defined by a displayed formula, as every definition on the site is
+    rank = (r"\operatorname{R}(\langle 3,3,3 \rangle) \coloneqq \min\Bigl\{r : (XY)_{ik} = \sum_{l=1}^{r} "
+            r"\gamma_{ikl}\,u_l(X)\,v_l(Y) \text{ for all } i, k\Bigr\}\,.")
+    intro = (f"<p>For a field {math('K')} and {math(r'3 \times 3')} matrices {math('X')} and {math('Y')} of "
+             f"indeterminates, let {math('u_l')} be linear forms in the entries of {math('X')}, let {math('v_l')} be "
+             f"linear forms in the entries of {math('Y')}, and let {math(r'\gamma_{ikl}')} be scalars in "
+             f"{math('K')}. The tensor rank of {math(r'3 \times 3')} matrix multiplication over {math('K')} is the "
+             f"least number {math('r')} of products {math('u_l(X)\\,v_l(Y)')} whose linear combinations give every "
+             "entry of the product,</p>"
+             f'<p class="display">{math(rank, display=True)}</p>'
+             f"<p>The border rank is the least such {math('r')} for products that approximate the matrix product "
+             "arbitrarily closely. Both depend on the field, so each bound below is listed with the scalars over "
+             "which it holds.</p>")
     notes, sections = [], []
     for measure_id, heading in (("MEAS000001", "Tensor rank"), ("MEAS000002", "Border rank")):
         part = [r for r in rows if r["measure"]["id"] == measure_id]

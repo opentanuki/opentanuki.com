@@ -26,9 +26,8 @@ def bound_steps(steps, start, end, low, high, title):
     """The step plot of an upper bound that only decreases, from the year start to the year end.
 
     steps lists dicts in time order with the position x as a fractional year, the bound y, a hover title, and
-    preprint set when only an unrefereed preprint supports the step; low and high are the range of the vertical
-    axis. A step from a preprint is drawn dashed in orange with an open marker, and every other step solid in gold
-    with a filled marker."""
+    machine set when the theorem behind the step has a complete machine proof; low and high are the range of the
+    vertical axis. A step with a machine proof is drawn in orange and every other step in gold."""
     plot_w, plot_h = WIDTH - LEFT - RIGHT, HEIGHT - TOP - BOTTOM
 
     def px(year):
@@ -53,12 +52,12 @@ def bound_steps(steps, start, end, low, high, title):
     for i, step in enumerate(steps):
         x0, y0 = px(step["x"]), py(step["y"])
         x1 = px(steps[i + 1]["x"]) if i + 1 < len(steps) else px(end)
-        color, dash = (ORANGE, "5 4") if step["preprint"] else (GOLD, None)
+        color, dash = (ORANGE, None) if step["machine"] else (GOLD, None)
         if i:
             # the drop from the previous bound takes the style of the theorem that causes it
             parts.append(line(x0, py(steps[i - 1]["y"]), x0, y0, color, 1.6, dash=dash))
         parts.append(path(f"M{x0:.1f},{y0:.1f} H{x1:.1f}", color, 1.6, dash=dash))
-        fill = PANEL if step["preprint"] else GOLD
+        fill = color
         markers.append(f'<g>{circle(x0, y0, 3.6, fill=fill, stroke=color, width=1.4)}'
                        f'<title>{escape(step["title"])}</title></g>')
     return svg("bound-steps", HEIGHT, parts + markers, title, width=WIDTH, css="figure-svg chart")

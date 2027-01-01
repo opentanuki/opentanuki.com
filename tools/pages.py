@@ -35,7 +35,9 @@ def scalar_words(parameter, domains):
     domain = domains.get(parameter.get("domain", ""))
     if domain:
         name = domain["name"]
-        return f"one of the {name[0].lower()}{name[1:]}", name
+        # a class of domains offers a choice, while an individual domain, such as the rational numbers, is fixed
+        article = "the" if domain.get("kind") == "individual" else "one of the"
+        return f"{article} {name[0].lower()}{name[1:]}", name
     kind = parameter.get("type", "")
     return PARAMETER_TYPES.get(kind, (kind, kind))
 
@@ -1166,7 +1168,7 @@ def inherit(rows, m, data):
 
 
 # the tooltip of the tag that marks a Lean proof as external
-EXTERNAL_NOTE = "The proof lives in an external repository and was not rebuilt for this catalogue."
+EXTERNAL_NOTE = "The proof lives in an external repository and is not rebuilt with the Lean library of this site."
 
 
 def external_tag():
@@ -1985,33 +1987,49 @@ def object_page(o, content, data, settings, math):
     lead = paragraphs(intro, math, cites) + paragraphs(history, math, cites)
     lead += question_links(o, "objects", data, "../../../")
 
-    # Definitions and conventions
+    # Definitions and conventions, in the same order on every page: the parameters, what the object is, how its
+    # elements are written, its invariants, its Lean definition, and the properties proved from that definition
     construction = o["construction"]
     parameter_text = "".join(
         f"<li>{math(name)}: {escape(scalar_words(p, domains)[0])}. {prose(p.get('description', ''), math, cites)}</li>"
         for name, p in parameters.items())
     coefficient = domains.get(construction.get("coefficient_ring", ""), {})
     basis = ", ".join(o.get("basis", []))
+    noun = "the " + o.get("structure", "algebra").replace("-", " ")
     definitions = [
         "<h3>Parameters</h3>", f'<ul class="plain">{parameter_text}</ul>',
-        "<h3>Construction</h3>", paragraphs(construction["definition"], math, cites),
+        "<h3>Definition</h3>", paragraphs(construction["definition"], math, cites),
         sources_line(o.get("references", []), cites),
     ]
-    # a module over the base ring: its basis if listed, its rank, and where the structure constants lie
-    if o.get("base_ring") and "dimension" in o:
+    # a module over the base ring shows its basis under its elements
+    module = bool(o.get("base_ring") and "dimension" in o)
+    elements = []
+    if construction.get("elements"):
+        elements.append(paragraphs(construction["elements"], math, cites))
+    elif module:
         rank = math(dimension_latex(o["dimension"]))
-        opening = f"The basis is {math(basis)}, so the algebra" if basis else "The algebra"
+        opening = f"The basis is {math(basis)}, so {noun}" if basis else noun[0].upper() + noun[1:]
         constants = f", and the structure constants lie in {math(coefficient['symbol'])}" if coefficient.get("symbol") else ""
-        definitions.append(f"<p>{opening} is free of rank {rank} over {math(o['base_ring'])}{constants}.</p>")
+        elements.append(f"<p>{opening} is free of rank {rank} over {math(o['base_ring'])}{constants}.</p>")
     if "multiplication_table" in content:
         table = content["multiplication_table"]
         rows = "".join("<tr>" + f'<th scope="row">{math(label)}</th>' + "".join(f"<td>{math(c)}</td>" for c in row) + "</tr>"
                        for label, row in zip(table["header"], table["rows"]))
         header = "".join(f"<th>{math(h)}</th>" for h in table["header"])
-        definitions.append(f'<table class="mult-table inline"><caption>Products of basis elements, with the row element on the left</caption>'
-                           f'<thead><tr><th>{math(r"\cdot")}</th>{header}</tr></thead><tbody>{rows}</tbody></table>')
-    # the Lean definition closes the construction, before the properties that are proved about it
-    definitions += lean_definition(o, data, cites, "the algebra", heading=False)
+        elements.append(f'<table class="mult-table inline"><caption>Products of basis elements, with the row element on the left</caption>'
+                        f'<thead><tr><th>{math(r"\cdot")}</th>{header}</tr></thead><tbody>{rows}</tbody></table>')
+    if elements:
+        definitions += [f"<h3>{'Elements and basis' if module else 'Elements'}</h3>", *elements]
+    if o.get("invariants"):
+        # references shared by every invariant are cited once below the table, and others in their rows
+        shared = [k for k in o["invariants"][0].get("references", [])
+                  if all(k in i.get("references", []) for i in o["invariants"])]
+        rows = "".join(f'<tr><th scope="row">{escape(i["name"])}</th><td>{prose(i["value"].strip(), math, cites)}'
+                       f'{"".join(" " + cites.cite(k) for k in i.get("references", []) if k not in shared)}</td></tr>'
+                       for i in o["invariants"])
+        definitions += ["<h3>Invariants</h3>", f'<table class="data-table invariants"><tbody>{rows}</tbody></table>',
+                        sources_line(shared, cites, "Sources" if len(shared) > 1 else "Source")]
+    definitions += lean_definition(o, data, cites, noun)
     # a property proved in Lean links to its node, when the graph that holds it has been built
     built = {graph for graph, _ in data.get("graphs", {}).values()}
     proofs = [p["proof"] for p in o.get("properties", []) if p.get("proof", {}).get("graph") in built]
@@ -2051,7 +2069,7 @@ def object_page(o, content, data, settings, math):
     externals = [p["proof"] for p in o.get("properties", []) if "url" in p.get("proof", {})]
     for label in dict.fromkeys(e["label"] for e in externals):
         source = next(e for e in externals if e["label"] == label)
-        rebuilt = (" These proofs have not been rebuilt for this catalogue."
+        rebuilt = (" These proofs are not rebuilt with the Lean library of this site."
                    if all(e.get("external") for e in externals if e["label"] == label) else "")
         definitions.append(f'<p class="proof-link">The links marked {escape(label)} lead to Lean proofs in an external '
                            f'formalization {cites.cite(source["reference"])}, which proves these properties for its own '
@@ -2168,8 +2186,9 @@ def map_page(m, content, object_content, data, settings, math):
         f'<p class="display">{math(definition["expression"], display=True)}</p>',
         sources_line([*m.get("references", []), *(owner.get("references", []) if owner else [])], cites),
     ]
+    # the coordinates of the value, and then the conventions by which two such maps count as equal
     if content.get("coordinates"):
-        parts += [f"<p>{prose(content.get('coordinates_intro', ''), math, cites)}</p>",
+        parts += ["<h3>Coordinates</h3>", f"<p>{prose(content.get('coordinates_intro', ''), math, cites)}</p>",
                   f'<p class="display">{math(content["coordinates"], display=True)}</p>']
     if m["kind"] == "polynomial":
         poly = m.get("polynomial", {})
@@ -2177,12 +2196,14 @@ def map_page(m, content, object_content, data, settings, math):
         # a degree that depends on the parameters is typeset, and a map without a recorded degree says nothing of it
         degree_text = (f" of total degree {math(value_latex(degree))}" if isinstance(degree, dict)
                        else f" of total degree {degree}" if degree is not None else "")
-        parts.append(f"<p>The coordinates are {'homogeneous ' if poly.get('homogeneous') else ''}polynomials{degree_text}"
-                     f", and two such maps are equal when their polynomials have the same coefficients "
-                     f"{'(formal equality)' if poly.get('equality') == 'formal' else '(equality as functions)'}.</p>")
+        parts += ["<h3>Conventions</h3>",
+                  f"<p>The coordinates are {'homogeneous ' if poly.get('homogeneous') else ''}polynomials{degree_text}"
+                  f", and two such maps are equal when their polynomials have the same coefficients "
+                  f"{'(formal equality)' if poly.get('equality') == 'formal' else '(equality as functions)'}.</p>"]
     if m["kind"] == "rational":
-        parts.append("<p>The coordinates are quotients of polynomials, and the map is defined at the inputs where their "
-                     "denominators are invertible. Two such maps are equal when they agree as rational functions.</p>")
+        parts += ["<h3>Conventions</h3>",
+                  "<p>The coordinates are quotients of polynomials, and the map is defined at the inputs where their "
+                  "denominators are invertible. Two such maps are equal when they agree as rational functions.</p>"]
     entry = data.get("complexity", {}).get(m["id"], {})
     models = data.get("models", {})
 

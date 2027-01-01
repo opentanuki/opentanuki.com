@@ -143,7 +143,7 @@ def page_body(database, data, references, release):
     empty = "" if sections else '<p class="note">No result of the formalization is recorded yet.</p>'
     notes_html = (f'<section><h2>Notes</h2><ol class="af-notes">{"".join(notes)}</ol></section>' if notes else "")
     lede = ('<p class="proof-link">Each identifier links to the result on the page of its map, and the Lean proofs '
-            "marked external have not been rebuilt for this catalogue.</p>")
+            "marked external are not rebuilt with the Lean library of this site.</p>")
 
     body = f"""<article class="article af-article ex-article">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Results</a> › Research projects</nav>
