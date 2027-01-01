@@ -15,22 +15,26 @@ import pages
 import python_calls
 
 
+def definition_html(algorithm, math):
+    """Render the same explanation on program pages and below interactive drawings."""
+    definition = algorithm.get("definition", {})
+    body = pages.paragraphs(definition.get("description", ""), math, None)
+    expression = definition.get("expression")
+    if isinstance(expression, str):
+        body += f'<div class="display">{math(expression, display=True)}</div>'
+    return f'<section class="algorithm-definition"><h2>Algorithm {algorithm["id"]}</h2>{body}</section>'
+
+
 def detail(record, mapping, algorithm, program, math):
     """A local detail page for records without a circuit viewer."""
     kind = "Circuit" if program is not None else "Algorithm"
     name = pages.title_html(record["name"], math)
     summary = pages.title_html(record.get("summary", ""), math)
-    definition = algorithm.get("definition", {})
-    description = pages.title_html(definition.get("description", ""), math)
-    expression = definition.get("expression")
     body = f"""<article class="article">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../algorithms/">Algorithms and circuits</a> ›
 <a href="../../maps/{mapping['slug']}/">{escape(mapping['name'])}</a> › {record['id']}</nav>
 <h1>{name}</h1><p class="record-id">{kind} {record['id']}</p><p>{summary}</p>
-<section><h2>Algorithm {algorithm['id']}</h2><p>{description}</p>"""
-    if isinstance(expression, str):
-        body += f'<div class="table-scroll">{math(expression, display=True)}</div>'
-    body += "</section>"
+{definition_html(algorithm, math)}"""
     if program is not None:
         condition = record.get("nonvanishing", {}).get("description", "")
         body += circuit_pages.PANEL + '<section><h2>Circuit program</h2>'
@@ -207,8 +211,11 @@ def index(database, documents, maps, objects, algorithms, circuits, implementati
             info[map_id] = map_info(mapping, objects, formula)
         kind = "circuits" if program is not None else "algorithms"
         path = f'catalogue/{kind}/{record["slug"]}/'
-        if path + "index.html" not in documents:
-            details[path + "index.html"] = detail(record, mapping, algorithm, program, math)
+        key = path + "index.html"
+        if key in documents:
+            details[key] = f'<article class="article">{definition_html(algorithm, math)}</article>'
+        else:
+            details[key] = detail(record, mapping, algorithm, program, math)
         if program is not None:
             fields["algorithmName"] = algorithm["name"]
         impls = bindings[record["id"]]
@@ -252,7 +259,12 @@ def index(database, documents, maps, objects, algorithms, circuits, implementati
     measurements.keep_used_benchmarks(rows, info)
     for formula_item in math.formulas + symbols.formulas:
         formula_item["fallback"] = True
-    documents.update(math.finish(details))
+    # The viewer has its own math collector. Finish the explanation before inserting it.
+    for key, html in math.finish(details).items():
+        if key in documents:
+            documents[key] = documents[key].replace(circuit_pages.DEFINITION, html)
+        else:
+            documents[key] = html
     return dict(rows=rows, maps=info, forms=symbols.finish(forms), instances=instances)
 
 

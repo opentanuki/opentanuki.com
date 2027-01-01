@@ -612,6 +612,11 @@ a.pt-cell:hover, a.pt-cell:focus-visible { border-color: var(--c); background: c
   padding: 13px 15px; font: 13px/1.5 var(--sans); border-bottom: 1px solid var(--line);
   background: linear-gradient(110deg, #1d2c41, #192639); overflow-wrap: anywhere;
 }
+.algorithm-definition, .cg-page .cg-heading > div { overflow-wrap: anywhere; min-width: 0; }
+.algorithm-definition .display .katex { min-width: max-content; }
+.algorithm-definition p:not(.display) .katex {
+  display: inline-block; max-width: 100%; overflow-x: auto; vertical-align: middle;
+}
 .cg-program .ac-panel { flex: none; max-height: 56%; overflow: auto; }
 .cg-program:has(.cg-constants) .ac-panel { max-height: 40%; }
 .cg-page .cg-workspace { grid-template-columns: minmax(0, 2fr) minmax(345px, 1fr); min-height: 630px; }

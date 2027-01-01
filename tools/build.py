@@ -711,14 +711,14 @@ def write_record_pages(database, settings, out, extra, graphs, objects, maps, re
     data["maps"].sort(key=pages.map_order_among(data["maps"]))
     documents = {}
     snapshots = measurements.load(maps)
-    # In release, draw measured circuits when the optional viewer is available.
-    # Every remaining circuit gets a program page from the same records as the cards.
-    keys = [key for snapshot in snapshots.values() for key in snapshot["circuits"] if key.startswith("C")]
-    if (keys or not release) and circuit_tool and (circuit_tool / "circuit_graph.py").is_file():
-        documents.update(circuit_pages.build(circuit_tool, database, out, math, keys if release else None))
+    # The program determines the graph. Measurements only affect the benchmark panel.
+    circuits = records(database, "circuit", with_paths=True)
+    if circuits and circuit_tool and (circuit_tool / "circuit_graph.py").is_file():
+        keys = [record["id"] for record, _ in circuits]
+        documents.update(circuit_pages.build(circuit_tool, database, out, math, keys))
     data["circuit_sections"] = algorithms.publish(
         out, database, documents, maps, objects, records(database, "algorithm"),
-        records(database, "circuit", with_paths=True), records(database, "implementation"), snapshots, api)
+        circuits, records(database, "implementation"), snapshots, api)
     for o in data["objects"]:
         documents[f"catalogue/objects/{o['slug']}/index.html"] = pages.object_page(o, object_content.get(o["id"], {}), data, settings, math)
     for m in data["maps"]:

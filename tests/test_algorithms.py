@@ -26,6 +26,15 @@ def directory_cards(data, batch=None):
 
 
 class Directory(unittest.TestCase):
+    def test_display_equations_with_intervening_prose(self):
+        math = algorithms.pages.MathML()
+        text = "Set $$X=AD.$$ For quaternions $a,b,c$ use the lists $$L=(a_3,a_2).$$ $$M=(b_1,b_0).$$"
+        html = algorithms.definition_html(dict(id="A1", definition=dict(description=text)), math)
+        self.assertEqual([(f["tex"], f["display"]) for f in math.formulas],
+                         [("X=AD.", True), ("a,b,c", False), ("L=(a_3,a_2).", True), ("M=(b_1,b_0).", True)])
+        self.assertIn("<p>For quaternions ", html)
+        self.assertEqual(html.count('class="display"'), 3)
+
     def test_standalone(self):
         mapping = dict(id="M1", name="Product", slug="product", definition={},
                        inputs=[dict(dimension=2), dict(dimension=3)], output=dict(dimension=5))

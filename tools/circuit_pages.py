@@ -15,6 +15,7 @@ from layout import page
 
 # The graph tool owns the drawing and the linked program. The website adds catalogue metadata.
 PANEL = "<!-- circuit-information -->"
+DEFINITION = "<!-- algorithm-definition -->"
 
 
 def reserve_panel(body):
@@ -44,7 +45,8 @@ def build(tool, database, out, math, keys=None):
             body = re.sub(r'<span class="cg-tex">(.*?)</span>', lambda m: math(unescape(m[1])),
                           (built / item["fragment"]).read_text(encoding="utf-8"))
             head = '<link rel="stylesheet" href="../../../assets/circuit.css">\n' + (built / item["head"]).read_text(encoding="utf-8")
-            documents[f"catalogue/circuits/{item['slug']}/index.html"] = page(item["name"], reserve_panel(body), "algorithms", False, root="../../../", head=head)
+            documents[f"catalogue/circuits/{item['slug']}/index.html"] = page(
+                item["name"], reserve_panel(body) + DEFINITION, "algorithms", False, root="../../../", head=head)
             folder_out = out / "catalogue" / "circuits" / item["slug"]
             folder_out.mkdir(parents=True, exist_ok=True)
             incremental.copy(built / item["slug"] / item["file"], folder_out / item["file"])
