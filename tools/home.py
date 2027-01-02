@@ -8,18 +8,109 @@ import sys
 from layout import ROOT, SLOGAN, page
 
 
+def product_diagram():
+    """Four views of the direct Hamilton product, selected with native radio buttons."""
+    sub = "₀₁₂₃"
+    # The four leaves are x_p y_(p xor q) for output q. Pair them left to
+    # right, then combine the two pairs. The second pair can be subtracted.
+    gates = ("−+−", "+−+", "−++", "+−−")
+
+    def view(q, ops):
+        inputs, wires, nodes, terms = [], [], [], []
+        for p, center in enumerate((63, 181, 299, 417)):
+            left, right = f"x{sub[p]}", f"y{sub[p ^ q]}"
+            sign = ("", ops[0], ops[2], "+" if ops[1] == ops[2] else "−")[p]
+            terms.append(f"{sign} {left}{right}".strip())
+            for offset, variable in ((-25, left), (25, right)):
+                x = center + offset
+                inputs.append(f'<text x="{x}" y="20">{variable}</text>')
+                wires.append(f'M{x} 34 V39 Q{x} 44 {center} 63')
+            nodes.append((center, 65, "×", "multiply"))
+        for x, op in zip((122, 358), ops[:2]):
+            for offset in (-59, 59):
+                wires.append(f'M{x+offset} 65 V88 Q{x+offset} 98 {x+offset/2} 103 L{x} 115')
+            nodes.append((x, 115, op, "combine"))
+        for x in (122, 358):
+            wires.append(f'M{x} 115 V139 Q{x} 150 {(x+240)/2} 155 L240 165')
+        nodes.append((240, 165, ops[2], "combine"))
+        symbols = "".join(
+            f'<g class="{kind}"><circle cx="{x}" cy="{y}" r="16"/><text x="{x}" y="{y}">{op}</text></g>'
+            for x, y, op, kind in nodes)
+        return f"""
+<input class="sr-only" type="radio" name="coordinate" id="coordinate-{q}"{" checked" if q == 0 else ""}>
+<label for="coordinate-{q}">z{sub[q]}</label>
+<div class="coordinate-view">
+<svg viewBox="0 0 480 192" aria-hidden="true" focusable="false">
+<path d="{' '.join(wires)}"/>{''.join(inputs)}{symbols}
+</svg>
+<div class="coordinate-formula">z{sub[q]} = {' '.join(terms)}</div>
+</div>"""
+
+    return f"""<fieldset class="home-circuit">
+<legend class="sr-only">Select an output coefficient of the quaternion product</legend>
+<span class="coordinate-title">Output coefficient</span>
+{''.join(view(q, ops) for q, ops in enumerate(gates))}
+</fieldset>"""
+
+
 def home_page():
     """The landing page, independent of database and benchmark inputs."""
-    sections = [("catalogue/", "Catalogue", "Algebras, the maps they define, and the bounds on their complexity."),
-                ("results/", "Results", "Every result by date, with its proof."),
-                ("graphs/", "Proof graphs", "The statements of the Lean proofs and how they depend on each other."),
-                ("algorithms/", "Algorithms", "Search algorithms and circuits by map, object, or operation count."),
-                ("resources/", "Resources", ""), ("about/", "About", "")]
-    items = "".join(f'<li><a href="{href}">{label}</a>{f"<p>{text}</p>" if text else ""}</li>' for href, label, text in sections)
-    body = (f'<section class="hero"><h1>Open TANUKI</h1><p class="lede">{SLOGAN}</p></section><ul class="all-list">{items}</ul>')
-    description = ("Browse algebraic complexity bounds, Lean proofs, arithmetic circuits, "
-                   "and measured implementations in the Open TANUKI catalogue.")
-    return page("Home", body, None, False, head=f'<meta name="description" content="{description}">\n')
+    body = f"""<div class="landing">
+<section class="home-intro" aria-labelledby="home-title">
+<div class="intro-copy">
+<h1 id="home-title">Open TANUKI</h1>
+<p class="home-slogan">An open database for algebraic complexity theory and arithmetic algorithms.</p>
+<p>Explore results verified in Lean, trace arithmetic circuits, and run optimized kernels directly from Python.</p>
+<div class="home-actions">
+<a class="home-primary" href="catalogue/">Explore Catalogue <span aria-hidden="true">→</span></a>
+<a class="home-secondary" href="algorithms/">View Algorithms</a>
+<a class="home-more" href="about/">Learn more</a>
+</div>
+</div>
+<div class="home-portrait">
+<img src="assets/home/tanuki-chan.webp" width="1199" height="1312" fetchpriority="high"
+     alt="Tanuki-chan examining a glowing vial marked ℍ, the symbol for quaternions.">
+</div>
+</section>
+
+<section class="home-example" aria-labelledby="explore-title">
+<div class="example-copy">
+<h2 id="explore-title">Explore the mathematics</h2>
+<p>How many real multiplications does it take to multiply two <a href="catalogue/maps/quaternion-multiplication/">quaternions</a>?</p>
+<p>The direct formula uses 16. Choose a coefficient of <var>z</var> = <var>x</var><var>y</var> to trace
+the four products that give it. A different circuit shares work across all four coefficients and needs just eight products in total.</p>
+<a class="home-link" href="catalogue/circuits/quaternion-multiplication-8-products/">See the eight-product circuit <span aria-hidden="true">→</span></a>
+</div>
+{product_diagram()}
+</section>
+
+<section class="home-lab" aria-labelledby="python-title">
+<div class="lab-copy">
+<h2 id="python-title">Put it to work</h2>
+<p>Multiply quaternions as NumPy arrays. Open TANUKI selects a kernel for your CPU, verifies the download, and runs it locally.</p>
+<div class="home-code">
+<div class="code-heading">Python <button type="button" hidden>Copy code</button><span class="sr-only" role="status"></span></div>
+<pre tabindex="0" aria-label="Python example"><code><span>import</span> numpy <span>as</span> np
+<span>import</span> opentanuki <span>as</span> ot
+
+multiply = ot.algorithm.get(
+    map=<b>"quaternion-multiplication"</b>
+)
+one, i, j, k = np.eye(4)
+print(multiply(i, j))  <i># [0. 0. 0. 1.]</i></code></pre>
+</div>
+<a class="home-link" href="https://github.com/opentanuki/opentanuki#installation">Get started with Python <span aria-hidden="true">→</span></a>
+</div>
+<img src="assets/home/laboratory.webp" alt="Tanuki-chan and Algy working together in their mathematics lab."
+     width="1672" height="941" loading="lazy">
+</section>
+</div>"""
+    description = f"{SLOGAN}. Explore Lean proofs, arithmetic circuits, and native kernels for Python."
+    head = f"""<meta name="description" content="{description}">
+<link rel="stylesheet" href="assets/home/home.css">
+<script defer src="assets/home/copy.js"></script>
+"""
+    return page("Home", body, None, False, head=head)
 
 
 def about_page():
