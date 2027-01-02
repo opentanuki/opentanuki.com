@@ -8,28 +8,75 @@ import sys
 from layout import ROOT, SLOGAN, page
 
 
-QUATERNION_GRAPH = "graphs/quaternion-multiplication/"
+OCTONION_GRAPH = "graphs/split-octonion-rank-char2/"
 
 
 def proof_diagram():
-    """The two lemmas cited by tensorRank_ordered and its specialization to the reals."""
-    graph = QUATERNION_GRAPH
-    lemma = graph + "statements.html#decl-QuaternionComplexity."
+    """A subgraph of the rank-19 proof, with arrows from prerequisites to their users."""
+    graph = OCTONION_GRAPH
+    arrow = ('<svg viewBox="0 0 16 30" width="16" height="30" aria-hidden="true">'
+             '<path d="M8 30V2 M3 8L8 2L13 8"/></svg>')
     return f"""<figure class="home-proof">
-<figcaption>Tensor rank of <a href="catalogue/maps/quaternion-multiplication/">quaternion multiplication</a></figcaption>
+<figcaption><a href="catalogue/maps/octonion-multiplication-characteristic-2/">Split octonion multiplication</a></figcaption>
 <div class="proof-tree">
-<a class="proof-result" href="{graph}#node-tensor-rank-real">Rank 8 over ℝ</a>
-<svg viewBox="0 0 16 32" width="16" height="32" aria-hidden="true"><path d="M8 32V2 M3 8L8 2L13 8"/></svg>
-<a class="proof-step" href="{graph}#node-tensor-rank-ordered">Rank 8 over every ordered field</a>
+<a class="proof-result" href="{graph}#node-rank-19">Tensor rank 19 in characteristic 2</a>
 <svg class="proof-fork" viewBox="0 0 240 38" preserveAspectRatio="none" aria-hidden="true">
 <path d="M1 38V27Q1 19 9 19H231Q239 19 239 27V38 M120 19V2 M115 8L120 2L125 8"/>
 </svg>
 <div class="proof-bounds">
-<a href="{lemma}HasDecomposition.eight_le"><strong>Rank ≥ 8</strong>Seven products fall short</a>
-<a href="{lemma}hasDecomposition_eight"><strong>Rank ≤ 8</strong>Eight products suffice</a>
+<a href="{graph}#node-no-eighteen">No 18-term decomposition over algebraically closed fields</a>
+<a href="{graph}#node-algebraic-closure-reduction">Reduction to the algebraic closure of 𝔽₂</a>
+{arrow}{arrow}
+<a href="{graph}#node-six-wise-independent">Six-wise independence</a>
+<a href="{graph}#node-rank-le-19">19 terms suffice</a>
 </div>
 </div>
 </figure>"""
+
+
+def product_diagram():
+    """Four views of the direct Hamilton product, selected with native radio buttons."""
+    sub = "₀₁₂₃"
+    # The four leaves are x_p y_(p xor q) for output q. Pair them left to
+    # right, then combine the two pairs. The second pair can be subtracted.
+    gates = ("−+−", "+−+", "−++", "+−−")
+
+    def view(q, ops):
+        inputs, wires, nodes, terms = [], [], [], []
+        for p, center in enumerate((63, 181, 299, 417)):
+            left, right = f"x{sub[p]}", f"y{sub[p ^ q]}"
+            sign = ("", ops[0], ops[2], "+" if ops[1] == ops[2] else "−")[p]
+            terms.append(f"{sign} {left}{right}".strip())
+            for offset, variable in ((-25, left), (25, right)):
+                x = center + offset
+                inputs.append(f'<text x="{x}" y="20">{variable}</text>')
+                wires.append(f'M{x} 34 V39 Q{x} 44 {center} 63')
+            nodes.append((center, 65, "×", "multiply"))
+        for x, op in zip((122, 358), ops[:2]):
+            for offset in (-59, 59):
+                wires.append(f'M{x+offset} 65 V88 Q{x+offset} 98 {x+offset/2} 103 L{x} 115')
+            nodes.append((x, 115, op, "combine"))
+        for x in (122, 358):
+            wires.append(f'M{x} 115 V139 Q{x} 150 {(x+240)/2} 155 L240 165')
+        nodes.append((240, 165, ops[2], "combine"))
+        symbols = "".join(
+            f'<g class="{kind}"><circle cx="{x}" cy="{y}" r="16"/><text x="{x}" y="{y}">{op}</text></g>'
+            for x, y, op, kind in nodes)
+        return f"""
+<input class="sr-only" type="radio" name="coordinate" id="coordinate-{q}"{" checked" if q == 0 else ""}>
+<label for="coordinate-{q}">z{sub[q]}</label>
+<div class="coordinate-view">
+<svg viewBox="0 0 480 192" aria-hidden="true" focusable="false">
+<path d="{' '.join(wires)}"/>{''.join(inputs)}{symbols}
+</svg>
+<div class="coordinate-formula">z{sub[q]} = {' '.join(terms)}</div>
+</div>"""
+
+    return f"""<fieldset class="home-circuit">
+<legend class="sr-only">Select an output coefficient of the quaternion product</legend>
+<span class="coordinate-title">Output coefficient</span>
+{''.join(view(q, ops) for q, ops in enumerate(gates))}
+</fieldset>"""
 
 
 def home_page():
@@ -54,17 +101,30 @@ def home_page():
 
 <section class="home-example" aria-labelledby="explore-title">
 <div class="example-copy">
-<h2 id="explore-title">Explore the mathematics</h2>
+<h2 id="explore-title">Follow the proofs</h2>
 <p>Browse an ever-growing database of over 10,000 results on 400+ objects and nearly 1,500 maps, each with a verified and human-readable Lean proof.</p>
-<a class="home-link" href="{QUATERNION_GRAPH}#node-tensor-rank-real">Explore the full proof graph <span aria-hidden="true">→</span></a>
+<p>Select a statement in the graph to see which results it uses and follow the links to its Lean source.</p>
+<a class="home-link" href="{OCTONION_GRAPH}#node-rank-19">Explore the full proof graph <span aria-hidden="true">→</span></a>
 </div>
 {proof_diagram()}
+</section>
+
+<section class="home-example home-trace" aria-labelledby="trace-title">
+<div class="example-copy">
+<h2 id="trace-title">Trace the circuits</h2>
+<p>Follow an algorithm from its inputs to its outputs, one arithmetic operation at a time.</p>
+<p>Choose a coefficient of <var>z</var> = <var>x</var><var>y</var> to trace the four products that give it.
+The direct formula for <a href="catalogue/maps/quaternion-multiplication/">quaternion multiplication</a>
+uses 16 products. A different circuit shares work across all four coefficients and needs just eight.</p>
+<a class="home-link" href="catalogue/circuits/quaternion-multiplication-8-products/">See the eight-product circuit <span aria-hidden="true">→</span></a>
+</div>
+{product_diagram()}
 </section>
 
 <section class="home-lab" aria-labelledby="python-title">
 <div class="lab-copy">
 <h2 id="python-title">Put it to work</h2>
-<p>Multiply quaternions as NumPy arrays. Open TANUKI selects a kernel for your CPU, verifies the download, and runs it locally.</p>
+<p>Run algorithms directly from Python. Open TANUKI selects a kernel for your CPU, verifies the download, and runs it locally.</p>
 <div class="home-code">
 <div class="code-heading">Python <button type="button" hidden>Copy code</button><span class="sr-only" role="status"></span></div>
 <pre tabindex="0" aria-label="Python example"><code><span>import</span> numpy <span>as</span> np
@@ -81,6 +141,32 @@ print(multiply(i, j))  <i># [0. 0. 0. 1.]</i></code></pre>
 <img src="assets/home/laboratory.webp" alt="Tanuki-chan and Algy working together in their mathematics lab."
      width="1672" height="941" loading="lazy">
 </section>
+
+<section class="home-contribute" aria-labelledby="contribute-title">
+<div class="contribute-copy">
+<h2 id="contribute-title">Contribute your result</h2>
+<p>Have a sharper bound, a new algorithm, or a faster implementation? Find the map in the
+<a href="catalogue/">catalogue</a> and submit your work through a pull request on GitHub.</p>
+<p>Include a Lean proof with a new bound so others can check it and build on it.</p>
+<a class="home-link" href="https://github.com/opentanuki/database/blob/main/docs/catalogue.md">Read the contribution guide <span aria-hidden="true">→</span></a>
+</div>
+<img src="assets/home/flower.webp" alt="Flower the unicorn smiling slightly as she types code at her computer."
+     width="1672" height="941" loading="lazy">
+</section>
+
+<section class="home-open" aria-labelledby="open-title">
+<h2 id="open-title">Open is our first name</h2>
+<p>Science should be free for everyone. Open TANUKI releases its code under the
+<a href="https://github.com/opentanuki/opentanuki.com/blob/main/LICENSE">MIT License</a>
+and its original data, proofs, writing, and artwork under
+<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>Backups and mirrors of the entire database and codebase are encouraged.</p>
+<a class="home-link" href="https://github.com/orgs/opentanuki/repositories">Browse the repositories <span aria-hidden="true">→</span></a>
+</section>
+
+<p class="home-contact">If you want to learn more about Open TANUKI and its mission, read the
+<a href="manifesto/">manifesto</a>. For questions or to discuss the project, contact its creator and maintainer,
+<a href="https://algebraity.moe/contact">Algebraity</a>.</p>
 </div>"""
     description = f"{SLOGAN}. Explore Lean proofs, arithmetic circuits, and native kernels for Python."
     head = f"""<meta name="description" content="{description}">

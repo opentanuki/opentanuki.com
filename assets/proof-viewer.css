@@ -1,8 +1,17 @@
 body:not(.viewer-ready) .js-only { visibility: hidden; }
+.graph-bottom { padding-bottom: 0; }
+.graph-bottom > span:last-child { display: block; white-space: normal; }
+.proof-actions, .proof-exports, .proof-actions nav {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 18px;
+}
+.proof-actions { padding: 14px 0 18px; font-size: 14px; }
+.proof-exports { font-size: 12px; }
+.proof-actions nav { border-left: 1px solid var(--line-strong); padding-left: 18px; }
+.proof-actions [aria-current] { color: var(--heading); }
+@media (max-width: 560px) {
+  .proof-actions nav { border: 0; padding: 0; }
+}
 @media (max-width: 760px) {
-  .site-header { display: flex; flex-wrap: wrap; height: auto; gap: 12px; padding: 12px 16px;
-    background-size: 280px auto; background-position: right -120px top -25px; }
-  .site-nav { flex-basis: 100%; justify-content: start; font-size: 14px; gap: 18px; }
   .graph-heading, .catalog-heading { display: block; padding: 16px 0; }
   .graph-heading h1, .catalog-heading h1 { font-size: 25px; }
   .graph-heading p { margin-top: 6px; }

@@ -5,10 +5,12 @@ import hashlib
 from html import escape
 import importlib.util
 import json
+import re
 import subprocess
 from urllib.parse import quote
 
 import incremental
+from layout import site_header
 
 DRAWINGS = incremental.Store("proof-drawings")
 WORDS = incremental.Store("proof-words")
@@ -47,15 +49,34 @@ def payload(graph):
     return gzip.compress(data.encode(), compresslevel=5, mtime=0)
 
 
+def graph_actions(kind, url):
+    """Keep the two proof views beside the exports, below the current view."""
+    links = []
+    for key, path, label in (("graph", "index.html", "Dependency graph"),
+                             ("catalog", "statements.html", "Statement catalogue")):
+        current = ' aria-current="page"' if key == kind else ""
+        links.append(f'<a href="{path}"{current}>{label}</a>')
+    return (f'<div class="proof-actions"><div class="proof-exports">'
+            f'<a href="dependency_graph.svg">SVG ↗</a><a href="dependency_graph.dot">DOT ↗</a>'
+            f'<a href="{url}">JSON ↗</a></div>'
+            f'<nav aria-label="Proof graph views">{"".join(links)}</nav></div>')
+
+
 def hosted(html, url):
-    # Share the viewer assets across graphs and link the exact export on GitHub.
-    return (html.replace('"assets/', '"../viewer/')
-            .replace('<script src="../viewer/data.js"></script>', '')
-            .replace('../viewer/app.js', '../../assets/proof-viewer.js')
+    # Keep the viewer's diagram, detail panels and offline anchors, with the site's own navigation.
+    kind = "catalog" if 'data-page="catalog"' in html else "graph"
+    html = re.sub(r'<header class="site-header">.*?</header>', site_header(None, "../../"), html, count=1)
+    html = re.sub(r'<span><a href="dependency_graph.svg">.*?</span>', '', html, count=1)
+    return (html.replace('href="assets/opentanuki.png"', 'href="../../assets/opentanuki.png"')
+            .replace('<link rel="stylesheet" href="assets/style.css">',
+                     '<link rel="stylesheet" href="../../assets/site.css">\n'
+                     '<link rel="stylesheet" href="../viewer/style.css">')
+            .replace('<script src="assets/data.js"></script>', '')
+            .replace('src="assets/app.js"', 'src="../../assets/proof-viewer.js"')
             .replace('</head>', '<link rel="stylesheet" href="../../assets/proof-viewer.css"></head>')
             .replace('href="dependency_graph.json"', f'href="{url}"')
-            .replace('<div class="brand">', '<a class="brand" href="../../">')
-            .replace('</span></div><nav class="site-nav"', '</span></a><nav class="site-nav"'))
+            .replace("Statement catalog", "Statement catalogue")
+            .replace('</main>', graph_actions(kind, url) + '</main>'))
 
 
 def publish(graphs, out, tool):
@@ -66,7 +87,11 @@ def publish(graphs, out, tool):
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=graphs, text=True).strip()
     version = subprocess.check_output(["dot", "-V"], stderr=subprocess.STDOUT)
     folder = out / "graphs"
-    incremental.copytree(viewer.ASSETS, folder / "viewer")
+    # Drop the standalone viewer's desktop and mobile header rules so site.css owns the top bar.
+    css = (viewer.ASSETS / "style.css").read_text(encoding="utf-8")
+    css = re.sub(r"(?m)^[ \t]*\.(?:site-header|site-nav|brand)\b[^{}]*\{[^{}]*\}", "", css)
+    incremental.write(folder / "viewer/style.css", css)
+    incremental.copy(viewer.ASSETS / "app.js", folder / "viewer/app.js")
     for manifest in sorted((graphs / "graphs").glob("*/manifest.json")):
         slug = manifest.parent.name
         target = folder / slug

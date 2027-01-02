@@ -32,15 +32,28 @@ class ProofGraphs(unittest.TestCase):
                 graph_pages.read_export(manifest, "pin")
 
     def test_shared_viewer_and_source(self):
-        html = ('<head><link href="assets/style.css"></head><a href="dependency_graph.json">JSON</a>'
+        html = ('<head><link rel="stylesheet" href="assets/style.css"></head><a href="dependency_graph.json">JSON</a>'
                 '<script src="assets/data.js"></script><script src="assets/app.js"></script>')
         page = Document(graph_pages.hosted(html, "https://example.com/graph.json"))
-        self.assertEqual(page.links, {"../viewer/style.css", "../../assets/proof-viewer.css",
+        self.assertEqual(page.links, {"../../assets/site.css", "../viewer/style.css", "../../assets/proof-viewer.css",
                                       "../../assets/proof-viewer.js", "https://example.com/graph.json"})
         entry = dict(name="A.b", display_name="A.b", url="https://example.com/Proof.lean#L2")
         card = Document(graph_pages.catalog_link({}, entry, "lemma", {}))
         self.assertIn("decl-A.b", card.anchors)
         self.assertIn(entry["url"], card.links)
+
+
+    def test_proof_navigation(self):
+        from layout import site_header
+        for kind, path in (("graph", "index.html"), ("catalog", "statements.html")):
+            html = (f'<body data-page="{kind}"><header class="site-header">Old</header>'
+                    '<main><span><a href="dependency_graph.svg">SVG</a></span></main></body>')
+            view = graph_pages.hosted(html, "export.json")
+            self.assertIn(site_header(None, "../../"), view)
+            self.assertEqual(view.count("dependency_graph.svg"), 1)
+            self.assertIn(f'href="{path}" aria-current="page"', view)
+            self.assertLess(view.index("JSON ↗"), view.index("Dependency graph"))
+            self.assertLess(view.index("Dependency graph"), view.index("Statement catalogue"))
 
 
 class CircuitStyles(unittest.TestCase):

@@ -32,10 +32,8 @@ def status_bar(statuses):
     return f'<span class="status-bar" aria-hidden="true">{segments}</span>'
 
 
-def page(title, body, current, preview, root="", head=""):
-    """A complete page, where root is the path from the page back to the site root, such as ../../, and head holds
-    extra elements for the document head, such as a page's own style rules. The site root holds the home page, the
-    shared assets, and one folder for each section: catalogue, results, algorithms, resources, about, and graphs."""
+def site_header(current, root):
+    """The same navigation for catalogue pages and the standalone proof viewer."""
     # every page is the index of its own folder, so links name the folder and the address shows no file name
     home = root or "./"
     links = [(f"{root}catalogue/", "Catalogue", "catalogue"), (f"{root}results/", "Results", "results"),
@@ -43,6 +41,13 @@ def page(title, body, current, preview, root="", head=""):
              (f"{root}about/", "About", "about")]
     marker = ' aria-current="page"'
     nav = "".join(f'<a href="{href}"{marker if key == current else ""}>{label}</a>' for href, label, key in links)
+    return f'<header class="site-header"><a class="brand" href="{home}"><img src="{root}assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main">{nav}</nav></header>'
+
+
+def page(title, body, current, preview, root="", head=""):
+    """A complete page, where root is the path from the page back to the site root, such as ../../, and head holds
+    extra elements for the document head, such as a page's own style rules. The site root holds the home page, the
+    shared assets, and one folder for each section: catalogue, results, algorithms, resources, about, and graphs."""
     banner = ('<div class="preview-banner">Preview: entries marked ◇ summarize results from the research repositories and are not '
               'catalogue records yet, and their colors are derived from those results rather than assessed.</div>') if preview else ""
     return f"""<!doctype html>
@@ -57,7 +62,7 @@ def page(title, body, current, preview, root="", head=""):
 {head}</head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header"><a class="brand" href="{home}"><img src="{root}assets/opentanuki.png" alt="" width="36" height="36"><span class="brand-wordmark">Open TANUKI</span></a><nav class="site-nav" aria-label="Main">{nav}</nav></header>
+{site_header(current, root)}
 {banner}
 <main id="main">
 {body}
