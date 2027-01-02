@@ -8,9 +8,14 @@
     if (!response.ok) throw new Error("Graph data unavailable");
     const stream = response.body.pipeThrough(new DecompressionStream("gzip"));
     window.PROOF_GRAPH = await new Response(stream).json();
-    if (location.hash.startsWith("#definition-")) {
-      history.replaceState(null, "", location.hash.replace("#definition-", "#node-"));
+    // Preserve old statement-index links, including navigation within the same graph.
+    function normalizeDefinition() {
+      if (location.hash.startsWith("#definition-")) {
+        history.replaceState(null, "", location.hash.replace("#definition-", "#node-"));
+      }
     }
+    normalizeDefinition();
+    window.addEventListener("hashchange", normalizeDefinition);
     await import(src.href);
     document.body.classList.add("viewer-ready");
     // The static fragment may have scrolled directly to the detail panel below the diagram.
