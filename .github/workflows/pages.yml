@@ -72,6 +72,20 @@ jobs:
           ref: ${{ steps.plan.outputs.circuit_graph }}
           path: circuit-graph
           persist-credentials: false
+      - name: Read the proof viewer revision
+        if: steps.plan.outputs.mode == 'build'
+        id: viewer
+        run: |
+          revision=$(sed -n 's/^revision: //p' proof-graphs/proof-graph.yml)
+          [[ "$revision" =~ ^[0-9a-f]{40}$ ]]
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v6
+        if: steps.plan.outputs.mode == 'build'
+        with:
+          repository: opentanuki/proof-graph
+          ref: ${{ steps.viewer.outputs.revision }}
+          path: proof-graph
+          persist-credentials: false
       - uses: actions/setup-python@v6
         if: steps.plan.outputs.mode == 'build'
         with:
@@ -94,7 +108,11 @@ jobs:
         run: |
           python -m pip install -r ../database/requirements.txt
           npm ci
-          python tools/build.py --release --graph-summaries
+          if ! command -v dot >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y graphviz
+          fi
+          NODE_PATH="$PWD/node_modules" python tools/build.py --release --graph-viewer ../proof-graph
       - name: Check publication size and links
         if: steps.plan.outputs.mode != 'skip'
         working-directory: site

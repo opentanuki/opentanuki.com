@@ -110,10 +110,29 @@ by the website workflow. The check skips unchanged deployments and renews
 the 30-day archive after 14 days. To request a release build sooner, run
 **Publish Pages** on main from the Actions tab.
 
-The hosted build passes `--graph-summaries` to render statement indexes
-from the pinned proof-graph checkout, preserving links to individual nodes.
-These indexes do not count as built Lean proofs. Local builds retain the
-interactive diagrams when their separate build outputs are present.
+The hosted build renders the interactive viewer from the Lean exports
+committed to `proof-graphs`. To reproduce it locally, install Graphviz
+(`dot`), run `npm ci` in the website checkout and use the viewer revision
+pinned by the proof graphs.
+
+```sh
+git clone https://github.com/opentanuki/proof-graph.git ../proof-graph
+git -C ../proof-graph checkout --detach "$(sed -n 's/^revision: //p' ../proof-graphs/proof-graph.yml)"
+NODE_PATH="$PWD/node_modules" python tools/build.py --release --graph-viewer ../proof-graph
+python -m http.server --directory public
+```
+
+Each graph must match its manifest and the pinned exporter. Rendering does
+not recompile Lean or change the catalogue verification criteria. Each diagram
+and its statement catalogue share one compressed data file. The browser
+expands it with DecompressionStream. The diagram, statement panels and
+Lean source links are also available as HTML without JavaScript. The
+`--graph-summaries` flag is for local statement-only previews.
+
+Circuit pages share the viewer script and stylesheet. When multiple circuits
+have the same CSS for highlighting numbered operations without JavaScript,
+the build writes those rules once under `assets/circuit-lines/`. Each page
+keeps the selectors for its own named inputs, constants and outputs.
 
 ## What the Catalogue and Results pages show
 

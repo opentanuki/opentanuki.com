@@ -733,7 +733,7 @@ def write_record_pages(database, settings, out, extra, graphs, objects, maps, re
     if table_path.is_file():
         documents["results/periodic-table/index.html"] = pages.periodic_table_page(read_yaml(table_path), data, math)
     results.publish(out, database, data, references, settings, table_path.is_file(), release)
-    for path, text in math.finish(documents).items():
+    for path, text in math.rendered_pages(documents):
         incremental.write(out / path, text)
 
 
@@ -767,7 +767,9 @@ def main():
     mode.add_argument("--preview", action="store_true", help="include the preview catalogue")
     mode.add_argument("--no-preview", action="store_true", help="build the public catalogue")
     mode.add_argument("--release", action="store_true", help="build the public catalogue (the default)")
-    parser.add_argument("--graph-summaries", action="store_true", help="publish static statement indexes from graph manifests")
+    graph_mode = parser.add_mutually_exclusive_group()
+    graph_mode.add_argument("--graph-viewer", type=Path, help="render committed graphs using this proof-graph checkout")
+    graph_mode.add_argument("--graph-summaries", action="store_true", help="publish static statement indexes from graph manifests")
     parser.add_argument("--attestations", type=Path, help="JSON verification receipts for research theorems")
     args = parser.parse_args()
     settings = read_yaml(ROOT / "site.yml")
@@ -819,7 +821,10 @@ def main():
     write_page(out, "catalogue", catalogue_page(model, settings, preview))
     write_page(out, "catalogue/all", all_page(model, preview))
     write_page(out, "graphs", graphs_page(args.graphs.resolve(), preview, args.graph_summaries))
-    if args.graph_summaries:
+    if args.graph_viewer:
+        from graph_pages import publish
+        publish(args.graphs.resolve(), out, args.graph_viewer.resolve())
+    elif args.graph_summaries:
         from graph_summaries import publish
         publish(args.graphs.resolve(), out)
     else:

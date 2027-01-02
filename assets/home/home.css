@@ -30,32 +30,26 @@
 .home-more { padding: 10px 6px; }
 .home-link { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; font-size: 16px; }
 
-/* A single coefficient of xy, with the expressions available without JavaScript. */
-.home-example { position: relative; grid-template-columns: 49% 45%; justify-content: space-between;
-  border-block: 1px solid var(--line); padding: 68px 0; }
+/* The proof reads from the two bounds up to the real case. */
+.home-example { grid-template-columns: 49% 45%; justify-content: space-between;
+  border-block: 1px solid var(--line); padding: 58px 0; }
 .example-copy { grid-column: 2; }
-.home-circuit { grid-area: 1 / 1; min-width: 0; padding: 16px 18px 0; margin: 0;
-  border: 1px solid var(--line); border-radius: 14px; background: #141f30;
-  display: grid; grid-template-columns: minmax(0, 1fr) repeat(4, auto); align-items: center; column-gap: 5px; }
-.coordinate-title { font-size: 14px; color: var(--muted); }
-.coordinate-title, .home-circuit label { grid-row: 1; }
-.home-circuit label { text-align: center; border-radius: 6px; border: 1px solid transparent;
-  padding: 6px 12px; cursor: pointer; font: italic 20px/1.05 var(--serif); }
-.home-circuit label:hover { background: var(--accent-soft); }
-.home-circuit input:checked + label { background: #303849; color: var(--heading); border-color: #978764; }
-.home-circuit input:focus-visible + label { outline: 2px solid var(--heading); outline-offset: 2px; }
-.coordinate-view { display: none; grid-row: 2; grid-column: 1 / -1; text-align: center; margin: 14px -18px 0; }
-.home-circuit input:checked + label + .coordinate-view { display: block; }
-.coordinate-view svg { display: block; width: 100%; padding: 12px 2%;
-  background: radial-gradient(circle, #31405788 1px, transparent 1px) center / 17px 17px;
-  border-block: 1px solid var(--line); }
-.coordinate-view text { text-anchor: middle; dominant-baseline: central; fill: var(--ink); font: italic 22px var(--serif); }
-.coordinate-view path { fill: none; stroke: #8298ba; stroke-width: 1.6; }
-.coordinate-view .multiply { color: var(--teal); }
-.coordinate-view .combine { color: var(--violet); }
-.coordinate-view circle { fill: var(--panel-strong); stroke: currentColor; stroke-width: 1.6; }
-.coordinate-view g text { fill: currentColor; font: 23px var(--serif); }
-.coordinate-formula { color: var(--heading); padding: 13px 2px; font: italic clamp(16px, 2vw, 22px)/1.4 var(--serif); }
+.home-proof { grid-area: 1 / 1; margin: 0; border: 1px solid var(--line); border-radius: 14px;
+  background: #141f30; overflow: hidden; text-align: center; }
+.home-proof figcaption { padding: 12px; border-bottom: 1px solid var(--line); font-size: 15px; }
+.proof-tree { display: flex; flex-direction: column; align-items: center; padding: 22px 5%;
+  background: radial-gradient(circle, #31405788 1px, transparent 1px) center / 17px 17px, var(--bg); }
+.proof-tree a { border: 1px solid #6581ad; border-radius: 8px; background: var(--panel);
+  color: var(--ink); padding: 9px 16px; font: 18px/1.3 var(--serif); }
+.proof-tree .proof-result { background: #332f26; border-color: var(--heading); color: var(--heading);
+  font-size: 21px; padding-inline: 26px; }
+.proof-tree svg { stroke: #96aacc; stroke-width: 1.6; fill: none; }
+.proof-fork { width: 53%; height: 38px; }
+.proof-bounds { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 6%; }
+.proof-bounds a { display: grid; align-content: start; padding: 9px 6px; font: 13px/1.4 var(--sans);
+  background: #142a27; border-color: #6fa58a; text-wrap: balance; }
+.proof-bounds strong { color: var(--green); font: 19px/1.4 var(--serif); }
+.proof-tree a:hover { border-color: currentColor; filter: brightness(1.2); text-decoration: none; }
 
 /* Quaternion example */
 .home-lab { position: relative; isolation: isolate; margin-top: 56px; padding: 18px 0; }
@@ -81,7 +75,6 @@
   .intro-copy { padding-bottom: 44px; }
   .home-portrait img { width: 100%; }
   .home-example { padding-block: 46px; }
-  .home-circuit label { padding-inline: 9px; }
   .lab-copy { max-width: 52%; }
   .home-lab img { width: 56%; }
 }
@@ -99,7 +92,6 @@
   .home-lab { margin-top: 36px; padding: 0; }
   .lab-copy { max-width: none; }
   .home-lab img { position: static; width: 100%; height: auto; margin-top: 24px; mask-image: none; }
-  .coordinate-formula { font-size: clamp(16px, 4.7vw, 22px); }
 }
 @media (max-width: 460px) {
   .home-actions { font-size: 13px; }
@@ -107,10 +99,6 @@
   .home-primary { gap: 6px; }
   .home-more { flex-basis: 100%; padding: 5px; }
   .home-portrait { margin-top: 10px; }
-  .home-circuit { padding: 12px 10px 0; column-gap: 2px; }
-  .coordinate-view { margin: 12px -10px 0; }
-  .coordinate-title { font-size: 12px; }
-  .home-circuit label { padding-inline: 7px; }
   .home-code pre { padding: 12px 9px; }
   .home-code code { font-size: clamp(10px, 3.1vw, 13px); }
 }

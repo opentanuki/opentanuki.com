@@ -175,8 +175,13 @@ class MathML:
     def finish(self, documents):
         """The documents with their formulas typeset. KaTeX runs only on formulas that no earlier build typeset
         with the same KaTeX, since its output for a formula never changes."""
+        return dict(self.rendered_pages(documents))
+
+    def rendered_pages(self, documents):
+        """Yield one typeset page at a time so the release never holds two complete catalogues."""
         if not self.formulas:
-            return documents
+            yield from documents.items()
+            return
         version = katex_version()
         keys = [incremental.digest(version, f["tex"], f["display"]) for f in self.formulas]
         raw = {key: FORMULAS.get(key) for key in dict.fromkeys(keys)}
@@ -191,9 +196,10 @@ class MathML:
             for key, text in zip(missing, json.loads(run.stdout)):
                 FORMULAS.put(key, text)
                 raw[key] = text
-        rendered = [prefix_minus(double_struck(raw[key])) for key in keys]
+        rendered = {key: prefix_minus(double_struck(value)) for key, value in raw.items()}
         token = re.compile("\x00math(\\d+)\x00")
-        return {path: token.sub(lambda m: rendered[int(m[1])], text) for path, text in documents.items()}
+        for path, text in documents.items():
+            yield path, token.sub(lambda m: rendered[keys[int(m[1])]], text)
 
 
 class Citations:
