@@ -128,7 +128,7 @@ def home_page():
 <h2 id="results-title">Explore new results</h2>
 <ul>
 <li>Split octonion multiplication has tensor rank 19 in characteristic 2.</li>
-<li>Explicit counterexamples show that tensor rank need not be additive.</li>
+<li>There are explicit integer tensors, each with rank less than 2100, for which tensor rank is not additive under the direct product.</li>
 <li>For Cayley–Dickson multiplication over ℚ, tensor rank and arithmetic complexity both grow nearly linearly with dimension.</li>
 <li>The tensor rank of 3 × 3 matrix multiplication over ℂ is either 22 or 23.</li>
 </ul>
