@@ -33,11 +33,23 @@ class Home(unittest.TestCase):
     def test_home_sections(self):
         html = home.home_page()
         self.assertEqual(re.findall(r'<h2[^>]*>(.*?)</h2>', html), [
-            "Follow the proofs", "Trace the circuits", "Put it to work",
+            "Follow the proofs", "Explore new results", "Trace the circuits", "Put it to work",
             "Contribute your result", "Open is our first name"])
         for link in ("catalogue/circuits/quaternion-multiplication-8-products/", "assets/home/flower.webp",
                      "manifesto/", "https://algebraity.moe/contact"):
             self.assertIn(link, Document(html).links)
+
+    def test_feature_links_and_illustrations(self):
+        html = home.home_page()
+        self.assertEqual(re.findall(r'class="home-link" href="([^"]+)">([^<]+) <span', html)[:3], [
+            ("catalogue/", "Explore the database"),
+            ("results/", "Browse all results"),
+            ("algorithms/", "Examine the circuits"),
+        ])
+        results = html.split('id="results-title">')[1].split("</section>")[0]
+        self.assertEqual(results.count("<li>"), 4)
+        self.assertEqual(results.count("<svg "), 4)
+        self.assertIn('src="assets/opentanuki.png"', html.split('id="open-title">')[1])
 
     def test_coordinate_formulas(self):
         html = home.home_page()

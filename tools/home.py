@@ -6,6 +6,7 @@ import shutil
 import sys
 
 from layout import ROOT, SLOGAN, page
+import project_icons
 
 
 OCTONION_GRAPH = "graphs/split-octonion-rank-char2/"
@@ -104,9 +105,28 @@ def home_page():
 <h2 id="explore-title">Follow the proofs</h2>
 <p>Browse an ever-growing database of over 10,000 results on 400+ objects and nearly 1,500 maps, each with a verified and human-readable Lean proof.</p>
 <p>Select a statement in the graph to see which results it uses and follow the links to its Lean source.</p>
-<a class="home-link" href="{OCTONION_GRAPH}#node-rank-19">Explore the full proof graph <span aria-hidden="true">→</span></a>
+<a class="home-link" href="catalogue/">Explore the database <span aria-hidden="true">→</span></a>
 </div>
 {proof_diagram()}
+</section>
+
+<section class="home-example home-results" aria-labelledby="results-title">
+<div class="example-copy">
+<h2 id="results-title">Explore new results</h2>
+<ul>
+<li>Split octonion multiplication has tensor rank 19 in characteristic 2.</li>
+<li>Explicit counterexamples show that tensor rank need not be additive.</li>
+<li>For Cayley–Dickson multiplication over ℚ, tensor rank and arithmetic complexity both grow nearly linearly with dimension.</li>
+<li>The tensor rank of 3 × 3 matrix multiplication over ℂ is either 22 or 23.</li>
+</ul>
+<a class="home-link" href="results/">Browse all results <span aria-hidden="true">→</span></a>
+</div>
+<div class="result-icons" aria-hidden="true">
+{project_icons.GROUPS}
+{project_icons.TENSORS}
+{project_icons.MATRICES}
+{project_icons.CAYLEY_DICKSON}
+</div>
 </section>
 
 <section class="home-example home-trace" aria-labelledby="trace-title">
@@ -115,8 +135,9 @@ def home_page():
 <p>Follow an algorithm from its inputs to its outputs, one arithmetic operation at a time.</p>
 <p>Choose a coefficient of <var>z</var> = <var>x</var><var>y</var> to trace the four products that give it.
 The direct formula for <a href="catalogue/maps/quaternion-multiplication/">quaternion multiplication</a>
-uses 16 products. A different circuit shares work across all four coefficients and needs just eight.</p>
-<a class="home-link" href="catalogue/circuits/quaternion-multiplication-8-products/">See the eight-product circuit <span aria-hidden="true">→</span></a>
+uses 16 products. The <a href="catalogue/circuits/quaternion-multiplication-8-products/">eight-product circuit</a>
+shares work across all four coefficients.</p>
+<a class="home-link" href="algorithms/">Examine the circuits <span aria-hidden="true">→</span></a>
 </div>
 {product_diagram()}
 </section>
@@ -154,7 +175,8 @@ print(multiply(i, j))  <i># [0. 0. 0. 1.]</i></code></pre>
      width="1672" height="941" loading="lazy">
 </section>
 
-<section class="home-open" aria-labelledby="open-title">
+<section class="home-example home-open" aria-labelledby="open-title">
+<div class="example-copy">
 <h2 id="open-title">Open is our first name</h2>
 <p>Science should be free for everyone. Open TANUKI releases its code under the
 <a href="https://github.com/opentanuki/opentanuki.com/blob/main/LICENSE">MIT License</a>
@@ -162,6 +184,10 @@ and its original data, proofs, writing, and artwork under
 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 <p>Backups and mirrors of the entire database and codebase are encouraged.</p>
 <a class="home-link" href="https://github.com/orgs/opentanuki/repositories">Browse the repositories <span aria-hidden="true">→</span></a>
+</div>
+<div class="home-portrait">
+<img src="assets/opentanuki.png" width="192" height="192" loading="lazy" alt="Tanuki-chan looking smug.">
+</div>
 </section>
 
 <p class="home-contact">If you want to learn more about Open TANUKI and its mission, read the

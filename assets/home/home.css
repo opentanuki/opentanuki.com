@@ -52,10 +52,19 @@
 .proof-bounds a:nth-last-child(-n+2) { background: #142a27; border-color: #6fa58a; color: var(--green); }
 .proof-tree a:hover { border-color: currentColor; filter: brightness(1.2); text-decoration: none; }
 
+/* Featured results */
+.home-example + .home-example { border-top: 0; }
+.home-results .example-copy, .home-open .example-copy { grid-column: 1; }
+.home-results ul { margin: 18px 0; padding-left: 1.1em; color: #bcc9dc; }
+.home-results li { padding-left: .25em; text-wrap: pretty; }
+.home-results li + li { margin-top: 10px; }
+.home-results li::marker { color: var(--heading); }
+.result-icons { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 48px);
+  padding: 8% 6%; justify-items: center; align-items: center; }
+.result-icons svg { width: 100%; max-width: 164px; }
+
 /* The four coordinates of the direct Hamilton product. */
-.home-trace { grid-template-columns: 45% 49%; border-top: 0; }
-.home-trace .example-copy { grid-column: 1; }
-.home-circuit { grid-area: 1 / 2; min-width: 0; padding: 16px 18px 0; margin: 0;
+.home-circuit { grid-area: 1 / 1; min-width: 0; padding: 16px 18px 0; margin: 0;
   border: 1px solid var(--line); border-radius: 14px; background: #141f30;
   display: grid; grid-template-columns: minmax(0, 1fr) repeat(4, auto); align-items: center; column-gap: 5px; }
 .coordinate-title { font-size: 14px; color: var(--muted); }
@@ -100,10 +109,10 @@
 .contribute-copy { width: 45%; margin-left: auto; padding-block: 16px; }
 .home-contribute img { position: absolute; z-index: -1; top: 0; left: 0; width: 70%; height: 100%;
   object-fit: cover; object-position: left; border-radius: 14px; mask-image: linear-gradient(90deg, black 61%, transparent 84%); }
-.home-open, .landing .home-contact { text-align: center; text-wrap: pretty; border-top: 1px solid var(--line); }
-.home-open { padding: 50px 0 44px; }
-.home-open p { max-width: 700px; margin: 14px auto; }
-.landing .home-contact { padding: 30px max(0px, (100% - 730px) / 2) 0; margin: 0; font-size: 15px; color: var(--muted); }
+.home-open .home-portrait { width: min(90%, 350px); align-self: center; margin: 0 auto; }
+.home-open .home-portrait img { width: min(70%, 192px); }
+.landing .home-contact { text-align: center; text-wrap: pretty;
+  padding: 30px max(0px, (100% - 730px) / 2) 0; margin: 0; font-size: 15px; color: var(--muted); }
 
 @media (max-width: 960px) {
   .home-actions { gap: 10px; font-size: 14px; }
@@ -136,7 +145,7 @@
   .coordinate-formula { font-size: clamp(16px, 4.7vw, 22px); }
   .home-contribute { display: flex; flex-direction: column; margin-block: 36px; }
   .contribute-copy { width: 100%; padding: 0; }
-  .home-open { padding: 36px 0; }
+  .result-icons { width: min(100%, 400px); margin-inline: auto; padding: 0 4%; }
   .home-lab img, .home-contribute img { position: static; width: 100%; height: auto; margin-top: 24px; mask-image: none; }
 }
 @media (max-width: 460px) {
