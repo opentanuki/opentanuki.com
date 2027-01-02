@@ -49,7 +49,14 @@ class Home(unittest.TestCase):
         results = html.split('id="results-title">')[1].split("</section>")[0]
         self.assertEqual(results.count("<li>"), 4)
         self.assertEqual(results.count("<svg "), 4)
-        self.assertIn('src="assets/opentanuki.png"', html.split('id="open-title">')[1])
+        self.assertEqual(re.findall(r'href="results/([^"]+)/" aria-label="[^"]+"', results), [
+            "periodic-table", "tensor-nonadditivity", "matrix-multiplication-3x3-tensor-rank",
+            "cayley-dickson-multiplication",
+        ])
+        self.assertIn('<hr class="home-divider">', html.split('id="python-title">')[1].split('id="contribute-title">')[0])
+        open_section = html.split('id="open-title">')[1]
+        self.assertIn('src="assets/opentanuki.png"', open_section)
+        self.assertNotIn('home-portrait', open_section)
 
     def test_coordinate_formulas(self):
         html = home.home_page()

@@ -80,6 +80,19 @@ def product_diagram():
 </fieldset>"""
 
 
+def result_buttons():
+    projects = (
+        ("periodic-table", "Classification of finite simple groups", project_icons.GROUPS),
+        ("tensor-nonadditivity", "Tensor nonadditivity frontier", project_icons.TENSORS),
+        ("matrix-multiplication-3x3-tensor-rank", "Tensor rank of 3×3 matrix multiplication", project_icons.MATRICES),
+        ("cayley-dickson-multiplication", "Cayley–Dickson multiplication", project_icons.CAYLEY_DICKSON),
+    )
+    return "\n".join(
+        f'<a class="project-card" href="results/{slug}/" aria-label="{label}" title="{label}">{icon}</a>'
+        for slug, label, icon in projects
+    )
+
+
 def home_page():
     """The landing page, independent of database and benchmark inputs."""
     body = f"""<div class="landing">
@@ -121,12 +134,9 @@ def home_page():
 </ul>
 <a class="home-link" href="results/">Browse all results <span aria-hidden="true">→</span></a>
 </div>
-<div class="result-icons" aria-hidden="true">
-{project_icons.GROUPS}
-{project_icons.TENSORS}
-{project_icons.MATRICES}
-{project_icons.CAYLEY_DICKSON}
-</div>
+<nav class="result-icons" aria-label="Research projects">
+{result_buttons()}
+</nav>
 </section>
 
 <section class="home-example home-trace" aria-labelledby="trace-title">
@@ -163,6 +173,8 @@ print(multiply(i, j))  <i># [0. 0. 0. 1.]</i></code></pre>
      width="1672" height="941" loading="lazy">
 </section>
 
+<hr class="home-divider">
+
 <section class="home-contribute" aria-labelledby="contribute-title">
 <div class="contribute-copy">
 <h2 id="contribute-title">Contribute your result</h2>
@@ -185,9 +197,7 @@ and its original data, proofs, writing, and artwork under
 <p>Backups and mirrors of the entire database and codebase are encouraged.</p>
 <a class="home-link" href="https://github.com/orgs/opentanuki/repositories">Browse the repositories <span aria-hidden="true">→</span></a>
 </div>
-<div class="home-portrait">
 <img src="assets/opentanuki.png" width="192" height="192" loading="lazy" alt="Tanuki-chan looking smug.">
-</div>
 </section>
 
 <p class="home-contact">If you want to learn more about Open TANUKI and its mission, read the

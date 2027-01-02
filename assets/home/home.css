@@ -59,9 +59,10 @@
 .home-results li { padding-left: .25em; text-wrap: pretty; }
 .home-results li + li { margin-top: 10px; }
 .home-results li::marker { color: var(--heading); }
-.result-icons { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 48px);
-  padding: 8% 6%; justify-items: center; align-items: center; }
-.result-icons svg { width: 100%; max-width: 164px; }
+.result-icons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 1.5vw, 20px);
+  width: min(100%, 400px); margin-inline: auto; }
+.result-icons .project-card { aspect-ratio: 1; padding: 0; justify-content: center; }
+.result-icons svg { width: 76%; }
 
 /* The four coordinates of the direct Hamilton product. */
 .home-circuit { grid-area: 1 / 1; min-width: 0; padding: 16px 18px 0; margin: 0;
@@ -104,13 +105,13 @@
 .home-code b { font-weight: 400; color: var(--green); }
 .home-code i { font-style: normal; color: var(--muted); }
 
-.home-contribute { position: relative; isolation: isolate; margin-block: 64px;
+.home-divider { border: 0; border-top: 1px solid var(--line); margin: 56px 0 0; }
+.home-contribute { position: relative; isolation: isolate; margin-block: 56px;
   display: grid; align-items: center; min-height: min(35vw, 380px); }
 .contribute-copy { width: 45%; margin-left: auto; padding-block: 16px; }
 .home-contribute img { position: absolute; z-index: -1; top: 0; left: 0; width: 70%; height: 100%;
   object-fit: cover; object-position: left; border-radius: 14px; mask-image: linear-gradient(90deg, black 61%, transparent 84%); }
-.home-open .home-portrait { width: min(90%, 350px); align-self: center; margin: 0 auto; }
-.home-open .home-portrait img { width: min(70%, 192px); }
+.home-open img { display: block; width: min(70%, 192px); height: auto; margin-inline: auto; }
 .landing .home-contact { text-align: center; text-wrap: pretty;
   padding: 30px max(0px, (100% - 730px) / 2) 0; margin: 0; font-size: 15px; color: var(--muted); }
 
@@ -122,6 +123,7 @@
   .home-portrait img { width: 100%; }
   .home-example { padding-block: 46px; }
   .home-circuit label { padding-inline: 9px; }
+  .home-divider { margin-top: 46px; }
   .home-contribute { margin-block: 46px; }
   .lab-copy { max-width: 52%; }
   .home-lab img { width: 56%; }
@@ -145,7 +147,7 @@
   .coordinate-formula { font-size: clamp(16px, 4.7vw, 22px); }
   .home-contribute { display: flex; flex-direction: column; margin-block: 36px; }
   .contribute-copy { width: 100%; padding: 0; }
-  .result-icons { width: min(100%, 400px); margin-inline: auto; padding: 0 4%; }
+  .home-divider { margin-top: 36px; }
   .home-lab img, .home-contribute img { position: static; width: 100%; height: auto; margin-top: 24px; mask-image: none; }
 }
 @media (max-width: 460px) {
