@@ -10,7 +10,7 @@ import subprocess
 from urllib.parse import quote
 
 import incremental
-from layout import site_header
+from layout import SITE_CSS, site_header
 
 DRAWINGS = incremental.Store("proof-drawings")
 WORDS = incremental.Store("proof-words")
@@ -69,7 +69,7 @@ def hosted(html, url):
     html = re.sub(r'<span><a href="dependency_graph.svg">.*?</span>', '', html, count=1)
     return (html.replace('href="assets/opentanuki.png"', 'href="../../assets/opentanuki.png"')
             .replace('<link rel="stylesheet" href="assets/style.css">',
-                     '<link rel="stylesheet" href="../../assets/site.css">\n'
+                     f'<link rel="stylesheet" href="../../{SITE_CSS}">\n'
                      '<link rel="stylesheet" href="../viewer/style.css">')
             .replace('<script src="assets/data.js"></script>', '')
             .replace('src="assets/app.js"', 'src="../../assets/proof-viewer.js"')

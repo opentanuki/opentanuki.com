@@ -1,9 +1,11 @@
 """Landing page regressions without the catalogue or the Python extension."""
+from hashlib import sha256
 from html import unescape
 from pathlib import Path
 import re
 import sys
 import unittest
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -19,7 +21,10 @@ class Home(unittest.TestCase):
             self.assertIn(name, doc.links)
         for path in doc.links:
             if path.startswith("assets/"):
-                self.assertTrue((ROOT / path).is_file(), path)
+                self.assertTrue((ROOT / urlsplit(path).path).is_file(), path)
+        for path in ("assets/site.css", "assets/home/home.css"):
+            version = sha256((ROOT / path).read_bytes()).hexdigest()[:12]
+            self.assertIn(f"{path}?v={version}", doc.links)
 
     def test_proof_example(self):
         html = home.home_page()

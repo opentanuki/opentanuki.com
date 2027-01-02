@@ -1,11 +1,20 @@
 """The frame shared by every page: header, footer, and status dots."""
 
 from collections import Counter
+from hashlib import sha256
 from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SLOGAN = "Open database for algebraic complexity theory and arithmetic algorithms"
+
+def stylesheet_url(path):
+    """Use a fresh browser cache key when the stylesheet changes."""
+    digest = sha256((ROOT / path).read_bytes()).hexdigest()[:12]
+    return f"{path}?v={digest}"
+
+
+SITE_CSS = stylesheet_url("assets/site.css")
 
 # label and dot color of each overview status, from best to least understood
 STATUSES = {
@@ -58,7 +67,7 @@ def page(title, body, current, preview, root="", head=""):
 <meta name="theme-color" content="#101824">
 <title>{escape(title)} | Open TANUKI</title>
 <link rel="icon" href="{root}assets/opentanuki.png" type="image/png">
-<link rel="stylesheet" href="{root}assets/site.css">
+<link rel="stylesheet" href="{root}{SITE_CSS}">
 {head}</head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>

@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import circuit_pages
 import graph_pages
 from check_links import Document
+from layout import SITE_CSS
 
 
 class ProofGraphs(unittest.TestCase):
@@ -35,7 +36,7 @@ class ProofGraphs(unittest.TestCase):
         html = ('<head><link rel="stylesheet" href="assets/style.css"></head><a href="dependency_graph.json">JSON</a>'
                 '<script src="assets/data.js"></script><script src="assets/app.js"></script>')
         page = Document(graph_pages.hosted(html, "https://example.com/graph.json"))
-        self.assertEqual(page.links, {"../../assets/site.css", "../viewer/style.css", "../../assets/proof-viewer.css",
+        self.assertEqual(page.links, {f"../../{SITE_CSS}", "../viewer/style.css", "../../assets/proof-viewer.css",
                                       "../../assets/proof-viewer.js", "https://example.com/graph.json"})
         entry = dict(name="A.b", display_name="A.b", url="https://example.com/Proof.lean#L2")
         card = Document(graph_pages.catalog_link({}, entry, "lemma", {}))

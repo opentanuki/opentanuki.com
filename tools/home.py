@@ -5,7 +5,7 @@ from pathlib import Path
 import shutil
 import sys
 
-from layout import ROOT, SLOGAN, page
+from layout import ROOT, SLOGAN, page, stylesheet_url
 import project_icons
 
 
@@ -206,7 +206,7 @@ and its original data, proofs, writing, and artwork under
 </div>"""
     description = f"{SLOGAN}. Explore Lean proofs, arithmetic circuits, and native kernels for Python."
     head = f"""<meta name="description" content="{description}">
-<link rel="stylesheet" href="assets/home/home.css">
+<link rel="stylesheet" href="{stylesheet_url('assets/home/home.css')}">
 <script defer src="assets/home/copy.js"></script>
 """
     return page("Home", body, None, False, head=head)
@@ -276,10 +276,10 @@ def not_found_page(root):
 
 
 def landing_pages():
-    # GitHub Pages serves 404.html at the requested URL. Local previews are served from /.
-    base = "https://opentanuki.github.io/opentanuki.com/" if os.getenv("GITHUB_ACTIONS") else "/"
+    # The custom domain and local previews both serve assets at the site root.
+    base = os.getenv("PAGES_BASE_URL", "/").rstrip("/") + "/"
     return {"index.html": home_page(), "about/index.html": about_page(),
-            "404.html": not_found_page(os.getenv("PAGES_BASE_URL", base).rstrip("/") + "/")}
+            "404.html": not_found_page(base)}
 
 
 def update(out, assets=ROOT / "assets"):

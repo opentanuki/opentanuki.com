@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import home
 from check_links import Document
+from layout import SITE_CSS
 
 
 class ProjectPages(unittest.TestCase):
@@ -39,6 +40,6 @@ class ProjectPages(unittest.TestCase):
         for base in ("/", "https://opentanuki.github.io/opentanuki.com/"):
             html = home.not_found_page(base)
             self.assertIn(f'action="{base}catalogue/search/"', html)
-            self.assertIn(f'href="{base}assets/site.css"', html)
+            self.assertIn(f'href="{base}{SITE_CSS}"', html)
             self.assertIn(f'href="{base}catalogue/"', html)
             self.assertIn(f'src="{base}assets/opentanuki.png"', html)

@@ -11,6 +11,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import pages_plan
+import home
 
 
 class Pages(unittest.TestCase):
@@ -34,6 +35,12 @@ class Pages(unittest.TestCase):
             self.assertEqual([p.stat().st_mtime_ns for p in files], stamps)
             for path in files:
                 self.assertEqual(path.read_bytes(), b"previous release")
+
+    def test_custom_domain_error_page(self):
+        with patch.dict("os.environ", {"GITHUB_ACTIONS": "true"}, clear=True):
+            page = home.landing_pages()["404.html"]
+            self.assertIn('href="/assets/site.css?v=', page)
+            self.assertNotIn("opentanuki.github.io", page)
 
     def test_inputs(self):
         with TemporaryDirectory() as tmp:
